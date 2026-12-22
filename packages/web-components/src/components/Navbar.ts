@@ -1,12 +1,17 @@
-import { isPlainClick } from '../utils/focusTarget';
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { listenDismiss } from '../base/interactions';
+import { focusNavToggle, watchNavMenu, type NavMenuParts } from '../utils/navMenu';
+
+const CLASS = 'lily-navbar';
 
 /**
  * `<lily-navbar>` — responsive top navigation. Collapses to a toggle on small
  * screens. The default children become the collapsible nav content. Following a
- * link in it closes it and moves focus to the toggle.
+ * link in it or pressing Escape closes it and moves focus to the toggle. It also
+ * closes on a press outside, and when Tab moves focus out of the navbar.
  *
- * Attributes: `brand`, `brand-href`, `label`, `toggle-label`.
+ * Attributes: `brand`, `brand-href`, `label`, `toggle-label`, `open` (reflected).
+ * Dispatches `open-change` (detail = boolean) when the user opens or closes it.
  *
  * @example
  * ```html
@@ -18,17 +23,66 @@ import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
  */
 export class LilyNavbar extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['brand', 'brand-href', 'label', 'toggle-label'];
+    return ['brand', 'brand-href', 'label', 'toggle-label', 'open'];
   }
 
-  /** Internal open/closed state for the collapsible region. */
-  private _open = false;
+  private parts: NavMenuParts | null = null;
+  private cleanup: (() => void) | null = null;
 
   /** Stable id linking the toggle button to the collapsible region. */
   private readonly _collapseId: string = uid('lily-navbar');
 
+  attributeChangedCallback(
+    name?: string,
+    oldValue?: string | null,
+    newValue?: string | null,
+  ): void {
+    // Rendering again would move the links while one is being followed.
+    if (name === 'open') this.syncOpen();
+    else super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
+  disconnectedCallback(): void {
+    this.cleanup?.();
+    this.cleanup = null;
+  }
+
+  private setOpen(open: boolean): void {
+    if (open === this.boolAttr('open')) return;
+    this.toggleAttribute('open', open);
+    this.dispatchEvent(new CustomEvent('open-change', { bubbles: true, detail: open }));
+  }
+
+  protected override update(): void {
+    super.update();
+    this.syncOpen();
+  }
+
+  private syncOpen(): void {
+    this.cleanup?.();
+    this.cleanup = null;
+    const { parts } = this;
+    if (!parts) return;
+    const open = this.boolAttr('open');
+    parts.toggle.setAttribute('aria-expanded', String(open));
+    parts.menu.classList.toggle(`${CLASS}__collapse--open`, open);
+    if (!open || !this.isConnected) return;
+    const stopDismiss = listenDismiss(
+      parts.nav,
+      () => {
+        focusNavToggle(parts);
+        this.setOpen(false);
+      },
+      { outsideClick: false },
+    );
+    const stopWatch = watchNavMenu(parts, () => this.setOpen(false));
+    this.cleanup = () => {
+      stopDismiss();
+      stopWatch();
+    };
+  }
+
   protected build(): BuildResult {
-    const CLASS = 'lily-navbar';
     const brand = this.attr('brand');
     const brandHref = this.attr('brand-href', '#')!;
     const label = this.attr('label', this.messages.mainNavigation)!;
@@ -51,7 +105,6 @@ export class LilyNavbar extends LilyElement {
       class: `${CLASS}__toggle`,
       attrs: {
         type: 'button',
-        'aria-expanded': String(this._open),
         'aria-controls': this._collapseId,
         'aria-label': toggleLabel,
       },
@@ -61,29 +114,13 @@ export class LilyNavbar extends LilyElement {
 
     // Collapsible region — default children go here.
     const collapse = h('div', {
-      class: [
-        `${CLASS}__collapse`,
-        this._open && `${CLASS}__collapse--open`,
-      ],
+      class: `${CLASS}__collapse`,
       attrs: { id: this._collapseId },
     });
     nav.appendChild(collapse);
 
-    // Rendering again would move the links while one is being followed.
-    const setOpen = (open: boolean) => {
-      this._open = open;
-      toggle.setAttribute('aria-expanded', String(open));
-      collapse.classList.toggle(`${CLASS}__collapse--open`, open);
-    };
-    toggle.addEventListener('click', () => setOpen(!this._open));
-    // The page may stay the same after a link (an anchor, a client-side router).
-    collapse.addEventListener('click', (event) => {
-      if (!this._open || !isPlainClick(event)) return;
-      if (!(event.target as Element).closest('a[href]')) return;
-      // The link is about to be hidden, which would drop focus.
-      toggle.focus();
-      setOpen(false);
-    });
+    toggle.addEventListener('click', () => this.setOpen(!this.boolAttr('open')));
+    this.parts = { nav, toggle, menu: collapse };
 
     return { root: nav, slot: collapse };
   }

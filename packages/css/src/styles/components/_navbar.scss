@@ -67,6 +67,16 @@ $root: '.#{cfg.class-name(navbar)}';
       &--open {
         display: flex;
       }
+
+      // Set by the component in a header that stays on the screen.
+      &[data-pinned] {
+        // Room for focus rings, which scrolling would cut off.
+        padding: fn.var-ref('space-1');
+        margin: calc(-1 * #{fn.var-ref('space-1')});
+        max-height: calc(100dvh - var(--#{cfg.$prefix}-navbar-offset) - #{fn.safe-area(bottom)});
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
     }
   }
 }
