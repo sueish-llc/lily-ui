@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // SegmentedControl — a single-select toggle group (iOS-style). Built on native
@@ -26,7 +27,8 @@ $root: '.#{cfg.class-name(segmented)}';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: calc(#{fn.var-ref('control-h-md')} - #{fn.var-ref('space-2')});
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-md');
     padding-block: fn.var-ref('space-1');
     padding-inline: fn.var-ref('space-3');
     font-size: fn.var-ref('text-sm');
@@ -43,16 +45,16 @@ $root: '.#{cfg.class-name(segmented)}';
       color: fn.var-ref('color-fg-default');
     }
 
-    // Selected segment: a raised surface tile.
+    // Selected segment: a raised surface tile, outlined so the choice is visible
+    // without relying on the faint surface/subtle difference.
     &:has(input:checked) {
       color: fn.var-ref('color-fg-default');
       background-color: fn.var-ref('color-bg-surface');
-      box-shadow: fn.var-ref('shadow-sm');
+      box-shadow: inset 0 0 0 1px fn.var-ref('color-border-control'), fn.var-ref('shadow-sm');
     }
 
     &:has(input:focus-visible) {
-      outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: fn.var-ref('border-thick');
+      @include mx.focus-ring-style;
     }
 
     &:has(input:disabled) {
@@ -62,12 +64,12 @@ $root: '.#{cfg.class-name(segmented)}';
   }
 
   &--sm &__option {
-    min-height: calc(#{fn.var-ref('control-h-sm')} - #{fn.var-ref('space-2')});
+    min-height: fn.var-ref('control-h-sm');
     font-size: fn.var-ref('text-xs');
   }
 
   &--lg &__option {
-    min-height: calc(#{fn.var-ref('control-h-lg')} - #{fn.var-ref('space-2')});
+    min-height: fn.var-ref('control-h-lg');
     font-size: fn.var-ref('text-md');
   }
 }

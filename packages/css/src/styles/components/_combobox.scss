@@ -33,6 +33,7 @@ $root: '.#{cfg.class-name(combobox)}';
 
   &__option {
     display: block;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-2') fn.var-ref('space-3');
     color: fn.var-ref('color-fg-default');
     cursor: pointer;
@@ -70,6 +71,7 @@ $root: '.#{cfg.class-name(combobox)}';
   flex-wrap: wrap;
   gap: fn.var-ref('space-2');
   align-items: center;
+  max-width: 100%;
 
   &__sep {
     color: fn.var-ref('color-fg-muted');

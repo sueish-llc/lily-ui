@@ -1,3 +1,5 @@
+'use client';
+
 import { cloneElement, isValidElement, type ReactElement, type Ref } from 'react';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';

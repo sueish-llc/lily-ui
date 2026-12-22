@@ -11,12 +11,15 @@ $root: '.#{cfg.class-name(transfer)}';
 
 #{$root} {
   display: flex;
+
+  // The target list drops below when the two lists cannot sit side by side.
+  flex-wrap: wrap;
   gap: fn.var-ref('space-3');
   align-items: center;
 
   &__list {
     flex: 1 1 0;
-    min-inline-size: fn.var-ref('size-xs');
+    min-inline-size: min(#{fn.var-ref('size-xs')}, 100%);
     overflow: hidden;
     background-color: fn.var-ref('color-bg-surface');
     border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
@@ -44,6 +47,7 @@ $root: '.#{cfg.class-name(transfer)}';
     display: flex;
     gap: fn.var-ref('space-2');
     align-items: center;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-1') fn.var-ref('space-2');
     border-radius: fn.var-ref('radius-sm');
     cursor: pointer;

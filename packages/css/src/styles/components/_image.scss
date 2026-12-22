@@ -42,7 +42,7 @@ $root: '.#{cfg.class-name(image)}';
     min-block-size: fn.var-ref('control-h-lg');
     padding: fn.var-ref('space-4');
     font-size: fn.var-ref('text-sm');
-    color: fn.var-ref('color-fg-subtle');
+    color: fn.var-ref('color-fg-muted');
     text-align: center;
   }
 }

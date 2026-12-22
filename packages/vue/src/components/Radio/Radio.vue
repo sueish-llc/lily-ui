@@ -17,6 +17,7 @@ export interface RadioProps {
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * Radio — a single option in a radio group. Group radios by sharing a `name`.
@@ -37,6 +38,9 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | number] }>();
 
 const autoId = useId();
 const inputId = computed(() => props.id ?? autoId);
+// Radios keep their own ids and names; only the group's description and
+// requirement apply to each of them.
+const { groupAttrs, required } = useFieldGroup(false);
 </script>
 
 <template>
@@ -47,6 +51,8 @@ const inputId = computed(() => props.id ?? autoId);
       class="lily-check__input"
       :name="name"
       :value="value"
+      :aria-describedby="groupAttrs['aria-describedby']"
+      :required="required"
       :checked="modelValue === value"
       @change="emit('update:modelValue', value!)"
     />

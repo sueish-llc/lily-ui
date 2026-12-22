@@ -15,7 +15,8 @@
 // =============================================================================
 
 [#{cfg.$density-attribute}='compact'] {
-  // Tighter control heights for buttons, inputs, selects, etc.
+  // Tighter control heights for buttons, inputs, selects, etc. These are below
+  // the 44px AAA target (2.5.5) but above the 24px AA minimum (2.5.8).
   #{cfg.css-var-name('control-h-sm')}: fn.rem(28px);
   #{cfg.css-var-name('control-h-md')}: fn.rem(34px);
   #{cfg.css-var-name('control-h-lg')}: fn.rem(40px);

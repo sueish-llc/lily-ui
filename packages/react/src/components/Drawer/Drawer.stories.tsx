@@ -28,9 +28,9 @@ function Nav({ locale }: { locale: StoryLocale }) {
   return (
     <nav aria-label={t('Sections', 'セクション')}>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '0.25rem' }}>
-        <li><a href="#a">{t('Overview', '概要')}</a></li>
-        <li><a href="#b">{t('Components', 'コンポーネント')}</a></li>
-        <li><a href="#c">{t('Settings', '設定')}</a></li>
+        <li><a className="lily-nav__link" href="#a">{t('Overview', '概要')}</a></li>
+        <li><a className="lily-nav__link" href="#b">{t('Components', 'コンポーネント')}</a></li>
+        <li><a className="lily-nav__link" href="#c">{t('Settings', '設定')}</a></li>
       </ul>
     </nav>
   );

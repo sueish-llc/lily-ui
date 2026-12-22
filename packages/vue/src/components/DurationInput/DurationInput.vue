@@ -11,6 +11,7 @@ function clampField(n: number, max: number): number {
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * DurationInput — numeric fields (hours, minutes, optional seconds) backed by
@@ -46,10 +47,11 @@ const props = withDefaults(
   },
 );
 
+const { groupAttrs, controlId, invalid, required } = useFieldGroup();
 const model = defineModel<Temporal.Duration | null>({ default: null });
 
 const uid = useId();
-const hourId = computed(() => `${uid}-h`);
+const hourId = computed(() => controlId.value ?? `${uid}-h`);
 const minId = computed(() => `${uid}-m`);
 const secId = computed(() => `${uid}-s`);
 
@@ -104,7 +106,7 @@ const hiddenValue = computed(() =>
 </script>
 
 <template>
-  <div :id="id" :class="rootClass">
+  <div :id="id" :class="rootClass" v-bind="groupAttrs">
     <input v-if="name" type="hidden" :name="name" :value="hiddenValue" />
 
     <!-- Hours -->
@@ -130,6 +132,8 @@ const hiddenValue = computed(() =>
           :disabled="disabled"
           :value="h !== null ? pad2(h) : ''"
           :aria-label="hoursLabel"
+          :aria-invalid="invalid"
+          :required="required"
           @input="onHour"
         />
         <button
@@ -169,6 +173,8 @@ const hiddenValue = computed(() =>
           :disabled="disabled"
           :value="m !== null ? pad2(m) : ''"
           :aria-label="minutesLabel"
+          :aria-invalid="invalid"
+          :required="required"
           @input="onMinute"
         />
         <button
@@ -208,6 +214,8 @@ const hiddenValue = computed(() =>
             :disabled="disabled"
             :value="s !== null ? pad2(s) : ''"
             :aria-label="secondsLabel"
+            :aria-invalid="invalid"
+            :required="required"
             @input="onSecond"
           />
           <button

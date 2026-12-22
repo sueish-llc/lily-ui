@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useId, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export interface DurationInputProps
@@ -93,7 +96,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
   const s = dur ? dur.seconds : null;
 
   const uid = useId();
-  const hourId = `${uid}-h`;
+  const { groupProps, controlId, invalid, required } = useFieldGroup();
+  const hourId = controlId ?? `${uid}-h`;
   const minId = `${uid}-m`;
   const secId = `${uid}-s`;
 
@@ -119,7 +123,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       : '';
 
   return (
-    <div ref={ref} id={id} className={rootClasses} {...rest}>
+    <div ref={ref} id={id} className={rootClasses} {...groupProps} {...rest}>
       {name && <input type="hidden" name={name} value={hiddenValue} />}
 
       {/* Hours */}
@@ -147,6 +151,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
             disabled={disabled}
             value={h !== null ? pad2(h) : ''}
             aria-label={hoursLabel}
+            aria-invalid={invalid}
+            required={required}
             onChange={(e) => {
               const raw = e.target.value;
               setH(raw === '' ? null : clampField(Number(raw), 999));
@@ -191,6 +197,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
             disabled={disabled}
             value={m !== null ? pad2(m) : ''}
             aria-label={minutesLabel}
+            aria-invalid={invalid}
+            required={required}
             onChange={(e) => {
               const raw = e.target.value;
               setM(raw === '' ? null : clampField(Number(raw), 59));
@@ -236,6 +244,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                 disabled={disabled}
                 value={s !== null ? pad2(s) : ''}
                 aria-label={secondsLabel}
+            aria-invalid={invalid}
+            required={required}
                 onChange={(e) => {
                   const raw = e.target.value;
                   setS(raw === '' ? null : clampField(Number(raw), 59));

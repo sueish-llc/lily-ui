@@ -40,18 +40,21 @@ $root: '.#{cfg.class-name(button)}';
 
   // --- Sizes ---------------------------------------------------------------
   &--sm {
+    min-width: fn.var-ref('control-h-sm');
     height: fn.var-ref('control-h-sm');
     padding-inline: fn.var-ref('space-3');
     font-size: fn.var-ref('text-sm');
   }
 
   &--md {
+    min-width: fn.var-ref('control-h-md');
     height: fn.var-ref('control-h-md');
     padding-inline: fn.var-ref('space-4');
     font-size: fn.var-ref('text-md');
   }
 
   &--lg {
+    min-width: fn.var-ref('control-h-lg');
     height: fn.var-ref('control-h-lg');
     padding-inline: fn.var-ref('space-6');
     font-size: fn.var-ref('text-lg');
@@ -105,6 +108,7 @@ $root: '.#{cfg.class-name(button)}';
   }
 
   &--link {
+    min-width: 0;
     height: auto;
     padding: 0;
     color: fn.var-ref('color-primary-text');

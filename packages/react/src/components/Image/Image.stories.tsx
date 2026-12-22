@@ -15,7 +15,7 @@ export const Default: Story = {
   render: (_args, { globals }) => {
     const t = makeT(globals.locale as StoryLocale);
     return (
-      <div style={{ width: 280 }}>
+      <div style={{ width: 280, maxWidth: '100%' }}>
         <Image src="https://picsum.photos/480/270" alt={t('Sample image', 'サンプル画像')} ratio={16 / 9} rounded />
       </div>
     );
@@ -26,7 +26,7 @@ export const Fallback: Story = {
   render: (_args, { globals }) => {
     const t = makeT(globals.locale as StoryLocale);
     return (
-      <div style={{ width: 280 }}>
+      <div style={{ width: 280, maxWidth: '100%' }}>
         <Image
           src="https://invalid.example/none.jpg"
           alt={t('Broken image example', '壊れた画像の例')}

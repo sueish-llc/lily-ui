@@ -26,6 +26,7 @@ export function formatMonth(
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
+import { useField, useFieldControl } from '../../composables/field';
 import { toPlainYearMonth, type PlainYearMonthInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
@@ -58,7 +59,13 @@ const props = withDefaults(
 const selected = defineModel<Temporal.PlainYearMonth | null>({ default: null });
 
 const reactId = useId();
-const baseId = computed(() => props.id ?? reactId);
+const field = useField();
+const fieldAttrs = useFieldControl(() => ({ id: props.id }));
+const baseId = computed(() => fieldAttrs.value.id ?? reactId);
+// The field label, then the button's own name (which holds the value).
+const labelledBy = computed(() =>
+  field.value ? `${field.value.labelId} ${baseId.value}` : undefined,
+);
 const popupId = computed(() => `${baseId.value}-popup`);
 const titleId = computed(() => `${baseId.value}-title`);
 
@@ -199,7 +206,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
 <template>
   <div
     ref="rootRef"
-    :class="cx(CLASS, `${CLASS}--${size}`, disabled && `${CLASS}--disabled`)"
+    :class="cx(CLASS, `${CLASS}--${size}`, field?.invalid && `${CLASS}--invalid`, disabled && `${CLASS}--disabled`)"
   >
     <button
       :id="baseId"
@@ -210,6 +217,8 @@ function onTriggerKeyDown(e: KeyboardEvent) {
       :aria-expanded="open"
       :aria-controls="open ? popupId : undefined"
       :aria-label="selected ? `${toggleLabel}: ${triggerText}` : toggleLabel"
+      :aria-labelledby="labelledBy"
+      :aria-describedby="fieldAttrs['aria-describedby']"
       :disabled="disabled"
       @click="open ? closePopup(false) : openPopup()"
       @keydown="onTriggerKeyDown"

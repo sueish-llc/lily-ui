@@ -13,7 +13,7 @@
 $root: '.#{cfg.class-name(avatar)}';
 
 #{$root} {
-  --#{cfg.$prefix}-avatar-size: #{fn.var-ref('control-h-md')};
+  --#{cfg.$prefix}-avatar-size: #{fn.var-ref('space-10')};
 
   position: relative;
   display: inline-flex;
@@ -33,13 +33,13 @@ $root: '.#{cfg.class-name(avatar)}';
   border-radius: fn.var-ref('radius-circle');
 
   &--sm {
-    --#{cfg.$prefix}-avatar-size: #{fn.var-ref('control-h-sm')};
+    --#{cfg.$prefix}-avatar-size: #{fn.var-ref('space-8')};
 
     font-size: fn.var-ref('text-xs');
   }
 
   &--lg {
-    --#{cfg.$prefix}-avatar-size: #{fn.var-ref('control-h-lg')};
+    --#{cfg.$prefix}-avatar-size: #{fn.var-ref('space-12')};
 
     font-size: fn.var-ref('text-md');
   }
@@ -98,6 +98,6 @@ $root: '.#{cfg.class-name(avatar)}';
   }
 
   #{$root}:not(:first-child) {
-    margin-inline-start: calc(-0.35 * var(--#{cfg.$prefix}-avatar-size, #{fn.var-ref('control-h-md')}));
+    margin-inline-start: calc(-0.35 * var(--#{cfg.$prefix}-avatar-size, #{fn.var-ref('space-10')}));
   }
 }

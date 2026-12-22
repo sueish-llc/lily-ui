@@ -11,7 +11,10 @@ $root: '.#{cfg.class-name(cascader)}';
 
 #{$root} {
   display: inline-flex;
-  overflow: hidden;
+  max-inline-size: 100%;
+
+  // Deep paths scroll sideways instead of being cut off on narrow screens.
+  overflow: auto hidden;
   background-color: fn.var-ref('color-bg-surface');
   border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
   border-radius: fn.var-ref('radius-md');
@@ -34,6 +37,7 @@ $root: '.#{cfg.class-name(cascader)}';
     align-items: center;
     justify-content: space-between;
     inline-size: 100%;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-2') fn.var-ref('space-3');
     color: fn.var-ref('color-fg-default');
     text-align: start;
@@ -49,7 +53,8 @@ $root: '.#{cfg.class-name(cascader)}';
     }
 
     &--active {
-      color: fn.var-ref('color-primary-text');
+      font-weight: fn.var-ref('weight-medium');
+      color: fn.var-ref('color-fg-default');
       background-color: fn.var-ref('color-primary-subtle');
     }
 

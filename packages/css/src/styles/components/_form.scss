@@ -48,7 +48,7 @@ $prefix: cfg.$prefix;
   font-size: fn.var-ref('text-md');
   color: fn.var-ref('color-fg-default');
   background-color: fn.var-ref('color-bg-surface');
-  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
   border-radius: fn.var-ref('radius-md');
   transition: border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
@@ -127,6 +127,9 @@ $prefix: cfg.$prefix;
   }
 
   &__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: fn.var-ref('control-h-sm');
     cursor: pointer;
   }
 }
@@ -143,7 +146,7 @@ $prefix: cfg.$prefix;
     height: fn.var-ref('space-6');
     appearance: none;
     cursor: pointer;
-    background-color: fn.var-ref('color-bg-muted');
+    background-color: fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-pill');
     transition: background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
@@ -181,11 +184,19 @@ $prefix: cfg.$prefix;
       }
     }
   }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: fn.var-ref('control-h-sm');
+    cursor: pointer;
+  }
 }
 
 // --- Range ------------------------------------------------------------------
 .#{cfg.class-name(range)} {
   width: 100%;
+  height: fn.var-ref('control-h-sm');
   cursor: pointer;
   accent-color: fn.var-ref('color-primary');
 
@@ -229,7 +240,7 @@ $prefix: cfg.$prefix;
     color: fn.var-ref('color-fg-muted');
     white-space: nowrap;
     background-color: fn.var-ref('color-bg-subtle');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
   }
 }
 

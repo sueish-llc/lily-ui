@@ -11,7 +11,7 @@ $root: '.#{cfg.class-name(scroll-area)}';
 #{$root} {
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: fn.var-ref('color-border-strong') transparent;
+  scrollbar-color: fn.var-ref('color-border-control') transparent;
 
   &--x {
     overflow: auto hidden;
@@ -31,7 +31,7 @@ $root: '.#{cfg.class-name(scroll-area)}';
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: fn.var-ref('color-border-strong');
+    background-color: fn.var-ref('color-border-control');
     background-clip: padding-box;
     border: fn.var-ref('border-thick') solid transparent;
     border-radius: fn.var-ref('radius-pill');

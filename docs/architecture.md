@@ -56,3 +56,22 @@ utilities (.lily-*)  +  component styles (.lily-button …)
 - 既定のスタイルは `:root`（ライトスキーム）に置いてあるので、サーバーで描画した HTML は JS がなくても正しく表示されます。
 - `ThemeProvider` が `window` や `document` に触れるのは、エフェクトの中だけです。
 - `ThemeScript` はハイドレーションの前に保存済みのテーマを適用するので、FOUC を防げます。
+
+### Next.js の App Router で使う
+
+部品はサーバーコンポーネントから直接読み込めます。クライアントで動く部品には `'use client'` が付いているので、ラッパーを書く必要はありません。
+
+`Dropdown.Item` のようにドットでつなぐ書き方は、サーバーコンポーネントでは使えません。代わりに `DropdownItem`、`DropdownDivider`、`ContextMenuItem`、`ContextMenuDivider` を使ってください。
+
+日付や時刻の部品は Temporal API を使います。対応していないブラウザや Node.js でも動くように、次のようなクライアントコンポーネントでポリフィルを読み込んでください。
+
+```tsx
+// app/providers.tsx
+'use client';
+import 'temporal-polyfill/global';
+import { ThemeProvider } from '@lily-ui/react';
+
+export function Providers({ children }) {
+  return <ThemeProvider>{children}</ThemeProvider>;
+}
+```

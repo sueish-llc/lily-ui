@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // Rating — a star rating. Interactive ratings use native radio inputs (free
@@ -16,7 +17,7 @@ $root: '.#{cfg.class-name(rating)}';
   gap: fn.var-ref('space-1');
   font-size: fn.var-ref('text-xl');
   line-height: 1;
-  color: fn.var-ref('color-border-strong');
+  color: fn.var-ref('color-border-control');
 
   &--sm {
     font-size: fn.var-ref('text-md');
@@ -30,20 +31,37 @@ $root: '.#{cfg.class-name(rating)}';
     display: inline-flex;
     color: inherit;
 
+    // Empty stars are outlined, so filled and empty differ by shape, not only hue.
+    @supports (-webkit-text-stroke: 1px currentcolor) {
+      &:not(#{$root}__star--on) {
+        -webkit-text-stroke: 1px currentcolor;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
     &--on {
       color: fn.var-ref('color-accent');
     }
   }
 
+  // The label already pads each star out to a full target; drop the gap.
+  &__label + &__label {
+    margin-inline-start: calc(-1 * #{fn.var-ref('space-1')});
+  }
+
   // Interactive label wraps a visually-hidden radio + a star glyph.
   &__label {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: fn.var-ref('control-h-sm');
+    min-block-size: fn.var-ref('control-h-sm');
     cursor: pointer;
 
     &:has(input:focus-visible) {
       border-radius: fn.var-ref('radius-sm');
-      outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: fn.var-ref('border-thick');
+
+      @include mx.focus-ring-style;
     }
 
     &:has(input:disabled) {

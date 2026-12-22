@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Chip>;
 
 export const Statuses: Story = {
   render: () => (
-    <div className="lily-flex lily-gap-2 lily-items-center">
+    <div className="lily-flex lily-flex-wrap lily-gap-2 lily-items-center">
       {(['primary', 'info', 'success', 'warning', 'danger', 'neutral'] as const).map((s) => (
         <Chip key={s} status={s}>
           {s}

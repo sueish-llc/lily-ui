@@ -1,5 +1,38 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 
+/** Controls made of several inputs. They become a group named by the label. */
+const GROUPS = [
+  '.lily-time-picker',
+  '.lily-duration-input',
+  '.lily-pin-input',
+  '.lily-range-dual',
+  '.lily-date-range-picker',
+  '.lily-cascader',
+  '.lily-color-picker__swatches',
+  '.lily-transfer',
+  '[role="radiogroup"]',
+].join(', ');
+
+/** Groups without a first input the label could focus (it would select a radio). */
+const UNLABELABLE_GROUPS =
+  '.lily-cascader, .lily-color-picker__swatches, .lily-transfer, [role="radiogroup"]';
+
+/** Controls whose trigger is a button. */
+const BUTTONS =
+  '.lily-month-picker__trigger, .lily-tree-select__trigger, .lily-file-upload__dropzone';
+
+const INPUTS = 'input:not([type="hidden"]), select, textarea';
+
+interface FieldWiring {
+  label: HTMLLabelElement;
+  controlId: string;
+  /** Whether `controlId` was set by the author and wins over existing ids. */
+  explicitId: boolean;
+  describedBy: string[];
+  invalid: boolean;
+  required: boolean;
+}
+
 /**
  * `<lily-form-field>` — wires a label, help text, and error message to a form
  * control.
@@ -7,9 +40,14 @@ import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
  * After building, the base class slots the host's authored children into the
  * field body. The first form control found among those slotted children gets
  * `id`, `aria-describedby`, `aria-invalid`, and `required` attributes set on it
- * so it is correctly associated with the field.
+ * so it is correctly associated with the field. Controls made of several inputs
+ * (`<lily-time-picker>`, `<lily-rating>`, …) become a group named by the label.
  *
- * Attributes: `label`, `help`, `error`, `required`, `hide-label`.
+ * Wrap one control per field; use `<lily-fieldset>` for a set of checkboxes or
+ * radios.
+ *
+ * Attributes: `label`, `help`, `error`, `required`, `control-id` (id for the
+ * control, e.g. to link to it from an error summary), `hide-label`.
  *
  * @example
  * ```html
@@ -19,8 +57,17 @@ import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
  * ```
  */
 export class LilyFormField extends LilyElement {
+  /** Attributes set on the control, with the values to put back. */
+  private wired: { el: Element; name: string; value: string; previous: string | null }[] = [];
+  private observer: MutationObserver | null = null;
+
   static get observedAttributes(): string[] {
-    return ['label', 'help', 'error', 'required', 'hide-label'];
+    return ['label', 'help', 'error', 'required', 'control-id', 'hide-label'];
+  }
+
+  disconnectedCallback(): void {
+    this.observer?.disconnect();
+    this.observer = null;
   }
 
   protected build(): BuildResult {
@@ -31,7 +78,8 @@ export class LilyFormField extends LilyElement {
     const hideLabel = this.boolAttr('hide-label');
 
     const base = uid('lily-field');
-    const controlId = `${base}-control`;
+    const controlIdAttr = this.attr('control-id');
+    const controlId = controlIdAttr ?? `${base}-control`;
     const helpId = help ? `${base}-help` : undefined;
     const errorId = error ? `${base}-error` : undefined;
 
@@ -40,7 +88,7 @@ export class LilyFormField extends LilyElement {
     // Label
     const labelEl = h('label', {
       class: this.cx('lily-label', hideLabel && 'lily-visually-hidden'),
-      attrs: { for: controlId },
+      attrs: { id: `${base}-label`, for: controlId },
     });
     labelEl.textContent = label;
     if (required) {
@@ -64,40 +112,150 @@ export class LilyFormField extends LilyElement {
       root.appendChild(h('div', { class: 'lily-error', attrs: { id: errorId }, text: error }));
     }
 
-    // After update(), the base class places _slotted nodes into `slot` (body).
-    // We need to wire up the first control — do it asynchronously so the DOM is settled.
-    Promise.resolve().then(() => {
-      const control = this._findControl(body);
-      if (!control) return;
-
-      if (!control.getAttribute('id')) control.setAttribute('id', controlId);
-
-      const describedByParts = [helpId, errorId].filter(Boolean) as string[];
-      const existing = control.getAttribute('aria-describedby');
-      const allParts = existing
-        ? [existing, ...describedByParts].join(' ')
-        : describedByParts.join(' ');
-      if (allParts) control.setAttribute('aria-describedby', allParts);
-
-      if (error) control.setAttribute('aria-invalid', 'true');
-      else control.removeAttribute('aria-invalid');
-
-      if (required) control.setAttribute('required', '');
-    });
+    // The base class moves the children into `body` after this, and each control
+    // rebuilds its own DOM whenever its state changes. Wire whatever is there now.
+    const wiring: FieldWiring = {
+      label: labelEl,
+      controlId,
+      explicitId: controlIdAttr !== undefined,
+      describedBy: [helpId, errorId].filter((id) => id !== undefined),
+      invalid: Boolean(error),
+      required,
+    };
+    this.observer?.disconnect();
+    this.observer = new MutationObserver(() => this.wire(body, wiring));
+    this.observer.observe(body, { childList: true, subtree: true });
+    Promise.resolve().then(() => this.wire(body, wiring));
 
     return { root, slot: body };
   }
 
-  /** Find the first native or Lily form control in the given container. */
-  private _findControl(container: HTMLElement): HTMLElement | null {
-    // Direct native control
-    const native = container.querySelector<HTMLElement>('input, select, textarea');
-    if (native) return native;
+  /** Set an attribute on the control, remembering how to undo it. */
+  private wireAttr(el: Element, name: string, value: string | undefined): void {
+    if (!value) return;
+    this.wired.push({ el, name, value, previous: el.getAttribute(name) });
+    el.setAttribute(name, value);
+  }
 
-    // Lily custom element that wraps a native control
-    const lilyCtl = container.querySelector<HTMLElement>(
-      'lily-input, lily-textarea, lily-select, lily-checkbox, lily-radio, lily-switch, lily-range',
-    );
-    return lilyCtl ?? null;
+  private wireRequired(el: Element): void {
+    if (el.hasAttribute('required')) return;
+    this.wired.push({ el, name: 'required', value: '', previous: null });
+    el.setAttribute('required', '');
+  }
+
+  private wire(body: HTMLElement, field: FieldWiring): void {
+    for (const { el, name, value, previous } of this.wired.reverse()) {
+      // Leave attributes alone that the control has changed since.
+      if (el.getAttribute(name) !== value) continue;
+      if (previous === null) el.removeAttribute(name);
+      else el.setAttribute(name, previous);
+    }
+    this.wired = [];
+
+    const control = body.querySelector<HTMLElement>(`${GROUPS}, ${BUTTONS}, ${INPUTS}`);
+    if (!control) return;
+
+    if (control.matches(GROUPS)) this.wireGroup(control, field);
+    else if (control.matches(BUTTONS)) this.wireButton(control, field);
+    else this.wireInput(control, field);
+  }
+
+  private wireGroup(group: HTMLElement, field: FieldWiring): void {
+    const isRadioGroup = group.getAttribute('role') === 'radiogroup';
+    if (!isRadioGroup) this.wireAttr(group, 'role', 'group');
+    // A label set on the control itself wins over the field's.
+    const host = group.parentElement?.closest('lily-rating, lily-segmented-control, lily-cascader, lily-color-picker');
+    if (!host?.hasAttribute('label')) this.wireAttr(group, 'aria-labelledby', field.label.id);
+    this.describe(group, field);
+
+    if (isRadioGroup) {
+      if (field.invalid) this.wireAttr(group, 'aria-invalid', 'true');
+      if (field.required) this.wireAttr(group, 'aria-required', 'true');
+    }
+
+    const inputs = group.querySelectorAll<HTMLElement>(INPUTS);
+    if (group.matches(UNLABELABLE_GROUPS)) field.label.removeAttribute('for');
+    else if (inputs[0]) this.linkLabel(inputs[0], field);
+
+    if (group.matches('.lily-cascader, .lily-transfer')) return;
+    for (const input of inputs) {
+      // Its pickers name their inputs by placeholder only, which the label hides.
+      if (group.matches('.lily-date-range-picker') && !input.hasAttribute('aria-label')) {
+        this.wireAttr(input, 'aria-label', input.getAttribute('placeholder') ?? undefined);
+      }
+      if (field.invalid && !isRadioGroup) this.wireAttr(input, 'aria-invalid', 'true');
+      if (field.required && !input.matches('[type="range"]') && !input.closest('.lily-segmented')) {
+        this.wireRequired(input);
+      }
+    }
+    if (field.invalid) {
+      for (const picker of group.querySelectorAll('.lily-datepicker')) {
+        picker.classList.add('lily-datepicker--invalid');
+      }
+    }
+  }
+
+  private wireButton(button: HTMLElement, field: FieldWiring): void {
+    this.linkLabel(button, field);
+    this.describe(button, field);
+
+    // Name the button by the field label followed by its value or own text.
+    let text: Element = button;
+    if (!button.hasAttribute('aria-label')) {
+      text = button.querySelector('span') ?? button;
+      if (!text.id) text.id = `${field.label.id}-text`;
+    }
+    this.wireAttr(button, 'aria-labelledby', `${field.label.id} ${text.id}`);
+
+    const monthPicker = button.closest('.lily-month-picker');
+    monthPicker?.classList.toggle('lily-month-picker--invalid', field.invalid);
+    if (!monthPicker) button.classList.toggle(`${button.classList[0]}--invalid`, field.invalid);
+
+    // Dropped files never reach the native input, so check the list instead.
+    const upload = button.closest('.lily-file-upload');
+    upload
+      ?.querySelector('input')
+      ?.toggleAttribute('required', field.required && !upload.querySelector('.lily-file-upload__item'));
+  }
+
+  private wireInput(input: HTMLElement, field: FieldWiring): void {
+    // Radios keep their own ids and names.
+    const isRadio = input.matches('[type="radio"]');
+    if (isRadio) field.label.removeAttribute('for');
+    else this.linkLabel(input, field);
+    this.describe(input, field);
+    if (field.invalid && !isRadio) this.wireAttr(input, 'aria-invalid', 'true');
+
+    const picker = input.closest('.lily-datepicker, .lily-date-time-picker');
+    if (picker && field.invalid) picker.classList.add(`${picker.classList[0]}--invalid`);
+
+    if (!field.required) return;
+    // `required` has no effect on read-only inputs, and a tag draft may be empty.
+    if (input.matches('[readonly], .lily-tag-input__field')) this.wireAttr(input, 'aria-required', 'true');
+    else if (!input.matches('[type="range"]')) this.wireRequired(input);
+  }
+
+  /** Point the label at the control, giving the control an id where needed. */
+  private linkLabel(control: HTMLElement, field: FieldWiring): void {
+    const previous = control.id;
+    // A Lily element repeats its `id` on the inner control. The label would find
+    // the host first, which can't be labeled, so the control gets another id.
+    let host = control.parentElement;
+    while (host && host !== this && host.id !== previous) host = host.parentElement;
+    const isRepeated = host !== null && host !== this;
+    if (field.explicitId || isRepeated || !previous) {
+      control.id = field.controlId;
+      if (previous) {
+        for (const label of this.querySelectorAll('label')) {
+          if (label.htmlFor === previous) label.htmlFor = field.controlId;
+        }
+      }
+    }
+    field.label.htmlFor = control.id;
+  }
+
+  private describe(el: HTMLElement, field: FieldWiring): void {
+    const ids = [el.getAttribute('aria-describedby'), ...field.describedBy];
+    this.wireAttr(el, 'aria-describedby', ids.filter(Boolean).join(' '));
   }
 }

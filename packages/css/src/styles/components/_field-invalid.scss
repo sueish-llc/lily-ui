@@ -1,0 +1,24 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+
+// =============================================================================
+// Invalid state for controls whose border is not drawn by the input itself
+// (see `_form.scss` for Input, Textarea and Select, and the date pickers' own
+// `--invalid` modifiers).
+// =============================================================================
+
+.#{cfg.class-name(number-input)}:has([aria-invalid='true']),
+.#{cfg.class-name(tag-input)}:has([aria-invalid='true']),
+.#{cfg.class-name(pin-input)}__field[aria-invalid='true'],
+.#{cfg.class-name(month-picker)}--invalid .#{cfg.class-name(month-picker)}__trigger,
+.#{cfg.class-name(tree-select)}__trigger--invalid,
+.#{cfg.class-name(file-upload)}__dropzone--invalid {
+  border-color: fn.var-ref('color-danger');
+}
+
+// Native checkboxes and radios can't take a border, and a switch has none.
+.#{cfg.class-name(check)}__input[aria-invalid='true']:not(:focus-visible),
+.#{cfg.class-name(switch)}__input[aria-invalid='true']:not(:focus-visible) {
+  outline: fn.var-ref('border-thick') solid fn.var-ref('color-danger');
+  outline-offset: fn.var-ref('border-thin');
+}

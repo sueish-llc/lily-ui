@@ -10,7 +10,19 @@ the picture.
 ## What the library guarantees
 
 - **Visible keyboard focus** (2.4.7): a consistent `:focus-visible` ring on all
-  interactive components, never removed without a replacement.
+  interactive components, never removed without a replacement. A thin edge inside
+  and outside the ring (white in light, near-black in dark) keeps it visible on
+  photos and colored fills.
+- **Visible input outlines** (1.4.11): inputs and pickers are outlined with
+  `--lily-color-border-control`, at least 3:1 against page and surface
+  backgrounds in both themes. Card borders and dividers use the softer
+  `--lily-color-border-default`.
+- **Large targets** (2.5.5): at the default density, buttons, inputs, menu items
+  and other controls are at least 44px. The exceptions are links in text, the
+  Splitter bar (it looks thin but responds over a wider area), and the width of
+  calendar days and PinInput fields on screens narrower than 360px. The
+  `compact` density goes below 44px, so use it on screens operated mainly with a
+  mouse.
 - **Reduced motion** (2.3.3): animations honor `prefers-reduced-motion`.
 - **Color is not the only signal** (1.4.1): status is conveyed via text/icons,
   not color alone.

@@ -25,6 +25,7 @@ $root: '.#{cfg.class-name(menu)}';
     gap: fn.var-ref('space-2');
     align-items: center;
     inline-size: 100%;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-2') fn.var-ref('space-3');
     color: fn.var-ref('color-fg-default');
     text-align: start;

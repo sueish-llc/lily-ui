@@ -28,7 +28,7 @@ $root: '.#{cfg.class-name(month-picker)}';
     color: fn.var-ref('color-fg-default');
     cursor: pointer;
     background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-md');
     transition:
       border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),
@@ -106,8 +106,8 @@ $root: '.#{cfg.class-name(month-picker)}';
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: fn.rem(32px);
-    height: fn.rem(32px);
+    width: fn.var-ref('control-h-sm');
+    height: fn.var-ref('control-h-sm');
     color: fn.var-ref('color-fg-muted');
     cursor: pointer;
     background: transparent;
@@ -137,7 +137,7 @@ $root: '.#{cfg.class-name(month-picker)}';
 
   &__month {
     min-width: fn.rem(72px);
-    height: fn.rem(40px);
+    height: fn.var-ref('control-h-sm');
     padding: 0 fn.var-ref('space-2');
     font-family: fn.var-ref('font-sans');
     font-size: fn.var-ref('text-sm');

@@ -9,6 +9,7 @@ export interface SegmentedOption {
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * SegmentedControl — a single-select toggle group built on native radios.
@@ -34,6 +35,7 @@ const props = withDefaults(
   { size: 'md', block: false },
 );
 
+const { groupAttrs, invalid, required } = useFieldGroup(false);
 const model = defineModel<string>();
 const autoName = useId();
 const name = computed(() => props.name ?? autoName);
@@ -44,7 +46,15 @@ const classes = computed(() =>
 </script>
 
 <template>
-  <div :class="classes" role="radiogroup" :aria-label="label">
+  <div
+    v-bind="groupAttrs"
+    :class="classes"
+    role="radiogroup"
+    :aria-label="label"
+    :aria-labelledby="label ? undefined : groupAttrs['aria-labelledby']"
+    :aria-invalid="invalid"
+    :aria-required="required"
+  >
     <label v-for="opt in options" :key="opt.value" class="lily-segmented__option">
       <input
         type="radio"

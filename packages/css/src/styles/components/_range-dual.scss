@@ -11,9 +11,27 @@
 
 $root: '.#{cfg.class-name(range-dual)}';
 
+// A 24px disc drawn in the middle of a full-size target (WCAG 2.5.5).
+@mixin thumb {
+  pointer-events: auto;
+  box-sizing: border-box;
+  inline-size: fn.var-ref('control-h-sm');
+  block-size: fn.var-ref('control-h-sm');
+  background: radial-gradient(
+    circle,
+    #{fn.var-ref('color-primary')} 10px,
+    #{fn.var-ref('color-bg-surface')} 10.5px 12px,
+    transparent 12.5px
+  );
+  border: 0;
+  border-radius: fn.var-ref('radius-circle');
+  appearance: none;
+}
+
 #{$root} {
   --#{cfg.$prefix}-range-min: 0%;
   --#{cfg.$prefix}-range-max: 100%;
+  --#{cfg.$prefix}-range-bleed: calc((#{fn.var-ref('control-h-sm')} - #{fn.var-ref('space-6')}) / 2);
 
   position: relative;
   display: flex;
@@ -37,31 +55,23 @@ $root: '.#{cfg.class-name(range-dual)}';
   }
 
   &__input {
+    // Reach past the track by the invisible part of the thumbs, so their visible
+    // discs still stop at its ends.
     position: absolute;
-    inline-size: 100%;
+    inset-inline-start: calc(-1 * var(--#{cfg.$prefix}-range-bleed));
+    inline-size: calc(100% + 2 * var(--#{cfg.$prefix}-range-bleed));
+    block-size: fn.var-ref('control-h-sm');
     margin: 0;
     pointer-events: none;
     background: transparent;
     appearance: none;
 
     &::-webkit-slider-thumb {
-      pointer-events: auto;
-      inline-size: fn.var-ref('space-5');
-      block-size: fn.var-ref('space-5');
-      background-color: fn.var-ref('color-primary');
-      border: fn.var-ref('border-thick') solid fn.var-ref('color-bg-surface');
-      border-radius: fn.var-ref('radius-circle');
-      box-shadow: fn.var-ref('shadow-sm');
-      appearance: none;
+      @include thumb;
     }
 
     &::-moz-range-thumb {
-      pointer-events: auto;
-      inline-size: fn.var-ref('space-5');
-      block-size: fn.var-ref('space-5');
-      background-color: fn.var-ref('color-primary');
-      border: fn.var-ref('border-thick') solid fn.var-ref('color-bg-surface');
-      border-radius: fn.var-ref('radius-circle');
+      @include thumb;
     }
 
     &::-webkit-slider-runnable-track {
@@ -72,14 +82,20 @@ $root: '.#{cfg.class-name(range-dual)}';
       background: transparent;
     }
 
+    // The ring goes on the thumb; a box around the whole track would not say
+    // which of the two thumbs is active.
+    &:focus-visible {
+      outline: none;
+    }
+
     &:focus-visible::-webkit-slider-thumb {
       outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: fn.var-ref('border-thin');
+      outline-offset: calc(#{fn.var-ref('border-thin')} - var(--#{cfg.$prefix}-range-bleed));
     }
 
     &:focus-visible::-moz-range-thumb {
       outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: fn.var-ref('border-thin');
+      outline-offset: calc(#{fn.var-ref('border-thin')} - var(--#{cfg.$prefix}-range-bleed));
     }
   }
 }

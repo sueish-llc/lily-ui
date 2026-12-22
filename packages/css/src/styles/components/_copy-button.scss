@@ -11,6 +11,7 @@ $root: '.#{cfg.class-name(copy-button)}';
 #{$root} {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: fn.var-ref('space-2');
   font: inherit;
   line-height: 1;
@@ -34,12 +35,14 @@ $root: '.#{cfg.class-name(copy-button)}';
 
   // Sizes — icon-only buttons are square; labelled buttons get inline padding.
   &--md {
+    min-inline-size: fn.var-ref('control-h-md');
     block-size: fn.var-ref('control-h-md');
     padding-inline: fn.var-ref('space-2');
     font-size: fn.var-ref('text-md');
   }
 
   &--sm {
+    min-inline-size: fn.var-ref('control-h-sm');
     block-size: fn.var-ref('control-h-sm');
     padding-inline: fn.var-ref('space-1');
     font-size: fn.var-ref('text-sm');

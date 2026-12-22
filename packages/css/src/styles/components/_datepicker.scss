@@ -16,6 +16,7 @@ $root: '.#{cfg.class-name(datepicker)}';
 #{$root} {
   position: relative;
   display: inline-block;
+  max-width: 100%;
 
   // --- Field: text input + calendar toggle, sharing one bordered box --------
   &__field {
@@ -23,14 +24,14 @@ $root: '.#{cfg.class-name(datepicker)}';
     align-items: stretch;
     width: 100%;
     background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-md');
     transition: border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
     &:focus-within {
       border-color: fn.var-ref('color-border-focus');
-      outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: fn.var-ref('border-thick');
+
+      @include mx.focus-ring-style;
     }
   }
 
@@ -137,8 +138,8 @@ $root: '.#{cfg.class-name(datepicker)}';
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: fn.rem(32px);
-    height: fn.rem(32px);
+    width: fn.var-ref('control-h-sm');
+    height: fn.var-ref('control-h-sm');
     color: fn.var-ref('color-fg-muted');
     cursor: pointer;
     background: transparent;
@@ -159,7 +160,11 @@ $root: '.#{cfg.class-name(datepicker)}';
     }
   }
 
+  // Full-size day cells that narrow together when seven of them do not fit.
   &__grid {
+    width: calc(7 * #{fn.var-ref('control-h-sm')});
+    max-width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
 
     th,
@@ -170,7 +175,6 @@ $root: '.#{cfg.class-name(datepicker)}';
   }
 
   &__weekday {
-    width: fn.rem(36px);
     height: fn.rem(28px);
     font-size: fn.var-ref('text-xs');
     font-weight: fn.var-ref('weight-medium');
@@ -178,8 +182,9 @@ $root: '.#{cfg.class-name(datepicker)}';
   }
 
   &__day {
-    width: fn.rem(36px);
-    height: fn.rem(36px);
+    width: 100%;
+    height: fn.var-ref('control-h-sm');
+    padding: 0;
     font-family: fn.var-ref('font-sans');
     font-size: fn.var-ref('text-sm');
     color: fn.var-ref('color-fg-default');

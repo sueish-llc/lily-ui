@@ -9,6 +9,7 @@ export interface TransferItem {
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 import Button from '../Button/Button.vue';
 
 /**
@@ -30,6 +31,7 @@ const props = withDefaults(
   { titles: () => ['Available', 'Selected'], toTargetLabel: 'Add selected', toSourceLabel: 'Remove selected' },
 );
 
+const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string[]>({ default: () => [] });
 const checked = ref<Set<string>>(new Set());
 const targetSet = computed(() => new Set(model.value));
@@ -57,7 +59,7 @@ function moveToSource(): void {
 </script>
 
 <template>
-  <div :class="cx('lily-transfer')">
+  <div :class="cx('lily-transfer')" v-bind="groupAttrs">
     <div class="lily-transfer__list">
       <div class="lily-transfer__header">{{ titles[0] }}</div>
       <ul class="lily-transfer__items">

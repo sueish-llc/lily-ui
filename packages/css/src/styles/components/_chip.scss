@@ -30,8 +30,15 @@ $root: '.#{cfg.class-name(chip)}';
     font-size: fn.var-ref('text-xs');
   }
 
+  // Room for a full-size remove target without extra height around it.
+  &:has(> &__remove) {
+    padding-block: 0;
+    padding-inline-end: 0;
+  }
+
   // Interactive chips (button/anchor roots) react to pointer + keyboard.
   &--clickable {
+    min-block-size: fn.var-ref('control-h-sm');
     cursor: pointer;
     transition: background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
@@ -53,10 +60,10 @@ $root: '.#{cfg.class-name(chip)}';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: fn.var-ref('text-md');
-    block-size: fn.var-ref('text-md');
+    inline-size: fn.var-ref('control-h-sm');
+    block-size: fn.var-ref('control-h-sm');
     padding: 0;
-    margin-inline-end: calc(-1 * #{fn.var-ref('space-1')});
+    margin-inline-start: calc(-1 * #{fn.var-ref('space-2')});
     color: inherit;
     cursor: pointer;
     background: transparent;

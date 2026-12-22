@@ -133,9 +133,18 @@ $_palette-roles: (
 /// Uses :focus-visible so a mouse click does not show the ring.
 @mixin focus-ring {
   &:focus-visible {
-    outline: fn.token(p.$border-width, thick) solid fn.var-ref('color-focus-ring');
-    outline-offset: fn.token(p.$border-width, thick);
+    @include focus-ring-style;
   }
+}
+
+/// The ring itself, for components that show it on another element or state.
+/// A surface-colored halo fills the 2px gap and adds 1px outside the ring, so
+/// the ring keeps its contrast on photos and colored fills too. On ordinary
+/// backgrounds the halo blends in.
+@mixin focus-ring-style {
+  outline: fn.token(p.$border-width, thick) solid fn.var-ref('color-focus-ring');
+  outline-offset: fn.token(p.$border-width, thick);
+  box-shadow: 0 0 0 5px fn.var-ref('color-bg-surface');
 }
 
 /// Visually hide content while keeping it available to assistive tech.
