@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   useEffect,
   useId,
   useMemo,
@@ -8,16 +9,27 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type AriaAttributes,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { mergeRefs } from '../../utils/mergeRefs';
+import { splitNaming } from '../../utils/splitNaming';
 import { useField, useFieldControl } from '../FormField';
-import { getDateTimeFormat, toPlainYearMonth, toUtcDate, type PlainYearMonthInput } from '../../utils/datetime';
+import {
+  getDateTimeFormat,
+  toPlainYearMonth,
+  toUtcDate,
+  type PlainYearMonthInput,
+} from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
 import type { SizeToken } from '../../tokens';
 
 const CLASS = 'lily-month-picker';
 
-export interface MonthPickerProps {
+export interface MonthPickerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Selected month (controlled). Pass `null` for "no selection". */
   value?: Temporal.PlainYearMonth | null;
   /** Initial month (uncontrolled). @default null */
@@ -40,7 +52,6 @@ export interface MonthPickerProps {
   toggleLabel?: string;
   /** `id` for the trigger button (an auto-generated id is used otherwise). */
   id?: string;
-  className?: string;
 }
 
 /** Coerce an optional `PlainYearMonthInput` to a `PlainYearMonth` (or `undefined`). */
@@ -77,31 +88,39 @@ function formatMonth(
  * />
  * ```
  */
-export function MonthPicker({
-  value,
-  defaultValue = null,
-  onChange,
-  min,
-  max,
-  locale,
-  disabled = false,
-  size = 'md',
-  alignEnd = false,
-  toggleLabel = 'Choose month',
-  id,
-  className,
-}: MonthPickerProps) {
+export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function MonthPicker(
+  {
+    value,
+    defaultValue = null,
+    onChange,
+    min,
+    max,
+    locale,
+    disabled = false,
+    size = 'md',
+    alignEnd = false,
+    toggleLabel = 'Choose month',
+    id,
+    className,
+    ...rest
+  },
+  ref,
+) {
   const reactId = useId();
   const field = useField();
+  const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl<{
     id?: string;
     'aria-describedby'?: string;
     'aria-invalid'?: AriaAttributes['aria-invalid'];
     required?: boolean;
-  }>({ id });
+  }>({ id, 'aria-describedby': naming['aria-describedby'] });
   const baseId = fieldProps.id ?? reactId;
   const popupId = `${baseId}-popup`;
   const titleId = `${baseId}-title`;
+  const label = naming['aria-label'] ?? toggleLabel;
+  const labelledBy =
+    naming['aria-labelledby'] ?? (naming['aria-label'] ? undefined : field?.labelId);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -118,8 +137,8 @@ export function MonthPicker({
   });
 
   const [open, setOpen] = useState(false);
-  const [viewYear, setViewYear] = useState<number>(() =>
-    (selected ?? Temporal.Now.plainDateISO().toPlainYearMonth()).year,
+  const [viewYear, setViewYear] = useState<number>(
+    () => (selected ?? Temporal.Now.plainDateISO().toPlainYearMonth()).year,
   );
   const [focused, setFocused] = useState<Temporal.PlainYearMonth>(
     () => selected ?? clamp(Temporal.Now.plainDateISO().toPlainYearMonth(), minYm, maxYm),
@@ -180,14 +199,15 @@ export function MonthPicker({
   }, [open, focused, viewYear]);
 
   const months = useMemo(
-    () => Array.from({ length: 12 }, (_, i) => Temporal.PlainYearMonth.from({ year: viewYear, month: i + 1 })),
+    () =>
+      Array.from({ length: 12 }, (_, i) =>
+        Temporal.PlainYearMonth.from({ year: viewYear, month: i + 1 }),
+      ),
     [viewYear],
   );
 
-  const prevDisabled =
-    minYm != null && viewYear <= minYm.year;
-  const nextDisabled =
-    maxYm != null && viewYear >= maxYm.year;
+  const prevDisabled = minYm != null && viewYear <= minYm.year;
+  const nextDisabled = maxYm != null && viewYear >= maxYm.year;
 
   function onGridKeyDown(e: ReactKeyboardEvent<HTMLButtonElement>) {
     switch (e.key) {
@@ -231,7 +251,8 @@ export function MonthPicker({
 
   return (
     <div
-      ref={rootRef}
+      {...others}
+      ref={mergeRefs(ref, rootRef)}
       className={cx(
         CLASS,
         `${CLASS}--${size}`,
@@ -248,9 +269,9 @@ export function MonthPicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? popupId : undefined}
-        aria-label={selected ? `${toggleLabel}: ${triggerText}` : toggleLabel}
+        aria-label={selected ? `${label}: ${triggerText}` : label}
         // The field label, then the button's own name (which holds the value).
-        aria-labelledby={field ? `${field.labelId} ${baseId}` : undefined}
+        aria-labelledby={labelledBy ? `${labelledBy} ${baseId}` : undefined}
         aria-describedby={fieldProps['aria-describedby']}
         disabled={disabled}
         onClick={() => (open ? closePopup(false) : openPopup())}
@@ -301,12 +322,7 @@ export function MonthPicker({
             </button>
           </div>
 
-          <div
-            ref={gridRef}
-            role="group"
-            aria-labelledby={titleId}
-            className={`${CLASS}__grid`}
-          >
+          <div ref={gridRef} role="group" aria-labelledby={titleId} className={`${CLASS}__grid`}>
             {months.map((ym) => {
               const isSelected = selected != null && ym.equals(selected);
               const isFocused = ym.equals(focused);
@@ -337,7 +353,7 @@ export function MonthPicker({
       )}
     </div>
   );
-}
+});
 
 // --- Pure helpers (Temporal) -----------------------------------------------
 
@@ -358,7 +374,12 @@ function CalendarIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3" y="4.5" width="18" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M3 9h18M8 2.5v4M16 2.5v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path
+        d="M3 9h18M8 2.5v4M16 2.5v4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

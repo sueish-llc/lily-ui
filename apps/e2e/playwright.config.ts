@@ -16,9 +16,19 @@ export default defineConfig({
   projects: [
     ...['react', 'vue', 'web-components'].map((name) => ({
       name,
-      testIgnore: 'storybook.spec.ts',
+      testIgnore: ['parity.spec.ts', 'storybook.spec.ts'],
       use: devices['Desktop Chrome'],
     })),
+    {
+      name: 'parity',
+      testMatch: 'parity.spec.ts',
+      // React's pictures, written by the test itself.
+      snapshotPathTemplate: 'test-results/parity-react/{arg}{ext}',
+      // The browser now and then takes a picture a moment too early. A real
+      // difference is there every time.
+      retries: 2,
+      use: devices['Desktop Chrome'],
+    },
     {
       name: 'storybook',
       testMatch: 'storybook.spec.ts',

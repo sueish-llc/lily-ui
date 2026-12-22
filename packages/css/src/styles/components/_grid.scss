@@ -30,7 +30,7 @@ $breakpoints: (xs, sm, md, lg, xl, '2xl');
   margin-top: calc(-1 * var(--#{cfg.$prefix}-gutter-y));
   margin-inline: calc(-0.5 * var(--#{cfg.$prefix}-gutter-x));
 
-  > * {
+  @include mx.child {
     box-sizing: border-box;
     flex-shrink: 0;
     width: 100%;

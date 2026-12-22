@@ -1,28 +1,27 @@
 'use client';
 
 import {
+  forwardRef,
   cloneElement,
   useId,
   useState,
   type ReactElement,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
 
-export interface TooltipProps {
+export interface TooltipProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'content' | 'children'
+> {
   /** The tooltip text. */
   content: ReactNode;
   /**
-   * The trigger element. It receives `aria-describedby` and hover/focus
-   * handlers; it must be a focusable element for keyboard accessibility.
+   * The trigger element. It receives `aria-describedby`; it must be a focusable
+   * element for keyboard accessibility.
    */
-  children: ReactElement<{
-    'aria-describedby'?: string;
-    onMouseEnter?: (e: React.MouseEvent) => void;
-    onMouseLeave?: (e: React.MouseEvent) => void;
-    onFocus?: (e: React.FocusEvent) => void;
-    onBlur?: (e: React.FocusEvent) => void;
-  }>;
+  children: ReactElement<{ 'aria-describedby'?: string }>;
 }
 
 const CLASS = 'lily-tooltip';
@@ -36,41 +35,40 @@ const CLASS = 'lily-tooltip';
  * <Tooltip content="Delete"><button aria-label="Delete">🗑</button></Tooltip>
  * ```
  */
-export function Tooltip({ content, children }: TooltipProps) {
-  const id = useId();
+export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
+  { content, children, className, ...rest },
+  ref,
+) {
+  const reactId = useId();
+  const id = rest.id ?? reactId;
   const [open, setOpen] = useState(false);
 
-  const trigger = cloneElement(children, {
-    'aria-describedby': open ? id : undefined,
-    onMouseEnter: (e: React.MouseEvent) => {
-      setOpen(true);
-      children.props.onMouseEnter?.(e);
-    },
-    onMouseLeave: (e: React.MouseEvent) => {
-      setOpen(false);
-      children.props.onMouseLeave?.(e);
-    },
-    onFocus: (e: React.FocusEvent) => {
-      setOpen(true);
-      children.props.onFocus?.(e);
-    },
-    onBlur: (e: React.FocusEvent) => {
-      setOpen(false);
-      children.props.onBlur?.(e);
-    },
-  });
-
   return (
-    <span style={{ position: 'relative', display: 'inline-flex' }}>
-      {trigger}
+    <span
+      style={{ position: 'relative', display: 'inline-flex' }}
+      // On the wrapper, so the pointer can move onto the tooltip (WCAG 1.4.13).
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+    >
+      {cloneElement(children, { 'aria-describedby': open ? id : undefined })}
       <span
+        {...rest}
+        ref={ref}
         role="tooltip"
         id={id}
-        className={cx(CLASS, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')}
+        className={cx(
+          CLASS,
+          'lily-animate',
+          'lily-animate--fade-in',
+          'lily-animate--snappy',
+          className,
+        )}
         hidden={!open}
       >
         {content}
       </span>
     </span>
   );
-}
+});

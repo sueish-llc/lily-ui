@@ -7,7 +7,10 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     rolldownOptions: {
-      input: ['fixtures/react.html', 'fixtures/vue.html', 'fixtures/web-components.html'],
+      input: ['react', 'vue', 'web-components'].flatMap((name) => [
+        `fixtures/${name}.html`,
+        `fixtures/parity-${name}.html`,
+      ]),
     },
   },
   preview: { host: 'localhost' },

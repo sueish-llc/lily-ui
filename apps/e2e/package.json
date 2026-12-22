@@ -2,7 +2,7 @@
   "name": "@lily-ui/e2e",
   "version": "0.1.0",
   "private": true,
-  "description": "Real-browser checks: keyboard behavior in all three packages, and a WCAG audit of the stories.",
+  "description": "Real-browser checks: keyboard behavior in all three packages, whether they look the same, and a WCAG audit of the stories.",
   "type": "module",
   "scripts": {
     "build": "vite build --logLevel error",

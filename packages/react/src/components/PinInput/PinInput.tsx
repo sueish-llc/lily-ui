@@ -1,11 +1,22 @@
 'use client';
 
-import { forwardRef, useRef, type KeyboardEvent, type ClipboardEvent, type ChangeEvent } from 'react';
+import {
+  forwardRef,
+  useRef,
+  type KeyboardEvent,
+  type ClipboardEvent,
+  type ChangeEvent,
+  type HTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
-export interface PinInputProps {
+export interface PinInputProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Number of cells. @default 6 */
   length?: number;
   /** Controlled value. */
@@ -26,7 +37,6 @@ export interface PinInputProps {
   disabled?: boolean;
   /** Base accessible label for each cell, suffixed by position. @default 'Digit' */
   label?: string;
-  className?: string;
 }
 
 /**
@@ -40,11 +50,25 @@ export interface PinInputProps {
  * ```
  */
 export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinInput(
-  { length = 6, value: valueProp, defaultValue = '', onChange, onComplete, type = 'numeric', mask = false, size = 'md', disabled = false, label = 'Digit', className },
+  {
+    length = 6,
+    value: valueProp,
+    defaultValue = '',
+    onChange,
+    onComplete,
+    type = 'numeric',
+    mask = false,
+    size = 'md',
+    disabled = false,
+    label = 'Digit',
+    className,
+    ...rest
+  },
   ref,
 ) {
   const [value, setValue] = useControllableState({ value: valueProp, defaultValue, onChange });
-  const { groupProps, controlId, invalid, required } = useFieldGroup();
+  const [naming, others] = splitNaming(rest);
+  const { groupProps, controlId, invalid, required } = useFieldGroup(true, naming);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const chars = Array.from({ length }, (_, i) => value[i] ?? '');
 
@@ -99,7 +123,12 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
   };
 
   return (
-    <div ref={ref} className={cx('lily-pin-input', size !== 'md' && `lily-pin-input--${size}`, className)} {...groupProps}>
+    <div
+      ref={ref}
+      className={cx('lily-pin-input', size !== 'md' && `lily-pin-input--${size}`, className)}
+      {...groupProps}
+      {...others}
+    >
       {chars.map((ch, i) => (
         <input
           key={i}

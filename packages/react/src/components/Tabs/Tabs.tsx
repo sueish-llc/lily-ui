@@ -1,7 +1,15 @@
 'use client';
 
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useId,
+  useRef,
+  type KeyboardEvent,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState } from '../../hooks';
 
 export interface TabItem {
@@ -15,7 +23,10 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-export interface TabsProps {
+export interface TabsProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Tabs to render. */
   items: TabItem[];
   /** Visual style. @default 'tabs' */
@@ -28,7 +39,6 @@ export interface TabsProps {
   onChange?: (id: string) => void;
   /** Accessible label for the tablist. */
   label?: string;
-  className?: string;
 }
 
 const CLASS = 'lily-nav';
@@ -44,16 +54,12 @@ const CLASS = 'lily-nav';
  * <Tabs label="Settings" items={[{ id: 'a', label: 'A', content: '…' }]} />
  * ```
  */
-export function Tabs({
-  items,
-  variant = 'tabs',
-  value,
-  defaultValue,
-  onChange,
-  label,
-  className,
-}: TabsProps) {
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+  { items, variant = 'tabs', value, defaultValue, onChange, label, className, ...rest },
+  ref,
+) {
   const baseId = useId();
+  const [naming, others] = splitNaming(rest);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [active, setActive] = useControllableState<string>({
     value,
@@ -94,8 +100,13 @@ export function Tabs({
   };
 
   return (
-    <div className={className}>
-      <div role="tablist" aria-label={label} className={cx(CLASS, `${CLASS}--${variant}`)}>
+    <div ref={ref} className={className} {...others}>
+      <div
+        role="tablist"
+        {...naming}
+        aria-label={naming['aria-label'] ?? label}
+        className={cx(CLASS, `${CLASS}--${variant}`)}
+      >
         {items.map((tab) => {
           const selected = tab.id === active;
           return (
@@ -136,4 +147,4 @@ export function Tabs({
       ))}
     </div>
   );
-}
+});

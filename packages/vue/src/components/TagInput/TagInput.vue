@@ -65,7 +65,7 @@ function onKeydown(e: KeyboardEvent): void {
     <Chip
       v-for="(tag, i) in model"
       :key="`${tag}-${i}`"
-      removable
+      :removable="!disabled"
       :remove-label="removeLabel(tag)"
       @remove="removeAt(i)"
       >

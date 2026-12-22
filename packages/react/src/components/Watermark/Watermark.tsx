@@ -18,6 +18,15 @@ export interface WatermarkProps extends HTMLAttributes<HTMLDivElement> {
 
 const CLASS = 'lily-watermark';
 
+/** Escape text for use in SVG source. */
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Watermark — tiles a low-opacity text (or image) across its children using a
  * CSS `mask-image` / `background` overlay. The overlay is `pointer-events:none`
@@ -60,20 +69,11 @@ export const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(function Wat
     const TILE_H = 120;
     let inner: string;
     if (image) {
-      const safeHref = image.replace(/"/g, '&quot;');
+      const safeHref = escapeXml(image);
       inner = `<image href="${safeHref}" x="0" y="0" width="${TILE_W}" height="${TILE_H}" preserveAspectRatio="xMidYMid meet" />`;
     } else {
-      const safeText = (text ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      inner = `<text
-        x="${TILE_W / 2}"
-        y="${TILE_H / 2}"
-        font-size="14"
-        font-family="sans-serif"
-        fill="currentColor"
-        text-anchor="middle"
-        dominant-baseline="middle"
-        transform="rotate(${rotate}, ${TILE_W / 2}, ${TILE_H / 2})"
-      >${safeText}</text>`;
+      const safeText = escapeXml(text ?? '');
+      inner = `<text x="${TILE_W / 2}" y="${TILE_H / 2}" font-size="14" font-family="sans-serif" fill="currentColor" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotate}, ${TILE_W / 2}, ${TILE_H / 2})">${safeText}</text>`;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE_W}" height="${TILE_H}">${inner}</svg>`;
     return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;

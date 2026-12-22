@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { forwardRef, useId, type ReactNode, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
 
@@ -15,7 +15,7 @@ export interface AccordionItem {
   disabled?: boolean;
 }
 
-export interface AccordionProps {
+export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
   /** The items to render. */
   items: AccordionItem[];
   /** Allow multiple panels open at once. @default false */
@@ -26,7 +26,6 @@ export interface AccordionProps {
   defaultOpen?: string[];
   /** Called when the open set changes. */
   onOpenChange?: (open: string[]) => void;
-  className?: string;
 }
 
 const CLASS = 'lily-accordion';
@@ -43,14 +42,10 @@ const CLASS = 'lily-accordion';
  * <Accordion items={[{ id: 'a', header: 'A', content: '…' }]} />
  * ```
  */
-export function Accordion({
-  items,
-  multiple = false,
-  open,
-  defaultOpen = [],
-  onOpenChange,
-  className,
-}: AccordionProps) {
+export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
+  { items, multiple = false, open, defaultOpen = [], onOpenChange, className, ...rest },
+  ref,
+) {
   const baseId = useId();
   const [openIds, setOpenIds] = useControllableState<string[]>({
     value: open,
@@ -68,7 +63,7 @@ export function Accordion({
   };
 
   return (
-    <div className={cx(CLASS, className)}>
+    <div ref={ref} className={cx(CLASS, className)} {...rest}>
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         const triggerId = `${baseId}-${item.id}-trigger`;
@@ -105,4 +100,4 @@ export function Accordion({
       })}
     </div>
   );
-}
+});

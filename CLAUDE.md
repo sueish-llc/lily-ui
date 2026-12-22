@@ -20,7 +20,9 @@ learn them once and every component follows them.
 Every component:
 
 - is a named export plus a `…Props` type export (`import { Button } from '@lily-ui/react'`);
-- uses `forwardRef` and forwards unknown props (`...rest`) to its root element;
+- uses `forwardRef` and forwards unknown props (`...rest`) to its root element, the one that takes
+  `className` (the dialog itself for overlays). `aria-label`, `aria-labelledby` and
+  `aria-describedby` go to the element with the role when that is not the root;
 - renders class names only (styling is in `@lily-ui/css`).
 
 ### Shared props (same meaning everywhere)
@@ -172,6 +174,9 @@ package's public surface:
 - Vue: `packages/vue/src/index.ts`;
 - Web Components: `packages/web-components/src/index.ts` **and** the registry in
   `packages/web-components/src/elements.ts` (the `[tag-name, ctor]` entry).
+
+Also add cases for it to `apps/e2e/parity/cases.ts`, which CI uses to check that
+the three packages look the same (a component without a case fails).
 
 Follow [framework-ports.md](docs/framework-ports.md) for the per-framework
 authoring conventions, and keep DOM, class names, ARIA, and keyboard behavior

@@ -1,7 +1,17 @@
 'use client';
 
-import { forwardRef, useEffect, useId, useRef, useState, type AriaAttributes, type KeyboardEvent } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type AriaAttributes,
+  type HTMLAttributes,
+  type KeyboardEvent,
+} from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState, useDismiss } from '../../hooks';
 import { useFieldControl } from '../FormField';
 
@@ -11,7 +21,10 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Selectable options. */
   options: ComboboxOption[];
   /** Controlled selected value (`null` = none). */
@@ -30,15 +43,13 @@ export interface ComboboxProps {
   size?: 'sm' | 'md' | 'lg';
   /** Custom filter predicate. @default case-insensitive label `includes`. */
   filter?: (option: ComboboxOption, query: string) => boolean;
-  /** Accessible label (when not wrapped in a FormField). */
-  'aria-label'?: string;
   id?: string;
   /** Submits the selected `value` (not its label) with the form. */
   name?: string;
-  className?: string;
 }
 
-const defaultFilter = (o: ComboboxOption, q: string) => o.label.toLowerCase().includes(q.toLowerCase());
+const defaultFilter = (o: ComboboxOption, q: string) =>
+  o.label.toLowerCase().includes(q.toLowerCase());
 
 /**
  * Combobox — a text field with a filtered listbox popup (WAI-ARIA combobox).
@@ -52,20 +63,43 @@ const defaultFilter = (o: ComboboxOption, q: string) => o.label.toLowerCase().in
  * ```
  */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
-  { options, value: valueProp, defaultValue = null, onChange, placeholder, disabled = false, emptyText = 'No matches', size = 'md', filter = defaultFilter, id, name, className, ...rest },
+  {
+    options,
+    value: valueProp,
+    defaultValue = null,
+    onChange,
+    placeholder,
+    disabled = false,
+    emptyText = 'No matches',
+    size = 'md',
+    filter = defaultFilter,
+    id,
+    name,
+    className,
+    ...rest
+  },
   ref,
 ) {
   const reactId = useId();
+  const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl<{
     id?: string;
     'aria-label'?: string;
     'aria-describedby'?: string;
     'aria-invalid'?: AriaAttributes['aria-invalid'];
     required?: boolean;
-  }>({ id, 'aria-label': rest['aria-label'] });
+  }>({
+    id,
+    'aria-label': naming['aria-label'],
+    'aria-describedby': naming['aria-describedby'],
+  });
   const inputId = fieldProps.id ?? `${reactId}-input`;
   const listboxId = `${reactId}-listbox`;
-  const [value, setValue] = useControllableState<string | null>({ value: valueProp, defaultValue, onChange });
+  const [value, setValue] = useControllableState<string | null>({
+    value: valueProp,
+    defaultValue,
+    onChange,
+  });
   const selected = options.find((o) => o.value === value) ?? null;
   const selectedLabel = selected?.label ?? '';
   const [query, setQuery] = useState(selectedLabel);
@@ -88,7 +122,14 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
 
   const openList = () => {
     if (open) return;
-    setActive(edited ? 0 : Math.max(0, options.findIndex((o) => o.value === value)));
+    setActive(
+      edited
+        ? 0
+        : Math.max(
+            0,
+            options.findIndex((o) => o.value === value),
+          ),
+    );
     setOpen(true);
   };
 
@@ -130,7 +171,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   };
 
   return (
-    <div ref={rootRef} className={cx('lily-combobox', className)}>
+    <div {...others} ref={rootRef} className={cx('lily-combobox', className)}>
       <input
         ref={ref}
         id={inputId}
@@ -141,6 +182,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         aria-autocomplete="list"
         aria-activedescendant={open && matches[active] ? `${listboxId}-${active}` : undefined}
         aria-label={fieldProps['aria-label']}
+        aria-labelledby={naming['aria-labelledby']}
         aria-describedby={fieldProps['aria-describedby']}
         aria-invalid={fieldProps['aria-invalid']}
         required={fieldProps.required}
@@ -169,7 +211,10 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             <li
               key={opt.value}
               id={`${listboxId}-${i}`}
-              className={cx('lily-combobox__option', i === active && 'lily-combobox__option--active')}
+              className={cx(
+                'lily-combobox__option',
+                i === active && 'lily-combobox__option--active',
+              )}
               role="option"
               aria-selected={opt.value === value}
               aria-disabled={opt.disabled || undefined}

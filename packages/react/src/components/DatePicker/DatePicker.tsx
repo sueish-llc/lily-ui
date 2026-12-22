@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   useEffect,
   useId,
   useMemo,
@@ -8,8 +9,11 @@ import {
   useState,
   type InputHTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { mergeRefs } from '../../utils/mergeRefs';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldControl } from '../FormField';
 import {
   getDateTimeFormat,
@@ -25,7 +29,10 @@ const CLASS = 'lily-datepicker';
 /** Day-of-week the calendar grid starts on: 0 = Sunday … 6 = Saturday. */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-export interface DatePickerProps {
+export interface DatePickerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Selected date (controlled). Pass `null` for "no selection". */
   value?: Temporal.PlainDate | null;
   /** Initial selected date (uncontrolled). @default null */
@@ -63,7 +70,6 @@ export interface DatePickerProps {
     InputHTMLAttributes<HTMLInputElement>,
     'value' | 'defaultValue' | 'onChange' | 'disabled' | 'required' | 'name' | 'id'
   >;
-  className?: string;
 }
 
 /**
@@ -114,31 +120,36 @@ function formatPlain(
  * - `PageUp`/`PageDown` move by month (hold `Shift` for years)
  * - `Enter`/`Space` selects, `Escape` closes
  */
-export function DatePicker({
-  value,
-  defaultValue = null,
-  onChange,
-  min,
-  max,
-  isDateDisabled,
-  locale,
-  weekStartsOn = 1,
-  disabled = false,
-  invalid = false,
-  alignEnd = false,
-  placeholder = 'YYYY-MM-DD',
-  toggleLabel = 'Choose date',
-  id,
-  name,
-  required,
-  inputProps,
-  className,
-}: DatePickerProps) {
+export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
+  {
+    value,
+    defaultValue = null,
+    onChange,
+    min,
+    max,
+    isDateDisabled,
+    locale,
+    weekStartsOn = 1,
+    disabled = false,
+    invalid = false,
+    alignEnd = false,
+    placeholder = 'YYYY-MM-DD',
+    toggleLabel = 'Choose date',
+    id,
+    name,
+    required,
+    inputProps,
+    className,
+    ...rest
+  },
+  ref,
+) {
   const reactId = useId();
+  const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl({
     id,
     required,
-    'aria-describedby': inputProps?.['aria-describedby'],
+    'aria-describedby': inputProps?.['aria-describedby'] ?? naming['aria-describedby'],
     'aria-invalid': invalid || undefined,
   });
   const isInvalid = Boolean(fieldProps['aria-invalid']);
@@ -260,11 +271,9 @@ export function DatePicker({
   const headerRow = weeks[0] ?? [];
 
   const prevDisabled =
-    minDate != null &&
-    Temporal.PlainYearMonth.compare(viewMonth, minDate.toPlainYearMonth()) <= 0;
+    minDate != null && Temporal.PlainYearMonth.compare(viewMonth, minDate.toPlainYearMonth()) <= 0;
   const nextDisabled =
-    maxDate != null &&
-    Temporal.PlainYearMonth.compare(viewMonth, maxDate.toPlainYearMonth()) >= 0;
+    maxDate != null && Temporal.PlainYearMonth.compare(viewMonth, maxDate.toPlainYearMonth()) >= 0;
 
   function onGridKeyDown(e: ReactKeyboardEvent<HTMLButtonElement>) {
     switch (e.key) {
@@ -304,7 +313,8 @@ export function DatePicker({
 
   return (
     <div
-      ref={rootRef}
+      {...others}
+      ref={mergeRefs(ref, rootRef)}
       className={cx(
         CLASS,
         (isInvalid || parseError) && `${CLASS}--invalid`,
@@ -314,6 +324,7 @@ export function DatePicker({
     >
       <div className={`${CLASS}__field`}>
         <input
+          {...naming}
           {...inputProps}
           id={baseId}
           name={name}
@@ -448,7 +459,7 @@ export function DatePicker({
       )}
     </div>
   );
-}
+});
 
 // --- Pure date helpers (Temporal) ------------------------------------------
 
@@ -470,10 +481,7 @@ function columnIndex(date: Temporal.PlainDate, weekStartsOn: Weekday): number {
 }
 
 /** A fixed 6×7 grid of dates covering `month`, with leading/trailing days. */
-function buildWeeks(
-  month: Temporal.PlainYearMonth,
-  weekStartsOn: Weekday,
-): Temporal.PlainDate[][] {
+function buildWeeks(month: Temporal.PlainYearMonth, weekStartsOn: Weekday): Temporal.PlainDate[][] {
   const first = month.toPlainDate({ day: 1 });
   const start = first.subtract({ days: columnIndex(first, weekStartsOn) });
   const weeks: Temporal.PlainDate[][] = [];
@@ -495,7 +503,12 @@ function CalendarIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3" y="4.5" width="18" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M3 9h18M8 2.5v4M16 2.5v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path
+        d="M3 9h18M8 2.5v4M16 2.5v4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

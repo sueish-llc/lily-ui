@@ -45,6 +45,7 @@ export class LilyFieldset extends LilyElement {
 
     // A nested div collects authored children so the base class can slot them.
     const body = h('div');
+    body.style.display = 'contents'; // The children are laid out by the fieldset itself.
     root.appendChild(body);
 
     return { root, slot: body };

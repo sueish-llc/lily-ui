@@ -21,7 +21,7 @@ export class LilySkipLink extends LilyElement {
   protected build(): BuildResult {
     const href = this.attr('href', '#main')!;
     const root = h('a', { class: 'lily-skip-link', attrs: { href } });
-    if (!this.hasContent()) root.textContent = 'Skip to main content';
+    if (!this.hasContent) root.textContent = 'Skip to main content';
 
     root.addEventListener('click', (event) => {
       if (event.defaultPrevented || !isPlainClick(event)) return;
@@ -33,12 +33,5 @@ export class LilySkipLink extends LilyElement {
       target.scrollIntoView?.();
     });
     return { root };
-  }
-
-  /** Whether the author supplied link text (as opposed to our own fallback). */
-  private authored: boolean | null = null;
-  private hasContent(): boolean {
-    this.authored ??= Boolean(this.textContent?.trim());
-    return this.authored;
   }
 }

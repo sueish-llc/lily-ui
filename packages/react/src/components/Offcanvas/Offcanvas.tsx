@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
@@ -24,7 +32,7 @@ const EXIT_ANIM: Record<OffcanvasPlacement, AnimationName> = {
   bottom: 'slide-out-down',
 };
 
-export interface OffcanvasProps {
+export interface OffcanvasProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Whether the panel is open. */
   open: boolean;
   /** Called when the panel requests to close. */
@@ -35,7 +43,6 @@ export interface OffcanvasProps {
   title?: ReactNode;
   /** Body content. */
   children: ReactNode;
-  className?: string;
 }
 
 const CLASS = 'lily-offcanvas';
@@ -51,14 +58,10 @@ const CLASS = 'lily-offcanvas';
  * <Offcanvas open={open} onClose={close} placement="end" title="Menu">…</Offcanvas>
  * ```
  */
-export function Offcanvas({
-  open,
-  onClose,
-  placement = 'start',
-  title,
-  children,
-  className,
-}: OffcanvasProps) {
+export const Offcanvas = forwardRef<HTMLDivElement, OffcanvasProps>(function Offcanvas(
+  { open, onClose, placement = 'start', title, children, className, ...rest },
+  ref,
+) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [mounted, setMounted] = useState(false);
@@ -81,16 +84,29 @@ export function Offcanvas({
 
   return createPortal(
     <div
-      className={cx('lily-backdrop', 'lily-animate', `lily-animate--${open ? 'fade-in' : 'fade-out'}`, 'lily-animate--snappy')}
+      className={cx(
+        'lily-backdrop',
+        'lily-animate',
+        `lily-animate--${open ? 'fade-in' : 'fade-out'}`,
+        'lily-animate--snappy',
+      )}
       data-state={state}
     >
       <div
-        ref={mergeRefs(panelRef, presenceRef)}
+        ref={mergeRefs(ref, panelRef, presenceRef)}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         data-state={state}
-        className={cx(CLASS, `${CLASS}--${placement}`, 'lily-animate', `lily-animate--${panelAnim}`, 'lily-animate--snappy', className)}
+        className={cx(
+          CLASS,
+          `${CLASS}--${placement}`,
+          'lily-animate',
+          `lily-animate--${panelAnim}`,
+          'lily-animate--snappy',
+          className,
+        )}
+        {...rest}
       >
         <div className={`${CLASS}__header`}>
           {title && (
@@ -105,4 +121,4 @@ export function Offcanvas({
     </div>,
     document.body,
   );
-}
+});

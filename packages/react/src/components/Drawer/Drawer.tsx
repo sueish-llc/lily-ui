@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
@@ -27,7 +35,7 @@ const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
   bottom: 'slide-out-down',
 };
 
-export interface DrawerProps {
+export interface DrawerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /**
    * Whether the drawer is open. Required for `temporary`/`persistent`; ignored
    * for `permanent` (always shown). @default false
@@ -48,7 +56,6 @@ export interface DrawerProps {
   ariaLabel?: string;
   /** Drawer content. */
   children: ReactNode;
-  className?: string;
 }
 
 const CLASS = 'lily-drawer';
@@ -71,16 +78,20 @@ const CLASS = 'lily-drawer';
  * <Drawer variant="permanent" anchor="left" ariaLabel="Sections">…</Drawer>
  * ```
  */
-export function Drawer({
-  open = false,
-  onClose,
-  variant = 'temporary',
-  anchor = 'left',
-  title,
-  ariaLabel,
-  children,
-  className,
-}: DrawerProps) {
+export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
+  {
+    open = false,
+    onClose,
+    variant = 'temporary',
+    anchor = 'left',
+    title,
+    ariaLabel,
+    children,
+    className,
+    ...rest
+  },
+  ref,
+) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [mounted, setMounted] = useState(false);
@@ -103,11 +114,12 @@ export function Drawer({
   if (!isOverlay) {
     return (
       <div
-        ref={panelRef}
+        ref={mergeRefs(ref, panelRef)}
         aria-label={ariaLabel}
         aria-labelledby={hasTitle ? titleId : undefined}
         data-open={variant === 'persistent' ? String(open) : undefined}
         className={cx(CLASS, `${CLASS}--${variant}`, anchorClass, className)}
+        {...rest}
       >
         {(hasTitle || (onClose && variant === 'persistent')) && (
           <div className={`${CLASS}__header`}>
@@ -140,7 +152,7 @@ export function Drawer({
       data-state={state}
     >
       <div
-        ref={mergeRefs(panelRef, presenceRef)}
+        ref={mergeRefs(ref, panelRef, presenceRef)}
         role="dialog"
         aria-modal="true"
         aria-label={!hasTitle ? ariaLabel : undefined}
@@ -155,6 +167,7 @@ export function Drawer({
           'lily-animate--snappy',
           className,
         )}
+        {...rest}
       >
         <div className={`${CLASS}__header`}>
           {hasTitle && (
@@ -169,4 +182,4 @@ export function Drawer({
     </div>,
     document.body,
   );
-}
+});

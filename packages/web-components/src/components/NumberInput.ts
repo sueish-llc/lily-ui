@@ -13,7 +13,7 @@ export class LilyNumberInput extends LilyElement {
   private initialized = false;
 
   static get observedAttributes(): string[] {
-    return ['value', 'min', 'max', 'step', 'size', 'disabled', 'id', 'label', 'decrement-label', 'increment-label'];
+    return ['value', 'min', 'max', 'step', 'size', 'disabled', 'id', 'name', 'placeholder', 'required', 'readonly', 'label', 'decrement-label', 'increment-label'];
   }
 
   private optNum(name: string): number | undefined {
@@ -66,6 +66,8 @@ export class LilyNumberInput extends LilyElement {
         disabled: disabled ? '' : null,
       },
     });
+
+    this.forwardAttrs(input, ['name', 'placeholder', 'required', 'readonly']);
 
     const inc = h('button', {
       class: 'lily-number-input__btn',

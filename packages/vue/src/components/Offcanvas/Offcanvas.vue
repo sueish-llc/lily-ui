@@ -50,6 +50,8 @@ const props = withDefaults(
   { placement: 'start' },
 );
 
+// `class` and other attributes belong on the dialog, not on the backdrop or portal.
+defineOptions({ inheritAttrs: false });
 const emit = defineEmits<{ close: [] }>();
 const slots = defineSlots<{
   default?: () => unknown;
@@ -96,6 +98,7 @@ const setPanel = (el: Element | ComponentPublicInstance | null) => {
         :aria-labelledby="hasTitle ? titleId : undefined"
         :data-state="state"
         :class="cx(CLASS, `${CLASS}--${placement}`, 'lily-animate', `lily-animate--${panelAnim}`, 'lily-animate--snappy')"
+        v-bind="$attrs"
       >
         <div :class="`${CLASS}__header`">
           <h2 v-if="hasTitle" :id="titleId" :class="`${CLASS}__title`">

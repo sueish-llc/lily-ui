@@ -27,6 +27,8 @@ const props = withDefaults(
   { placeholder: 'コマンドを検索…', emptyText: 'No results', hotkey: true },
 );
 const open = defineModel<boolean>('open', { default: false });
+// `class` and other attributes belong on the dialog, not on the backdrop or portal.
+defineOptions({ inheritAttrs: false });
 const emit = defineEmits<{ select: [id: string] }>();
 
 const query = ref('');
@@ -51,13 +53,17 @@ const rows = computed(() => {
   });
 });
 
-watch(open, (v) => {
-  if (v) {
-    query.value = '';
-    active.value = 0;
-    nextTick(() => inputRef.value?.focus());
-  }
-});
+watch(
+  open,
+  (v) => {
+    if (v) {
+      query.value = '';
+      active.value = 0;
+      nextTick(() => inputRef.value?.focus());
+    }
+  },
+  { immediate: true }, // It can start open.
+);
 
 // The backdrop's own handler covers outside clicks.
 useDismiss(dialogRef, open, () => (open.value = false), { outsideClick: false });
@@ -98,6 +104,7 @@ function onKeydown(e: KeyboardEvent): void {
       aria-modal="true"
       :aria-label="label ?? 'Command palette'"
       @pointerdown.stop
+      v-bind="$attrs"
     >
       <input
         ref="inputRef"

@@ -112,11 +112,14 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
     const close = useCallback(() => setOpen(false), []);
 
     // Close when focus leaves the group.
-    const handleBlur = useCallback((e: React.FocusEvent<HTMLDivElement>) => {
-      if (!groupRef.current?.contains(e.relatedTarget as Node)) {
-        close();
-      }
-    }, [close]);
+    const handleBlur = useCallback(
+      (e: React.FocusEvent<HTMLDivElement>) => {
+        if (!groupRef.current?.contains(e.relatedTarget as Node)) {
+          close();
+        }
+      },
+      [close],
+    );
 
     // Esc closes the group.
     const handleKeyDown = useCallback(
@@ -154,16 +157,18 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
           open && 'lily-float-button-group--open',
           className,
         )}
-        onKeyDown={handleKeyDown}
-        onBlur={handleBlur}
         {...rest}
+        onKeyDown={(e) => {
+          rest.onKeyDown?.(e);
+          if (!e.defaultPrevented) handleKeyDown(e);
+        }}
+        onBlur={(e) => {
+          rest.onBlur?.(e);
+          handleBlur(e);
+        }}
       >
         {/* Child action buttons — visible only when open */}
-        <div
-          className="lily-float-button-group__items"
-          aria-hidden={!open}
-          role="group"
-        >
+        <div className="lily-float-button-group__items" aria-hidden={!open} role="group">
           {children}
         </div>
 

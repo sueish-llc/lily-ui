@@ -46,7 +46,8 @@ const props = withDefaults(
     /** Span at the `2xl` breakpoint (emits the `-2xl` class). */
     xxl?: ColSpan;
   }>(),
-  {},
+  // Vue turns an absent prop whose type allows a boolean into `false`.
+  { span: undefined },
 );
 
 const CLASS = 'lily-col';

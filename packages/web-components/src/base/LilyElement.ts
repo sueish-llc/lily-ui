@@ -39,9 +39,18 @@ export abstract class LilyElement extends HTMLElement {
     if (this._slotted === null) {
       this._slotted = Array.from(this.childNodes);
     }
-    // Make the host transparent to layout; the rendered root owns the box.
-    this.style.display = 'contents';
+    this.markHost();
     this.update();
+  }
+
+  /**
+   * Make the host transparent to layout; the rendered root owns the box. The
+   * attribute lets the CSS reach through the host, for components that style
+   * their children by position (ButtonGroup, InputGroup, …).
+   */
+  protected markHost(): void {
+    this.style.display = 'contents';
+    this.setAttribute('data-lily-host', '');
   }
 
   attributeChangedCallback(
@@ -78,6 +87,18 @@ export abstract class LilyElement extends HTMLElement {
       restoreFocus(focused as HTMLElement, path, this);
       this.isRestoringFocus = false;
     }
+  }
+
+  /** Whether the host was written with content, other than whitespace. */
+  protected get hasContent(): boolean {
+    return (this._slotted ?? []).some(
+      (node) => node instanceof Element || (node instanceof Text && node.data.trim() !== ''),
+    );
+  }
+
+  /** The text the host was written with. */
+  protected get contentText(): string {
+    return (this._slotted ?? []).map((node) => node.textContent).join('');
   }
 
   /** Force a re-render from subclasses (e.g. after internal state changes). */

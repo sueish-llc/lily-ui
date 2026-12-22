@@ -1,6 +1,12 @@
 'use client';
 
-import { forwardRef, useState, type CSSProperties, type ImgHTMLAttributes, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useState,
+  type CSSProperties,
+  type ImgHTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../utils/cx';
 
 export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'onError'> {
@@ -36,7 +42,12 @@ export const Image = forwardRef<HTMLDivElement, ImageProps>(function Image(
   return (
     <div
       ref={ref}
-      className={cx('lily-image', rounded && 'lily-image--rounded', !loaded && !errored && 'lily-image--loading', className)}
+      className={cx(
+        'lily-image',
+        rounded && 'lily-image--rounded',
+        !loaded && !errored && 'lily-image--loading',
+        className,
+      )}
       style={{ aspectRatio: aspect, ...style } as CSSProperties}
     >
       {errored ? (
@@ -47,9 +58,12 @@ export const Image = forwardRef<HTMLDivElement, ImageProps>(function Image(
           src={src}
           alt={alt}
           loading={loading}
-          onLoad={() => setLoaded(true)}
           onError={() => setErrored(true)}
           {...rest}
+          onLoad={(e) => {
+            setLoaded(true);
+            rest.onLoad?.(e);
+          }}
         />
       )}
     </div>

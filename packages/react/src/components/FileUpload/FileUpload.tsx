@@ -1,6 +1,15 @@
 'use client';
 
-import { forwardRef, useId, useRef, useState, type AriaAttributes, type ReactNode, type DragEvent } from 'react';
+import {
+  forwardRef,
+  useId,
+  useRef,
+  useState,
+  type AriaAttributes,
+  type ReactNode,
+  type DragEvent,
+  type HTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
 import { useField, useFieldControl } from '../FormField';
 import { useControllableState } from '../../hooks';
@@ -13,7 +22,10 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / 1024 ** i).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
-export interface FileUploadProps {
+export interface FileUploadProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled file list. */
   value?: File[];
   /** Initial files when uncontrolled. @default [] */
@@ -36,7 +48,6 @@ export interface FileUploadProps {
   inputLabel?: string;
   id?: string;
   name?: string;
-  className?: string;
 }
 
 /**
@@ -49,10 +60,29 @@ export interface FileUploadProps {
  * ```
  */
 export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function FileUpload(
-  { value: valueProp, defaultValue = [], onChange, accept, multiple = false, disabled = false, label = 'ファイルをドラッグ、またはクリックして選択', hint, removeLabel = (n) => `Remove ${n}`, inputLabel = 'ファイルを選択', id, name, className },
+  {
+    value: valueProp,
+    defaultValue = [],
+    onChange,
+    accept,
+    multiple = false,
+    disabled = false,
+    label = 'ファイルをドラッグ、またはクリックして選択',
+    hint,
+    removeLabel = (n) => `Remove ${n}`,
+    inputLabel = 'ファイルを選択',
+    id,
+    name,
+    className,
+    ...rest
+  },
   ref,
 ) {
-  const [files, setFiles] = useControllableState<File[]>({ value: valueProp, defaultValue, onChange });
+  const [files, setFiles] = useControllableState<File[]>({
+    value: valueProp,
+    defaultValue,
+    onChange,
+  });
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const reactId = useId();
@@ -79,10 +109,19 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
   };
 
   return (
-    <div ref={ref} className={cx('lily-file-upload', className)}>
+    <div
+      ref={ref}
+      className={cx('lily-file-upload', className)}
+      role={rest['aria-label'] || rest['aria-labelledby'] ? 'group' : undefined}
+      {...rest}
+    >
       <button
         type="button"
-        className={cx('lily-file-upload__dropzone', dragging && 'lily-file-upload__dropzone--dragging', fieldProps['aria-invalid'] && 'lily-file-upload__dropzone--invalid')}
+        className={cx(
+          'lily-file-upload__dropzone',
+          dragging && 'lily-file-upload__dropzone--dragging',
+          fieldProps['aria-invalid'] && 'lily-file-upload__dropzone--invalid',
+        )}
         id={field ? fieldProps.id : undefined}
         aria-labelledby={field ? `${field.labelId} ${textId}` : undefined}
         disabled={disabled}

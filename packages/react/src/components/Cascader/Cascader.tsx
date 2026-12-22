@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
@@ -12,7 +13,10 @@ export interface CascaderOption {
   children?: CascaderOption[];
 }
 
-export interface CascaderProps {
+export interface CascaderProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Root options (with nested `children`). */
   options: CascaderOption[];
   /** Controlled selected path of values. */
@@ -21,9 +25,6 @@ export interface CascaderProps {
   defaultValue?: string[];
   /** Called with the updated path. */
   onChange?: (path: string[]) => void;
-  /** Accessible label for the cascader. @default 'Cascader' */
-  'aria-label'?: string;
-  className?: string;
 }
 
 /**
@@ -39,10 +40,15 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
   { options, value: valueProp, defaultValue = [], onChange, className, ...rest },
   ref,
 ) {
-  const [path, setPath] = useControllableState<string[]>({ value: valueProp, defaultValue, onChange });
+  const [path, setPath] = useControllableState<string[]>({
+    value: valueProp,
+    defaultValue,
+    onChange,
+  });
 
   // Build the visible columns by walking the selected path.
-  const { groupProps } = useFieldGroup(false);
+  const [naming, others] = splitNaming(rest);
+  const { groupProps } = useFieldGroup(false, naming);
 
   const columns: CascaderOption[][] = [options];
   let level = options;
@@ -55,14 +61,24 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
   }
 
   return (
-    <div ref={ref} className={cx('lily-cascader', className)} role="group" aria-label={rest['aria-label'] ?? 'Cascader'} {...(rest['aria-label'] ? undefined : groupProps)}>
+    <div
+      ref={ref}
+      className={cx('lily-cascader', className)}
+      role="group"
+      aria-label="Cascader"
+      {...groupProps}
+      {...others}
+    >
       {columns.map((col, depth) => (
         <div key={depth} className="lily-cascader__column">
           {col.map((opt) => (
             <button
               key={opt.value}
               type="button"
-              className={cx('lily-cascader__option', path[depth] === opt.value && 'lily-cascader__option--active')}
+              className={cx(
+                'lily-cascader__option',
+                path[depth] === opt.value && 'lily-cascader__option--active',
+              )}
               aria-disabled={opt.disabled || undefined}
               disabled={opt.disabled}
               onClick={() => setPath([...path.slice(0, depth), opt.value])}

@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   useCallback,
   useEffect,
   useRef,
@@ -8,11 +9,13 @@ import {
   type ButtonHTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { mergeRefs } from '../../utils/mergeRefs';
 import { useControllableState, useDismiss } from '../../hooks';
 
-export interface ContextMenuProps {
+export interface ContextMenuProps extends HTMLAttributes<HTMLDivElement> {
   /** The trigger area; right-clicking (or Shift+F10) within it opens the menu. */
   children: ReactNode;
   /** Menu items (use `ContextMenu.Item` / `ContextMenu.Divider`). */
@@ -23,44 +26,16 @@ export interface ContextMenuProps {
   defaultOpen?: boolean;
   /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void;
-  className?: string;
 }
 
 const CLASS = 'lily-context-menu';
 
 const ITEM_SELECTOR = `.${CLASS}__item:not([aria-disabled="true"])`;
 
-/**
- * ContextMenu — a menu that opens at the pointer on right-click over its trigger
- * area, and via the keyboard (Shift+F10 or the ContextMenu key).
- *
- * The menu uses `role="menu"` with `role="menuitem"` children and the same
- * roving-focus key model as Menu/Dropdown (Arrow keys, Home/End, Enter to
- * activate, Escape to close). Reuses the dropdown item markup.
- *
- * @example
- * ```tsx
- * <ContextMenu
- *   menu={
- *     <>
- *       <ContextMenu.Item onSelect={cut}>切り取り</ContextMenu.Item>
- *       <ContextMenu.Divider />
- *       <ContextMenu.Item onSelect={remove}>削除</ContextMenu.Item>
- *     </>
- *   }
- * >
- *   <div>右クリックで操作</div>
- * </ContextMenu>
- * ```
- */
-export function ContextMenu({
-  children,
-  menu,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  className,
-}: ContextMenuProps) {
+const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function ContextMenu(
+  { children, menu, open, defaultOpen = false, onOpenChange, className, ...rest },
+  ref,
+) {
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = useControllableState<boolean>({
@@ -91,7 +66,7 @@ export function ContextMenu({
   const onTriggerKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
       e.preventDefault();
-      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const rect = (e.target as HTMLElement).getBoundingClientRect();
       openAt(rect.left, rect.bottom);
     }
   };
@@ -104,9 +79,9 @@ export function ContextMenu({
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
     const list = items();
     if (list.length === 0) return;
-    const active = (typeof document !== 'undefined' ? document.activeElement : null) as
-      | HTMLElement
-      | null;
+    const active = (
+      typeof document !== 'undefined' ? document.activeElement : null
+    ) as HTMLElement | null;
     const current = active ? list.indexOf(active) : -1;
     const focusAt = (i: number) => list[(i + list.length) % list.length]?.focus();
 
@@ -130,7 +105,7 @@ export function ContextMenu({
   };
 
   return (
-    <div ref={rootRef} className={cx(CLASS, className)}>
+    <div ref={mergeRefs(ref, rootRef)} className={cx(CLASS, className)} {...rest}>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- contextmenu surface; the children carry the real semantics, keyboard opens via Shift+F10 */}
       <div
         className={`${CLASS}__trigger`}
@@ -158,50 +133,77 @@ export function ContextMenu({
       </div>
     </div>
   );
-}
+});
 
-export interface ContextMenuItemProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onSelect'> {
+export interface ContextMenuItemProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'onSelect'
+> {
   /** Called when the item is activated (click or Enter/Space). */
   onSelect?: () => void;
   children: ReactNode;
 }
 
 /** Same as `ContextMenu.Item`. Server Components must import it by this name. */
-export function ContextMenuItem({
-  className,
-  children,
-  onSelect,
-  onClick,
-  disabled,
-  ...rest
-}: ContextMenuItemProps) {
-  return (
-    <button
-      type="button"
-      role="menuitem"
-      tabIndex={-1}
-      className={cx(`${CLASS}__item`, className)}
-      aria-disabled={disabled || undefined}
-      disabled={disabled}
-      onClick={(e) => {
-        onSelect?.();
-        onClick?.(e);
-      }}
-      {...rest}
-    >
-      {children}
-    </button>
-  );
-}
+export const ContextMenuItem = forwardRef<HTMLButtonElement, ContextMenuItemProps>(
+  function ContextMenuItem({ className, children, onSelect, onClick, disabled, ...rest }, ref) {
+    return (
+      <button
+        ref={ref}
+        type="button"
+        role="menuitem"
+        tabIndex={-1}
+        className={cx(`${CLASS}__item`, className)}
+        aria-disabled={disabled || undefined}
+        disabled={disabled}
+        onClick={(e) => {
+          onSelect?.();
+          onClick?.(e);
+        }}
+        {...rest}
+      >
+        {children}
+      </button>
+    );
+  },
+);
 
 /** Same as `ContextMenu.Divider`. Server Components must import it by this name. */
-export function ContextMenuDivider() {
-  return <div className={`${CLASS}__divider`} role="separator" />;
-}
+export const ContextMenuDivider = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  function ContextMenuDivider({ className, ...rest }, ref) {
+    return (
+      <div ref={ref} className={cx(`${CLASS}__divider`, className)} role="separator" {...rest} />
+    );
+  },
+);
 
 ContextMenuItem.displayName = 'ContextMenu.Item';
 ContextMenuDivider.displayName = 'ContextMenu.Divider';
 
-ContextMenu.Item = ContextMenuItem;
-ContextMenu.Divider = ContextMenuDivider;
+/**
+ * ContextMenu — a menu that opens at the pointer on right-click over its trigger
+ * area, and via the keyboard (Shift+F10 or the ContextMenu key).
+ *
+ * The menu uses `role="menu"` with `role="menuitem"` children and the same
+ * roving-focus key model as Menu/Dropdown (Arrow keys, Home/End, Enter to
+ * activate, Escape to close). Reuses the dropdown item markup.
+ *
+ * @example
+ * ```tsx
+ * <ContextMenu
+ *   menu={
+ *     <>
+ *       <ContextMenu.Item onSelect={cut}>切り取り</ContextMenu.Item>
+ *       <ContextMenu.Divider />
+ *       <ContextMenu.Item onSelect={remove}>削除</ContextMenu.Item>
+ *     </>
+ *   }
+ * >
+ *   <div>右クリックで操作</div>
+ * </ContextMenu>
+ * ```
+ */
+export const ContextMenu = Object.assign(ContextMenuRoot, {
+  Item: ContextMenuItem,
+  Divider: ContextMenuDivider,
+});

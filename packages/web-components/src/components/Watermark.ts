@@ -2,6 +2,15 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
 
 const CLASS = 'lily-watermark';
 
+/** Escape text for use in SVG source. */
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * `<lily-watermark>` — tiles a low-opacity text (or image) overlay across its
  * children. The overlay is `pointer-events: none` and `aria-hidden`; children
@@ -19,6 +28,8 @@ const CLASS = 'lily-watermark';
  * ```
  */
 export class LilyWatermark extends LilyElement {
+  private overlay: HTMLElement | null = null;
+
   static get observedAttributes(): string[] {
     return ['text', 'image', 'rotate', 'gap-x', 'gap-y', 'opacity'];
   }
@@ -39,17 +50,10 @@ export class LilyWatermark extends LilyElement {
     // background-image — the only place SVG content appears.
     let innerSvg: string;
     if (image) {
-      // image is a URL attribute; we do NOT inject it as raw HTML — it goes
-      // into a background-image data URI via encodeURIComponent.
-      const safeHref = encodeURIComponent(image);
-      innerSvg = `<image href="${safeHref}" x="0" y="0" width="${TILE_W}" height="${TILE_H}" preserveAspectRatio="xMidYMid meet"/>`;
+      const safeHref = escapeXml(image);
+      innerSvg = `<image href="${safeHref}" x="0" y="0" width="${TILE_W}" height="${TILE_H}" preserveAspectRatio="xMidYMid meet" />`;
     } else {
-      // text attribute — escape XML special chars before embedding in SVG.
-      const safeText = (text ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      const safeText = escapeXml(text ?? '');
       innerSvg =
         `<text x="${TILE_W / 2}" y="${TILE_H / 2}" font-size="14" font-family="sans-serif" ` +
         `fill="currentColor" text-anchor="middle" dominant-baseline="middle" ` +
@@ -67,9 +71,14 @@ export class LilyWatermark extends LilyElement {
     overlay.style.backgroundSize = `${TILE_W + gapX}px ${TILE_H + gapY}px`;
     overlay.style.opacity = String(opacity);
 
-    root.appendChild(overlay);
+    this.overlay = overlay;
 
     // Children are slotted into the root; CSS ensures they sit above the overlay.
-    return { root, slot: root };
+    return { root };
+  }
+
+  protected override update(): void {
+    super.update();
+    this.firstElementChild!.append(this.overlay!);
   }
 }

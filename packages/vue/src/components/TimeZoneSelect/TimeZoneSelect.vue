@@ -30,7 +30,7 @@ export function supportedTimeZones(): readonly string[] {
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldControl } from '../../composables/field';
+import { useControlAttrs, useFieldControl } from '../../composables/field';
 
 /**
  * TimeZoneSelect — choose an IANA time-zone id (e.g. `'Asia/Tokyo'`) from a
@@ -43,6 +43,8 @@ import { useFieldControl } from '../../composables/field';
  * <TimeZoneSelect v-model="zone" aria-label="タイムゾーン" />
  * ```
  */
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(
   defineProps<{
     /** Restrict the list to a fixed set of IANA ids (defaults to the runtime list). */
@@ -56,7 +58,8 @@ const props = withDefaults(
 
 const model = defineModel<string>({ default: '' });
 
-const fieldAttrs = useFieldControl(() => ({}));
+const controlAttrs = useControlAttrs();
+const fieldAttrs = useFieldControl(() => controlAttrs.value);
 
 const options = computed(() => props.zones ?? supportedTimeZones());
 
@@ -66,7 +69,7 @@ function onChange(e: Event) {
 </script>
 
 <template>
-  <span :class="cx('lily-time-zone-select')">
+  <span :class="[cx('lily-time-zone-select'), $attrs.class]">
     <select
       v-bind="fieldAttrs"
       class="lily-select"
@@ -75,6 +78,7 @@ function onChange(e: Event) {
       @change="onChange"
     >
       <option v-if="placeholder != null" value="" disabled>{{ placeholder }}</option>
+      <option v-else-if="!model" value="" hidden></option>
       <option v-for="tz in options" :key="tz" :value="tz">{{ tz }}</option>
     </select>
   </span>

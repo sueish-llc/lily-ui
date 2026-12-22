@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldControl, type FieldControlProps } from '../../composables/field';
+import { useControlAttrs, useFieldControl } from '../../composables/field';
 
 /**
  * PasswordInput — a password field whose text can be shown while typing.
@@ -38,13 +38,8 @@ const props = withDefaults(
 );
 
 const model = defineModel<string>();
-const attrs = useAttrs();
-const inputAttrs = computed(() => {
-  const rest: Record<string, unknown> = { ...attrs };
-  delete rest.class;
-  return rest;
-});
-const fieldAttrs = useFieldControl(() => inputAttrs.value as FieldControlProps);
+const inputAttrs = useControlAttrs();
+const fieldAttrs = useFieldControl(() => inputAttrs.value);
 
 const CLASS = 'lily-password-input';
 const input = ref<HTMLInputElement | null>(null);
@@ -64,7 +59,7 @@ defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-  <div :class="cx(CLASS, props.size !== 'md' && `${CLASS}--${props.size}`, attrs.class as string)">
+  <div :class="cx(CLASS, props.size !== 'md' && `${CLASS}--${props.size}`, $attrs.class as string)">
     <input
       ref="input"
       autocapitalize="none"

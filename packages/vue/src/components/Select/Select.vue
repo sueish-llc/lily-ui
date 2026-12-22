@@ -19,7 +19,7 @@ import { useFieldControl } from '../../composables/field';
  * </FormField>
  * ```
  */
-defineProps<{
+const props = defineProps<{
   /** Bound value (`v-model`). */
   modelValue?: string | number;
 }>();
@@ -29,14 +29,21 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 const attrs = useAttrs();
 const fieldAttrs = useFieldControl(() => ({ id: attrs.id as string | undefined }));
 
+// Without a value the browser picks the first option; passing `undefined` on
+// would leave the control blank.
+const selectAttrs = computed(() =>
+  props.modelValue === undefined
+    ? fieldAttrs.value
+    : { ...fieldAttrs.value, value: props.modelValue },
+);
+
 const classes = computed(() => cx('lily-select'));
 </script>
 
 <template>
   <select
     :class="classes"
-    v-bind="fieldAttrs"
-    :value="modelValue"
+    v-bind="selectAttrs"
     @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
   >
     <slot />
