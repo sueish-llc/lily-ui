@@ -116,6 +116,12 @@ const en = {
   startBreeze: 'Start the breeze',
   openFlowers: 'Open the flowers',
   closeFlowers: 'Close the flowers',
+  flipCard: 'Flip the card',
+  stopMarquee: 'Stop',
+  startMarquee: 'Start',
+  before: 'Before',
+  after: 'After',
+  compareBeforeAfter: 'Compare before and after',
 };
 
 /** Every text a component brings along, by name. */
@@ -226,6 +232,12 @@ const ja: Messages = {
   startBreeze: '風を吹かせる',
   openFlowers: '花を咲かせる',
   closeFlowers: '花を閉じる',
+  flipCard: 'カードを裏返す',
+  stopMarquee: '止める',
+  startMarquee: '動かす',
+  before: 'ビフォー',
+  after: 'アフター',
+  compareBeforeAfter: 'ビフォーとアフターを比べる',
 };
 
 const BUILT_IN: Record<string, Messages> = { en, ja };

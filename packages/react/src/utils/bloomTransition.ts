@@ -4,7 +4,7 @@ const ATTR = 'data-lily-bloom';
 const POINTS = 120;
 
 /** A six-petal outline around (x, y) as a CSS `polygon()`. */
-function flower(x: number, y: number, radius: number, turn: number): string {
+export function flowerPolygon(x: number, y: number, radius: number, turn: number): string {
   const points = Array.from({ length: POINTS }, (_, i) => {
     const angle = (i / POINTS) * Math.PI * 2;
     const r = radius * (0.5 + 0.5 * Math.abs(Math.cos(angle * 3)) ** 1.5);
@@ -52,7 +52,7 @@ export function bloomTransition(
     .then(() => {
       root.animate(
         {
-          clipPath: [flower(x, y, 0, -0.9), flower(x, y, reach * 0.16, -0.35), flower(x, y, reach, 0)],
+          clipPath: [flowerPolygon(x, y, 0, -0.9), flowerPolygon(x, y, reach * 0.16, -0.35), flowerPolygon(x, y, reach, 0)],
           offset: [0, 0.38, 1],
         },
         {

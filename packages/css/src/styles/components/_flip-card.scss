@@ -1,0 +1,133 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// FlipCard — a card with two sides. JS keeps the angle in
+// `--lily-flip-card-angle`, so the card follows a swipe and always turns onward.
+// =============================================================================
+
+$root: '.#{cfg.class-name(flip-card)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+
+#{$root} {
+  // Room at the bottom of each side, so the button covers nothing.
+  --lily-flip-card-button-room: calc(#{fn.var-ref('control-h-md')} + #{fn.var-ref('space-4')});
+
+  // Color of each side.
+  --lily-flip-card-front: #{fn.var-ref('color-bg-surface')};
+  --lily-flip-card-back: #{fn.var-ref('color-bg-surface')};
+
+  position: relative;
+  height: 100%;
+  perspective: 1200px;
+  touch-action: pan-y;
+  cursor: pointer;
+
+  &__card {
+    display: grid;
+    height: 100%;
+    transform: rotateY(var(--lily-flip-card-angle, 0deg));
+    transform-style: preserve-3d;
+    transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+  }
+
+  &[data-flipped] &__card {
+    transform: rotateY(var(--lily-flip-card-angle, 180deg));
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  &[data-dragging] &__card {
+    transition: none;
+  }
+
+  // The narrow edge of a turning card leaves the button in the air.
+  &[data-dragging] &__button {
+    opacity: 0;
+  }
+
+  &__face {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding-block-end: var(--lily-flip-card-button-room);
+    overflow: hidden;
+    color: fn.var-ref('color-fg-default');
+    background-color: var(--lily-flip-card-front);
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-xl');
+    box-shadow: fn.var-ref('shadow-md');
+    backface-visibility: hidden;
+
+    &--back {
+      background-color: var(--lily-flip-card-back);
+      transform: rotateY(180deg);
+    }
+  }
+
+  &__button {
+    position: absolute;
+    inset-block-end: fn.var-ref('space-2');
+    inset-inline-end: fn.var-ref('space-2');
+    display: grid;
+    place-items: center;
+    width: fn.var-ref('control-h-md');
+    height: fn.var-ref('control-h-md');
+    padding: 0;
+    color: fn.var-ref('color-fg-default');
+    touch-action: manipulation;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transition: opacity fn.var-ref('duration-base');
+    isolation: isolate;
+
+    // The button is square, so that a press beside the round corner counts too.
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: '';
+      background-color: fn.var-ref('color-bg-surface');
+      border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+      border-radius: fn.var-ref('radius-pill');
+    }
+
+    &:hover::before {
+      background-color: fn.var-ref('color-bg-subtle');
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::before {
+        @include mx.focus-ring-style;
+      }
+    }
+  }
+
+  &__icon {
+    width: fn.var-ref('space-5');
+    height: fn.var-ref('space-5');
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+#{$minimal} #{$root}__card,
+#{$none} #{$root}__card {
+  transition: none;
+}
+
+@include mx.respect-reduced-motion {
+  #{$root}__card {
+    transition: none;
+  }
+}

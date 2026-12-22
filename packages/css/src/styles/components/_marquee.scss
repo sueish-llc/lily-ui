@@ -1,0 +1,83 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// Marquee — a band of logos, photos or short texts that drifts past. JS moves each
+// item; `--lily-marquee-lean` makes them swing when the band is pulled. When motion
+// is reduced, the items stand in rows and the button that stops the band is gone.
+// =============================================================================
+
+$root: '.#{cfg.class-name(marquee)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+
+#{$root} {
+  // Distance between the items.
+  --lily-marquee-gap: #{fn.var-ref('space-4')};
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  &__list {
+    position: relative;
+    display: flex;
+    gap: var(--lily-marquee-gap);
+    align-items: center;
+    padding: fn.var-ref('space-8') 0; // room for items that swing
+    margin: 0;
+    overflow-x: clip;
+    list-style: none;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 #{fn.var-ref('space-8')},
+      #000 calc(100% - #{fn.var-ref('space-8')}),
+      transparent
+    );
+
+    &[data-dragging] {
+      cursor: grabbing;
+    }
+  }
+
+  &__item {
+    flex: none;
+    max-width: 100%;
+    rotate: var(--lily-marquee-lean, 0deg);
+    transform-origin: 50% -30%;
+  }
+
+  &__button {
+    justify-self: center;
+
+    @include mx.pill-button;
+  }
+}
+
+@mixin still {
+  #{$root}__list {
+    flex-wrap: wrap;
+    padding-block: fn.var-ref('space-3');
+    justify-content: center;
+    cursor: auto;
+    user-select: auto;
+    mask-image: none;
+  }
+
+  #{$root}__button {
+    display: none;
+  }
+}
+
+#{$minimal},
+#{$none} {
+  @include still;
+}
+
+@include mx.respect-reduced-motion {
+  @include still;
+}

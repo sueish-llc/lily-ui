@@ -263,3 +263,8 @@ export type { ScatterPetalsOptions } from './utils/scatterPetals';
 export { LilyCardTable } from './components/CardTable';
 export { LilyPetalCover } from './components/PetalCover';
 export { petalTransition } from './utils/petalTransition';
+export { LilyFlipCard } from './components/FlipCard';
+export { LilyMarquee } from './components/Marquee';
+export { LilyBeforeAfter } from './components/BeforeAfter';
+export { LilyBloomReveal } from './components/BloomReveal';
+export { LilyScrollStack } from './components/ScrollStack';

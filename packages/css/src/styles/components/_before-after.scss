@@ -1,0 +1,136 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// BeforeAfter — two pictures in one place with an edge to move between them. The
+// native range input lies over both, unseen. `--lily-before-after-place` is the
+// place of the edge, and JS bends it with a clip path while it moves.
+// =============================================================================
+
+$root: '.#{cfg.class-name(before-after)}';
+
+#{$root} {
+  --lily-before-after-place: 50%;
+
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  direction: ltr; // left is always before
+  background-color: fn.var-ref('color-bg-subtle');
+  border-radius: fn.var-ref('radius-xl');
+  isolation: isolate;
+
+  &__before,
+  &__after {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+
+    > :where(img, picture, svg, video) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__before {
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--lily-before-after-place)) 0 0);
+  }
+
+  &__label {
+    position: absolute;
+    inset-block-start: fn.var-ref('space-3');
+    padding: fn.var-ref('space-1') fn.var-ref('space-3');
+    font-size: fn.var-ref('text-sm');
+    font-weight: fn.var-ref('weight-bold');
+    color: fn.var-ref('color-fg-default');
+    background-color: fn.var-ref('color-bg-surface');
+    border-radius: fn.var-ref('radius-pill');
+  }
+
+  &__before &__label {
+    left: fn.var-ref('space-3');
+  }
+
+  &__after &__label {
+    right: fn.var-ref('space-3');
+  }
+
+  &__line {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: fn.var-ref('color-bg-surface');
+    clip-path: polygon(
+      calc(var(--lily-before-after-place) - 1.5px) 0,
+      calc(var(--lily-before-after-place) + 1.5px) 0,
+      calc(var(--lily-before-after-place) + 1.5px) 100%,
+      calc(var(--lily-before-after-place) - 1.5px) 100%
+    );
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    opacity: 0;
+
+    // As thin as possible, so the edge is where the pointer is.
+    &::-webkit-slider-runnable-track {
+      height: 100%;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 1px;
+      height: 100%;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 1px;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  &__handle {
+    position: absolute;
+    top: 50%;
+    left: var(--lily-before-after-place);
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: fn.var-ref('control-h-md');
+    height: fn.var-ref('control-h-md');
+    color: fn.var-ref('color-fg-default');
+    pointer-events: none;
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+    border-radius: fn.var-ref('radius-pill');
+    translate: -50% -50%;
+  }
+
+  &__input:focus-visible ~ &__handle {
+    @include mx.focus-ring-style;
+  }
+
+  &__icon {
+    width: fn.var-ref('space-6');
+    height: fn.var-ref('space-6');
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

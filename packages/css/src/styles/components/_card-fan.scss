@@ -85,6 +85,14 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
     }
   }
 
+  // A FlipCard brings its own edge, which turns with it.
+  &__card:has(> .lily-flip-card, > [data-lily-host] > .lily-flip-card) {
+    overflow: visible;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
   &__controls {
     display: flex;
     gap: fn.var-ref('space-4');

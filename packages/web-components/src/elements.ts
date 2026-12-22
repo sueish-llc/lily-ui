@@ -113,6 +113,11 @@ import { LilyExpandCard } from './components/ExpandCard';
 import { LilyCardTable } from './components/CardTable';
 import { LilyPetalCover } from './components/PetalCover';
 import { LilyLocaleProvider } from './components/LocaleProvider';
+import { LilyFlipCard } from './components/FlipCard';
+import { LilyMarquee } from './components/Marquee';
+import { LilyBeforeAfter } from './components/BeforeAfter';
+import { LilyBloomReveal } from './components/BloomReveal';
+import { LilyScrollStack } from './components/ScrollStack';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -252,6 +257,11 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-card-table', LilyCardTable],
   ['lily-petal-cover', LilyPetalCover],
   ['lily-locale-provider', LilyLocaleProvider],
+  ['lily-flip-card', LilyFlipCard],
+  ['lily-marquee', LilyMarquee],
+  ['lily-before-after', LilyBeforeAfter],
+  ['lily-bloom-reveal', LilyBloomReveal],
+  ['lily-scroll-stack', LilyScrollStack],
 ];
 
 /**

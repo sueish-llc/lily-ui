@@ -209,3 +209,8 @@ export type { ScatterPetalsOptions } from './utils/scatterPetals';
 export * from './components/CardTable';
 export * from './components/PetalCover';
 export { petalTransition } from './utils/petalTransition';
+export * from './components/FlipCard';
+export * from './components/Marquee';
+export * from './components/BeforeAfter';
+export * from './components/BloomReveal';
+export * from './components/ScrollStack';
