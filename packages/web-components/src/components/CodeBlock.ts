@@ -104,7 +104,7 @@ export class LilyCodeBlock extends LilyElement {
         btn.appendChild(statusSpan);
 
         btn.addEventListener('click', () => {
-          const code = this.attr('code') ?? this.textContent ?? '';
+          const code = this.attr('code') ?? this.contentText;
           void navigator.clipboard?.writeText(code.trim()).then(
             () => {
               btn.classList.add(`${BTN_CLASS}--copied`);
@@ -137,8 +137,9 @@ export class LilyCodeBlock extends LilyElement {
     });
     const code = h('code', { class: `${CLASS}__code` });
 
+    const source = this.attr('code');
     if (showLineNumbers) {
-      const content = this.attr('code') ?? '';
+      const content = source ?? this.contentText.trim();
       const lines = content.split('\n');
       for (let i = 0; i < lines.length; i++) {
         const lineEl = h('span', { class: `${CLASS}__line` });
@@ -146,15 +147,16 @@ export class LilyCodeBlock extends LilyElement {
         lineEl.appendChild(h('span', { class: `${CLASS}__line-content`, text: lines[i] }));
         code.appendChild(lineEl);
       }
-    } else {
-      // Authored children (text content) are slotted into the code element.
+    } else if (source !== undefined) {
+      code.textContent = source;
     }
 
     pre.appendChild(code);
     root.appendChild(pre);
 
-    // Slot authored text children into the code element (non-line-numbers mode).
-    const slotTarget = showLineNumbers ? null : code;
-    return { root, slot: slotTarget };
+    // Children are the code as written, unless it is shown from `code` or line by
+    // line. Then they go to an element that isn't shown.
+    const isShown = !showLineNumbers && source === undefined;
+    return { root, slot: isShown ? code : h('span') };
   }
 }

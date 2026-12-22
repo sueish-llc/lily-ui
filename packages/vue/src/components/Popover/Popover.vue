@@ -5,6 +5,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { SlotTrigger } from '../../utils/SlotTrigger';
 import { useDismiss } from '../../composables/interactions';
 
 /**
@@ -43,11 +44,8 @@ useDismiss(rootRef, open, () => (open.value = false));
   <span
     ref="rootRef"
     style="position: relative; display: inline-flex"
-    :aria-expanded="open"
-    aria-haspopup="dialog"
-    @click="open = !open"
   >
-    <slot />
+    <SlotTrigger :nodes="$slots.default?.()" :aria-expanded="open" aria-haspopup="dialog" @click="open = !open" />
     <div
       :id="id"
       role="dialog"

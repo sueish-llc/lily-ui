@@ -1,4 +1,5 @@
-import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { h, type BuildResult } from '../base/LilyElement';
+import { LilyTriggerElement } from '../base/TriggerElement';
 import { listenDismiss } from '../base/interactions';
 
 const CLASS = 'lily-hover-card';
@@ -20,13 +21,29 @@ const CLASS = 'lily-hover-card';
  * <lily-hover-card content="Details…"><a href="#">@lily</a></lily-hover-card>
  * ```
  */
-export class LilyHoverCard extends LilyElement {
-  private _id = uid();
+export class LilyHoverCard extends LilyTriggerElement {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private dismissCleanup: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return ['content', 'placement', 'open-delay', 'close-delay', 'open'];
+  }
+
+  attributeChangedCallback(
+    name?: string,
+    oldValue?: string | null,
+    newValue?: string | null,
+  ): void {
+    if (name === 'open') this.syncOpen();
+    else super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
+  protected isOpen(): boolean {
+    return this.boolAttr('open');
+  }
+
+  protected triggerAttrs(open: boolean) {
+    return { 'aria-describedby': open ? this.popupId : null };
   }
 
   private clear(): void {
@@ -37,8 +54,8 @@ export class LilyHoverCard extends LilyElement {
   }
 
   private setOpen(next: boolean): void {
-    if (next) this.setAttribute('open', '');
-    else this.removeAttribute('open');
+    this.clear();
+    this.toggleAttribute('open', next);
   }
 
   private schedule(next: boolean, delay: number): void {
@@ -46,49 +63,37 @@ export class LilyHoverCard extends LilyElement {
     this.timer = setTimeout(() => this.setOpen(next), delay);
   }
 
+  protected override syncOpen(): void {
+    super.syncOpen();
+    this.dismissCleanup?.();
+    this.dismissCleanup = this.isOpen()
+      ? listenDismiss(this.firstElementChild as HTMLElement, () => this.setOpen(false))
+      : null;
+  }
+
   protected build(): BuildResult {
-    const isOpen = this.boolAttr('open');
-    const placement = this.attr('placement', 'bottom');
-    const openDelay = this.numAttr('open-delay', 200);
-    const closeDelay = this.numAttr('close-delay', 150);
-
-    const root = h('span', {});
-    root.style.position = 'relative';
-    root.style.display = 'inline-flex';
-
-    root.addEventListener('mouseenter', () => this.schedule(true, openDelay));
-    root.addEventListener('mouseleave', () => this.schedule(false, closeDelay));
-    root.addEventListener('focusin', () => {
-      this.clear();
-      this.setOpen(true);
-    });
+    const root = h('span');
+    root.addEventListener('mouseenter', () => this.schedule(true, this.numAttr('open-delay', 200)));
+    root.addEventListener('mouseleave', () =>
+      this.schedule(false, this.numAttr('close-delay', 150)),
+    );
+    root.addEventListener('focusin', () => this.setOpen(true));
     root.addEventListener('focusout', () => {
-      this.clear();
-      this.setOpen(false);
+      if (!this.isRestoringFocus) this.setOpen(false);
     });
 
     const card = h('div', {
-      class: [CLASS, `${CLASS}--${placement}`, 'lily-animate', 'lily-animate--zoom-in', 'lily-animate--snappy'],
-      attrs: {
-        role: 'tooltip',
-        id: this._id,
-        hidden: isOpen ? null : '',
-      },
+      class: [
+        CLASS,
+        `${CLASS}--${this.attr('placement', 'bottom')}`,
+        'lily-animate',
+        'lily-animate--zoom-in',
+        'lily-animate--snappy',
+      ],
+      attrs: { role: 'tooltip' },
     });
     card.appendChild(h('div', { class: `${CLASS}__body`, text: this.attr('content') }));
-
-    if (isOpen) root.setAttribute('aria-describedby', this._id);
-
-    // Manage the dismiss listener (Escape / outside click) in step with open.
-    this.dismissCleanup?.();
-    this.dismissCleanup = null;
-    if (isOpen) {
-      this.dismissCleanup = listenDismiss(root, () => this.setOpen(false));
-    }
-
-    // The authored trigger is slotted into the wrapper, before the card.
-    root.appendChild(card);
-    return { root, slot: root };
+    return this.withPopup(root, card);
   }
 
   disconnectedCallback(): void {

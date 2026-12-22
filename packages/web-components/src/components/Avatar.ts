@@ -49,7 +49,7 @@ export class LilyAvatar extends LilyElement {
       root.appendChild(h('img', { class: 'lily-avatar__img', attrs: { src, alt: '', 'aria-hidden': 'true' } }));
       slot = h('span'); // detached sink: authored children are not shown for image avatars
     } else {
-      const inner = h('span', { attrs: { 'aria-hidden': 'true' }, text: initialsOf(name) });
+      const inner = h('span', { attrs: { 'aria-hidden': 'true' }, text: this.hasContent ? '' : initialsOf(name) });
       root.appendChild(inner);
       slot = inner;
     }

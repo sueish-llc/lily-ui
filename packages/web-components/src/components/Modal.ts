@@ -17,8 +17,8 @@ const CLASS = 'lily-modal';
  *
  * Because the dialog is portaled to `document.body`, the host's authored
  * children are moved into the dialog body while open and restored on close. Use
- * the `title` attribute for the accessible name; the `#footer` is not available
- * (place footer actions inside the authored content).
+ * the `title` attribute for the accessible name. Children with `slot="footer"`
+ * go to the footer.
  *
  * Attributes: `open`, `title`, `size`, `close-on-backdrop`.
  *
@@ -52,7 +52,7 @@ export class LilyModal extends LilyElement {
       for (const node of this.slotted) node.parentNode?.removeChild(node);
     }
     // The host owns no box; the portal carries the dialog.
-    this.style.display = 'contents';
+    this.markHost();
     this.sync();
   }
 
@@ -125,10 +125,13 @@ export class LilyModal extends LilyElement {
 
     const body = h('div', { class: `${CLASS}__body` });
     // Move the authored children into the dialog body.
-    if (this.slotted) {
-      for (const node of this.slotted) body.appendChild(node);
-    }
     dialog.appendChild(body);
+    const footer = h('div', { class: `${CLASS}__footer` });
+    for (const node of this.slotted ?? []) {
+      const isFooter = node instanceof Element && node.slot === 'footer';
+      (isFooter ? footer : body).appendChild(node);
+    }
+    if (footer.hasChildNodes()) dialog.appendChild(footer);
 
     backdrop.appendChild(dialog);
     document.body.appendChild(backdrop);

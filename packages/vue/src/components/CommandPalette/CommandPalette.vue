@@ -53,13 +53,17 @@ const rows = computed(() => {
   });
 });
 
-watch(open, (v) => {
-  if (v) {
-    query.value = '';
-    active.value = 0;
-    nextTick(() => inputRef.value?.focus());
-  }
-});
+watch(
+  open,
+  (v) => {
+    if (v) {
+      query.value = '';
+      active.value = 0;
+      nextTick(() => inputRef.value?.focus());
+    }
+  },
+  { immediate: true }, // It can start open.
+);
 
 // The backdrop's own handler covers outside clicks.
 useDismiss(dialogRef, open, () => (open.value = false), { outsideClick: false });

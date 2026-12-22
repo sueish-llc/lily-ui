@@ -15,7 +15,8 @@ const CLASS = 'lily-alert-dialog';
  * restored on close; Escape closes the dialog. Unlike Modal, clicking the
  * backdrop does NOT dismiss it — an explicit action is required. Toggle
  * visibility with the `open` attribute; the element dispatches a `close` event
- * on Escape or when `requestClose()` is called.
+ * on Escape or when `requestClose()` is called. Children with `slot="actions"`
+ * go to the footer.
  *
  * Attributes: `open`, `title`, `status`.
  *
@@ -23,6 +24,7 @@ const CLASS = 'lily-alert-dialog';
  * ```html
  * <lily-alert-dialog open title="Delete item?" status="danger">
  *   This action cannot be undone.
+ *   <lily-button slot="actions" status="danger">Delete</lily-button>
  * </lily-alert-dialog>
  * ```
  */
@@ -44,7 +46,7 @@ export class LilyAlertDialog extends LilyElement {
       this.slotted = Array.from(this.childNodes);
       for (const node of this.slotted) node.parentNode?.removeChild(node);
     }
-    this.style.display = 'contents';
+    this.markHost();
     this.sync();
   }
 
@@ -133,10 +135,13 @@ export class LilyAlertDialog extends LilyElement {
       class: `${CLASS}__body`,
       attrs: { id: this.descId },
     });
-    if (this.slotted) {
-      for (const node of this.slotted) body.appendChild(node);
-    }
     dialog.appendChild(body);
+    const footer = h('div', { class: `${CLASS}__footer` });
+    for (const node of this.slotted ?? []) {
+      const isFooter = node instanceof Element && node.slot === 'actions';
+      (isFooter ? footer : body).appendChild(node);
+    }
+    if (footer.hasChildNodes()) dialog.appendChild(footer);
 
     backdrop.appendChild(dialog);
     document.body.appendChild(backdrop);

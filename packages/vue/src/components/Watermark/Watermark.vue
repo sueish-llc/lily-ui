@@ -29,15 +29,24 @@ const props = withDefaults(
   { rotate: -22, gap: () => [100, 60] as [number, number], opacity: 0.12 },
 );
 
+/** Escape text for use in SVG source. */
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 const dataUrl = computed(() => {
   const TILE_W = 200;
   const TILE_H = 120;
   let inner: string;
   if (props.image) {
-    const safeHref = props.image.replace(/"/g, '&quot;');
+    const safeHref = escapeXml(props.image);
     inner = `<image href="${safeHref}" x="0" y="0" width="${TILE_W}" height="${TILE_H}" preserveAspectRatio="xMidYMid meet" />`;
   } else {
-    const safeText = (props.text ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const safeText = escapeXml(props.text ?? '');
     inner = `<text x="${TILE_W / 2}" y="${TILE_H / 2}" font-size="14" font-family="sans-serif" fill="currentColor" text-anchor="middle" dominant-baseline="middle" transform="rotate(${props.rotate}, ${TILE_W / 2}, ${TILE_H / 2})">${safeText}</text>`;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE_W}" height="${TILE_H}">${inner}</svg>`;

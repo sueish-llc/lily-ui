@@ -66,7 +66,7 @@ const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function Co
   const onTriggerKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
       e.preventDefault();
-      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const rect = (e.target as HTMLElement).getBoundingClientRect();
       openAt(rect.left, rect.bottom);
     }
   };

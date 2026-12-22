@@ -89,6 +89,29 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
 お手本には `Button.ts`、`Badge.ts`、`Alert.ts`、`Card.ts`、`Spinner.ts`、
 `base/LilyElement.ts`、`base/interactions.ts` を参照してください。
 
+## 見た目がそろっているかの検査
+
+同じ部品を3つのパッケージで表示し、React 版と比べる検査が `apps/e2e` にあります。CI でも
+毎回動き、ずれがあると失敗します。
+
+```bash
+pnpm build && pnpm --filter @lily-ui/e2e e2e --project=parity
+```
+
+比べるのは、要素と属性、Tab キーで移る順番、画面の画像です。画像は、ライトとダーク、広い画面と
+狭い画面のほか、フォーカスが当たった状態でも撮ります。画像に違いがあれば、差分が
+`apps/e2e/test-results` に残ります。
+
+部品を足したら、`apps/e2e/parity/cases.ts` に例も書いてください。例のない部品があると検査は
+失敗します。無効、エラー、開いた状態など、見た目が変わる状態は例を分けてください。書き方が
+フレームワークで違う props は、`react` / `vue` / `web-components` に分けて書けます。
+
+次のことは、この検査ではわかりません。
+
+- Chromium 以外のブラウザでの見た目
+- アニメーション中の見た目（動きを減らす設定で撮っています）
+- 例に書いていない props の組み合わせ
+
 ## 例外: Scrollspy
 
 Scrollspy は3つのランタイムで形をそろえていません。React はフック（`useScrollspy`）、Vue は

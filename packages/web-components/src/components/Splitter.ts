@@ -26,7 +26,7 @@ export class LilySplitter extends LilyElement {
 
   connectedCallback(): void {
     if (this.captured === null) this.captured = Array.from(this.children);
-    this.style.display = 'contents';
+    this.markHost();
     this.render2();
   }
 

@@ -4,6 +4,7 @@ import {
   onBeforeUnmount,
   onMounted,
   provide,
+  useAttrs,
   watch,
   type ComputedRef,
   type InjectionKey,
@@ -52,6 +53,20 @@ export interface FieldControlProps {
   ['aria-describedby']?: string;
   ['aria-invalid']?: boolean | 'true' | 'false';
   required?: boolean;
+}
+
+/**
+ * The attributes for the native control of a component whose root is a wrapper:
+ * everything but `class`, which goes to the wrapper. Use it together with
+ * `inheritAttrs: false`.
+ */
+export function useControlAttrs(): ComputedRef<FieldControlProps & Record<string, unknown>> {
+  const attrs = useAttrs();
+  return computed(() => {
+    // Reading `class` also makes Vue run this again when an attribute is added.
+    const { class: _class, ...rest } = attrs;
+    return rest;
+  });
 }
 
 /**

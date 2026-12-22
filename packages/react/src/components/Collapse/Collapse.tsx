@@ -30,11 +30,14 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
   ref,
 ) {
   const innerRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(open);
   const [height, setHeight] = useState<number | undefined>(open ? undefined : 0);
 
   useEffect(() => {
     const el = innerRef.current;
-    if (!el) return;
+    // Only a change is animated, not the state it starts in.
+    if (!el || shown.current === open) return;
+    shown.current = open;
     if (open) {
       // Expand to content height, then release to auto for responsiveness.
       setHeight(el.scrollHeight);

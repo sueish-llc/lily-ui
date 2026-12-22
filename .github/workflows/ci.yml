@@ -77,7 +77,8 @@ jobs:
         run: pnpm test
 
   # ---------------------------------------------------------------------------
-  # Real browser: keyboard behavior in all three packages.
+  # Real browser: keyboard behavior in all three packages, and whether they look
+  # the same.
   # ---------------------------------------------------------------------------
   browser:
     name: browser tests
@@ -104,7 +105,7 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      - name: Keyboard and form behavior (Playwright)
+      - name: Keyboard and form behavior, and parity of the packages (Playwright)
         run: pnpm --filter @lily-ui/e2e e2e
 
   # ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 
 /** Human-readable byte size. */
 function formatBytes(bytes: number): string {
@@ -17,6 +17,8 @@ function formatBytes(bytes: number): string {
  */
 export class LilyFileUpload extends LilyElement {
   private files: File[] = [];
+  private input: HTMLInputElement | null = null;
+  private fallbackId = uid('lily-file-upload');
 
   static get observedAttributes(): string[] {
     return ['accept', 'multiple', 'disabled', 'label', 'hint', 'input-label', 'id', 'name', 'remove-label'];
@@ -33,7 +35,7 @@ export class LilyFileUpload extends LilyElement {
     const disabled = this.boolAttr('disabled');
     const hint = this.attr('hint');
     const id = this.attr('id');
-    const hintId = hint && id ? `${id}-hint` : null;
+    const hintId = hint ? `${id ?? this.fallbackId}-hint` : null;
     const removeLabel = (n: string) => `${this.attr('remove-label', 'Remove')!} ${n}`;
 
     const root = h('div', { class: 'lily-file-upload' });
@@ -58,6 +60,9 @@ export class LilyFileUpload extends LilyElement {
         'aria-label': this.attr('input-label', 'ファイルを選択')!,
       },
     }) as HTMLInputElement;
+    // The new input keeps the chosen files, so that a form can send them.
+    if (this.input?.files?.length) input.files = this.input.files;
+    this.input = input;
 
     dropzone.addEventListener('click', () => input.click());
     dropzone.addEventListener('dragover', (e) => {

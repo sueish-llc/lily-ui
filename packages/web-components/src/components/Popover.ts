@@ -1,4 +1,5 @@
-import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { h, type BuildResult } from '../base/LilyElement';
+import { LilyTriggerElement } from '../base/TriggerElement';
 import { listenDismiss } from '../base/interactions';
 
 const CLASS = 'lily-popover';
@@ -8,8 +9,8 @@ const CLASS = 'lily-popover';
  * content.
  *
  * Uses `role="dialog"` (non-modal) and closes on Escape/outside click. The
- * trigger is the slotted child; the wrapper receives `aria-expanded` +
- * `aria-haspopup` and a click toggle.
+ * trigger is the slotted child, which gets `aria-expanded`, `aria-haspopup` and
+ * a click toggle.
  *
  * Attributes: `title`, `content`, `open` (reflected).
  *
@@ -18,57 +19,59 @@ const CLASS = 'lily-popover';
  * <lily-popover title="Info" content="Details…"><button>More</button></lily-popover>
  * ```
  */
-export class LilyPopover extends LilyElement {
-  private _id = uid();
+export class LilyPopover extends LilyTriggerElement {
   private dismissCleanup: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return ['title', 'content', 'open'];
   }
 
+  attributeChangedCallback(
+    name?: string,
+    oldValue?: string | null,
+    newValue?: string | null,
+  ): void {
+    if (name === 'open') this.syncOpen();
+    else super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
+  protected isOpen(): boolean {
+    return this.boolAttr('open');
+  }
+
+  protected triggerAttrs(open: boolean) {
+    return { 'aria-expanded': String(open), 'aria-haspopup': 'dialog' };
+  }
+
   private setOpen(next: boolean): void {
-    if (next) this.setAttribute('open', '');
-    else this.removeAttribute('open');
+    this.toggleAttribute('open', next);
+  }
+
+  protected override syncOpen(): void {
+    super.syncOpen();
+    this.dismissCleanup?.();
+    this.dismissCleanup = this.isOpen()
+      ? listenDismiss(this.firstElementChild as HTMLElement, () => this.setOpen(false))
+      : null;
   }
 
   protected build(): BuildResult {
-    const isOpen = this.boolAttr('open');
     const title = this.attr('title');
-
-    const root = h('span', {
-      attrs: {
-        'aria-expanded': isOpen ? 'true' : 'false',
-        'aria-haspopup': 'dialog',
-      },
-    });
-    root.style.position = 'relative';
-    root.style.display = 'inline-flex';
-    root.addEventListener('click', () => this.setOpen(!this.boolAttr('open')));
 
     const dialog = h('div', {
       class: [CLASS, 'lily-animate', 'lily-animate--zoom-in', 'lily-animate--snappy'],
-      attrs: {
-        role: 'dialog',
-        id: this._id,
-        'aria-label': title ?? null,
-        hidden: isOpen ? null : '',
-      },
+      attrs: { role: 'dialog', 'aria-label': title ?? null },
     });
     if (title) {
       dialog.appendChild(h('div', { class: `${CLASS}__header`, text: title }));
     }
     dialog.appendChild(h('div', { class: `${CLASS}__body`, text: this.attr('content') }));
 
-    // Manage the dismiss listener in step with the open state.
-    this.dismissCleanup?.();
-    this.dismissCleanup = null;
-    if (isOpen) {
-      this.dismissCleanup = listenDismiss(root, () => this.setOpen(false));
-    }
-
-    // The authored trigger is slotted into the wrapper, beside the dialog.
-    root.appendChild(dialog);
-    return { root, slot: root };
+    const root = h('span');
+    root.addEventListener('click', (event) => {
+      if (!dialog.contains(event.target as Node)) this.setOpen(!this.isOpen());
+    });
+    return this.withPopup(root, dialog);
   }
 
   disconnectedCallback(): void {

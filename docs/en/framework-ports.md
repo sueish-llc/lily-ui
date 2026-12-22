@@ -94,6 +94,30 @@ and `ThemeProvider.vue` for the established patterns.
 See `Button.ts`, `Badge.ts`, `Alert.ts`, `Card.ts`, `Spinner.ts`,
 `base/LilyElement.ts`, and `base/interactions.ts` for the established patterns.
 
+## Checking that the packages look the same
+
+A test in `apps/e2e` shows the same components with all three packages and compares them with
+React. CI runs it every time and fails when they differ.
+
+```bash
+pnpm build && pnpm --filter @lily-ui/e2e e2e --project=parity
+```
+
+It compares the elements and their attributes, the order in which Tab moves, and pictures of the
+page. The pictures cover light and dark, a wide and a narrow screen, and each focused control. When
+a picture differs, the difference is saved in `apps/e2e/test-results`.
+
+When you add a component, add a case to `apps/e2e/parity/cases.ts`; the test fails for a component
+without one. Write separate cases for states that change the look, such as disabled, invalid or
+open. Props that are written differently in each framework go under `react`, `vue` and
+`web-components`.
+
+The test can't tell you about:
+
+- browsers other than Chromium;
+- the look during a movement (the pictures are taken with reduced motion);
+- combinations of props that have no case.
+
 ## Exception: Scrollspy
 
 Scrollspy deliberately does **not** keep one shape across the three runtimes.

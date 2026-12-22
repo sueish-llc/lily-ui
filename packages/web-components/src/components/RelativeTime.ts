@@ -70,12 +70,10 @@ export class LilyRelativeTime extends LilyElement {
     const numeric = (this.attr('numeric', 'auto') as 'auto' | 'always');
 
     let text = '';
-    let iso = raw ?? '';
 
     if (raw) {
       try {
         const inst = toInstant(raw as InstantInput);
-        iso = inst.toString();
         const now = baseRaw ? toInstant(baseRaw as InstantInput) : Temporal.Now.instant();
         text = formatRelative(inst, now, locale, numeric);
       } catch {
@@ -85,7 +83,7 @@ export class LilyRelativeTime extends LilyElement {
 
     const el = h('time', {
       class: 'lily-relative-time',
-      attrs: { datetime: iso },
+      attrs: { datetime: raw },
       text,
     });
 

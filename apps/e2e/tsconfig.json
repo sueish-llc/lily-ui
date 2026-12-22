@@ -9,8 +9,9 @@
     "paths": {
       "@lily-ui/react": ["../../packages/react/src/index.ts"],
       "@lily-ui/vue": ["../../packages/vue/src/index.ts"],
+      "@lily-ui/web-components": ["../../packages/web-components/src/index.ts"],
       "@lily-ui/web-components/define": ["../../packages/web-components/src/define.ts"]
     }
   },
-  "include": ["*.ts", "fixtures", "tests"]
+  "include": ["*.ts", "fixtures", "parity", "tests"]
 }

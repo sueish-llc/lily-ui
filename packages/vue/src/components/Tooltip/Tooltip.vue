@@ -5,6 +5,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { SlotTrigger } from '../../utils/SlotTrigger';
 
 /**
  * Tooltip — a small label shown on hover/focus, associated via
@@ -31,13 +32,12 @@ const CLASS = 'lily-tooltip';
 <template>
   <span
     style="position: relative; display: inline-flex"
-    :aria-describedby="open ? id : undefined"
     @mouseenter="open = true"
     @mouseleave="open = false"
     @focusin="open = true"
     @focusout="open = false"
   >
-    <slot />
+    <SlotTrigger :nodes="$slots.default?.()" :aria-describedby="open ? id : undefined" />
     <span
       :id="id"
       role="tooltip"

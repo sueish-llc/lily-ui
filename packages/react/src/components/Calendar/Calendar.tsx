@@ -57,7 +57,7 @@ function toBound(input: PlainDateInput | undefined): Temporal.PlainDate | undefi
  * ```
  */
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
-  { value: valueProp, defaultValue = null, onChange, min, max, isDateDisabled, locale, weekStartsOn = 1, className, ...rest },
+  { value: valueProp, defaultValue = null, onChange, min, max, isDateDisabled, locale, weekStartsOn = 1, className, 'aria-label': label = 'Calendar', ...rest },
   ref,
 ) {
   const [selected, setSelected] = useControllableState<Temporal.PlainDate | null>({
@@ -95,7 +95,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           <span aria-hidden="true">›</span>
         </button>
       </div>
-      <div className="lily-calendar__grid" role="group" aria-label={rest['aria-label'] ?? 'Calendar'}>
+      <div className="lily-calendar__grid" role="group" aria-label={label}>
         {weekdays.map((wd, i) => (
           <span key={i} className="lily-calendar__weekday" aria-hidden="true">
             {wd}

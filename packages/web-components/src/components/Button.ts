@@ -7,6 +7,8 @@ export type ButtonStatus = 'primary' | 'danger' | 'success' | 'warning' | 'neutr
 /** Control size. */
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
+const LINK_ATTRS = ['href', 'target', 'rel'];
+
 /**
  * `<lily-button>` — the primary action control.
  *
@@ -15,7 +17,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
  * host as usual.
  *
  * Attributes: `variant`, `status`, `size`, `block`, `loading`, `loading-label`,
- * `disabled`, `type`, `as`.
+ * `disabled`, `type`, `as`; `href`, `target` and `rel` with `as="a"`.
  *
  * @example
  * ```html
@@ -25,7 +27,18 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
  */
 export class LilyButton extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['variant', 'status', 'size', 'block', 'loading', 'loading-label', 'disabled', 'type', 'as'];
+    return [
+      'variant',
+      'status',
+      'size',
+      'block',
+      'loading',
+      'loading-label',
+      'disabled',
+      'type',
+      'as',
+      ...LINK_ATTRS,
+    ];
   }
 
   protected build(): BuildResult {
@@ -54,18 +67,20 @@ export class LilyButton extends LilyElement {
     if (isNativeButton) {
       root.setAttribute('type', this.attr('type', 'button')!);
       if (disabled) (root as HTMLButtonElement).disabled = true;
-    } else if (disabled) {
-      root.setAttribute('aria-disabled', 'true');
+    } else {
+      this.forwardAttrs(root, LINK_ATTRS);
+      if (disabled) root.setAttribute('aria-disabled', 'true');
     }
 
-    if (loading) {
-      root.appendChild(h('span', { class: 'lily-button__spinner', attrs: { 'aria-hidden': 'true' } }));
-      root.appendChild(
-        h('span', { class: 'lily-visually-hidden', text: this.attr('loading-label', 'Loading') }),
-      );
-    }
+    if (!loading) return { root };
 
-    // Authored children are appended after the spinner by the base class.
-    return { root };
+    const content = h('span');
+    content.style.display = 'contents'; // Only keeps the content before the label below.
+    root.append(
+      h('span', { class: 'lily-button__spinner', attrs: { 'aria-hidden': 'true' } }),
+      content,
+      h('span', { class: 'lily-visually-hidden', text: this.attr('loading-label', 'Loading') }),
+    );
+    return { root, slot: content };
   }
 }

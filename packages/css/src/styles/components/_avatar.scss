@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // Avatar — a user/entity thumbnail with image, initials fallback, and an
@@ -97,7 +98,7 @@ $root: '.#{cfg.class-name(avatar)}';
     box-shadow: 0 0 0 fn.var-ref('border-thick') fn.var-ref('color-bg-surface');
   }
 
-  #{$root}:not(:first-child) {
+  @include mx.child($root, ':not(:first-child)') {
     margin-inline-start: calc(-0.35 * var(--#{cfg.$prefix}-avatar-size, #{fn.var-ref('space-10')}));
   }
 }

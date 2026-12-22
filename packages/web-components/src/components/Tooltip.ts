@@ -1,4 +1,5 @@
-import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { h, type BuildResult } from '../base/LilyElement';
+import { LilyTriggerElement } from '../base/TriggerElement';
 
 const CLASS = 'lily-tooltip';
 
@@ -16,26 +17,28 @@ const CLASS = 'lily-tooltip';
  * <lily-tooltip content="Delete"><button aria-label="Delete">🗑</button></lily-tooltip>
  * ```
  */
-export class LilyTooltip extends LilyElement {
-  private _id = uid();
+export class LilyTooltip extends LilyTriggerElement {
   private open = false;
 
   static get observedAttributes(): string[] {
     return ['content'];
   }
 
+  protected isOpen(): boolean {
+    return this.open;
+  }
+
+  protected triggerAttrs(open: boolean) {
+    return { 'aria-describedby': open ? this.popupId : null };
+  }
+
   private setOpen(next: boolean): void {
-    if (this.open === next) return;
     this.open = next;
-    this.rerender();
+    this.syncOpen();
   }
 
   protected build(): BuildResult {
-    const root = h('span', {});
-    root.style.position = 'relative';
-    root.style.display = 'inline-flex';
-
-    if (this.open) root.setAttribute('aria-describedby', this._id);
+    const root = h('span');
     root.addEventListener('mouseenter', () => this.setOpen(true));
     root.addEventListener('mouseleave', () => this.setOpen(false));
     root.addEventListener('focusin', () => this.setOpen(true));
@@ -43,16 +46,9 @@ export class LilyTooltip extends LilyElement {
 
     const tip = h('span', {
       class: [CLASS, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy'],
-      attrs: {
-        role: 'tooltip',
-        id: this._id,
-        hidden: this.open ? null : '',
-      },
+      attrs: { role: 'tooltip' },
       text: this.attr('content'),
     });
-
-    // The authored trigger is slotted into the wrapper, before the tooltip.
-    root.appendChild(tip);
-    return { root, slot: root };
+    return this.withPopup(root, tip);
   }
 }

@@ -12,7 +12,8 @@ const ITEM_SELECTOR = `.${CLASS}__item:not([aria-disabled="true"])`;
  * The menu uses `role="menu"` with `role="menuitem"` children (light-DOM
  * `<lily-context-menu-item>` / `<lily-context-menu-divider>`) and the standard
  * roving-focus key model (Arrow keys, Home/End, Enter to activate, Escape to
- * close). The trigger area label comes from the `label` attribute.
+ * close). The trigger area is the child with `slot="trigger"`, or the text of
+ * the `label` attribute. A child has to be focusable for keyboard users.
  *
  * Attributes: `label`, `open` (reflected).
  *
@@ -26,6 +27,7 @@ const ITEM_SELECTOR = `.${CLASS}__item:not([aria-disabled="true"])`;
  * ```
  */
 export class LilyContextMenu extends LilyElement {
+  private trigger: HTMLElement | null = null;
   private x = 0;
   private y = 0;
   private dismissCleanup: (() => void) | null = null;
@@ -45,6 +47,12 @@ export class LilyContextMenu extends LilyElement {
     this.setOpen(true);
   }
 
+  protected override update(): void {
+    super.update();
+    const areas = this.querySelectorAll(`.${CLASS}__menu > [slot="trigger"]`);
+    if (areas.length) this.trigger!.replaceChildren(...areas);
+  }
+
   protected build(): BuildResult {
     const isOpen = this.boolAttr('open');
 
@@ -52,9 +60,9 @@ export class LilyContextMenu extends LilyElement {
 
     const trigger = h('div', {
       class: `${CLASS}__trigger`,
-      attrs: { tabindex: '0' },
-      text: this.attr('label'),
+      children: [h('span', { attrs: { tabindex: '0' }, text: this.attr('label') })],
     });
+    this.trigger = trigger;
     trigger.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       this.openAt((e as MouseEvent).clientX, (e as MouseEvent).clientY);
@@ -63,7 +71,7 @@ export class LilyContextMenu extends LilyElement {
       const ke = e as KeyboardEvent;
       if (ke.key === 'ContextMenu' || (ke.shiftKey && ke.key === 'F10')) {
         ke.preventDefault();
-        const rect = trigger.getBoundingClientRect();
+        const rect = (ke.target as HTMLElement).getBoundingClientRect();
         this.openAt(rect.left, rect.bottom);
       }
     });
@@ -71,7 +79,7 @@ export class LilyContextMenu extends LilyElement {
 
     const menu = h('div', {
       class: [`${CLASS}__menu`, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy'],
-      attrs: { role: 'menu', hidden: isOpen ? null : '' },
+      attrs: { role: 'menu', tabindex: '-1', hidden: isOpen ? null : '' },
     });
     menu.style.position = 'fixed';
     menu.style.left = `${this.x}px`;

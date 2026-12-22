@@ -22,7 +22,7 @@ const props = withDefaults(
     /** Layout direction; maps to `aria-orientation`. */
     orientation?: 'horizontal' | 'vertical';
     /** Accessible label for the toolbar. */
-    'aria-label': string;
+    ariaLabel: string;
   }>(),
   { orientation: 'horizontal' },
 );
@@ -104,11 +104,11 @@ const onFocus = () => {
   <div
     ref="toolbarRef"
     role="toolbar"
-    :aria-label="$props['aria-label']"
+    :aria-label="ariaLabel"
     :aria-orientation="orientation"
     :class="cx(CLASS, orientation === 'vertical' && `${CLASS}--vertical`)"
     @keydown="onKeyDown"
-    @focus="onFocus"
+    @focusin="onFocus"
   >
     <slot />
   </div>

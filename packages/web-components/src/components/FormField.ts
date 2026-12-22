@@ -99,7 +99,8 @@ export class LilyFormField extends LilyElement {
     root.appendChild(labelEl);
 
     // Body slot — authored children go here
-    const body = h('div', { class: 'lily-field__body' });
+    const body = h('div');
+    body.style.display = 'contents'; // Only holds the control; React has no such element.
     root.appendChild(body);
 
     // Help text
@@ -179,10 +180,6 @@ export class LilyFormField extends LilyElement {
 
     if (group.matches('.lily-cascader, .lily-transfer')) return;
     for (const input of inputs) {
-      // Its pickers name their inputs by placeholder only, which the label hides.
-      if (group.matches('.lily-date-range-picker') && !input.hasAttribute('aria-label')) {
-        this.wireAttr(input, 'aria-label', input.getAttribute('placeholder') ?? undefined);
-      }
       if (field.invalid && !isRadioGroup) this.wireAttr(input, 'aria-invalid', 'true');
       if (field.required && !input.matches('[type="range"]') && !input.closest('.lily-segmented')) {
         this.wireRequired(input);

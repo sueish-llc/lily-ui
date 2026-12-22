@@ -54,7 +54,7 @@ function onContextMenu(e: MouseEvent): void {
 function onTriggerKeydown(e: KeyboardEvent): void {
   if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
     e.preventDefault();
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const rect = (e.target as HTMLElement).getBoundingClientRect();
     openAt(rect.left, rect.bottom);
   }
 }
@@ -100,6 +100,7 @@ useDismiss(rootRef, open, () => (open.value = false));
     <div
       ref="menuRef"
       role="menu"
+      tabindex="-1"
       :class="cx(`${CLASS}__menu`, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')"
       :hidden="!open"
       :style="{ position: 'fixed', left: `${x}px`, top: `${y}px` }"

@@ -27,7 +27,7 @@ export class LilyEmptyState extends LilyElement {
     if (description) root.appendChild(h('p', { class: 'lily-empty-state__description', text: description }));
 
     // Authored children (if any) become the actions row.
-    if (this.children.length > 0) {
+    if (this.hasContent) {
       const actions = h('div', { class: 'lily-empty-state__actions' });
       root.appendChild(actions);
       return { root, slot: actions };

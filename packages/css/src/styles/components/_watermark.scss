@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // Watermark — tiles a low-opacity overlay across its children. The overlay is
@@ -23,7 +24,7 @@ $root: '.#{cfg.class-name(watermark)}';
   }
 
   // Ensure child content sits above the overlay.
-  > :not(#{$root}__overlay) {
+  @include mx.child(':not(#{$root}__overlay)') {
     position: relative;
     z-index: 2;
   }

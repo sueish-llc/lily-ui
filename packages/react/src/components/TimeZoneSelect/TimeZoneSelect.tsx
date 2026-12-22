@@ -83,10 +83,13 @@ export const TimeZoneSelect = forwardRef<HTMLSelectElement, TimeZoneSelectProps>
           value={value ?? ''}
           onChange={(e) => setValue(e.target.value)}
         >
-          {placeholder != null && (
+          {placeholder != null ? (
             <option value="" disabled>
               {placeholder}
             </option>
+          ) : (
+            // Without it the first zone would look chosen, and choosing it would do nothing.
+            !value && <option value="" hidden />
           )}
           {options.map((tz) => (
             <option key={tz} value={tz}>

@@ -175,6 +175,9 @@ package's public surface:
 - Web Components: `packages/web-components/src/index.ts` **and** the registry in
   `packages/web-components/src/elements.ts` (the `[tag-name, ctor]` entry).
 
+Also add cases for it to `apps/e2e/parity/cases.ts`, which CI uses to check that
+the three packages look the same (a component without a case fails).
+
 Follow [framework-ports.md](docs/framework-ports.md) for the per-framework
 authoring conventions, and keep DOM, class names, ARIA, and keyboard behavior
 identical to the React source of truth.
