@@ -53,10 +53,13 @@ $root: '.#{cfg.class-name(chip)}';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: fn.var-ref('text-md');
-    block-size: fn.var-ref('text-md');
+
+    // 24px target (WCAG 2.5.8); the negative margin keeps the chip's height.
+    inline-size: fn.var-ref('space-6');
+    block-size: fn.var-ref('space-6');
     padding: 0;
-    margin-inline-end: calc(-1 * #{fn.var-ref('space-1')});
+    margin-block: calc(-1 * #{fn.var-ref('space-1')});
+    margin-inline-end: calc(-1 * #{fn.var-ref('space-2')});
     color: inherit;
     cursor: pointer;
     background: transparent;

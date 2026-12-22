@@ -11,8 +11,12 @@ $root: '.#{cfg.class-name(pin-input)}';
 #{$root} {
   display: inline-flex;
   gap: fn.var-ref('space-2');
+  max-inline-size: 100%;
 
   &__field {
+    // Cells shrink together on narrow screens instead of overflowing.
+    flex: 0 1 auto;
+    min-inline-size: fn.var-ref('space-6');
     inline-size: fn.var-ref('control-h-md');
     block-size: fn.var-ref('control-h-md');
     padding: 0;
@@ -21,14 +25,14 @@ $root: '.#{cfg.class-name(pin-input)}';
     color: fn.var-ref('color-fg-default');
     text-align: center;
     background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-md');
     transition: border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
     &:focus-visible {
       border-color: fn.var-ref('color-border-focus');
       outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-      outline-offset: calc(-1 * #{fn.var-ref('border-thin')});
+      outline-offset: 0;
     }
 
     &:disabled {

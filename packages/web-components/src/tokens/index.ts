@@ -71,7 +71,7 @@ export type BreakpointToken = keyof typeof breakpoints;
 export const semanticColors = [
   'color-bg-canvas', 'color-bg-surface', 'color-bg-subtle', 'color-bg-muted', 'color-bg-inverse',
   'color-fg-default', 'color-fg-muted', 'color-fg-subtle', 'color-fg-on-emphasis', 'color-fg-inverse',
-  'color-border-default', 'color-border-strong', 'color-border-focus',
+  'color-border-default', 'color-border-strong', 'color-border-control', 'color-border-focus',
   'color-primary', 'color-primary-hover', 'color-primary-active', 'color-primary-subtle', 'color-on-primary',
   'color-accent', 'color-accent-hover', 'color-accent-active', 'color-accent-subtle', 'color-on-accent',
   'color-primary-gradient', 'color-accent-gradient',

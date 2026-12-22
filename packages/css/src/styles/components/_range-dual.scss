@@ -39,6 +39,7 @@ $root: '.#{cfg.class-name(range-dual)}';
   &__input {
     position: absolute;
     inline-size: 100%;
+    block-size: fn.var-ref('space-6');
     margin: 0;
     pointer-events: none;
     background: transparent;
@@ -46,8 +47,8 @@ $root: '.#{cfg.class-name(range-dual)}';
 
     &::-webkit-slider-thumb {
       pointer-events: auto;
-      inline-size: fn.var-ref('space-5');
-      block-size: fn.var-ref('space-5');
+      inline-size: fn.var-ref('space-6');
+      block-size: fn.var-ref('space-6');
       background-color: fn.var-ref('color-primary');
       border: fn.var-ref('border-thick') solid fn.var-ref('color-bg-surface');
       border-radius: fn.var-ref('radius-circle');
@@ -57,8 +58,8 @@ $root: '.#{cfg.class-name(range-dual)}';
 
     &::-moz-range-thumb {
       pointer-events: auto;
-      inline-size: fn.var-ref('space-5');
-      block-size: fn.var-ref('space-5');
+      inline-size: fn.var-ref('space-6');
+      block-size: fn.var-ref('space-6');
       background-color: fn.var-ref('color-primary');
       border: fn.var-ref('border-thick') solid fn.var-ref('color-bg-surface');
       border-radius: fn.var-ref('radius-circle');
@@ -70,6 +71,12 @@ $root: '.#{cfg.class-name(range-dual)}';
 
     &::-moz-range-track {
       background: transparent;
+    }
+
+    // The ring goes on the thumb; a box around the whole track would not say
+    // which of the two thumbs is active.
+    &:focus-visible {
+      outline: none;
     }
 
     &:focus-visible::-webkit-slider-thumb {

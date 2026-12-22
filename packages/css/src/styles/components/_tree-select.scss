@@ -13,6 +13,7 @@ $root: '.#{cfg.class-name(tree-select)}';
 #{$root} {
   position: relative;
   display: inline-block;
+  max-width: 100%;
 
   &__trigger {
     display: inline-flex;
@@ -27,7 +28,7 @@ $root: '.#{cfg.class-name(tree-select)}';
     text-align: start;
     cursor: pointer;
     background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-md');
     transition: border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
@@ -38,7 +39,7 @@ $root: '.#{cfg.class-name(tree-select)}';
     @include mx.focus-ring;
 
     &:hover:not([disabled]) {
-      border-color: fn.var-ref('color-border-strong');
+      border-color: fn.var-ref('color-border-focus');
     }
 
     &[disabled],

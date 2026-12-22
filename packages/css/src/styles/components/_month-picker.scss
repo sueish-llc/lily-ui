@@ -28,7 +28,7 @@ $root: '.#{cfg.class-name(month-picker)}';
     color: fn.var-ref('color-fg-default');
     cursor: pointer;
     background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-md');
     transition:
       border-color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),

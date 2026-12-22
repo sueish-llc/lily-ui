@@ -25,7 +25,7 @@ $root: '.#{cfg.class-name(file-upload)}';
     text-align: center;
     cursor: pointer;
     background-color: fn.var-ref('color-bg-subtle');
-    border: fn.var-ref('border-thick') dashed fn.var-ref('color-border-strong');
+    border: fn.var-ref('border-thick') dashed fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-lg');
     transition: color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),
       background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),
@@ -43,7 +43,7 @@ $root: '.#{cfg.class-name(file-upload)}';
 
   &__hint {
     font-size: fn.var-ref('text-sm');
-    color: fn.var-ref('color-fg-subtle');
+    color: fn.var-ref('color-fg-muted');
   }
 
   &__input {
@@ -72,6 +72,6 @@ $root: '.#{cfg.class-name(file-upload)}';
   }
 
   &__size {
-    color: fn.var-ref('color-fg-subtle');
+    color: fn.var-ref('color-fg-muted');
   }
 }

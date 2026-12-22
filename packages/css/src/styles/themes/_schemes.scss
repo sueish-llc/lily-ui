@@ -40,6 +40,9 @@ $light: (
   'color-fg-inverse': _c('neutral', 0),
   'color-border-default': _c('neutral', 200),
   'color-border-strong': _c('neutral', 300),
+  // Outline of things people type into or pick from. Clears 3:1 (WCAG 1.4.11)
+  // on canvas / surface / subtle, which default & strong deliberately do not.
+  'color-border-control': _c('neutral', 500),
   'color-border-focus': _c('brand', 500),
   // AAA: white text on primary fill needs >= 7:1, so the resting fill is the
   // 700 step (8.6:1). Hover/active deepen further.
@@ -85,7 +88,7 @@ $light: (
   'color-warning-text': _c('amber', 800),
   'color-success-text': _c('green', 700),
   'color-info-text': _c('blue', 700),
-  'color-focus-ring': _c('brand', 400)
+  'color-focus-ring': _c('brand', 500)
 );
 $dark: (
   'color-bg-canvas': _c('neutral', 950),
@@ -100,6 +103,7 @@ $dark: (
   'color-fg-inverse': _c('neutral', 900),
   'color-border-default': _c('neutral', 700),
   'color-border-strong': _c('neutral', 600),
+  'color-border-control': _c('neutral', 500),
   'color-border-focus': _c('brand', 400),
   // AAA: near-black text on the primary fill needs >= 7:1, so the resting fill
   // is the lighter 300 step (8.7:1). Hover/active lighten further.

@@ -45,7 +45,8 @@ $root: '.#{cfg.class-name(tree)}';
   }
 
   &__node[aria-selected='true'] > &__label {
-    color: fn.var-ref('color-primary-text');
+    font-weight: fn.var-ref('weight-medium');
+    color: fn.var-ref('color-fg-default');
     background-color: fn.var-ref('color-primary-subtle');
   }
 
