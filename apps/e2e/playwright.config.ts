@@ -1,8 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 6100;
+const STORYBOOK_PORT = 6101;
 
-/** One project per package: the same tests run against the same UI in each. */
+/**
+ * One project per package: the same tests run against the same UI in each.
+ * The `storybook` project checks the built Storybook instead.
+ */
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
@@ -12,7 +16,7 @@ export default defineConfig({
   projects: [
     ...['react', 'vue', 'web-components'].map((name) => ({
       name,
-      testIgnore: 'parity.spec.ts',
+      testIgnore: ['parity.spec.ts', 'storybook.spec.ts'],
       use: devices['Desktop Chrome'],
     })),
     {
@@ -25,10 +29,22 @@ export default defineConfig({
       retries: 2,
       use: devices['Desktop Chrome'],
     },
+    {
+      name: 'storybook',
+      testMatch: 'storybook.spec.ts',
+      use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${STORYBOOK_PORT}` },
+    },
   ],
-  webServer: {
-    command: 'pnpm run build && pnpm run serve',
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: 'pnpm run build && pnpm run serve',
+      port: PORT,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'pnpm run serve:storybook',
+      port: STORYBOOK_PORT,
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

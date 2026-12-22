@@ -77,8 +77,8 @@ jobs:
         run: pnpm test
 
   # ---------------------------------------------------------------------------
-  # Real browser: keyboard behavior in all three packages, and whether they look
-  # the same.
+  # Real browser: keyboard behavior in all three packages, whether they look the
+  # same, and whether every page of the built Storybook opens without errors.
   # ---------------------------------------------------------------------------
   browser:
     name: browser tests
@@ -102,10 +102,10 @@ jobs:
       - name: Install Chromium
         run: pnpm --filter @lily-ui/e2e exec playwright install --with-deps --only-shell chromium
 
-      - name: Build packages
-        run: pnpm build
+      - name: Build packages and Storybook
+        run: pnpm build && pnpm build-storybook
 
-      - name: Keyboard and form behavior, and parity of the packages (Playwright)
+      - name: Behavior, parity of the packages, and every story opens (Playwright)
         run: pnpm --filter @lily-ui/e2e e2e
 
   # ---------------------------------------------------------------------------
