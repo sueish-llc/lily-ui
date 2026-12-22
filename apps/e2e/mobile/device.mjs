@@ -79,9 +79,13 @@ export async function openDevice() {
     }
   }
 
-  const finger = (points, ms) => {
+  const finger = (points, ms, hold = 0) => {
     const at = ({ x, y }, duration) => ({
-      type: 'pointerMove', origin: 'viewport', x: Math.round(x), y: Math.round(y), duration,
+      type: 'pointerMove',
+      origin: 'viewport',
+      x: Math.round(x),
+      y: Math.round(y),
+      duration,
     });
     const [first, ...rest] = points;
     return call('POST', '/actions', {
@@ -95,6 +99,7 @@ export async function openDevice() {
             { type: 'pointerDown', button: 0 },
             { type: 'pause', duration: 60 },
             ...rest.map((point) => at(point, ms / rest.length)),
+            { type: 'pause', duration: hold },
             { type: 'pointerUp', button: 0 },
           ],
         },
@@ -140,7 +145,9 @@ export async function openDevice() {
       // Something of the system may lie on top, such as a dialog.
       const source = await native(() => call('GET', '/source'));
       const texts = source.match(/(?:text|content-desc|label|package)="[^"]+"/g) ?? [];
-      throw new Error(`The page does not feel touches. On the screen: ${[...new Set(texts)].join(' ')}`);
+      throw new Error(
+        `The page does not feel touches. On the screen: ${[...new Set(texts)].join(' ')}`,
+      );
     }
     const [a, b] = felt;
     await run(() => document.getElementById('calibrate').remove());
@@ -167,11 +174,22 @@ export async function openDevice() {
       // What the page felt, for the log of a failed test.
       await run(() => {
         window.felt = [];
-        for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'scroll', 'resize']) {
+        for (const type of [
+          'pointerdown',
+          'pointerup',
+          'pointercancel',
+          'click',
+          'scroll',
+          'resize',
+        ]) {
           const note = (e) => {
             const { x = 0, y = 0, target } = e;
-            const what = target.className ? `${target.tagName}.${target.className}` : target.nodeName;
-            window.felt.push(`${Math.round(e.timeStamp)} ${type} ${Math.round(x)},${Math.round(y)} ${what} ${Math.round(window.scrollY)} ${window.getSelection()}`);
+            const what = target.className
+              ? `${target.tagName}.${target.className}`
+              : target.nodeName;
+            window.felt.push(
+              `${Math.round(e.timeStamp)} ${type} ${Math.round(x)},${Math.round(y)} ${what} ${Math.round(window.scrollY)} ${window.getSelection()}`,
+            );
           };
           window.addEventListener(type, note, true);
         }
@@ -180,20 +198,40 @@ export async function openDevice() {
 
     tap: (point) => native(() => finger([toScreen(point)], 0)),
 
-    /** Move a finger from `from` by (dx, dy) in `ms`. */
-    swipe: ({ x, y }, dx, dy, ms = 300) =>
+    /**
+     * Move a finger from `from` by (dx, dy) in `ms`, and let go after `hold`. After
+     * a hold the page stops where it is, rather than rolling on.
+     */
+    swipe: ({ x, y }, dx, dy, ms = 300, hold = 0) =>
       native(() =>
-        finger([0, 0.25, 0.5, 0.75, 1].map((part) => toScreen({ x: x + dx * part, y: y + dy * part })), ms),
+        finger(
+          [0, 0.25, 0.5, 0.75, 1].map((part) => toScreen({ x: x + dx * part, y: y + dy * part })),
+          ms,
+          hold,
+        ),
       ),
 
     /** The middle of an element, and its edges, as the page sees them. */
     place: (selector) =>
-      until(`${selector} exists`, (wanted) => {
-        const element = document.querySelector(wanted);
-        if (!element) return null;
-        const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
-        return { x: left + width / 2, y: top + height / 2, left, top, right, bottom, width, height };
-      }, selector),
+      until(
+        `${selector} exists`,
+        (wanted) => {
+          const element = document.querySelector(wanted);
+          if (!element) return null;
+          const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
+          return {
+            x: left + width / 2,
+            y: top + height / 2,
+            left,
+            top,
+            right,
+            bottom,
+            width,
+            height,
+          };
+        },
+        selector,
+      ),
 
     turn: (orientation) => call('POST', '/orientation', { orientation }),
     picture: async () => Buffer.from(await native(() => call('GET', '/screenshot')), 'base64'),

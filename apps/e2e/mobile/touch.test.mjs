@@ -21,7 +21,9 @@ afterEach(async (t) => {
   console.log(t.name, await device.run(() => window.felt?.join('\n')).catch(String));
   mkdirSync(PICTURES, { recursive: true });
   const name = `${platform}-${t.name.replace(/[^\w]+/g, '-')}.png`;
-  await device.picture().then((image) => writeFileSync(new URL(name, PICTURES), image), console.error);
+  await device
+    .picture()
+    .then((image) => writeFileSync(new URL(name, PICTURES), image), console.error);
 });
 
 /** Room to scroll below the example. */
@@ -38,8 +40,11 @@ for (const pack of PACKAGES) {
     const text = (selector) => document.querySelector(selector).textContent.trim();
     assert.equal(await device.run(text, front), '軽い');
     await device.swipe(await device.place(front), -150, 10);
-    await device.until('the next card is in front', (selector) =>
-      document.querySelector(selector).textContent.trim() === '標準', front);
+    await device.until(
+      'the next card is in front',
+      (selector) => document.querySelector(selector).textContent.trim() === '標準',
+      front,
+    );
   });
 
   test(`CardTable (${pack}): a card follows the finger`, async () => {
@@ -69,7 +74,7 @@ for (const [name, target] of [
     await device.show(name);
     await makeLong();
     await sleep(500);
-    await device.swipe(await device.place(target), 0, -160);
+    await device.swipe(await device.place(target), 0, -160, 300, 200);
     await sleep(800);
     const y = await scrolled();
     t.diagnostic(`scrolled ${y}px`);
@@ -80,12 +85,13 @@ for (const [name, target] of [
 test('FlipCard: turns with a swipe and with a tap', async () => {
   await device.show('FlipCard');
   const pressed = (wanted) =>
-    document.querySelector('.lily-flip-card [aria-pressed]')?.getAttribute('aria-pressed') === wanted;
+    document.querySelector('.lily-flip-card [aria-pressed]')?.getAttribute('aria-pressed') ===
+    wanted;
   const card = await device.place('.lily-flip-card');
   await device.swipe(card, card.width * 0.4, 0);
   await device.until('the back is shown', pressed, 'true');
   await sleep(800);
-  await device.tap({ x: card.left + 20, y: card.top + 20 });
+  await device.tap({ x: card.left + 60, y: card.top + 20 });
   await device.until('the front is shown', pressed, 'false');
 });
 
@@ -94,7 +100,12 @@ test('BeforeAfter: the edge follows the finger', async () => {
   const box = await device.place('.lily-before-after');
   await device.swipe({ x: box.left + box.width * 0.3, y: box.y }, box.width * 0.4, 0, 600);
   const edge = await device.run(() =>
-    parseFloat(document.querySelector('.lily-before-after').style.getPropertyValue('--lily-before-after-place')));
+    parseFloat(
+      document
+        .querySelector('.lily-before-after')
+        .style.getPropertyValue('--lily-before-after-place'),
+    ),
+  );
   assert.ok(Math.abs(edge - 70) < 8, `the edge is at ${edge}%`);
 });
 
@@ -103,15 +114,20 @@ test('PetalCover: a finger sweeps petals away', async () => {
   const box = await device.place('.lily-petal-cover__stage');
   await device.swipe({ x: box.left + 40, y: box.y }, box.width - 80, 0, 600);
   await device.until('petals have moved', () =>
-    /touched|revealed/.test(document.querySelector('.lily-petal-cover').dataset.state));
+    /touched|revealed/.test(document.querySelector('.lily-petal-cover').dataset.state),
+  );
 });
 
 test('Modal: the field and the buttons stay in view above the keyboard', async () => {
   await device.show('Modal/form');
   const before = await device.run(() => window.visualViewport.height);
   await device.tap(await device.place('.lily-modal input'));
-  await device.until('the keyboard is shown', (height) =>
-    document.activeElement?.matches('input') && window.visualViewport.height < height - 100, before);
+  await device.until(
+    'the keyboard is shown',
+    (height) =>
+      document.activeElement?.matches('input') && window.visualViewport.height < height - 100,
+    before,
+  );
   await sleep(1000);
   const { scale, field } = await device.run(() => {
     const { offsetTop, height, scale } = window.visualViewport;
@@ -160,61 +176,85 @@ test('no example is wider than the screen, and no field makes iOS zoom in', asyn
       ),
     );
     problems.push(
-      ...(await device.run((ios) =>
-        [...document.querySelectorAll('iframe')].flatMap(({ title, contentDocument, contentWindow }) => {
-          const { scrollWidth, clientWidth } = contentDocument.documentElement;
-          const found =
-            scrollWidth > clientWidth + 1 ? [`${title}: ${scrollWidth - clientWidth}px too wide`] : [];
-          // Safari zooms in on a field with text smaller than 16px, and stays there.
-          const typed =
-            'input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden]), select, textarea';
-          for (const el of ios ? contentDocument.querySelectorAll(typed) : []) {
-            const { fontSize } = contentWindow.getComputedStyle(el);
-            if (parseFloat(fontSize) < 16) found.push(`${title}: ${el.className} has ${fontSize}`);
-          }
-          return found;
-        }), platform === 'ios')),
+      ...(await device.run(
+        (ios) =>
+          [...document.querySelectorAll('iframe')].flatMap(
+            ({ title, contentDocument, contentWindow }) => {
+              const { scrollWidth, clientWidth } = contentDocument.documentElement;
+              const found =
+                scrollWidth > clientWidth + 1
+                  ? [`${title}: ${scrollWidth - clientWidth}px too wide`]
+                  : [];
+              // Safari zooms in on a field with text smaller than 16px, and stays there.
+              const typed =
+                'input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden]), select, textarea';
+              for (const el of ios ? contentDocument.querySelectorAll(typed) : []) {
+                const { fontSize } = contentWindow.getComputedStyle(el);
+                if (parseFloat(fontSize) < 16)
+                  found.push(`${title}: ${el.className} has ${fontSize}`);
+              }
+              return found;
+            },
+          ),
+        platform === 'ios',
+      )),
     );
   }
   assert.deepEqual(problems, []);
 });
 
-test('fixed parts keep clear of the cutout and the home indicator', { skip: platform !== 'ios' }, async (t) => {
-  await device.turn('LANDSCAPE');
-  t.after(() => device.turn('PORTRAIT'));
-  const hidden = [];
-  for (const [name, inner] of [
-    ['FloatButton', '.lily-float-button'],
-    ['FloatButton/group', '.lily-float-button-group'],
-    ['Toast', '.lily-toast'],
-    ['Drawer', '.lily-drawer__title, .lily-drawer p'],
-    ['Offcanvas', '.lily-offcanvas__title, .lily-offcanvas p'],
-    ['Offcanvas/start', '.lily-offcanvas__title, .lily-offcanvas p'],
-    ['Offcanvas/bottom', '.lily-offcanvas__title, .lily-offcanvas p'],
-  ]) {
-    await device.show(name, { touch: false });
-    await device.run(() => {
-      document.querySelector('meta[name=viewport]').content = 'width=device-width, viewport-fit=cover';
-      const probe = document.createElement('div');
-      probe.id = 'probe';
-      probe.style.cssText =
-        'position:fixed;visibility:hidden;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
-      document.body.append(probe);
-    });
-    await sleep(500);
-    hidden.push(
-      ...(await device.run((name, inner) => {
-        const safe = document.getElementById('probe').getBoundingClientRect();
-        if (safe.left < 1) return [`${name}: no cutout on this device`];
-        const parts = [...document.querySelectorAll(inner)];
-        if (!parts.length) return [`${name}: nothing matches ${inner}`];
-        return parts.flatMap((el) => {
-          const box = el.getBoundingClientRect();
-          const over = [safe.left - box.left, box.right - safe.right, safe.top - box.top, box.bottom - safe.bottom];
-          return Math.max(...over) > 1 ? [`${name} ${el.className}: ${over.map(Math.round)}`] : [];
-        });
-      }, name, inner)),
-    );
-  }
-  assert.deepEqual(hidden, []);
-});
+test(
+  'fixed parts keep clear of the cutout and the home indicator',
+  { skip: platform !== 'ios' },
+  async (t) => {
+    await device.turn('LANDSCAPE');
+    t.after(() => device.turn('PORTRAIT'));
+    const hidden = [];
+    for (const [name, inner] of [
+      ['FloatButton', '.lily-float-button'],
+      ['FloatButton/group', '.lily-float-button-group'],
+      ['Toast', '.lily-toast'],
+      ['Drawer', '.lily-drawer__title, .lily-drawer p'],
+      ['Offcanvas', '.lily-offcanvas__title, .lily-offcanvas p'],
+      ['Offcanvas/start', '.lily-offcanvas__title, .lily-offcanvas p'],
+      ['Offcanvas/bottom', '.lily-offcanvas__title, .lily-offcanvas p'],
+    ]) {
+      await device.show(name, { touch: false });
+      await device.run(() => {
+        document.querySelector('meta[name=viewport]').content =
+          'width=device-width, viewport-fit=cover';
+        const probe = document.createElement('div');
+        probe.id = 'probe';
+        probe.style.cssText =
+          'position:fixed;visibility:hidden;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+        document.body.append(probe);
+      });
+      await sleep(500);
+      hidden.push(
+        ...(await device.run(
+          (name, inner) => {
+            const safe = document.getElementById('probe').getBoundingClientRect();
+            if (safe.left < 1) return [`${name}: no cutout on this device`];
+            const parts = [...document.querySelectorAll(inner)];
+            if (!parts.length) return [`${name}: nothing matches ${inner}`];
+            return parts.flatMap((el) => {
+              const box = el.getBoundingClientRect();
+              const over = [
+                safe.left - box.left,
+                box.right - safe.right,
+                safe.top - box.top,
+                box.bottom - safe.bottom,
+              ];
+              return Math.max(...over) > 1
+                ? [`${name} ${el.className}: ${over.map(Math.round)}`]
+                : [];
+            });
+          },
+          name,
+          inner,
+        )),
+      );
+    }
+    assert.deepEqual(hidden, []);
+  },
+);
