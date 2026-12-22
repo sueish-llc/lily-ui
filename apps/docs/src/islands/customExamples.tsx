@@ -835,6 +835,70 @@ function onSubmit() {
 </lily-form-field>`,
   },
 
+  AppShell: {
+    render: () => (
+      <p>
+        画面全体に使う部品なので、ここには表示していません。動く例は Storybook で確かめられます。
+      </p>
+    ),
+    react: `import { AppShell, Heading, SideNav } from '@lily-ui/react';
+
+<AppShell
+  header={<strong>リリー商店</strong>}
+  sidebar={
+    <SideNav
+      label="メイン"
+      items={[
+        { label: 'ホーム', href: '/', current: true },
+        { label: '注文', href: '/orders' },
+      ]}
+    />
+  }
+  sidebarLabel="メニュー"
+  openLabel="メニューを開く"
+  closeLabel="メニューを閉じる"
+  skipLabel="本文へ移動"
+>
+  <Heading level={1}>ホーム</Heading>
+</AppShell>`,
+    vue: `<script setup lang="ts">
+import { AppShell, Heading, SideNav } from '@lily-ui/vue';
+
+const items = [
+  { label: 'ホーム', href: '/', current: true },
+  { label: '注文', href: '/orders' },
+];
+</script>
+
+<template>
+  <AppShell
+    sidebar-label="メニュー"
+    open-label="メニューを開く"
+    close-label="メニューを閉じる"
+    skip-label="本文へ移動"
+  >
+    <template #header><strong>リリー商店</strong></template>
+    <template #sidebar><SideNav label="メイン" :items="items" /></template>
+    <Heading :level="1">ホーム</Heading>
+  </AppShell>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-app-shell
+  sidebar-label="メニュー"
+  open-label="メニューを開く"
+  close-label="メニューを閉じる"
+  skip-label="本文へ移動"
+>
+  <strong slot="header">リリー商店</strong>
+  <lily-side-nav
+    slot="sidebar"
+    label="メイン"
+    items='[{"label":"ホーム","href":"/","current":true},{"label":"注文","href":"/orders"}]'
+  ></lily-side-nav>
+  <h1>ホーム</h1>
+</lily-app-shell>`,
+  },
+
   SkipLink: {
     render: () => (
       <div>

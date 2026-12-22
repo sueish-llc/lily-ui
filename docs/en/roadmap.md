@@ -10,7 +10,7 @@ Storybook and on the docs site.
 
 ## Layout
 
-Affix / Container / Divider / Footer / Grid (Row & Col, responsive 12-column) /
+Affix / AppShell / Container / Divider / Footer / Grid (Row & Col, responsive 12-column) /
 Ratio / ScrollArea / Splitter / Stack / VisuallyHidden
 
 ## Typography
@@ -37,8 +37,8 @@ Temporal API for their value types. See the Date & time section of
 
 ## Navigation
 
-BackTop / Breadcrumb / Menu / Navbar / Pagination / SkipLink / Stepper / Tabs /
-Tree
+BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav /
+SkipLink / Stepper / Tabs / Tree
 
 Highlighting nav items by scroll position is provided as functions rather than
 components (`useScrollspy` in React and Vue, `createScrollspy` in Web

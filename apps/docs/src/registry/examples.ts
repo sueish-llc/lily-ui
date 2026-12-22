@@ -107,6 +107,17 @@ export const exampleNodes: Record<string, ExampleNode> = {
       ],
     },
   },
+  SideNav: {
+    c: 'SideNav',
+    p: {
+      label: 'メイン',
+      items: [
+        { label: 'ホーム', href: '#home', current: true },
+        { label: '注文', href: '#orders' },
+        { label: '設定', items: [{ label: 'メンバー', href: '#members' }] },
+      ],
+    },
+  },
   Breadcrumb: {
     c: 'Breadcrumb',
     p: { items: [{ label: 'ホーム', href: '#' }, { label: 'ライブラリ', href: '#' }, { label: 'データ表示' }] },

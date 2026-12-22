@@ -6,7 +6,7 @@ Lily UI がいま提供しているコンポーネントの一覧です。どの
 
 ## レイアウト
 
-Affix / Container / Divider / Footer / Grid（Row・Col、レスポンシブ12カラム）/ Ratio / ScrollArea / Splitter / Stack / VisuallyHidden
+Affix / AppShell / Container / Divider / Footer / Grid（Row・Col、レスポンシブ12カラム）/ Ratio / ScrollArea / Splitter / Stack / VisuallyHidden
 
 ## タイポグラフィ
 
@@ -24,7 +24,7 @@ Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRange
 
 ## ナビゲーション
 
-BackTop / Breadcrumb / Menu / Navbar / Pagination / SkipLink / Stepper / Tabs / Tree
+BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav / SkipLink / Stepper / Tabs / Tree
 
 スクロール位置に応じたナビ強調はコンポーネントではなく関数で提供します（React と Vue は `useScrollspy`、Web Components は `createScrollspy`）。
 

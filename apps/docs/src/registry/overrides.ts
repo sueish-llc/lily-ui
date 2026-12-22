@@ -59,6 +59,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A status message. Color and an icon flag success, a warning, or an error.',
     },
   },
+  AppShell: {
+    summary: {
+      ja: 'サイドバー、ヘッダー、本文からなる画面全体の骨組み。狭い画面ではサイドバーが隠れ、ヘッダーのボタンから開けます。本文へ移動するリンクも付いています。1ページに1つだけ使ってください。',
+      en: 'The frame of an app screen: sidebar, header, and main content. On narrow screens the sidebar hides and a header button opens it. It includes a skip link. Use one per page.',
+    },
+  },
   Avatar: {
     summary: {
       ja: '利用者やモノを表す小さな丸い画像。写真がないときは頭文字で代用でき、オンライン中などを示す小さな点も付けられます。',
@@ -399,6 +405,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: 'ブラウザ標準のプルダウン選択。選択肢が決まっているときに向きます。入力で絞り込みたいときは Combobox を使ってください。',
       en: 'A native dropdown select. Use it when the options are fixed; for type-to-filter, use Combobox.',
+    },
+  },
+  SideNav: {
+    summary: {
+      ja: 'ページへのリンクを縦に並べるナビゲーション。見出しを付けてまとめることもできます。今いるページは、背景色に加えて太字と左端の線で示します。',
+      en: 'A vertical list of page links, with optional headed groups. Bold text and a bar at the edge mark the current page, along with a background color.',
     },
   },
   Skeleton: {

@@ -99,6 +99,8 @@ import { LilyThemeOverride } from './components/ThemeOverride';
 import { LilySkipLink } from './components/SkipLink';
 import { LilyErrorSummary } from './components/ErrorSummary';
 import { LilyPasswordInput } from './components/PasswordInput';
+import { LilyAppShell } from './components/AppShell';
+import { LilySideNav } from './components/SideNav';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -224,6 +226,8 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-skip-link', LilySkipLink],
   ['lily-error-summary', LilyErrorSummary],
   ['lily-password-input', LilyPasswordInput],
+  ['lily-app-shell', LilyAppShell],
+  ['lily-side-nav', LilySideNav],
 ];
 
 /**

@@ -138,6 +138,9 @@ export { LilyAlert, type AlertStatus } from './components/Alert';
 export { LilyBreadcrumb, type BreadcrumbItem } from './components/Breadcrumb';
 export { LilyPagination } from './components/Pagination';
 export { LilyNavbar } from './components/Navbar';
+export { LilyAppShell } from './components/AppShell';
+export { LilySideNav } from './components/SideNav';
+export type { SideNavItem } from './components/SideNav';
 export { LilyFooter } from './components/Footer';
 export { LilyTabs, type TabItem } from './components/Tabs';
 

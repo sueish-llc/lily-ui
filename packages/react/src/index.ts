@@ -107,6 +107,8 @@ export * from './components/Collapse';
 export * from './components/Accordion';
 export * from './components/Tabs';
 export * from './components/Navbar';
+export * from './components/AppShell';
+export * from './components/SideNav';
 export * from './components/Footer';
 export * from './components/Dropdown';
 export * from './components/Modal';
