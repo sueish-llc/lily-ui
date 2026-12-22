@@ -1,0 +1,98 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// BloomProgress — progress as a lily that opens petal by petal.
+// `--lily-bloom-progress-value` (0 to 1) is set on the root.
+// =============================================================================
+
+$root: '.#{cfg.class-name(bloom-progress)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+$center: 50px 50px; // center of the 100 × 100 viewBox
+
+#{$root} {
+  --lily-bloom-progress-size: #{fn.var-ref('space-24')};
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: fn.var-ref('space-1');
+  align-items: center;
+
+  &--sm {
+    --lily-bloom-progress-size: #{fn.var-ref('space-16')};
+  }
+
+  &--lg {
+    --lily-bloom-progress-size: calc(#{fn.var-ref('space-20')} * 2);
+  }
+
+  &__flower {
+    width: var(--lily-bloom-progress-size);
+    height: var(--lily-bloom-progress-size);
+    overflow: visible;
+  }
+
+  &__outline {
+    fill: fn.var-ref('color-bg-subtle');
+    stroke: fn.var-ref('color-border-control');
+    stroke-width: 1;
+  }
+
+  &__petal {
+    fill: fn.var-ref('color-primary');
+    stroke: fn.var-ref('color-bg-surface');
+    stroke-width: 1.5;
+    transform: scale(clamp(0, var(--lily-bloom-progress-value, 0) * 6 - var(--lily-bloom-order), 1));
+    transform-origin: $center;
+    transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+  }
+
+  &__stamen {
+    fill: none;
+    stroke: fn.var-ref('color-bg-surface');
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform: rotate(30deg) scale(0);
+    transform-origin: $center;
+    transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+
+    [data-complete] & {
+      transform: rotate(0deg);
+      transition-delay: calc((var(--lily-bloom-order) + 6) * #{fn.var-ref('stagger')});
+    }
+  }
+
+  &__slot {
+    transform: rotate(calc(var(--lily-bloom-order) * 60deg));
+    transform-origin: $center;
+  }
+
+  @for $i from 1 through 6 {
+    &__slot:nth-child(#{$i}) {
+      --lily-bloom-order: #{$i - 1};
+    }
+  }
+
+  &__value {
+    font-size: fn.var-ref('text-md');
+    font-weight: fn.var-ref('weight-bold');
+    font-variant-numeric: tabular-nums;
+    color: fn.var-ref('color-fg-default');
+  }
+
+  #{$minimal} &__petal,
+  #{$minimal} &__stamen,
+  #{$none} &__petal,
+  #{$none} &__stamen {
+    transition: none;
+  }
+
+  @include mx.respect-reduced-motion {
+    &__petal,
+    &__stamen {
+      transition: none !important;
+    }
+  }
+}

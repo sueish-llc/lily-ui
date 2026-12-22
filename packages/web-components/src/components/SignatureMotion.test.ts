@@ -96,3 +96,78 @@ describe('lily-flower-field', () => {
     expect(open.textContent).toBe('Close the flowers');
   });
 });
+
+describe('lily-petal-menu', () => {
+  it('opens, dispatches the chosen item and returns focus', () => {
+    const host = mount(
+      `<lily-petal-menu label="Add" items='[{"label":"Photo"},{"label":"Help","href":"#help"}]'></lily-petal-menu>`,
+    );
+    const onSelect = vi.fn();
+    host.addEventListener('select', (e) => onSelect((e as CustomEvent).detail));
+    const toggle = button('Add');
+    toggle.click();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(document.querySelector('a')!.getAttribute('href')).toBe('#help');
+    button('Photo').click();
+    expect(onSelect.mock.calls).toEqual([[{ item: { label: 'Photo' }, index: 0 }]]);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+    toggle.click();
+    toggle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+describe('lily-bloom-slider', () => {
+  it('follows the thumb and the value attribute without a new input', async () => {
+    const host = mount(
+      '<lily-bloom-slider min="1" max="5" value="2" aria-label="Guests"></lily-bloom-slider>',
+    );
+    const input = document.querySelector('input')!;
+    const flower = () =>
+      input.parentElement!.style.getPropertyValue('--lily-bloom-slider-value');
+    expect(flower()).toBe('0.2500');
+    input.value = '4';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await vi.waitFor(() => expect(flower()).toBe('0.7500'));
+    host.setAttribute('value', '5');
+    expect(flower()).toBe('1.0000');
+    expect(document.querySelector('input')).toBe(input);
+    host.setAttribute('disabled', '');
+    expect(document.querySelector('input')!.value).toBe('5');
+  });
+});
+
+describe('lily-bloom-progress', () => {
+  it('changes the value in place', () => {
+    const host = mount('<lily-bloom-progress label="Upload" value="60"></lily-bloom-progress>');
+    const el = document.querySelector('[role="progressbar"]')!;
+    expect(el.textContent).toBe('60%');
+    host.setAttribute('value', '100');
+    expect(document.querySelector('[role="progressbar"]')).toBe(el);
+    expect(el.getAttribute('aria-valuenow')).toBe('100');
+    expect(el.hasAttribute('data-complete')).toBe(true);
+  });
+});
+
+describe('lily-expand-card', () => {
+  it('shows the details in a dialog and returns focus to the card', () => {
+    mount(
+      '<lily-expand-card title="Sasayuri"><img slot="media" alt=""><p>Details</p></lily-expand-card>',
+    );
+    const trigger = button('Sasayuri');
+    expect(document.body.textContent).not.toContain('Details');
+    for (let turn = 0; turn < 2; turn++) {
+      trigger.focus();
+      trigger.click();
+      const dialog = document.querySelector('[role="dialog"]')!;
+      expect(dialog.textContent).toContain('Details');
+      expect(document.querySelectorAll('img')).toHaveLength(2);
+      expect(dialog.contains(document.activeElement)).toBe(true);
+      button('Close').click();
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
+      expect(document.activeElement).toBe(trigger);
+      expect(document.body.style.overflow).toBe('');
+    }
+  });
+});

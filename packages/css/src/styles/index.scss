@@ -132,6 +132,11 @@
 @use 'components/flower-field';
 @use 'components/rolling-number';
 @use 'components/theme-toggle';
+@use 'components/petal-menu';
+@use 'components/bloom-slider';
+@use 'components/bloom-progress';
+@use 'components/expand-card';
+@use 'components/petals';
 
 // Theming helpers
 @use 'components/theme-override';

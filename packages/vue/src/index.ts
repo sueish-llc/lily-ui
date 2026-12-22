@@ -307,3 +307,9 @@ export { default as FlowerField } from './components/FlowerField/FlowerField.vue
 export { default as RollingNumber } from './components/RollingNumber/RollingNumber.vue';
 export { default as ThemeToggle } from './components/ThemeToggle/ThemeToggle.vue';
 export { bloomTransition } from './utils/bloomTransition';
+export { default as PetalMenu } from './components/PetalMenu/PetalMenu.vue';
+export { default as BloomSlider } from './components/BloomSlider/BloomSlider.vue';
+export { default as BloomProgress } from './components/BloomProgress/BloomProgress.vue';
+export { default as ExpandCard } from './components/ExpandCard/ExpandCard.vue';
+export { scatterPetals } from './utils/scatterPetals';
+export type { ScatterPetalsOptions } from './utils/scatterPetals';

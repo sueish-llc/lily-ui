@@ -83,6 +83,18 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A small static mark for a count or short label. Use it to add a number like "3" or a quiet status. For a tag you can click, use Chip instead.',
     },
   },
+  BloomProgress: {
+    summary: {
+      ja: '進み具合を百合の花で表す部品。6枚の花びらが順にひらき、最後におしべが現れます。',
+      en: 'Progress as a lily. Its six petals open in turn, and the stamens appear at the end.',
+    },
+  },
+  BloomSlider: {
+    summary: {
+      ja: 'つまみの上に百合が咲くスライダー。動かすと茎がしなり、値が大きいほど花が大きくひらきます。',
+      en: 'A slider with a lily on its thumb. The stem bends as it moves, and a higher value opens the flower further.',
+    },
+  },
   BloomToggle: {
     summary: {
       ja: 'いいねやお気に入りのボタン。押すとつぼみがほどけ、百合の花がひらきます。',
@@ -227,6 +239,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A list of form errors shown above the form. It takes focus when it appears, and each item jumps to the field to fix.',
     },
   },
+  ExpandCard: {
+    summary: {
+      ja: '押すとその場から広がり、詳細を表示するカード。閉じると元の場所に戻ります。',
+      en: 'A card that grows from its place to show the details, and shrinks back when closed.',
+    },
+  },
   FileUpload: {
     summary: {
       ja: 'ファイルをドラッグ＆ドロップで受け取り、選んだファイルの一覧も見せるアップロード欄。受け取り欄はキーボードからも開けます。',
@@ -351,6 +369,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '入力した文字を表示して確かめられるパスワード欄。貼り付けやパスワードマネージャーも使えます。送信すると文字は再び隠れます。',
       en: 'A password field whose text you can show while typing. Pasting and password managers work, and submitting hides the text again.',
+    },
+  },
+  PetalMenu: {
+    summary: {
+      ja: '押すと花のようにひらく丸いボタン。花びらの1枚ずつがメニューの項目になります。画面の端では、花が内側に寄ってひらきます。',
+      en: 'A round button that opens into a flower, with one action on each petal. Near an edge the flower moves inward.',
     },
   },
   PinInput: {

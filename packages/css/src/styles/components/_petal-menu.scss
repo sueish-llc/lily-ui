@@ -1,0 +1,228 @@
+@use 'sass:math';
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// PetalMenu — a round button that opens into a flower, one action per petal.
+// Closed, the petals are tucked behind the button and look like a small flower.
+// `--lily-petal-menu-x` / `-y` are set in JS to keep the open flower on screen.
+// =============================================================================
+
+$root: '.#{cfg.class-name(petal-menu)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+$open: '[data-state=\'open\']';
+
+#{$root} {
+  --lily-petal-menu-reach: calc(#{fn.var-ref('space-12')} * 3);
+  --lily-petal-menu-size: #{fn.var-ref('space-12')};
+
+  position: relative;
+  display: inline-block;
+  width: var(--lily-petal-menu-size);
+  height: var(--lily-petal-menu-size);
+
+  // Room for the petals that peek out from behind the closed button.
+  margin: fn.var-ref('space-3');
+
+  &#{$open} {
+    z-index: fn.var-ref('z-dropdown');
+  }
+
+  &__flower {
+    width: 100%;
+    height: 100%;
+    transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+
+    #{$open} > & {
+      transform: translate(var(--lily-petal-menu-x, 0), var(--lily-petal-menu-y, 0));
+    }
+  }
+
+  &__toggle {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    color: fn.var-ref('color-on-primary');
+    touch-action: manipulation;
+    cursor: pointer;
+    background-color: fn.var-ref('color-primary');
+    border: 0;
+    border-radius: fn.var-ref('radius-pill');
+    transition: background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard');
+
+    @include mx.focus-ring;
+
+    &:hover {
+      background-color: fn.var-ref('color-primary-hover');
+    }
+  }
+
+  &__plus {
+    width: fn.var-ref('space-6');
+    height: fn.var-ref('space-6');
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: transform fn.var-ref('duration-slow') fn.var-ref('ease-spring');
+
+    [aria-expanded='true'] > & {
+      transform: rotate(135deg);
+    }
+  }
+
+  &__list {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    // The petals stay visible; the actions leave the tab order.
+    visibility: hidden;
+
+    #{$open} & {
+      visibility: visible;
+    }
+  }
+
+  &__item {
+    position: absolute;
+    inset: 0 auto auto 0;
+
+    // Petals overlap near the center, so the chosen one comes to the front.
+    &:has(#{$root}__action:not(:disabled):hover),
+    &:has(#{$root}__action:focus-visible) {
+      z-index: 1;
+    }
+  }
+
+  &__petal {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--lily-petal-menu-reach) / -3);
+    width: calc(var(--lily-petal-menu-reach) / 1.5);
+    max-width: none;
+    height: var(--lily-petal-menu-reach);
+    pointer-events: none;
+    visibility: visible;
+    fill: fn.var-ref('color-primary-subtle');
+    stroke: fn.var-ref('color-primary');
+    stroke-width: 1.5;
+    transform: rotate(calc(var(--lily-petal-angle) + 30deg)) scale(0.27);
+    transform-origin: 50% 100%;
+    transition:
+      transform fn.var-ref('duration-slow') fn.var-ref('ease-decelerate'),
+      fill fn.var-ref('duration-fast');
+
+    #{$open} & {
+      transform: rotate(var(--lily-petal-angle));
+      transition:
+        transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring'),
+        fill fn.var-ref('duration-fast');
+      transition-delay: calc(var(--lily-petal-order) * #{fn.var-ref('stagger')}), 0ms;
+    }
+
+    #{$root}__item:has(#{$root}__action:not(:disabled):hover) &,
+    #{$root}__item:has(#{$root}__action:focus-visible) & {
+      fill: fn.var-ref('color-bg-surface');
+      stroke-width: 3;
+    }
+  }
+
+  &__action {
+    $size: calc(var(--lily-petal-menu-reach) * 0.54);
+
+    position: absolute;
+    top: calc(var(--lily-petal-menu-reach) * -0.27);
+    left: calc(var(--lily-petal-menu-reach) * -0.27);
+    display: flex;
+    flex-direction: column;
+    gap: fn.var-ref('space-1');
+    align-items: center;
+    justify-content: center;
+    width: $size;
+    height: $size;
+    padding: fn.var-ref('space-1');
+    font: inherit;
+    font-size: fn.var-ref('text-xs');
+    font-weight: fn.var-ref('weight-bold');
+    line-height: fn.var-ref('leading-tight');
+    color: fn.var-ref('color-fg-default');
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: fn.var-ref('radius-pill');
+    opacity: 0;
+    transition: opacity fn.var-ref('duration-fast') fn.var-ref('ease-standard');
+
+    @include mx.focus-ring;
+
+    #{$open} & {
+      opacity: 1;
+      transform: rotate(var(--lily-petal-angle)) translateY(calc(var(--lily-petal-menu-reach) * -0.62))
+        rotate(calc(var(--lily-petal-angle) * -1));
+      transition: opacity fn.var-ref('duration-base') fn.var-ref('ease-standard');
+      transition-delay: calc((var(--lily-petal-order) + 3) * #{fn.var-ref('stagger')});
+    }
+
+    &:disabled {
+      color: fn.var-ref('color-fg-muted');
+      cursor: not-allowed;
+    }
+  }
+
+  &__icon {
+    font-size: fn.var-ref('text-xl');
+    line-height: 1;
+  }
+
+  // --- One turn, shared by two to six petals ----------------------------------
+  @for $i from 1 through 6 {
+    &__item:nth-child(#{$i}) {
+      --lily-petal-order: #{$i - 1};
+    }
+  }
+
+  @for $count from 1 through 6 {
+    @for $i from 1 through $count {
+      &[data-count='#{$count}'] &__item:nth-child(#{$i}) {
+        // Two petals lie side by side; otherwise the first points up.
+        --lily-petal-angle: #{if($count == 2, -90deg, 0deg) + math.div(360deg, $count) * ($i - 1)};
+      }
+    }
+  }
+
+  #{$minimal} &__flower,
+  #{$minimal} &__petal,
+  #{$minimal} &__action {
+    transition-delay: 0ms !important;
+    transition-duration: fn.var-ref('duration-base') !important;
+  }
+
+  #{$none} &__flower,
+  #{$none} &__petal,
+  #{$none} &__plus,
+  #{$none} &__action {
+    transition: none !important;
+  }
+
+  @include mx.respect-reduced-motion {
+    &__flower,
+    &__petal,
+    &__plus,
+    &__action {
+      transition: none !important;
+    }
+  }
+}

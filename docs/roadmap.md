@@ -14,11 +14,11 @@ CodeBlock / Kbd・Code / Link / Mark / Text・Heading
 
 ## アクション
 
-BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton / ThemeToggle / Toolbar
+BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton / PetalMenu / ThemeToggle / Toolbar
 
 ## フォーム
 
-Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset / FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer / TreeSelect
+BloomSlider / Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset / FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer / TreeSelect
 
 日付・時刻系（Calendar、DatePicker、DateRangePicker、DateTimePicker、MonthPicker、TimePicker、DurationInput、TimeZoneSelect）は値の型に Temporal API を使います。詳しくは [CLAUDE.md](../CLAUDE.md) の Date & time の節を参照してください。
 
@@ -30,7 +30,7 @@ BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav / SkipLink / Stepper
 
 ## データ表示
 
-Avatar・AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
+Avatar・AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions / ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## メディア
 
@@ -42,7 +42,7 @@ Accordion / Collapse / Presence
 
 ## フィードバック
 
-Alert / EmptyState / Meter / Progress / Result / Skeleton / Spinner / Toast
+Alert / BloomProgress / EmptyState / Meter / Progress / Result / Skeleton / Spinner / Toast
 
 ## オーバーレイ
 
@@ -55,6 +55,7 @@ AlertDialog / CommandPalette / ContextMenu / Drawer / Dropdown / HoverCard / Mod
 - ユーティリティクラス（余白、レイアウト、flex、文字、色、a11y）
 - リセットとベーススタイル、LINE Seed タイポグラフィ（任意）
 - モーション層（[motion.md](motion.md)）
+- 花びらを散らす `scatterPetals` と、花の形で画面を切り替える `bloomTransition`
 - 共有フック（useControllableState、フォーカストラップ、dismiss、スクロールロック）
 
 ## 今後の予定

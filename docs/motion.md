@@ -170,20 +170,24 @@ React / Vue / Web Components から `EFFECT_NAMES`・`effectClass()`・`EffectNa
 
 ## 5. 花がひらく動き
 
-次の5つのコンポーネントの動きは、百合の花がひらく様子をもとにしています。
+次の9つのコンポーネントの動きは、百合の花がひらく様子をもとにしています。
 
 | コンポーネント | 動き |
 | --- | --- |
 | `BloomToggle` | 押すと、つぼみから花びらが順にひらきます。 |
+| `BloomProgress` | 進み具合に合わせて、花びらが1枚ずつひらきます。 |
+| `BloomSlider` | つまみを動かすと茎がしなり、値が大きいほど花が大きくひらきます。 |
 | `CardFan` | 扇形に重ねたカードを、横に払ってめくります。 |
+| `ExpandCard` | 押したカードがその場から広がり、詳細を表示します。 |
 | `FlowerField` | 触れた花が揺れて咲きます。ページの見出しの背景に使います。 |
+| `PetalMenu` | 押すと花がひらき、花びらの1枚ずつがメニューの項目になります。 |
 | `RollingNumber` | 値が変わると、数字が桁ごとに回って切り替わります。 |
 | `ThemeToggle` | 押すと、ボタンから花の形が広がり、配色が切り替わります。 |
 
 ### 決まりごと
 
 - 操作への反応は、触れた花や押したボタンなど、操作した要素から始めます。
-- 終点を一度だけ少し行きすぎてから止まります。何度も跳ねさせません。`FlowerField` の茎の揺れと、`ThemeToggle` で広がる花の形は例外です。
+- 終点を一度だけ少し行きすぎてから止まります。何度も跳ねさせません。例外は、`FlowerField` や `BloomSlider` の茎の揺れと、`ThemeToggle` で広がる花の形です。
 - 花びらや数字の桁のように並んだものは、`--lily-stagger` ずつ遅らせて順に動かします。
 - 操作なしで動き続けるのは `FlowerField` の風だけで、ボタンで止められます。花の一部は、表示したときにも自然に咲きます。
 
@@ -202,8 +206,12 @@ reduced-motion と `data-motion="none"` では、動かさずに結果だけを�
 | コンポーネント | `minimal` での動き |
 | --- | --- |
 | `BloomToggle` | 花びらが一度に短くひらきます。 |
+| `BloomProgress` | 花びらがすぐにひらきます。 |
+| `BloomSlider` | 茎はしならず、花は値に合わせてすぐにひらきます。 |
 | `CardFan` | 短いフェードで入れ替わります。 |
+| `ExpandCard` | すぐに詳細を表示します。 |
 | `FlowerField` | 風が止まります。触れたときの反応は残ります。 |
+| `PetalMenu` | 花びらが一度に短くひらきます。 |
 | `RollingNumber` | 数字がすぐに替わります。 |
 | `ThemeToggle` | 配色がすぐに切り替わります。 |
 
@@ -219,6 +227,18 @@ bloomTransition(() => showNextPage(), event.currentTarget);
 ```
 
 View Transitions に対応していないブラウザでは、アニメーションなしで切り替わります。React の state を更新するときは、`flushSync` で囲んでください。
+
+### 花びらを散らす
+
+`scatterPetals` は、注文の完了のような場面で、押したボタンから花びらを一度だけ散らします。花びらは3秒以内に消え、クリックの邪魔をしません。
+
+```ts
+import { scatterPetals } from '@lily-ui/react';
+
+scatterPetals(event.currentTarget); // 枚数は { count: 40 } のように変えられます
+```
+
+花びらは読み上げられず、`minimal`、`none`、reduced-motion では表示されません。結果は必ず文字でも伝えてください。
 
 ---
 
