@@ -2,14 +2,15 @@
 
 # Lily UI
 
-React、Vue、Web Components で使える UI の部品集です。ボタン、表、日付の選択といった普段の部品のほかに、触ると百合が咲く背景、投げられるカード、花びらを散らす演出が入っています。
+React・Vue・Web Components のどれでも同じ見た目と操作感になる、WCAG 2.1 AAA 準拠のデザインシステムです。SSR と SSG、ダークモードとカスタムテーマに対応し、日本語の組版を先に考えて作っています。
 
 [紹介ページ](https://sueish-llc.github.io/lily-ui/) ・ [始め方](docs/getting-started.md) ・ [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
 
-- React、Vue、Web Components に、ほぼ同じ部品を同じクラス名で用意しています。見た目がずれていないかは、ほぼすべての部品をブラウザで表示して比べています。
-- アクセシビリティは WCAG 2.1 の AAA を目標にしています。検査したブラウザは Chromium だけで、Safari、Firefox、読み上げソフトではまだ確かめていません。詳しくは[アクセシビリティ](docs/accessibility.md)に書いています。
-- 明るい配色と暗い配色があり、色や余白は CSS カスタムプロパティで変えられます。
-- 大きさは `size`、状態の色は `status` のように、props の名前をどの部品でもそろえています。
+- コントラスト、キーボード操作、フォーカスの表示、ARIA 属性などには、部品の側で対応しています。検査の範囲と、使う側で必要な対応は[アクセシビリティ](docs/accessibility.md)にあります。
+- React、Vue、Web Components のクラス名と見た目は同じです。ほぼすべての部品を CI で比べています。
+- 色や余白は、デザイントークン（CSS カスタムプロパティ）で変えられます。
+- `size` や `status` などの props の名前は、すべての部品で共通です。
+- 百合が咲く背景や花びらを散らす演出など、花が動く部品もあります。
 
 ## パッケージ
 
@@ -24,13 +25,18 @@ React、Vue、Web Components で使える UI の部品集です。ボタン、�
 
 ## 始め方
 
-0.2.0 以降の手順です。0.2.0 が npm に出るまでは 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花の動きの部品もないので、0.2.0 の公開をお待ちください。ここでは React の例だけを載せています。Vue、Web Components、Next.js は[始め方](docs/getting-started.md)を見てください。
+0.2.0 向けの手順です。0.2.0 を公開するまでは、次のコマンドで 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花が動く部品もありません。
+
+React の例です。Vue、Web Components、Next.js の手順は[始め方](docs/getting-started.md)にあります。
 
 ```bash
-npm install @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css @fontsource/line-seed-jp
 ```
 
 ```tsx
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
 import '@lily-ui/css/styles';
 import { Button } from '@lily-ui/react';
 
@@ -39,7 +45,7 @@ export default function App() {
 }
 ```
 
-AI エージェントに任せるときは、[渡す文の例](docs/getting-started.md#エージェントに任せる)を使ってください。
+AI エージェントに頼む場合の[依頼文の例](docs/getting-started.md#エージェントに頼む)もあります。
 
 ## 開発（モノレポ）
 
@@ -51,7 +57,7 @@ pnpm build            # 公開4パッケージ（css・react・vue・web-compone
 pnpm lint             # eslint と stylelint
 ```
 
-pnpm（`corepack enable`）と Node 26 以上が必要です。Node 26 を対象にしているのは、ランタイムが [Temporal API](https://tc39.es/proposal-temporal/docs/) をネイティブに備えているからです。`@lily-ui/react` の日付ヘルパーは Temporal を前提にしています。部品を使う側で必要になる準備は、[日付や時刻の部品を使うとき](docs/getting-started.md#日付や時刻の部品を使うとき)にあります。
+pnpm（`corepack enable`）と Node 26 以上が必要です。Node 26 を対象にしているのは、ランタイムが [Temporal API](https://tc39.es/proposal-temporal/docs/) をネイティブに備えているからです。`@lily-ui/react` の日付ヘルパーは Temporal を前提にしています。利用する側で必要な準備は、[日付や時刻のコンポーネント](docs/getting-started.md#日付や時刻のコンポーネント)にあります。
 
 ## ドキュメント
 

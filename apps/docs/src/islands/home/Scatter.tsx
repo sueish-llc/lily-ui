@@ -20,7 +20,8 @@ export default function Scatter({ copy }: { copy: HomeCopy['scatter'] }) {
         size="lg"
         onClick={(event) => {
           scatterPetals(event.currentTarget, { count });
-          setDone(fill(copy.done, { count }));
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setDone(reduced ? copy.reduced : fill(copy.done, { count }));
         }}
       >
         {copy.button}

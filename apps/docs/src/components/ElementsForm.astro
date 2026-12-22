@@ -1,0 +1,28 @@
+---
+import type { HomeCopy } from '../i18n/home';
+
+interface Props {
+  copy: HomeCopy['form'];
+}
+const { copy } = Astro.props;
+---
+
+<lily-form-field label={copy.email}>
+  <lily-input type="email" autocomplete="off"></lily-input>
+</lily-form-field>
+<lily-switch label={copy.news} checked></lily-switch>
+<lily-button>{copy.save}</lily-button>
+
+<script>
+  import { LilyButton, LilyFormField, LilyInput, LilySwitch } from '@lily-ui/web-components';
+
+  const elements = {
+    'lily-input': LilyInput,
+    'lily-switch': LilySwitch,
+    'lily-button': LilyButton,
+    'lily-form-field': LilyFormField,
+  };
+  for (const [tag, element] of Object.entries(elements)) {
+    if (!customElements.get(tag)) customElements.define(tag, element);
+  }
+</script>

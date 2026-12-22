@@ -105,6 +105,24 @@ The `<lily-*>` elements now work in your HTML:
 <lily-button>Save</lily-button>
 ```
 
+## Typeface
+
+Lily UI is designed for LINE Seed JP, but the font files are not included. Install this package. Without it, the page uses a font already on the device.
+
+```bash
+npm install @fontsource/line-seed-jp
+```
+
+Add these three lines to the first file your app loads. In Next.js, that is `app/layout.tsx`.
+
+```ts
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
+```
+
+[Typography](typography.md) explains how to host the files yourself.
+
 ## Date and time components
 
 DatePicker, TimePicker and the other date and time components use the Temporal API of JavaScript. Some browsers do not have it yet, so add a polyfill. You don't need it if you use none of these components.
@@ -150,6 +168,12 @@ Add Lily UI to this project (React).
 1. Read https://raw.githubusercontent.com/sueish-llc/lily-ui/main/docs/en/getting-started.md and follow the React steps to install @lily-ui/react and @lily-ui/css, version 0.2.0 or later. If 0.2.0 is not on npm yet, stop and tell me.
 2. Replace one button on an existing screen with the Lily UI Button.
 3. Check that the build passes and that the button works with the keyboard, then tell me which files you changed.
+```
+
+There is also a skill that explains how to use Lily UI. This command adds it to your agent. It is written for 0.2.0. See the [AI usage guide](ai-usage.md).
+
+```bash
+npx skills add sueish-llc/lily-ui
 ```
 
 ## What to read next

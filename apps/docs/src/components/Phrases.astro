@@ -1,9 +1,0 @@
----
-// A heading that breaks only where the text has `|`.
-interface Props {
-  text: string;
-}
-const { text } = Astro.props;
----
-
-<span class="home-phrases">{text.split('|').map((phrase) => <span>{phrase}</span>)}</span>

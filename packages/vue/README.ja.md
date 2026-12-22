@@ -6,7 +6,7 @@ Lily UI の Vue 3 コンポーネントライブラリです。SSR と SSG に�
 
 ## インストール
 
-0.2.0 以降の手順です。日付の部品に必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+0.2.0 以降の手順です。フォントの読み込み方と、日付のコンポーネントに必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
 
 ```bash
 npm install @lily-ui/vue @lily-ui/css

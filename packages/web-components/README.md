@@ -18,7 +18,7 @@ output — fully themeable, with native semantics and event bubbling intact.
 
 ## Install
 
-For version 0.2.0 or later. [Getting started](https://github.com/sueish-llc/lily-ui/blob/main/docs/en/getting-started.md) also covers what the date components need.
+For version 0.2.0 or later. [Getting started](https://github.com/sueish-llc/lily-ui/blob/main/docs/en/getting-started.md) also covers the typeface and what the date components need.
 
 ```bash
 npm install @lily-ui/web-components @lily-ui/css

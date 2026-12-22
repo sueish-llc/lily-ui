@@ -1,120 +1,213 @@
 @charset "UTF-8";
 
-/* Landing page. Flat bands of color that reach the edges of the screen, very
- * large type for the three things to try, and plain text for the rest. The bands
- * use palette steps, as FlowerField does, so the flowers keep their colors. */
+/* Landing page. The hero, sections, feature cards and catalog are in docs.scss. */
 
-.home {
-  --home-gutter: var(--doc-gutter);
-
-  overflow-x: clip;
+.home h2 {
+  word-break: auto-phrase;
 }
 
-.home h2,
-.home h3,
-.home p {
+.home-framework h3,
+.home-flower h3,
+.home-start h3 {
   margin: 0;
-}
-
-.home-display {
-  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0;
-}
-
-.home-title {
-  font-size: clamp(1.75rem, 3.6vw, 3rem);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--lily-space-3);
 }
 
 .home .btn {
   min-height: var(--lily-control-h-lg);
 }
 
-/* ── Field of lilies ── */
-
-.home-hero.lily-flower-field {
-  min-height: calc(100svh - var(--header-h));
-  padding: clamp(2rem, 6vw, 5rem) var(--home-gutter) var(--lily-space-6);
+.home .section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.home-hero .lily-flower-field__content {
+.home .hero__title {
+  font-size: clamp(3.25rem, 9vw, 6rem);
+}
+
+.home .section__title {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+/* ── Hero ── */
+
+.home-top {
   display: grid;
-  gap: var(--lily-space-5);
-  width: 100%;
-  max-width: calc(var(--doc-max) - 2 * var(--home-gutter));
-  margin-inline: auto;
-}
+  gap: var(--lily-space-6);
+  align-items: center;
 
-.home-hero__title.home-display {
-  margin: 0;
-  font-size: clamp(3.5rem, 17vw, 7rem);
-  line-height: 1.05;
-
-  /* One line, across the whole field. */
   @media (width >= 60rem) {
-    font-size: clamp(5.5rem, 9.2vw, 7.75rem);
-
-    &:lang(en) {
-      font-size: clamp(4rem, 7.4vw, 6rem);
-    }
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: var(--lily-space-12);
   }
 }
 
-.home-phrases span {
-  display: inline-block;
+.home-booking {
+  box-shadow: var(--lily-shadow-lg);
+
+  /* A phone shows the three forms right below the introduction. */
+  @media (width < 60rem) {
+    display: none;
+  }
+
+  .lily-card__body {
+    display: grid;
+    gap: var(--lily-space-4);
+    align-content: end;
+
+    /* Room for the calendar, which needs the date of the visitor. */
+    min-height: 35rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--lily-text-lg);
+  }
+
+  .lily-calendar {
+    justify-self: center;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
 }
 
-.home-hero__lede {
-  justify-self: start;
-  max-width: 24em;
-  padding: var(--lily-space-1) var(--lily-space-2);
-  margin-inline: calc(var(--lily-space-2) * -1);
-  font-size: var(--lily-text-lg);
+/* ── Frameworks ── */
 
-  /* The color of the sky, so a tall lily never runs through the words. */
-  background: light-dark(var(--lily-color-primary-200), var(--lily-color-primary-900));
-  border-radius: var(--lily-radius-md);
-}
-
-/* ── Bands ── */
-
-.home-band {
-  padding: clamp(4rem, 10vw, 8rem) var(--home-gutter);
-  color: var(--lily-color-fg-default);
-  background: var(--lily-color-bg-canvas);
-}
-
-.home-band__inner {
+.home-frameworks {
   display: grid;
-  gap: var(--lily-space-6);
-  max-width: calc(var(--doc-max) - 2 * var(--home-gutter));
-  margin-inline: auto;
+  gap: var(--lily-space-4);
+  margin-top: var(--lily-space-6);
+
+  @media (width >= 60rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.home-band__inner > * {
-  min-width: 0;
+.home-framework {
+  display: grid;
+  gap: var(--lily-space-4);
+  align-content: start;
+  padding: var(--lily-space-6);
+  background: var(--lily-color-bg-surface);
+  border: 1px solid var(--lily-color-border-default);
+  border-radius: var(--lily-radius-lg);
 }
 
-.home-band__inner > p,
-.home-split__text > p {
-  max-width: 38em;
+.home-framework .fw-badge {
+  justify-self: start;
+  font-size: var(--lily-text-sm);
 }
 
-.home-band--fan {
+.home-framework__form,
+.home-framework__form > astro-island {
+  display: grid;
+  gap: var(--lily-space-4);
+  justify-items: start;
+}
+
+.home-framework__form .lily-field {
+  width: 100%;
+}
+
+/* ── Accessibility ── */
+
+.home-a11y {
+  display: grid;
+  margin: var(--lily-space-6) 0 0;
+  border-top: 1px solid var(--lily-color-border-default);
+
+  > div {
+    padding-block: var(--lily-space-4);
+    border-bottom: 1px solid var(--lily-color-border-default);
+  }
+
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--lily-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: var(--lily-text-lg);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: var(--lily-space-1) 0 0;
+    color: var(--lily-color-fg-muted);
+  }
+
+  @media (width >= 60rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--lily-space-12);
+  }
+}
+
+.home-a11y__criterion {
+  font-size: var(--lily-text-sm);
+  font-weight: 400;
+  color: var(--lily-color-fg-muted);
+}
+
+.home .home-a11y__lead {
+  margin-top: var(--lily-space-3);
+  font-weight: 700;
+}
+
+.home .home-a11y__check {
+  max-width: 48em;
+  margin: var(--lily-space-5) 0 0;
+}
+
+/* ── Flowers ── */
+
+.home-field.lily-flower-field {
+  min-height: clamp(20rem, 40vw, 28rem);
+  margin-top: var(--lily-space-6);
+  border-radius: var(--lily-radius-xl);
+}
+
+.home-flowers {
+  display: grid;
+  gap: var(--lily-space-4);
+  margin-top: var(--lily-space-4);
+
+  @media (width >= 60rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-flower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lily-space-3);
+  align-content: start;
+  padding: var(--lily-space-6);
+  overflow: clip;
+  border-radius: var(--lily-radius-xl);
+
+  > p {
+    margin: 0;
+  }
+
+  > h3 {
+    font-size: var(--lily-text-xl);
+  }
+}
+
+.home-flower--fan {
+  color: var(--lily-color-fg-default);
   background: light-dark(var(--lily-color-accent-200), var(--lily-color-accent-800));
 }
 
 /* Dark in both themes, because the falling petals are pale. */
-.home-band--scatter {
+.home-flower--scatter {
   --lily-color-fg-default: var(--lily-color-neutral-0);
   --lily-color-bg-surface: var(--lily-color-primary-800);
   --lily-color-primary: var(--lily-color-primary-300);
@@ -124,32 +217,10 @@
   --lily-color-border-control: var(--lily-color-primary-300);
   --lily-color-focus-ring: var(--lily-color-neutral-0);
 
+  grid-template-rows: auto auto 1fr;
+  color: var(--lily-color-fg-default);
   background: var(--lily-color-primary-900);
 }
-
-.home-band--start,
-.home-band--all {
-  background: light-dark(var(--lily-color-primary-100), var(--lily-color-primary-900));
-}
-
-.home-split__text {
-  display: grid;
-  gap: var(--lily-space-5);
-}
-
-@media (width >= 60rem) {
-  .home-split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--lily-space-16);
-    align-items: center;
-  }
-
-  .home-split--top {
-    align-items: start;
-  }
-}
-
-/* ── Cards ── */
 
 .home-lily {
   display: block;
@@ -160,6 +231,10 @@
   display: grid;
   gap: var(--lily-space-2);
   padding: var(--lily-space-5);
+
+  p {
+    margin: 0;
+  }
 }
 
 .home-tile h3 {
@@ -186,80 +261,36 @@
   background: light-dark(var(--lily-color-success-100), var(--lily-color-success-700));
 }
 
-.home-tile--small .home-tile__body {
-  padding: var(--lily-space-3) var(--lily-space-4) var(--lily-space-4);
-}
-
-.home-tile--small h3 {
-  font-size: clamp(var(--lily-text-sm), 4vw, var(--lily-text-lg));
-}
-
 .home-fan {
-  --lily-card-fan-width: 22rem;
+  --lily-card-fan-width: 20rem;
 
-  /* Use the whole screen on a phone, so five stars fit on a card. */
-  margin-inline: calc(var(--home-gutter) * -1);
-
-  @media (width >= 60rem) {
-    margin-inline: 0;
-  }
+  /* Use the whole card on a phone, so five stars fit. */
+  margin-inline: calc(var(--lily-space-6) * -1);
 }
 
 .home-fan .lily-rating {
-  margin-inline: calc(var(--lily-space-3) * -1);
+  margin-inline: calc(var(--lily-space-5) * -1);
 }
-
-.home-table {
-  display: grid;
-  gap: var(--lily-space-4);
-}
-
-/* One row with free space around it, so there is somewhere to throw a card. */
-@media (width >= 60rem) {
-  .home-table .lily-card-table {
-    --lily-card-table-width: 8.5rem;
-  }
-
-  .home-table .lily-card-table__list {
-    padding-block: var(--lily-space-20) var(--lily-space-24);
-  }
-}
-
-.home-table__result {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--lily-space-4);
-  align-items: center;
-  justify-content: center;
-  min-height: var(--lily-control-h-md);
-}
-
-/* The brand colors are too close to the bands. */
-.home a:not(.btn) {
-  color: inherit;
-}
-
-.home a:focus-visible {
-  outline-color: var(--lily-color-fg-default);
-}
-
-.home-table__result a,
-.home-band__inner > p > a:not(.btn) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 700;
-}
-
-/* ── Petals ── */
 
 .home-scatter {
   display: grid;
-  gap: var(--lily-space-4);
+  gap: var(--lily-space-5);
+  align-content: center;
+}
+
+.home-flower--scatter > astro-island {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .home-scatter > .lily-button {
   justify-self: center;
+}
+
+.home-scatter__status {
+  min-height: 1.7em;
+  margin: 0;
+  text-align: center;
 }
 
 .home-code {
@@ -284,50 +315,21 @@
   overflow-wrap: anywhere;
 }
 
-.home-scatter__status {
-  min-height: 1.7em;
-  text-align: center;
-}
-
-/* ── Why ── */
-
-.home-cover {
-  display: grid;
-  gap: var(--lily-space-4);
-}
-
-.home .home-cover__label {
-  margin-bottom: var(--lily-space-3);
-  font-weight: 700;
-}
-
-.home-cover__code {
-  margin: 0;
-  overflow-x: auto;
-  font-family: var(--lily-font-mono);
-  font-size: var(--lily-text-lg);
-}
-
-.home-parts {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: var(--lily-space-6) var(--lily-space-10);
-  margin: var(--lily-space-6) 0 0;
-}
-
-.home-parts dt {
-  margin-bottom: var(--lily-space-2);
-  font-size: var(--lily-text-lg);
-  font-weight: 700;
-}
-
-.home-parts dd {
-  margin: 0;
-}
-
 /* ── Start ── */
 
+.home-command {
+  display: inline-block;
+  padding: var(--lily-space-1) var(--lily-space-3);
+  font-family: var(--lily-font-mono);
+  font-size: var(--lily-text-sm);
+  overflow-wrap: anywhere;
+  background: var(--lily-color-bg-surface);
+  border: 1px solid var(--lily-color-border-default);
+  border-radius: var(--lily-radius-md);
+}
+
 .home-note {
+  margin-block: var(--lily-space-4);
   padding-inline-start: var(--lily-space-4);
   font-weight: 700;
   border-inline-start: 4px solid var(--lily-color-primary);
@@ -340,59 +342,37 @@
   gap: var(--lily-space-4);
 }
 
+.home-start {
+  margin-block: var(--lily-space-4);
+}
+
 .home-start > .lily-segmented {
   justify-self: start;
   max-width: 100%;
 }
 
 .home-start__ways {
-  gap: var(--lily-space-10);
-  margin-top: var(--lily-space-4);
+  gap: var(--lily-space-8);
+
+  @media (width >= 60rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .home-start__way {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-}
 
-.home-start__way h3,
-.home-checks h3 {
-  font-size: var(--lily-text-xl);
-}
-
-.home-start__way .lily-copy-button {
-  background: var(--lily-color-bg-surface);
-  justify-self: start;
-}
-
-/* ── Checks ── */
-
-.home-checks {
-  display: grid;
-  gap: var(--lily-space-8);
-}
-
-.home-checks ul {
-  display: grid;
-  gap: var(--lily-space-3);
-  padding-inline-start: 1.25em;
-  margin: var(--lily-space-3) 0 0;
-}
-
-@media (width >= 60rem) {
-  .home-parts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  p {
+    margin: 0;
   }
 
-  .home-start__ways,
-  .home-checks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--lily-space-12);
+  .home-code {
+    border: 1px solid var(--lily-color-border-default);
   }
-}
 
-@media (width < 22.5rem) {
-  .home-fan .lily-rating {
-    margin-inline: calc(var(--lily-space-5) * -1);
+  .lily-copy-button {
+    justify-self: start;
+    background: var(--lily-color-bg-surface);
   }
 }

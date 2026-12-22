@@ -12,7 +12,12 @@ import { fill, type HomeCopy } from '../../i18n/home';
 import type { Locale } from '../../i18n/ui';
 import { Lily } from './Lily';
 
-function Tile({ title, text, flower, children }: {
+function Tile({
+  title,
+  text,
+  flower,
+  children,
+}: {
   title: string;
   text: string;
   flower: ReactNode;
@@ -65,11 +70,19 @@ export default function Fan({ copy, locale }: { copy: HomeCopy['fan']; locale: L
         {...water}
         flower={
           <div className="home-tile__progress">
-            <BloomProgress label={water.label} value={step} max={PETALS} size="lg" showValue={false} />
+            <BloomProgress
+              label={water.label}
+              value={step}
+              max={PETALS}
+              size="lg"
+              showValue={false}
+            />
           </div>
         }
       >
-        <Button onClick={() => setStep(open ? 0 : step + 1)}>{open ? water.reset : water.button}</Button>
+        <Button onClick={() => setStep(open ? 0 : step + 1)}>
+          {open ? water.reset : water.button}
+        </Button>
       </Tile>
     </CardFan>
   );

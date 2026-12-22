@@ -4,11 +4,11 @@
 
 新しいプロジェクトに Lily UI を入れて、ボタンを1つ表示するまでの手順です。
 
-0.2.0 以降の手順です。0.2.0 が npm に出るまでは 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花の動きの部品もないので、0.2.0 の公開をお待ちください。どちらが入ったかは `npm ls @lily-ui/css` で分かります。
+0.2.0 以降が対象です。0.2.0 を公開するまでは、このページのコマンドで 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花が動く部品もありません。入ったバージョンは `npm ls @lily-ui/css` で確認できます。
 
 `@lily-ui/css` と、`@lily-ui/react` などのパッケージは、同じバージョンにそろえてください。
 
-| 環境 | 入れるもの | 必要なバージョン |
+| フレームワーク | パッケージ | 対応バージョン |
 | --- | --- | --- |
 | [React](#react) | `@lily-ui/react` `@lily-ui/css` | React 18 以降 |
 | [Vue](#vue) | `@lily-ui/vue` `@lily-ui/css` | Vue 3.5 以降 |
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-`app/page.tsx` で部品を使います。部品のファイルに `'use client'` が入っているので、サーバーコンポーネントからそのまま読み込めます。
+`app/page.tsx` でコンポーネントを使います。パッケージのファイルに `'use client'` が入っているので、サーバーコンポーネントからそのまま import できます。
 
 ```tsx
 import { Button } from '@lily-ui/react';
@@ -105,9 +105,27 @@ import '@lily-ui/web-components/define';
 <lily-button>保存する</lily-button>
 ```
 
-## 日付や時刻の部品を使うとき
+## フォント
 
-DatePicker や TimePicker は、JavaScript の Temporal API で動いています。対応していないブラウザがまだあるので、ポリフィルを入れてください。
+Lily UI は LINE Seed JP を使う前提でデザインしていますが、Lily UI のパッケージにフォントのファイルは含まれていません。次のパッケージも入れてください。入れないと、端末にあるフォントで表示されます。
+
+```bash
+npm install @fontsource/line-seed-jp
+```
+
+アプリで最初に読み込まれるファイルに、次の3行を書きます。Next.js では `app/layout.tsx` に書きます。
+
+```ts
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
+```
+
+ファイルを自分で置く方法は[タイポグラフィ](typography.md)にあります。
+
+## 日付や時刻のコンポーネント
+
+DatePicker や TimePicker は Temporal API を使います。未対応のブラウザがまだあるため、ポリフィルを入れてください。
 
 ```bash
 npm install temporal-polyfill
@@ -119,7 +137,7 @@ npm install temporal-polyfill
 import 'temporal-polyfill/global';
 ```
 
-Next.js では、同じ1行を2か所に書きます。サーバー用が `app/layout.tsx`、ブラウザ用が `instrumentation-client.ts` です。`instrumentation-client.ts` は、`app` フォルダと同じ階層に作ります。DatePicker は今日の日付を読むので、ビルドで `Date.now()` に関するエラーが出たら、部品を `<Suspense>` で囲んでください。
+Next.js では、同じ1行を2か所に書きます。サーバー用が `app/layout.tsx`、ブラウザ用が `instrumentation-client.ts` です。`instrumentation-client.ts` は、`app` フォルダと同じ階層に作ります。DatePicker は今日の日付を読むので、ビルドで `Date.now()` に関するエラーが出たら、コンポーネントを `<Suspense>` で囲んでください。
 
 ```tsx
 import { Suspense } from 'react';
@@ -136,13 +154,13 @@ export default function Page() {
 }
 ```
 
-## 配色
+## テーマ
 
-何も設定しなければ、利用者の OS の設定に合わせて明るい配色と暗い配色が切り替わります。明るい配色だけにするときは、`<html data-theme="light">` と書きます。切り替えのボタンを付ける方法は、[テーマとダークモード](theming.md)にあります。
+既定では、OS の設定に合わせてライトテーマとダークテーマが切り替わります。ライトテーマに固定するには `<html data-theme="light">` と書きます。切り替えボタンを付ける方法は、[テーマとダークモード](theming.md)にあります。
 
-## エージェントに任せる
+## エージェントに頼む
 
-AI エージェントに導入を頼むときは、次の文を渡してください。React 以外で使うときは、環境の名前とパッケージ名（`@lily-ui/react`）を書き換えてください。
+AI エージェントには、次の文を渡してください。React 以外の場合は、フレームワークの名前とパッケージ名（`@lily-ui/react`）を書き換えてください。
 
 ```text
 このプロジェクト（React）に Lily UI を導入してください。
@@ -152,8 +170,14 @@ AI エージェントに導入を頼むときは、次の文を渡してくだ�
 3. ビルドが通ることと、ボタンをキーボードで押せることを確かめ、変更したファイルを報告する。
 ```
 
+Lily UI の使い方をまとめたスキルもあります。次のコマンドで、お使いのエージェントに追加できます。内容は 0.2.0 向けです。詳しくは [AI 利用ガイド](ai-usage.md)にあります。
+
+```bash
+npx skills add sueish-llc/lily-ui
+```
+
 ## 次に読むもの
 
-- [部品の一覧](https://sueish-llc.github.io/lily-ui/components/)（見本とコード）
+- [コンポーネント一覧](https://sueish-llc.github.io/lily-ui/components/)（デモとコード）
 - [デザイントークン](tokens.md)（色や余白の変え方）
-- [アクセシビリティ](accessibility.md)（使う側で必要になる対応）
+- [アクセシビリティ](accessibility.md)（利用する側で必要な対応）

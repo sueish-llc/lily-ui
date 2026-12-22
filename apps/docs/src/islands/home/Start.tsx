@@ -4,7 +4,14 @@ import type { HomeCopy } from '../../i18n/home';
 import type { Locale } from '../../i18n/ui';
 import { agentPrompt, installCommand, RUNTIMES, usageCode, type Runtime } from '../../lib/start';
 
-function Snippet({ title, text, code, copyLabel, copiedLabel, wrap }: {
+function Snippet({
+  title,
+  text,
+  code,
+  copyLabel,
+  copiedLabel,
+  wrap,
+}: {
   title: string;
   text: string;
   code: string;

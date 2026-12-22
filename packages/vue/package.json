@@ -1,7 +1,7 @@
 {
   "name": "@lily-ui/vue",
   "version": "0.1.0",
-  "description": "Lily UI — accessible (built for WCAG 2.1 AAA), SSR/SSG-ready Vue 3 component library. Markup + behavior + types; styling provided by @lily-ui/css.",
+  "description": "Lily UI — accessible (WCAG 2.1 AAA), SSR/SSG-ready Vue 3 component library. Markup + behavior + types; styling provided by @lily-ui/css.",
   "license": "MIT",
   "homepage": "https://github.com/sueish-llc/lily-ui#readme",
   "repository": {

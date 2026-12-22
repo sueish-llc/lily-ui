@@ -18,6 +18,8 @@ pnpm add @lily-ui/css
 import '@lily-ui/css/styles';
 ```
 
+LINE Seed JP, the default typeface, is not included. [Getting started](https://github.com/sueish-llc/lily-ui/blob/main/docs/en/getting-started.md#typeface) shows how to load it.
+
 ## What you get
 
 - **Design tokens** as `--lily-*` CSS custom properties (color, spacing,

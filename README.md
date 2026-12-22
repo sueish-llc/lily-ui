@@ -2,14 +2,15 @@
 
 # Lily UI
 
-UI components for React, Vue and Web Components: lilies that bloom when you touch them, cards you can throw and shuffle, petals to scatter, and the everyday parts such as date pickers and tables.
+A WCAG 2.1 AAA design system that looks and behaves the same in React, Vue and Web Components. It supports SSR and SSG, dark mode and custom themes, and is typeset with Japanese in mind first.
 
 [Try it on the site](https://sueish-llc.github.io/lily-ui/en/) · [Getting started](docs/en/getting-started.md) · [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
 
-- React, Vue and Web Components have almost the same components, with the same class names. Nearly every component is shown in a browser and compared to check that the look has not drifted.
-- The accessibility target is WCAG 2.1 AAA. The tests only run in Chromium; Safari, Firefox and screen readers have not been checked yet. See [Accessibility](docs/en/accessibility.md).
-- Light and dark themes are included, and colors and spacing are CSS custom properties you can change.
-- Prop names are the same in every component: `size` for size, `status` for the status color.
+- Contrast, keyboard use, visible focus and ARIA attributes are taken care of by the components. [Accessibility](docs/en/accessibility.md) lists what is checked and what is left to you.
+- Class names and the look are the same in React, Vue and Web Components. Nearly every component is compared in CI.
+- Colors and spacing are design tokens (CSS custom properties) you can change.
+- Prop names such as `size` and `status` are the same in every component.
+- There are components with flower motion too, such as a background of blooming lilies and scattering petals.
 
 ## Packages
 
@@ -28,10 +29,13 @@ UI components for React, Vue and Web Components: lilies that bloom when you touc
 For version 0.2.0 or later. Until 0.2.0 is on npm, these commands install 0.1.0, so please wait for the release. This is the React example; [Getting started](docs/en/getting-started.md) also covers Vue, Web Components and Next.js.
 
 ```bash
-npm install @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css @fontsource/line-seed-jp
 ```
 
 ```tsx
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
 import '@lily-ui/css/styles';
 import { Button } from '@lily-ui/react';
 

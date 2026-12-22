@@ -6,7 +6,7 @@ Lily UI の React コンポーネントライブラリです。SSR と SSG に�
 
 ## インストール
 
-0.2.0 以降の手順です。Next.js での入れ方や、日付の部品に必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+0.2.0 以降の手順です。Next.js での入れ方、フォントの読み込み方、日付のコンポーネントに必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
 
 ```bash
 npm install @lily-ui/react @lily-ui/css
