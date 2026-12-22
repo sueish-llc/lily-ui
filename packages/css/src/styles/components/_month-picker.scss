@@ -73,10 +73,7 @@ $root: '.#{cfg.class-name(month-picker)}';
     z-index: fn.var-ref('z-popover');
     width: max-content;
     max-width: calc(100vw - #{fn.var-ref('space-6')});
-
-    // Set by the component when the popup would leave the screen. Only the margin
-    // on the anchored side has an effect.
-    margin: 0 calc(-1 * var(--lily-popup-shift, 0rem)) 0 var(--lily-popup-shift, 0);
+    translate: var(--lily-popup-shift, 0);
     padding: fn.var-ref('space-3');
     background-color: fn.var-ref('color-bg-surface');
     border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
