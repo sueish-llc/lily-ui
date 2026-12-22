@@ -47,6 +47,12 @@
       "1.4.10": 2
     }
   },
+  "data-display-rolling-number--default": {
+    "reason": "Not applicable: the digits reported as overlapping are clipped and never shown.",
+    "allowed": {
+      "1.4.12": 1
+    }
+  },
   "data-display-stat--default": {
     "reason": "To fix: text overlaps once the text spacing is widened.",
     "allowed": {
