@@ -18,13 +18,13 @@ Button / ButtonGroup / CloseButton / CopyButton / FloatButton / Toolbar
 
 ## フォーム
 
-Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRangePicker / DateTimePicker / DurationInput / Fieldset / FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput / PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer / TreeSelect
+Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset / FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer / TreeSelect
 
 日付・時刻系（Calendar、DatePicker、DateRangePicker、DateTimePicker、MonthPicker、TimePicker、DurationInput、TimeZoneSelect）は値の型に Temporal API を使います。詳しくは [CLAUDE.md](../CLAUDE.md) の Date & time の節を参照してください。
 
 ## ナビゲーション
 
-BackTop / Breadcrumb / Menu / Navbar / Pagination / Stepper / Tabs / Tree
+BackTop / Breadcrumb / Menu / Navbar / Pagination / SkipLink / Stepper / Tabs / Tree
 
 スクロール位置に応じたナビ強調はコンポーネントではなく関数で提供します（React と Vue は `useScrollspy`、Web Components は `createScrollspy`）。
 

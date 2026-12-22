@@ -24,11 +24,11 @@ Button / ButtonGroup / CloseButton / CopyButton / FloatButton / Toolbar
 ## Forms
 
 Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker /
-DateRangePicker / DateTimePicker / DurationInput / Fieldset / FileUpload /
-FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput /
-PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select /
-Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer /
-TreeSelect
+DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset /
+FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker /
+NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating /
+SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker /
+TimeZoneSelect / Transfer / TreeSelect
 
 The date & time components (Calendar, DatePicker, DateRangePicker,
 DateTimePicker, MonthPicker, TimePicker, DurationInput, TimeZoneSelect) use the
@@ -37,7 +37,8 @@ Temporal API for their value types. See the Date & time section of
 
 ## Navigation
 
-BackTop / Breadcrumb / Menu / Navbar / Pagination / Stepper / Tabs / Tree
+BackTop / Breadcrumb / Menu / Navbar / Pagination / SkipLink / Stepper / Tabs /
+Tree
 
 Highlighting nav items by scroll position is provided as functions rather than
 components (`useScrollspy` in React and Vue, `createScrollspy` in Web

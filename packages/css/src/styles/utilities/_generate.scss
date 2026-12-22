@@ -166,22 +166,3 @@ $_bg-colors: (
 .#{cfg.class-name('visually-hidden')} {
   @include mx.visually-hidden;
 }
-
-// Skip-link helper: visually hidden until focused.
-.#{cfg.class-name('skip-link')} {
-  @include mx.visually-hidden;
-
-  &:focus {
-    position: fixed;
-    top: fn.var-ref('space-2');
-    left: fn.var-ref('space-2');
-    z-index: fn.var-ref('z-toast');
-    width: auto;
-    height: auto;
-    padding: fn.var-ref('space-2') fn.var-ref('space-4');
-    clip: auto;
-    color: fn.var-ref('color-on-primary');
-    background: fn.var-ref('color-primary');
-    border-radius: fn.var-ref('radius-md');
-  }
-}

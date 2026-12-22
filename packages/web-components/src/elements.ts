@@ -96,6 +96,9 @@ import { LilyMark } from './components/Mark';
 import { LilyTreeSelect } from './components/TreeSelect';
 import { LilyWatermark } from './components/Watermark';
 import { LilyThemeOverride } from './components/ThemeOverride';
+import { LilySkipLink } from './components/SkipLink';
+import { LilyErrorSummary } from './components/ErrorSummary';
+import { LilyPasswordInput } from './components/PasswordInput';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -218,6 +221,9 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-tree-select', LilyTreeSelect],
   ['lily-watermark', LilyWatermark],
   ['lily-theme-override', LilyThemeOverride],
+  ['lily-skip-link', LilySkipLink],
+  ['lily-error-summary', LilyErrorSummary],
+  ['lily-password-input', LilyPasswordInput],
 ];
 
 /**

@@ -275,6 +275,10 @@ export { default as RelativeTime } from './components/RelativeTime/RelativeTime.
 export { default as Countdown } from './components/Countdown/Countdown.vue';
 export { default as DurationInput } from './components/DurationInput/DurationInput.vue';
 export { default as VisuallyHidden } from './components/VisuallyHidden/VisuallyHidden.vue';
+export { default as SkipLink } from './components/SkipLink/SkipLink.vue';
+export { default as ErrorSummary } from './components/ErrorSummary/ErrorSummary.vue';
+export type { ErrorSummaryItem } from './components/ErrorSummary/ErrorSummary.vue';
+export { default as PasswordInput } from './components/PasswordInput/PasswordInput.vue';
 export { default as AlertDialog } from './components/AlertDialog/AlertDialog.vue';
 export { default as Toolbar } from './components/Toolbar/Toolbar.vue';
 export { default as Fieldset } from './components/Fieldset/Fieldset.vue';

@@ -105,6 +105,9 @@
 @use 'components/countdown';
 @use 'components/duration-input';
 @use 'components/visually-hidden';
+@use 'components/skip-link';
+@use 'components/error-summary';
+@use 'components/password-input';
 @use 'components/alert-dialog';
 @use 'components/toolbar';
 @use 'components/fieldset';

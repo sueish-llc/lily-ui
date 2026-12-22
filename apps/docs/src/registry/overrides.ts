@@ -203,6 +203,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A placeholder for an empty list, no search results, or an error. It centers an icon, heading, text, and an action.',
     },
   },
+  ErrorSummary: {
+    summary: {
+      ja: '入力エラーをまとめてフォームの上に出す一覧。表示されるとフォーカスが移り、項目を選ぶと、修正が必要な入力欄へ移動します。',
+      en: 'A list of form errors shown above the form. It takes focus when it appears, and each item jumps to the field to fix.',
+    },
+  },
   FileUpload: {
     summary: {
       ja: 'ファイルをドラッグ＆ドロップで受け取り、選んだファイルの一覧も見せるアップロード欄。受け取り欄はキーボードからも開けます。',
@@ -317,6 +323,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'Page navigation. It marks the current page and disables the arrows on the first and last page. Screen readers announce the current page.',
     },
   },
+  PasswordInput: {
+    summary: {
+      ja: '入力した文字を表示して確かめられるパスワード欄。貼り付けやパスワードマネージャーも使えます。送信すると文字は再び隠れます。',
+      en: 'A password field whose text you can show while typing. Pasting and password managers work, and submitting hides the text again.',
+    },
+  },
   PinInput: {
     summary: {
       ja: 'コードやワンタイムパスワードを 1 文字ずつ入れる欄。入力すると自動で次の欄へ進みます。',
@@ -393,6 +405,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '読み込み中に、中身が入る場所をぼんやり示す仮表示。文字・丸・四角の形を、淡く光るアニメーションで描きます。',
       en: 'A placeholder that hints where content will load. It draws text, circle, and box shapes with a soft shimmer.',
+    },
+  },
+  SkipLink: {
+    summary: {
+      ja: 'ナビゲーションを飛ばして本文へ移動するリンク。普段は見えず、Tab キーでフォーカスすると画面の隅に出ます。ページの先頭に置いてください。',
+      en: 'A link that jumps past navigation to the main content. It stays hidden until you reach it with Tab. Put it first on the page.',
     },
   },
   Spinner: {

@@ -332,6 +332,11 @@ export const exampleNodes: Record<string, ExampleNode> = {
   Spinner: { c: 'Spinner' },
   Rating: { c: 'Rating', p: { label: '評価', defaultValue: 3 } },
   ColorPicker: { c: 'ColorPicker', p: { 'aria-label': 'テーマ色', defaultValue: '#d22879' } },
+  PasswordInput: {
+    c: 'FormField',
+    p: { label: 'パスワード' },
+    k: [{ c: 'PasswordInput', p: { name: 'password', toggleLabel: 'パスワードを表示' } }],
+  },
   PinInput: { c: 'FormField', p: { label: '認証コード' }, k: [{ c: 'PinInput', p: { length: 6 } }] },
   DatePicker: { c: 'FormField', p: { label: '日付' }, k: [{ c: 'DatePicker' }] },
   DateRangePicker: { c: 'DateRangePicker' },
