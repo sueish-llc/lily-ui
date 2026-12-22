@@ -68,7 +68,7 @@ and toasts.
 | Message that belongs to a place            | `Alert`                                                        |
 | Nothing to show                            | `EmptyState` with a way forward                                |
 | Status or count                            | `Badge`; `Chip` when it can be selected or removed             |
-| Pairs of label and value                   | `Descriptions`                                                 |
+| Pairs of label and value                   | `Descriptions`; not inside a narrow card (see below)           |
 | Rows and columns                           | `Table` with native `thead`, `tbody`, `tr`, `th` and `td`      |
 
 If a component does the job, use it instead of your own markup with `lily-*` classes: focus, keyboard
@@ -95,6 +95,8 @@ and ARIA come from the component, not from the CSS.
   show, so the text stays until they are gone.
 - **The dangerous button first.** Dialogs focus their first control. In `actions`, put cancel before
   delete.
+- **Gray bars in a card.** `Descriptions` gives its labels a gray background. In a narrow card, such
+  as a plan to compare, use a plain `<dl>` with a line between the rows.
 - **Lost focus.** When an action removes its own row or button, move focus to the next row or the
   heading.
 - **Toasts with a time limit.** They stay until closed, on purpose. Don't set `duration` for
@@ -122,6 +124,8 @@ Defaults alone look plain. Decide what matters most on the screen and show it:
 
 - one `solid` button per view; `outline` or `ghost` for the rest; `status="danger"` only for the
   final destructive step;
+- keep headings in proportion: a section heading must look smaller than the page title. In app
+  screens `<Heading level={3} as="h2">` gives an `h2` at the smaller size;
 - group with space first, then a surface (`Card`), then a line;
 - align numbers to the end with `font-variant-numeric: tabular-nums`;
 - add icons where they speed up scanning (navigation, status). Lily ships none, so bring inline SVG
