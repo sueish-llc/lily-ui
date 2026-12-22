@@ -28,7 +28,7 @@ import { ThemeProvider, Button } from '@lily-ui/vue';
 
 - コンポーネントは名前付きエクスポートです。`import { Button, Card, CardHeader } from '@lily-ui/vue'` のように読み込みます。
 - props はデザインシステム全体で共通です（`status`、`size`、`variant`、`block`）。利用者が付けた `class` は自動でマージされます。
-- 双方向の状態は `v-model` で扱います（例: `<Input v-model="name" />`、`<Modal v-model:open="open" />`、`<Tabs v-model="activeId" :items="…" />`）。
+- 双方向の状態は `v-model` で扱います（例: `<Input v-model="name" />`、`<Modal :open="open" @close="open = false" />`、`<Tabs v-model="activeId" :items="…" />`）。
 - リッチな内容（`title`、`icon`、Dropdown のトリガーなど）は名前付きスロットで渡します。文字列で済む場面では文字列の prop も受け付けます。
 - オーバーレイ（`Modal`、`Offcanvas`、`ToastProvider`）は `<Teleport>` で body 直下に描画し、フォーカストラップとスクロールロック、Escape キーや背景クリックで閉じる処理まで引き受けます。
 

@@ -1,6 +1,6 @@
 // Generates src/registry/components.generated.ts — the single source of truth
 // for the docs catalog. It reads two things from the React package (the source
-// of truth per CLAUDE.md):
+// of truth per AGENTS.md):
 //
 //   1. the Storybook story title → category + display name;
 //   2. the component's own Props interface + TSDoc → playground controls,
@@ -373,7 +373,7 @@ for (const dir of readdirSync(componentsDir)) {
     }));
 
   const id = kebab(dir);
-  // Per CLAUDE.md the component set is mirrored across all three packages
+  // Per AGENTS.md the component set is mirrored across all three packages
   // (parity is a hard project invariant), so every component is available in
   // React, Vue, and Web Components. Genuine exceptions are flagged in overrides.
   const frameworks = { react: true, vue: true, wc: true };

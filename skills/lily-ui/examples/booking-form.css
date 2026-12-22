@@ -1,0 +1,11 @@
+/* A short measure keeps labels and fields together on wide screens. */
+.booking {
+  display: grid;
+  gap: var(--lily-space-4);
+  max-inline-size: 40rem;
+  padding-block: var(--lily-space-8);
+}
+
+.booking > * {
+  margin: 0;
+}

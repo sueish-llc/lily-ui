@@ -57,6 +57,7 @@ $root: '.#{cfg.class-name(dropdown)}';
       background-color: fn.var-ref('color-bg-subtle');
     }
 
+    &:disabled,
     &[aria-disabled='true'] {
       color: fn.var-ref('color-fg-subtle');
       pointer-events: none;
