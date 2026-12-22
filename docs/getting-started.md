@@ -158,24 +158,6 @@ export default function Page() {
 
 既定では、OS の設定に合わせてライトテーマとダークテーマが切り替わります。ライトテーマに固定するには `<html data-theme="light">` と書きます。切り替えボタンを付ける方法は、[テーマとダークモード](theming.md)にあります。
 
-## エージェントに頼む
-
-AI エージェントには、次の文を渡してください。React 以外の場合は、フレームワークの名前とパッケージ名（`@lily-ui/react`）を書き換えてください。
-
-```text
-このプロジェクト（React）に Lily UI を導入してください。
-
-1. https://raw.githubusercontent.com/sueish-llc/lily-ui/main/docs/getting-started.md を読み、React の手順で @lily-ui/react と @lily-ui/css の 0.2.0 以降を入れる。0.2.0 がまだ npm になければ、入れずに知らせる。
-2. いまの画面のボタンを1つ、Lily UI の Button に置き換える。
-3. ビルドが通ることと、ボタンをキーボードで押せることを確かめ、変更したファイルを報告する。
-```
-
-Lily UI の使い方をまとめたスキルもあります。次のコマンドで、お使いのエージェントに追加できます。内容は 0.2.0 向けです。詳しくは [AI 利用ガイド](ai-usage.md)にあります。
-
-```bash
-npx skills add sueish-llc/lily-ui
-```
-
 ## 次に読むもの
 
 - [コンポーネント一覧](https://sueish-llc.github.io/lily-ui/components/)（デモとコード）

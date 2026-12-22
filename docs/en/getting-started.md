@@ -158,24 +158,6 @@ export default function Page() {
 
 By default the colors follow the light or dark setting of the visitor's system. Write `<html data-theme="light">` to stay light. [Theming & dark mode](theming.md) shows how to add a switch.
 
-## Leave it to an agent
-
-To have an AI agent add Lily UI, give it this text. If you don't use React, change the name of the runtime and the package (`@lily-ui/react`).
-
-```text
-Add Lily UI to this project (React).
-
-1. Read https://raw.githubusercontent.com/sueish-llc/lily-ui/main/docs/en/getting-started.md and follow the React steps to install @lily-ui/react and @lily-ui/css, version 0.2.0 or later. If 0.2.0 is not on npm yet, stop and tell me.
-2. Replace one button on an existing screen with the Lily UI Button.
-3. Check that the build passes and that the button works with the keyboard, then tell me which files you changed.
-```
-
-There is also a skill that explains how to use Lily UI. This command adds it to your agent. It is written for 0.2.0. See the [AI usage guide](ai-usage.md).
-
-```bash
-npx skills add sueish-llc/lily-ui
-```
-
 ## What to read next
 
 - [Components](https://sueish-llc.github.io/lily-ui/en/components/), with live examples and code for each runtime.

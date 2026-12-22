@@ -1,6 +1,4 @@
 // @ts-check
-import { glob, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import vue from '@astrojs/vue';
@@ -14,24 +12,6 @@ const base = process.env.BASE_PATH ?? '/lily-ui';
 // app-local dist/ otherwise.
 const outDir = process.env.DOCS_OUT_DIR ?? './dist';
 
-/**
- * React 18 puts NUL characters in the HTML when a Japanese character falls on
- * the edge of its 2 KB buffer. Browsers skip them, but the HTML is not valid.
- *
- * @returns {import('astro').AstroIntegration}
- */
-const removeNulls = () => ({
-  name: 'remove-nulls',
-  hooks: {
-    'astro:build:done': async ({ dir }) => {
-      for await (const file of glob(`${fileURLToPath(dir)}**/*.html`)) {
-        const html = await readFile(file, 'utf8');
-        if (html.includes('\0')) await writeFile(file, html.replaceAll('\0', ''));
-      }
-    },
-  },
-});
-
 // https://astro.build/config
 export default defineConfig({
   site,
@@ -44,7 +24,7 @@ export default defineConfig({
   compressHTML: true,
   // React owns .tsx by default; scope Vue to .vue files so the two renderers
   // never fight over the same extension.
-  integrations: [react(), vue({ jsx: false }), removeNulls()],
+  integrations: [react(), vue({ jsx: false })],
   i18n: {
     defaultLocale: 'ja',
     locales: ['ja', 'en'],

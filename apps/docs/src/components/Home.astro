@@ -1,15 +1,4 @@
 ---
-import '../styles/home.scss';
-import reactPackage from '@lily-ui/react/package.json';
-import { homeCopy } from '../i18n/home';
-import Booking from '../islands/home/Booking';
-import ReactForm from '../islands/home/ReactForm';
-import VueForm from '../islands/home/VueForm.vue';
-import ElementsForm from './ElementsForm.astro';
-import Field from '../islands/home/Field';
-import Fan from '../islands/home/Fan';
-import Scatter from '../islands/home/Scatter';
-import Start from '../islands/home/Start';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { localePath } from '../i18n/paths';
 import { categoryGroups, components, foundationComponents } from '../registry';
@@ -23,76 +12,38 @@ const t = useTranslations(locale);
 const groups = categoryGroups(locale);
 const GITHUB = 'https://github.com/sueish-llc/lily-ui';
 
-const copy = homeCopy[locale];
-const docs = `${GITHUB}/blob/main/${locale === 'ja' ? 'docs' : 'docs/en'}`;
-// The steps are written for 0.2.0. The note goes away with the version bump.
-const pending = reactPackage.version.startsWith('0.1.');
-
-// Accessibility has a section of its own.
-const principles = ['tokens', 'theming', 'ai'] as const;
+const principles = ['a11y', 'tokens', 'theming', 'ai'] as const;
 // Japanese sentences run together with a full stop; English needs a space.
 const lede = locale === 'ja'
   ? `${t('site.tagline')}。${t('site.description')}`
   : `${t('site.tagline')}. ${t('site.description')}`;
 ---
 
-<main id="main" class="page home">
-  <div class="home-top">
-    <div class="hero">
-      <p class="hero__eyebrow reveal reveal-1">{t('home.hero.eyebrow')}</p>
-      <h1 class="hero__title reveal reveal-2">
-        <span class="accent">Lily UI</span>
-      </h1>
-      <p class="hero__lede reveal reveal-3">{lede}</p>
-      <div class="hero__cta reveal reveal-4">
-        <a class="btn btn--primary" href={localePath(locale, 'components/')}>
-          {t('home.hero.cta.components')}
-        </a>
-        <a class="btn btn--ghost" href={GITHUB} rel="noopener noreferrer" target="_blank">
-          {t('home.hero.cta.github')}
-        </a>
-      </div>
+<section class="page">
+  <div class="hero">
+    <p class="hero__eyebrow reveal reveal-1">{t('home.hero.eyebrow')}</p>
+    <h1 class="hero__title reveal reveal-2">
+      <span class="accent">Lily UI</span>
+    </h1>
+    <p class="hero__lede reveal reveal-3">{lede}</p>
+    <div class="hero__cta reveal reveal-4">
+      <a class="btn btn--primary" href={localePath(locale, 'components/')}>
+        {t('home.hero.cta.components')}
+      </a>
+      <a class="btn btn--ghost" href={GITHUB} rel="noopener noreferrer" target="_blank">
+        {t('home.hero.cta.github')}
+      </a>
     </div>
-    <Booking client:visible copy={copy.booking} locale={locale} />
   </div>
 
   <section class="section">
     <h2 class="section__title">{t('home.frameworks.title')}</h2>
     <p class="section__body">{t('home.frameworks.body')}</p>
-    <div class="home-frameworks">
-      <div class="home-framework">
-        <h3 class="fw-badge">React</h3>
-        <div class="home-framework__form"><ReactForm client:visible copy={copy.form} /></div>
-      </div>
-      <div class="home-framework">
-        <h3 class="fw-badge">Vue</h3>
-        <div class="home-framework__form"><VueForm client:visible copy={copy.form} /></div>
-      </div>
-      <div class="home-framework">
-        <h3 class="fw-badge">Web Components</h3>
-        <div class="home-framework__form"><ElementsForm copy={copy.form} /></div>
-      </div>
+    <div class="comp-frameworks">
+      <span class="fw-badge">React</span>
+      <span class="fw-badge">Vue</span>
+      <span class="fw-badge">Web Components</span>
     </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section__title">{copy.a11y.title}</h2>
-    <p class="section__body">{t('home.principles.a11y.body')}</p>
-    <p class="section__body home-a11y__lead">{copy.a11y.lead}</p>
-    <dl class="home-a11y">
-      {
-        copy.a11y.items.map(({ title, text, criterion }) => (
-          <div>
-            <dt>
-              {title} <span class="home-a11y__criterion">WCAG {criterion}</span>
-            </dt>
-            <dd>{text}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    {copy.a11y.checks.map((text) => <p class="section__body home-a11y__check">{text}</p>)}
-    <p><a class="home-link" href={`${docs}/accessibility.md`}>{copy.a11y.link}</a></p>
   </section>
 
   <section class="section">
@@ -107,34 +58,6 @@ const lede = locale === 'ja'
         ))
       }
     </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section__title">{copy.flowers.title}</h2>
-    <p class="section__body">{copy.flowers.body}</p>
-    <Field client:visible copy={copy.field} />
-    <div class="home-flowers">
-      <div class="home-flower home-flower--fan">
-        <h3>{copy.fan.title}</h3>
-        <p>{copy.fan.body}</p>
-        <Fan client:load copy={copy.fan} locale={locale} />
-      </div>
-      <div class="home-flower home-flower--scatter">
-        <h3>{copy.scatter.title}</h3>
-        <p>{copy.scatter.body}</p>
-        <Scatter client:visible copy={copy.scatter} />
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="start">
-    <h2 class="section__title">{copy.start.title}</h2>
-    {pending && <p class="home-note">{copy.start.pending}</p>}
-    <p class="section__body">{copy.start.body}</p>
-    <Start client:visible copy={copy.start} locale={locale} />
-    <p class="section__body">{copy.start.skill}</p>
-    <p><code class="home-command">npx skills add sueish-llc/lily-ui</code></p>
-    <p><a class="home-link" href={`${docs}/getting-started.md`}>{copy.start.guide}</a></p>
   </section>
 
   <section class="section">
@@ -177,4 +100,4 @@ const lede = locale === 'ja'
       ))
     }
   </section>
-</main>
+</section>
