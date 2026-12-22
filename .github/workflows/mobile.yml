@@ -20,14 +20,11 @@ env:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # Safari in the iPhone Simulator.
+  # The pages to test. Built once, as a phone keeps the runner busy enough.
   # ---------------------------------------------------------------------------
-  ios:
-    name: iPhone Simulator (Safari)
-    runs-on: macos-26-intel # The ones with Apple chips are often taken.
-    # A Mac can take a while to get, so a new push waits for the running tests.
-    concurrency: mobile-ios-${{ github.ref }}
-    timeout-minutes: 30
+  pages:
+    name: pages for the phones
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,18 +35,47 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      # It starts while the rest is built.
-      - name: Start the simulator
-        run: |
-          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name == "iPhone 17")] | last | .udid')
-          echo "UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$UDID"
-
       - name: Build
         run: |
           pnpm install --frozen-lockfile
           pnpm build
           pnpm --filter @lily-ui/e2e build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
+          retention-days: 1
+
+  # ---------------------------------------------------------------------------
+  # Safari in the iPhone Simulator.
+  # ---------------------------------------------------------------------------
+  ios:
+    name: iPhone Simulator (Safari)
+    needs: pages
+    runs-on: macos-26-intel # The ones with Apple chips are often taken.
+    # A Mac can take a while to get, so a new push waits for the running tests.
+    concurrency: mobile-ios-${{ github.ref }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
+
+      # It starts while Appium is installed.
+      - name: Start the simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name == "iPhone 17")] | last | .udid')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
 
       - name: Install Appium
         run: |
@@ -75,27 +101,33 @@ jobs:
   # Chrome in the Android Emulator.
   # ---------------------------------------------------------------------------
   android:
-    name: Android Emulator (Chrome)
+    name: Android Emulator (Chrome) ${{ matrix.try }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { try: a, api: 36, emu: '-feature -Vulkan', chrome: '' }
+          - { try: b, api: 36, emu: '', chrome: '--disable-gpu' }
+          - { try: c, api: 35, emu: '', chrome: '' }
+          - { try: d, api: 36, emu: '', chrome: '--disable-features=Vulkan' }
+    needs: pages
     runs-on: ubuntu-latest
     concurrency:
-      group: mobile-android-${{ github.ref }}
+      group: mobile-android-${{ github.ref }}-${{ matrix.try }}
       cancel-in-progress: true
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: corepack enable
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: 24
-          cache: pnpm
-
-      - name: Build
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm build
-          pnpm --filter @lily-ui/e2e build
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
 
       - name: Install Appium
         run: |
@@ -112,20 +144,21 @@ jobs:
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           MOBILE: android
+          CHROME_ARGS: ${{ matrix.chrome }}
         with:
-          api-level: 36
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
           cores: 4
           ram-size: 4096M
           # Without Vulkan, which took the whole emulator down in the middle of the tests.
-          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect ${{ matrix.emu }} -no-snapshot -noaudio -no-boot-anim
           disable-animations: false # It also turns on reduced motion in Chrome.
           script: apps/e2e/mobile/run.sh
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: mobile-android
+          name: mobile-android-${{ matrix.try }}
           path: apps/e2e/test-results/mobile

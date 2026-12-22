@@ -9,7 +9,7 @@
     "serve": "vite preview --port 6100 --strictPort",
     "serve:storybook": "vite preview ../storybook --config vite.storybook.config.ts --port 6101 --strictPort",
     "e2e": "playwright test",
-    "mobile": "node --test mobile/touch.test.mjs",
+    "mobile": "mobile/run.sh",
     "audit": "node scripts/audit.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
