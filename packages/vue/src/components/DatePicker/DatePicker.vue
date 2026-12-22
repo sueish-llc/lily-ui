@@ -63,6 +63,7 @@ export function formatPlain(
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch, type InputHTMLAttributes } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../../composables/field';
@@ -112,7 +113,7 @@ const props = withDefaults(
     alignEnd?: boolean;
     /** Placeholder for the text field. @default 'YYYY-MM-DD' */
     placeholder?: string;
-    /** Accessible label for the calendar toggle button. @default 'Choose date' */
+    /** Accessible label for the calendar toggle button. @default 'Choose date' in the current language */
     toggleLabel?: string;
     /** `id` for the text input (an auto-generated id is used otherwise). */
     id?: string;
@@ -133,11 +134,12 @@ const props = withDefaults(
     invalid: false,
     alignEnd: false,
     placeholder: 'YYYY-MM-DD',
-    toggleLabel: 'Choose date',
+    toggleLabel: undefined,
     // Not `false`, so an enclosing FormField can require the control.
     required: undefined,
   },
 );
+const { locale: dateLocale, messages } = useLocale(() => props.locale);
 
 /** Selected date; bind with `v-model`. Pass `null` for "no selection". */
 const selected = defineModel<Temporal.PlainDate | null>({ default: null });
@@ -383,7 +385,7 @@ function dayClass(date: Temporal.PlainDate): string {
         ref="toggleRef"
         type="button"
         :class="`${CLASS}__toggle`"
-        :aria-label="toggleLabel"
+        :aria-label="toggleLabel ?? messages.chooseDate"
         aria-haspopup="dialog"
         :aria-expanded="open"
         :aria-controls="open ? popupId : undefined"
@@ -409,7 +411,7 @@ function dayClass(date: Temporal.PlainDate): string {
         <button
           type="button"
           :class="`${CLASS}__nav`"
-          aria-label="Previous month"
+          :aria-label="messages.previousMonth"
           :disabled="prevDisabled"
           @click="focusedDate = clampToBounds(focusedDate.subtract({ months: 1 }))"
         >
@@ -424,12 +426,12 @@ function dayClass(date: Temporal.PlainDate): string {
           </svg>
         </button>
         <h2 :id="titleId" :class="`${CLASS}__title`" aria-live="polite">
-          {{ formatPlain(focusedDate, locale, { year: 'numeric', month: 'long' }) }}
+          {{ formatPlain(focusedDate, dateLocale, { year: 'numeric', month: 'long' }) }}
         </h2>
         <button
           type="button"
           :class="`${CLASS}__nav`"
-          aria-label="Next month"
+          :aria-label="messages.nextMonth"
           :disabled="nextDisabled"
           @click="focusedDate = clampToBounds(focusedDate.add({ months: 1 }))"
         >
@@ -454,8 +456,8 @@ function dayClass(date: Temporal.PlainDate): string {
               scope="col"
               :class="`${CLASS}__weekday`"
             >
-              <abbr :title="formatPlain(d, locale, { weekday: 'long' })">
-                {{ formatPlain(d, locale, { weekday: 'short' }) }}
+              <abbr :title="formatPlain(d, dateLocale, { weekday: 'long' })">
+                {{ formatPlain(d, dateLocale, { weekday: 'short' }) }}
               </abbr>
             </th>
           </tr>
@@ -472,7 +474,7 @@ function dayClass(date: Temporal.PlainDate): string {
                 :aria-current="date.equals(todayDate) ? 'date' : undefined"
                 :aria-disabled="!isSelectable(date) || undefined"
                 :aria-label="
-                  formatPlain(date, locale, {
+                  formatPlain(date, dateLocale, {
                     weekday: 'long',
                     year: 'numeric',
                     month: 'long',

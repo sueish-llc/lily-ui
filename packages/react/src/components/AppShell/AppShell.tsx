@@ -14,6 +14,7 @@ import { isPlainClick } from '../../utils/focusTarget';
 import { useDismiss, useFocusTrap, useScrollLock } from '../../hooks';
 import { CloseButton } from '../CloseButton';
 import { SkipLink } from '../SkipLink';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   /** Sidebar content, typically a SideNav. */
@@ -24,13 +25,13 @@ export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
   /** `id` of the `<main>` element, the target of the skip link. @default 'main' */
   mainId?: string;
-  /** Accessible name of the sidebar while it is open as a dialog. @default 'Menu' */
+  /** Accessible name of the sidebar while it is open as a dialog. @default 'Menu' in the current language */
   sidebarLabel?: string;
-  /** Accessible label for the button that opens the sidebar. @default 'Open menu' */
+  /** Accessible label for the button that opens the sidebar. @default 'Open menu' in the current language */
   openLabel?: string;
-  /** Accessible label for the button that closes the sidebar. @default 'Close menu' */
+  /** Accessible label for the button that closes the sidebar. @default 'Close menu' in the current language */
   closeLabel?: string;
-  /** Text of the skip link. @default 'Skip to main content' */
+  /** Text of the skip link. @default 'Skip to main content' in the current language */
   skipLabel?: string;
 }
 
@@ -60,15 +61,16 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
     header,
     children,
     mainId = 'main',
-    sidebarLabel = 'Menu',
-    openLabel = 'Open menu',
-    closeLabel = 'Close menu',
-    skipLabel = 'Skip to main content',
+    sidebarLabel,
+    openLabel,
+    closeLabel,
+    skipLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const sidebarId = useId();
   const sidebarRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -99,7 +101,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
 
   return (
     <div ref={ref} className={cx(CLASS, className)} data-open={open} {...rest}>
-      <SkipLink href={`#${mainId}`}>{skipLabel}</SkipLink>
+      <SkipLink href={`#${mainId}`}>{skipLabel ?? messages.skipToContent}</SkipLink>
       <div className={`${CLASS}__backdrop`} />
       <div
         ref={sidebarRef}
@@ -107,11 +109,11 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
         className={`${CLASS}__sidebar`}
         role={open ? 'dialog' : undefined}
         aria-modal={open || undefined}
-        aria-label={open ? sidebarLabel : undefined}
+        aria-label={open ? (sidebarLabel ?? messages.menu) : undefined}
       >
         <CloseButton
           className={`${CLASS}__close`}
-          label={closeLabel}
+          label={closeLabel ?? messages.closeMenu}
           onClick={() => setOpen(false)}
         />
         {sidebar}
@@ -120,7 +122,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
         <button
           type="button"
           className={`${CLASS}__toggle`}
-          aria-label={openLabel}
+          aria-label={openLabel ?? messages.openMenu}
           aria-expanded={open}
           aria-controls={sidebarId}
           onClick={() => setOpen(true)}

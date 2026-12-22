@@ -3,6 +3,7 @@ export type ChipStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info' |
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -33,8 +34,9 @@ const props = withDefaults(
     /** Accessible label for the remove button. */
     removeLabel?: string;
   }>(),
-  { status: 'neutral', size: 'md', selected: false, clickable: false, removable: false, removeLabel: 'Remove' },
+  { status: 'neutral', size: 'md', selected: false, clickable: false, removable: false, removeLabel: undefined },
 );
+const { messages } = useLocale();
 
 const emit = defineEmits<{ (e: 'remove'): void }>();
 
@@ -68,7 +70,7 @@ const dataStatus = computed(() =>
       v-if="removable"
       type="button"
       class="lily-chip__remove"
-      :aria-label="removeLabel"
+      :aria-label="removeLabel ?? messages.remove"
       @click="emit('remove')"
     >
       <span aria-hidden="true">×</span>

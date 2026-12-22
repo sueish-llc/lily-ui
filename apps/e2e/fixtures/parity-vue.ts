@@ -61,6 +61,8 @@ function build(child: Child): VNode | string {
 createApp({
   render: () =>
     h(lily.ThemeProvider, null, () =>
-      currentCase().view.map((node) => h('div', { style: { marginBlock: '12px' } }, [build(node)])),
+      h(lily.LocaleProvider, { locale: 'ja' }, () =>
+        currentCase().view.map((node) => h('div', { style: { marginBlock: '12px' } }, [build(node)])),
+      ),
     ),
 }).mount('#root');

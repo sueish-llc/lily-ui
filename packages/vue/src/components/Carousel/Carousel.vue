@@ -3,6 +3,8 @@
 </script>
 
 <script setup lang="ts">
+import { fillMessage } from '../../utils/messages';
+import { useLocale } from '../../composables/locale';
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -35,8 +37,9 @@ const props = withDefaults(
     /** Accessible label for the carousel. */
     label?: string;
   }>(),
-  { interval: 0, controls: true, indicators: true, label: 'Carousel' },
+  { interval: 0, controls: true, indicators: true, label: undefined },
 );
+const { messages } = useLocale();
 
 defineSlots<{
   slide?: (props: { slide: unknown; index: number }) => unknown;
@@ -86,7 +89,7 @@ onBeforeUnmount(clear);
     :class="cx(CLASS)"
     role="group"
     aria-roledescription="carousel"
-    :aria-label="label"
+    :aria-label="label ?? messages.carousel"
     @mouseenter="paused = true"
     @mouseleave="paused = false"
     @focusin="paused = true"
@@ -100,7 +103,7 @@ onBeforeUnmount(clear);
         :class="`${CLASS}__slide`"
         role="group"
         aria-roledescription="slide"
-        :aria-label="`${i + 1} of ${count}`"
+        :aria-label="fillMessage(messages.slidePosition, { index: i + 1, count })"
         :aria-hidden="i !== active"
       >
         <slot name="slide" :slide="slide" :index="i">{{ slide }}</slot>
@@ -111,7 +114,7 @@ onBeforeUnmount(clear);
       <button
         type="button"
         :class="`${CLASS}__control ${CLASS}__control--prev`"
-        aria-label="Previous slide"
+        :aria-label="messages.previousSlide"
         @click="go(active - 1)"
       >
         <span aria-hidden="true">&lsaquo;</span>
@@ -119,7 +122,7 @@ onBeforeUnmount(clear);
       <button
         type="button"
         :class="`${CLASS}__control ${CLASS}__control--next`"
-        aria-label="Next slide"
+        :aria-label="messages.nextSlide"
         @click="go(active + 1)"
       >
         <span aria-hidden="true">&rsaquo;</span>
@@ -131,7 +134,7 @@ onBeforeUnmount(clear);
         <button
           type="button"
           :class="`${CLASS}__indicator`"
-          :aria-label="`Go to slide ${i + 1}`"
+          :aria-label="fillMessage(messages.goToSlide, { index: i + 1 })"
           :aria-current="i === active || undefined"
           @click="active = i"
         />

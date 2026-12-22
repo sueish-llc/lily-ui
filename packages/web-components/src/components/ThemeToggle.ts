@@ -78,7 +78,7 @@ export class LilyThemeToggle extends LilyElement {
     const size = this.attr('size', 'md');
     const root = h('button', {
       class: [CLASS, size !== 'md' && `${CLASS}--${size}`],
-      attrs: { type: 'button', 'aria-label': this.attr('label', 'Dark theme') },
+      attrs: { type: 'button', 'aria-label': this.attr('label', this.messages.darkTheme) },
       html:
         `<svg class="${CLASS}__icon" viewBox="0 0 24 24" aria-hidden="true">` +
         `<g class="${CLASS}__sun"><circle cx="12" cy="12" r="3.4"/>${RAYS}</g>` +

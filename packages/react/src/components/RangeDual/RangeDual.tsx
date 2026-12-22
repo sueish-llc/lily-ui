@@ -5,6 +5,7 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type RangeDualValue = [number, number];
 
@@ -26,9 +27,9 @@ export interface RangeDualProps extends Omit<
   onChange?: (value: RangeDualValue) => void;
   /** Disable both thumbs. @default false */
   disabled?: boolean;
-  /** Accessible label for the lower thumb. @default 'Minimum' */
+  /** Accessible label for the lower thumb. @default 'Minimum' in the current language */
   minLabel?: string;
-  /** Accessible label for the upper thumb. @default 'Maximum' */
+  /** Accessible label for the upper thumb. @default 'Maximum' in the current language */
   maxLabel?: string;
   id?: string;
 }
@@ -52,8 +53,8 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
     defaultValue,
     onChange,
     disabled = false,
-    minLabel = 'Minimum',
-    maxLabel = 'Maximum',
+    minLabel,
+    maxLabel,
     id,
     className,
     style,
@@ -61,6 +62,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [value, setValue] = useControllableState<RangeDualValue>({
     value: valueProp,
     defaultValue: defaultValue ?? [min, max],
@@ -94,7 +96,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
         step={step}
         value={lo}
         disabled={disabled}
-        aria-label={minLabel}
+        aria-label={minLabel ?? messages.minimum}
         aria-invalid={invalid}
         id={id ?? controlId}
         onChange={(e) => setValue([Math.min(Number(e.target.value), hi), hi])}
@@ -107,7 +109,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
         step={step}
         value={hi}
         disabled={disabled}
-        aria-label={maxLabel}
+        aria-label={maxLabel ?? messages.maximum}
         aria-invalid={invalid}
         onChange={(e) => setValue([lo, Math.max(Number(e.target.value), lo)])}
       />

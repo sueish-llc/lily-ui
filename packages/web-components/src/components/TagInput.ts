@@ -1,4 +1,5 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { fillMessage } from '../utils/messages';
 
 /**
  * `<lily-tag-input>` — collect multiple tokens. Type and press Enter (or a
@@ -66,7 +67,9 @@ export class LilyTagInput extends LilyElement {
     const disabled = this.boolAttr('disabled');
     const size = this.attr('size', 'md');
     const delimiters = (this.attr('delimiters') ?? ',').split('');
-    const removeLabel = (t: string) => `${this.attr('remove-label', 'Remove')!} ${t}`;
+    const removeText = this.attr('remove-label');
+    const removeLabel = (name: string) =>
+      removeText ? `${removeText} ${name}` : fillMessage(this.messages.removeItem, { name });
 
     const root = h('div', {
       class: ['lily-tag-input', size !== 'md' && `lily-tag-input--${size}`, disabled && 'lily-tag-input--disabled'],
@@ -92,6 +95,7 @@ export class LilyTagInput extends LilyElement {
       class: 'lily-tag-input__field',
       attrs: {
         id: this.attr('id') ?? null,
+        'aria-label': this.attr('aria-label') ?? null,
         value: this.draft,
         placeholder: this.attr('placeholder') ?? null,
         disabled: disabled ? '' : null,

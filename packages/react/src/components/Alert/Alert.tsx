@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { CloseButton } from '../CloseButton';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type AlertStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info';
 
@@ -13,7 +16,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   icon?: ReactNode;
   /** Show a dismiss button; called when clicked. */
   onClose?: () => void;
-  /** Accessible label for the dismiss button. @default 'Close' */
+  /** Accessible label for the dismiss button. @default 'Close' in the current language */
   closeLabel?: string;
   /**
    * ARIA live semantics. Use `'alert'` (assertive) for errors that need
@@ -35,9 +38,10 @@ const CLASS = 'lily-alert';
  * ```
  */
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { status = 'primary', title, icon, onClose, closeLabel = 'Close', role = 'status', className, children, ...rest },
+  { status = 'primary', title, icon, onClose, closeLabel, role = 'status', className, children, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   return (
     <div ref={ref} role={role} data-status={status} className={cx(CLASS, className)} {...rest}>
       {icon && (
@@ -49,7 +53,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
         {title && <div className={`${CLASS}__title`}>{title}</div>}
         {children}
       </div>
-      {onClose && <CloseButton onClick={onClose} label={closeLabel} />}
+      {onClose && <CloseButton onClick={onClose} label={closeLabel ?? messages.close} />}
     </div>
   );
 });

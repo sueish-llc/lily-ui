@@ -3,15 +3,16 @@
 import { Children, forwardRef, useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { createCardTable, type CardTableController } from '../../utils/cardTable';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-card-table';
 
 export interface CardTableProps extends HTMLAttributes<HTMLDivElement> {
-  /** Accessible name of the group. @default 'Cards' */
+  /** Accessible name of the group. @default 'Cards' in the current language */
   label?: string;
-  /** Text of the button that shuffles the cards. @default 'Shuffle' */
+  /** Text of the button that shuffles the cards. @default 'Shuffle' in the current language */
   shuffleLabel?: string;
-  /** Text of the button that puts the cards back in rows. @default 'Line up' */
+  /** Text of the button that puts the cards back in rows. @default 'Line up' in the current language */
   tidyLabel?: string;
   /** Called on a shuffle with the index of the card that ends up on top. */
   onShuffle?: (index: number) => void;
@@ -37,9 +38,9 @@ export interface CardTableProps extends HTMLAttributes<HTMLDivElement> {
  */
 export const CardTable = forwardRef<HTMLDivElement, CardTableProps>(function CardTable(
   {
-    label = 'Cards',
-    shuffleLabel = 'Shuffle',
-    tidyLabel = 'Line up',
+    label,
+    shuffleLabel,
+    tidyLabel,
     onShuffle,
     className,
     children,
@@ -47,6 +48,7 @@ export const CardTable = forwardRef<HTMLDivElement, CardTableProps>(function Car
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const listRef = useRef<HTMLUListElement>(null);
   const table = useRef<CardTableController | null>(null);
   const latest = useRef(onShuffle);
@@ -60,7 +62,7 @@ export const CardTable = forwardRef<HTMLDivElement, CardTableProps>(function Car
   }, []);
 
   return (
-    <div ref={ref} className={cx(CLASS, className)} role="group" aria-label={label} {...rest}>
+    <div ref={ref} className={cx(CLASS, className)} role="group" aria-label={label ?? messages.cards} {...rest}>
       <ul ref={listRef} className={`${CLASS}__list`}>
         {Children.toArray(children).map((card, index) => (
           <li key={index} className={`${CLASS}__card`}>
@@ -70,10 +72,10 @@ export const CardTable = forwardRef<HTMLDivElement, CardTableProps>(function Car
       </ul>
       <div className={`${CLASS}__controls`}>
         <button type="button" className={`${CLASS}__button`} onClick={() => table.current?.shuffle()}>
-          {shuffleLabel}
+          {shuffleLabel ?? messages.shuffleCards}
         </button>
         <button type="button" className={`${CLASS}__button`} onClick={() => table.current?.tidy()}>
-          {tidyLabel}
+          {tidyLabel ?? messages.tidyCards}
         </button>
       </div>
     </div>

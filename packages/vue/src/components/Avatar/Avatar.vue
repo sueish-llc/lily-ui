@@ -1,8 +1,18 @@
 <script lang="ts">
+import type { Messages } from '../../utils/messages';
+
 /** Avatar size, mapped to the control-height tokens. */
 export type AvatarSize = 'sm' | 'md' | 'lg';
 /** Presence/status conveyed by the corner dot. */
 export type AvatarStatus = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+
+/** What a status is called when there is no label for it. */
+const STATUS_LABELS: Partial<Record<string, keyof Messages>> = {
+  success: 'statusSuccess',
+  warning: 'statusWarning',
+  danger: 'statusError',
+  info: 'statusInfo',
+};
 
 /** Derive up to two uppercase initials from a display name. */
 function initialsOf(name?: string): string {
@@ -17,6 +27,7 @@ function initialsOf(name?: string): string {
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useLocale } from '../../composables/locale';
 import { cx } from '../../utils/cx';
 
 /**
@@ -50,12 +61,15 @@ const props = withDefaults(
   { size: 'md', square: false },
 );
 
+const { messages } = useLocale();
 const classes = computed(() =>
   cx('lily-avatar', props.size !== 'md' && `lily-avatar--${props.size}`, props.square && 'lily-avatar--square'),
 );
 
 const label = computed(() => {
-  const parts = [props.name ?? props.alt, props.status ? (props.statusLabel ?? props.status) : null].filter(
+  const key = props.status && STATUS_LABELS[props.status];
+  const status = props.statusLabel ?? (key ? messages.value[key] : props.status);
+  const parts = [props.name ?? props.alt, status].filter(
     Boolean,
   ) as string[];
   return parts.length > 0 ? parts.join(', ') : undefined;

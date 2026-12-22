@@ -43,6 +43,13 @@ Also use the same name for the same concept in every component and package:
 - `aria-label` to name an element that shows no label of its own, in all three packages. Don't add a
   new `label` prop that only sets `aria-label`.
 
+### Built-in texts
+
+Never hard-code a text such as `'Close'` in a component, including texts only screen readers get. Add it
+in Japanese **and** English to `src/utils/messages.ts` in all three packages (the files are identical), and
+read it with `useLocale()` (React, Vue) or `this.messages` (Web Components). See
+[localization.md](docs/localization.md).
+
 ### Class-name scheme (BEM-ish)
 
 ```

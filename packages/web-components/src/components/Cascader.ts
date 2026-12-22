@@ -50,7 +50,7 @@ export class LilyCascader extends LilyElement {
       } else break;
     }
 
-    const root = h('div', { class: 'lily-cascader', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Cascader')! } });
+    const root = h('div', { class: 'lily-cascader', attrs: { role: 'group', 'aria-label': this.attr('aria-label', this.messages.cascader)! } });
     columns.forEach((col, depth) => {
       const column = h('div', { class: 'lily-cascader__column' });
       for (const opt of col) {

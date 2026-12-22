@@ -8,6 +8,7 @@ export interface StepItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { cx } from '../../utils/cx';
 
 /**
@@ -27,8 +28,9 @@ const props = withDefaults(
     completeLabel?: string;
     errorLabel?: string;
   }>(),
-  { active: 0, orientation: 'horizontal', completeLabel: 'completed', errorLabel: 'error' },
+  { active: 0, orientation: 'horizontal', completeLabel: undefined, errorLabel: undefined },
 );
+const { messages } = useLocale();
 
 function statusOf(i: number, s?: StepStatus): StepStatus {
   return s ?? (i < props.active ? 'complete' : i === props.active ? 'current' : 'upcoming');
@@ -56,9 +58,9 @@ function marker(i: number, st: StepStatus): string | number {
           <span class="lily-stepper__label"
             >{{ step.label
             }}<span v-if="statusOf(i, step.status) === 'complete'" class="lily-visually-hidden">
-              ({{ completeLabel }})</span
+              ({{ completeLabel ?? messages.stepCompleted }})</span
             ><span v-else-if="statusOf(i, step.status) === 'error'" class="lily-visually-hidden">
-              ({{ errorLabel }})</span
+              ({{ errorLabel ?? messages.stepError }})</span
             ></span
           >
           <span v-if="step.description" class="lily-stepper__description">{{ step.description }}</span>

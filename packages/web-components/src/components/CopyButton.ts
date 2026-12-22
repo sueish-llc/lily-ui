@@ -30,8 +30,8 @@ export class LilyCopyButton extends LilyElement {
   protected build(): BuildResult {
     const size = this.attr('size', 'md');
     const label = this.attr('label');
-    const copyLabel = this.attr('copy-label', 'Copy')!;
-    const copiedLabel = this.attr('copied-label', 'Copied')!;
+    const copyLabel = this.attr('copy-label', this.messages.copy)!;
+    const copiedLabel = this.attr('copied-label', this.messages.copied)!;
 
     const root = h('button', {
       class: [CLASS, `${CLASS}--${size}`],

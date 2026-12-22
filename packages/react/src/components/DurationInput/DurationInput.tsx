@@ -4,6 +4,7 @@ import { forwardRef, useId, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface DurationInputProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
@@ -25,11 +26,11 @@ export interface DurationInputProps
   name?: string;
   /** `id` applied to the wrapping group element. */
   id?: string;
-  /** Accessible label for the hours field. @default 'Hours' */
+  /** Accessible label for the hours field. @default 'Hours' in the current language */
   hoursLabel?: string;
-  /** Accessible label for the minutes field. @default 'Minutes' */
+  /** Accessible label for the minutes field. @default 'Minutes' in the current language */
   minutesLabel?: string;
-  /** Accessible label for the seconds field. @default 'Seconds' */
+  /** Accessible label for the seconds field. @default 'Seconds' in the current language */
   secondsLabel?: string;
 }
 
@@ -77,14 +78,15 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
     invalid: invalidProp = false,
     name,
     id,
-    hoursLabel = 'Hours',
-    minutesLabel = 'Minutes',
-    secondsLabel = 'Seconds',
+    hoursLabel,
+    minutesLabel,
+    secondsLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [dur, setDur] = useControllableState<Temporal.Duration | null>({
     value: valueProp,
     defaultValue,
@@ -129,13 +131,13 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       {/* Hours */}
       <div className="lily-duration-input__field-group">
         <label htmlFor={hourId} className="lily-duration-input__label">
-          {hoursLabel}
+          {hoursLabel ?? messages.hours}
         </label>
         <div className={fieldClasses}>
           <button
             type="button"
             className="lily-number-input__btn"
-            aria-label="Decrease hours"
+            aria-label={messages.decreaseHours}
             disabled={disabled || h === 0}
             onClick={() => setH(clampField((h ?? 0) - 1, 999))}
           >
@@ -150,7 +152,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
             max={999}
             disabled={disabled}
             value={h !== null ? pad2(h) : ''}
-            aria-label={hoursLabel}
+            aria-label={hoursLabel ?? messages.hours}
             aria-invalid={invalid}
             required={required}
             onChange={(e) => {
@@ -161,7 +163,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
           <button
             type="button"
             className="lily-number-input__btn"
-            aria-label="Increase hours"
+            aria-label={messages.increaseHours}
             disabled={disabled || h === 999}
             onClick={() => setH(clampField((h ?? 0) + 1, 999))}
           >
@@ -175,13 +177,13 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       {/* Minutes */}
       <div className="lily-duration-input__field-group">
         <label htmlFor={minId} className="lily-duration-input__label">
-          {minutesLabel}
+          {minutesLabel ?? messages.minutes}
         </label>
         <div className={fieldClasses}>
           <button
             type="button"
             className="lily-number-input__btn"
-            aria-label="Decrease minutes"
+            aria-label={messages.decreaseMinutes}
             disabled={disabled || m === 0}
             onClick={() => setM(clampField((m ?? 0) - 1, 59))}
           >
@@ -196,7 +198,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
             max={59}
             disabled={disabled}
             value={m !== null ? pad2(m) : ''}
-            aria-label={minutesLabel}
+            aria-label={minutesLabel ?? messages.minutes}
             aria-invalid={invalid}
             required={required}
             onChange={(e) => {
@@ -207,7 +209,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
           <button
             type="button"
             className="lily-number-input__btn"
-            aria-label="Increase minutes"
+            aria-label={messages.increaseMinutes}
             disabled={disabled || m === 59}
             onClick={() => setM(clampField((m ?? 0) + 1, 59))}
           >
@@ -222,13 +224,13 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
           <span className="lily-duration-input__sep" aria-hidden="true">:</span>
           <div className="lily-duration-input__field-group">
             <label htmlFor={secId} className="lily-duration-input__label">
-              {secondsLabel}
+              {secondsLabel ?? messages.seconds}
             </label>
             <div className={fieldClasses}>
               <button
                 type="button"
                 className="lily-number-input__btn"
-                aria-label="Decrease seconds"
+                aria-label={messages.decreaseSeconds}
                 disabled={disabled || s === 0}
                 onClick={() => setS(clampField((s ?? 0) - 1, 59))}
               >
@@ -243,7 +245,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                 max={59}
                 disabled={disabled}
                 value={s !== null ? pad2(s) : ''}
-                aria-label={secondsLabel}
+                aria-label={secondsLabel ?? messages.seconds}
             aria-invalid={invalid}
             required={required}
                 onChange={(e) => {
@@ -254,7 +256,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
               <button
                 type="button"
                 className="lily-number-input__btn"
-                aria-label="Increase seconds"
+                aria-label={messages.increaseSeconds}
                 disabled={disabled || s === 59}
                 onClick={() => setS(clampField((s ?? 0) + 1, 59))}
               >

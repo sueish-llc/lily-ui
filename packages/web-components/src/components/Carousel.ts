@@ -1,4 +1,5 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { fillMessage } from '../utils/messages';
 
 const CLASS = 'lily-carousel';
 
@@ -149,7 +150,7 @@ export class LilyCarousel extends LilyElement {
     const count = slides.length;
     const controls = this.attr('controls', 'true') !== 'false';
     const indicators = this.attr('indicators', 'true') !== 'false';
-    const label = this.attr('label', 'Carousel');
+    const label = this.attr('label', this.messages.carousel);
 
     // Honor a controlled `index` attribute; otherwise keep internal state.
     if (!this.activeInit) {
@@ -185,7 +186,7 @@ export class LilyCarousel extends LilyElement {
         attrs: {
           role: 'group',
           'aria-roledescription': 'slide',
-          'aria-label': `${i + 1} of ${count}`,
+          'aria-label': fillMessage(this.messages.slidePosition, { index: i + 1, count }),
           id: `${this.baseId}-slide-${i}`,
           'aria-hidden': i !== active ? 'true' : null,
         },
@@ -199,7 +200,7 @@ export class LilyCarousel extends LilyElement {
     if (controls && count > 1) {
       const prev = h('button', {
         class: `${CLASS}__control ${CLASS}__control--prev`,
-        attrs: { type: 'button', 'aria-label': 'Previous slide' },
+        attrs: { type: 'button', 'aria-label': this.messages.previousSlide },
       });
       prev.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&lsaquo;' }));
       // Read `this.active` at click time: the controls are built once and must
@@ -209,7 +210,7 @@ export class LilyCarousel extends LilyElement {
 
       const next = h('button', {
         class: `${CLASS}__control ${CLASS}__control--next`,
-        attrs: { type: 'button', 'aria-label': 'Next slide' },
+        attrs: { type: 'button', 'aria-label': this.messages.nextSlide },
       });
       next.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&rsaquo;' }));
       next.addEventListener('click', () => this.go(this.active + 1, count));
@@ -225,7 +226,7 @@ export class LilyCarousel extends LilyElement {
           class: `${CLASS}__indicator`,
           attrs: {
             type: 'button',
-            'aria-label': `Go to slide ${i + 1}`,
+            'aria-label': fillMessage(this.messages.goToSlide, { index: i + 1 }),
             'aria-current': i === active ? 'true' : null,
           },
         });

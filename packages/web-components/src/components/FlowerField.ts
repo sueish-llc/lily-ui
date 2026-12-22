@@ -62,13 +62,13 @@ export class LilyFlowerField extends LilyElement {
     const breeze = this.breeze;
     if (this.openButton) {
       this.openButton.textContent = this.open
-        ? this.attr('close-label', 'Close the flowers')!
-        : this.attr('open-label', 'Open the flowers')!;
+        ? this.attr('close-label', this.messages.closeFlowers)!
+        : this.attr('open-label', this.messages.openFlowers)!;
     }
     if (this.breezeButton) {
       this.breezeButton.textContent = breeze
-        ? this.attr('stop-breeze-label', 'Stop the breeze')!
-        : this.attr('start-breeze-label', 'Start the breeze')!;
+        ? this.attr('stop-breeze-label', this.messages.stopBreeze)!
+        : this.attr('start-breeze-label', this.messages.startBreeze)!;
     }
     this.field?.setBreeze(breeze);
   }

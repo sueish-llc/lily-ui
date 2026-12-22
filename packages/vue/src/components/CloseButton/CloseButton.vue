@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { cx } from '../../utils/cx';
 
 /**
@@ -19,12 +20,13 @@ withDefaults(
     /** Native button type. */
     type?: 'button' | 'submit' | 'reset';
   }>(),
-  { label: 'Close', type: 'button' },
+  { label: undefined, type: 'button' },
 );
+const { messages } = useLocale();
 </script>
 
 <template>
-  <button :type="type" :class="cx('lily-close')" :aria-label="label">
+  <button :type="type" :class="cx('lily-close')" :aria-label="label ?? messages.close">
     <span aria-hidden="true">&times;</span>
   </button>
 </template>

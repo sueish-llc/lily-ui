@@ -14,6 +14,7 @@ import * as Lily from '../index';
 const NO_ELEMENT = [
   'ThemeProvider',
   'MotionProvider',
+  'LocaleProvider',
   'ThemeScript',
   'MotionScript',
   'Presence',

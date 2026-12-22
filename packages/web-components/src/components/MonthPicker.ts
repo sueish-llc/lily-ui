@@ -100,9 +100,7 @@ export class LilyMonthPicker extends LilyElement {
   private get maxYm(): Temporal.PlainYearMonth | undefined {
     return toBound(this.attr('max'));
   }
-  private get locale(): Intl.LocalesArgument {
-    return this.attr('locale');
-  }
+
   private get baseId(): string {
     return this.attr('id') ?? this.reactId;
   }
@@ -227,7 +225,7 @@ export class LilyMonthPicker extends LilyElement {
     const disabled = this.boolAttr('disabled');
     const alignEnd = this.boolAttr('align-end');
     const size = this.attr('size', 'md')!;
-    const toggleLabel = this.attr('toggle-label', 'Choose month')!;
+    const toggleLabel = this.attr('toggle-label', this.messages.chooseMonth)!;
     const baseId = this.baseId;
     const popupId = `${baseId}-popup`;
     const titleId = `${baseId}-title`;
@@ -303,7 +301,7 @@ export class LilyMonthPicker extends LilyElement {
 
     const prev = h('button', {
       class: `${CLASS}__nav`,
-      attrs: { type: 'button', 'aria-label': 'Previous year', disabled: prevDisabled ? '' : null },
+      attrs: { type: 'button', 'aria-label': this.messages.previousYear, disabled: prevDisabled ? '' : null },
       html: chevronIcon('left'),
     });
     prev.addEventListener('click', () => {
@@ -322,7 +320,7 @@ export class LilyMonthPicker extends LilyElement {
 
     const next = h('button', {
       class: `${CLASS}__nav`,
-      attrs: { type: 'button', 'aria-label': 'Next year', disabled: nextDisabled ? '' : null },
+      attrs: { type: 'button', 'aria-label': this.messages.nextYear, disabled: nextDisabled ? '' : null },
       html: chevronIcon('right'),
     });
     next.addEventListener('click', () => {

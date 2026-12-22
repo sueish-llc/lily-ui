@@ -3,13 +3,14 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { createPetalCover, type PetalCoverController } from '../../utils/petalCover';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-petal-cover';
 
 export interface PetalCoverProps extends HTMLAttributes<HTMLDivElement> {
-  /** Text of the button that blows the petals away. @default 'Blow the petals away' */
+  /** Text of the button that blows the petals away. @default 'Blow the petals away' in the current language */
   revealLabel?: string;
-  /** Text of the button that covers the content again. @default 'Cover with petals' */
+  /** Text of the button that covers the content again. @default 'Cover with petals' in the current language */
   coverLabel?: string;
   /** Called when the content is uncovered. */
   onReveal?: () => void;
@@ -34,8 +35,8 @@ export interface PetalCoverProps extends HTMLAttributes<HTMLDivElement> {
  */
 export const PetalCover = forwardRef<HTMLDivElement, PetalCoverProps>(function PetalCover(
   {
-    revealLabel = 'Blow the petals away',
-    coverLabel = 'Cover with petals',
+    revealLabel,
+    coverLabel,
     onReveal,
     className,
     children,
@@ -43,6 +44,7 @@ export const PetalCover = forwardRef<HTMLDivElement, PetalCoverProps>(function P
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -91,7 +93,7 @@ export const PetalCover = forwardRef<HTMLDivElement, PetalCoverProps>(function P
         <canvas ref={canvasRef} className={`${CLASS}__petals`} aria-hidden="true" />
       </div>
       <button type="button" className={`${CLASS}__button`} onClick={press}>
-        {state === 'revealed' ? coverLabel : revealLabel}
+        {state === 'revealed' ? (coverLabel ?? messages.coverPetals) : (revealLabel ?? messages.revealPetals)}
       </button>
     </div>
   );

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { Comment, Fragment, computed, onBeforeUnmount, onMounted, ref, useSlots, type VNode } from 'vue';
 import {
   attachCardDrag,
@@ -32,8 +33,9 @@ withDefaults(
     /** Accessible name of the button that goes on. */
     nextLabel?: string;
   }>(),
-  { label: 'Cards', previousLabel: 'Previous card', nextLabel: 'Next card' },
+  { label: undefined, previousLabel: undefined, nextLabel: undefined },
 );
+const { messages } = useLocale();
 
 const index = defineModel<number>('index', { default: 0 });
 
@@ -106,7 +108,7 @@ onBeforeUnmount(() => detach?.());
     :class="CLASS"
     role="group"
     aria-roledescription="carousel"
-    :aria-label="label"
+    :aria-label="label ?? messages.cards"
     @keydown="onKeydown"
   >
     <div ref="stack" :class="`${CLASS}__stack`">
@@ -130,7 +132,7 @@ onBeforeUnmount(() => detach?.());
       <button
         type="button"
         :class="`${CLASS}__button`"
-        :aria-label="previousLabel"
+        :aria-label="previousLabel ?? messages.previousCard"
         @click="press('back')"
       >
         <svg :class="`${CLASS}__icon`" viewBox="0 0 24 24" aria-hidden="true">
@@ -142,7 +144,7 @@ onBeforeUnmount(() => detach?.());
         ref="next"
         type="button"
         :class="`${CLASS}__button`"
-        :aria-label="nextLabel"
+        :aria-label="nextLabel ?? messages.nextCard"
         @click="press('left')"
       >
         <svg :class="`${CLASS}__icon`" viewBox="0 0 24 24" aria-hidden="true">

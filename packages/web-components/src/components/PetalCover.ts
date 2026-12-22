@@ -66,8 +66,8 @@ export class LilyPetalCover extends LilyElement {
     this.content?.toggleAttribute('inert', !revealed);
     if (this.button) {
       this.button.textContent = revealed
-        ? this.attr('cover-label', 'Cover with petals')!
-        : this.attr('reveal-label', 'Blow the petals away')!;
+        ? this.attr('cover-label', this.messages.coverPetals)!
+        : this.attr('reveal-label', this.messages.revealPetals)!;
     }
   }
 

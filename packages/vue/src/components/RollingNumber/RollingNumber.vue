@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { rollingNumber } from '../../utils/rollingNumber';
 
@@ -22,9 +23,10 @@ const props = defineProps<{
   /** `Intl.NumberFormat` options, e.g. `{ style: 'currency', currency: 'JPY' }`. */
   format?: Intl.NumberFormatOptions;
 }>();
+const { locale: dateLocale } = useLocale(() => props.locale);
 
 const CLASS = 'lily-rolling-number';
-const formatted = computed(() => rollingNumber(props.value, props.locale, props.format));
+const formatted = computed(() => rollingNumber(props.value, dateLocale.value, props.format));
 </script>
 
 <template>

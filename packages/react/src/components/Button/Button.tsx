@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef, type ElementType, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import type { PolymorphicProps } from '../../utils/polymorphic';
+import { useLocale } from '../../providers/LocaleProvider';
 
 /** Visual emphasis of the button. */
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'link';
@@ -20,7 +23,7 @@ export interface ButtonOwnProps {
   block?: boolean;
   /** Show a spinner and disable interaction. @default false */
   loading?: boolean;
-  /** Accessible label announced while `loading` is true. @default 'Loading' */
+  /** Accessible label announced while `loading` is true. @default 'Loading' in the current language */
   loadingLabel?: string;
   /** Icon rendered before the label. */
   startIcon?: ReactNode;
@@ -59,7 +62,7 @@ function ButtonImpl<C extends ElementType = typeof DEFAULT_TAG>(
     size = 'md',
     block = false,
     loading = false,
-    loadingLabel = 'Loading',
+    loadingLabel,
     startIcon,
     endIcon,
     disabled,
@@ -69,6 +72,7 @@ function ButtonImpl<C extends ElementType = typeof DEFAULT_TAG>(
   }: PolymorphicProps<C, ButtonOwnProps> & { className?: string },
   ref: React.Ref<Element>,
 ) {
+  const { messages } = useLocale();
   const Tag = (as ?? DEFAULT_TAG) as ElementType;
   const isNativeButton = Tag === 'button';
   const isDisabled = disabled || loading;
@@ -98,7 +102,7 @@ function ButtonImpl<C extends ElementType = typeof DEFAULT_TAG>(
       {!loading && startIcon && <span aria-hidden="true">{startIcon}</span>}
       {children}
       {!loading && endIcon && <span aria-hidden="true">{endIcon}</span>}
-      {loading && <span className="lily-visually-hidden">{loadingLabel}</span>}
+      {loading && <span className="lily-visually-hidden">{loadingLabel ?? messages.loading}</span>}
     </Tag>
   );
 }

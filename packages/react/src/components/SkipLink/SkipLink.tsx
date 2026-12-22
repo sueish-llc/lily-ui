@@ -3,11 +3,12 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { focusElement, isPlainClick } from '../../utils/focusTarget';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface SkipLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Fragment link to the element to jump to. @default '#main' */
   href?: string;
-  /** Link text. @default 'Skip to main content' */
+  /** Link text. @default 'Skip to main content' in the current language */
   children?: ReactNode;
 }
 
@@ -26,9 +27,10 @@ export interface SkipLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  * ```
  */
 export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function SkipLink(
-  { href = '#main', className, onClick, children = 'Skip to main content', ...rest },
+  { href = '#main', className, onClick, children, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   return (
     <a
       ref={ref}
@@ -46,7 +48,7 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function Sk
       }}
       {...rest}
     >
-      {children}
+      {children ?? messages.skipToContent}
     </a>
   );
 });

@@ -9,6 +9,8 @@ export function formatBytes(bytes: number): string {
 </script>
 
 <script setup lang="ts">
+import { fillMessage } from '../../utils/messages';
+import { useLocale } from '../../composables/locale';
 import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { useField, useFieldControl } from '../../composables/field';
@@ -38,11 +40,12 @@ const props = withDefaults(
   {
     multiple: false,
     disabled: false,
-    label: 'ファイルをドラッグ、またはクリックして選択',
-    removeLabel: (n: string) => `Remove ${n}`,
-    inputLabel: 'ファイルを選択',
+    label: undefined,
+    removeLabel: undefined,
+    inputLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 const model = defineModel<File[]>({ default: () => [] });
 const dragging = ref(false);
@@ -88,7 +91,7 @@ function removeAt(i: number): void {
       @dragleave="dragging = false"
       @drop="onDrop"
     >
-      <span :id="textId">{{ label }}</span>
+      <span :id="textId">{{ label ?? messages.dropFiles }}</span>
       <span v-if="hint" :id="hintId" class="lily-file-upload__hint">{{ hint }}</span>
     </button>
     <input
@@ -102,14 +105,14 @@ function removeAt(i: number): void {
       :disabled="disabled"
       :required="fieldAttrs.required && model.length === 0"
       :tabindex="-1"
-      :aria-label="inputLabel"
+      :aria-label="inputLabel ?? messages.chooseFiles"
       @change="onInput"
     />
     <ul v-if="model.length > 0" class="lily-file-upload__list">
       <li v-for="(file, i) in model" :key="`${file.name}-${i}`" class="lily-file-upload__item">
         <span>{{ file.name }}</span>
         <span class="lily-file-upload__size">{{ formatBytes(file.size) }}</span>
-        <button type="button" class="lily-chip__remove" :aria-label="removeLabel(file.name)" @click="removeAt(i)">
+        <button type="button" class="lily-chip__remove" :aria-label="removeLabel?.(file.name) ?? fillMessage(messages.removeItem, { name: file.name })" @click="removeAt(i)">
           <span aria-hidden="true">×</span>
         </button>
       </li>

@@ -243,6 +243,8 @@ export { LilyCodeBlock } from './components/CodeBlock';
 export { LilyMark } from './components/Mark';
 export { LilyTreeSelect } from './components/TreeSelect';
 export { LilyWatermark } from './components/Watermark';
+export { LilyLocaleProvider } from './components/LocaleProvider';
+export type { Messages } from './utils/messages';
 export { LilyThemeOverride } from './components/ThemeOverride';
 
 // Signature motion

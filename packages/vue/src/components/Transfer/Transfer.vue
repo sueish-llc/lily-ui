@@ -7,6 +7,7 @@ export interface TransferItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, ref } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -28,8 +29,9 @@ const props = withDefaults(
     toTargetLabel?: string;
     toSourceLabel?: string;
   }>(),
-  { titles: () => ['Available', 'Selected'], toTargetLabel: 'Add selected', toSourceLabel: 'Remove selected' },
+  { titles: undefined, toTargetLabel: undefined, toSourceLabel: undefined },
 );
+const { messages } = useLocale();
 
 const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string[]>({ default: () => [] });
@@ -61,7 +63,7 @@ function moveToSource(): void {
 <template>
   <div :class="cx('lily-transfer')" v-bind="groupAttrs">
     <div class="lily-transfer__list">
-      <div class="lily-transfer__header">{{ titles[0] }}</div>
+      <div class="lily-transfer__header">{{ titles?.[0] ?? messages.availableItems }}</div>
       <ul class="lily-transfer__items">
         <li v-for="it in sourceItems" :key="it.value">
           <label class="lily-transfer__item">
@@ -72,15 +74,15 @@ function moveToSource(): void {
       </ul>
     </div>
     <div class="lily-transfer__actions">
-      <Button size="sm" variant="outline" :aria-label="toTargetLabel" :disabled="!hasSourceChecked" @click="moveToTarget">
+      <Button size="sm" variant="outline" :aria-label="toTargetLabel ?? messages.addSelected" :disabled="!hasSourceChecked" @click="moveToTarget">
         <span aria-hidden="true">›</span>
       </Button>
-      <Button size="sm" variant="outline" :aria-label="toSourceLabel" :disabled="!hasTargetChecked" @click="moveToSource">
+      <Button size="sm" variant="outline" :aria-label="toSourceLabel ?? messages.removeSelected" :disabled="!hasTargetChecked" @click="moveToSource">
         <span aria-hidden="true">‹</span>
       </Button>
     </div>
     <div class="lily-transfer__list">
-      <div class="lily-transfer__header">{{ titles[1] }}</div>
+      <div class="lily-transfer__header">{{ titles?.[1] ?? messages.selectedItems }}</div>
       <ul class="lily-transfer__items">
         <li v-for="it in targetItems" :key="it.value">
           <label class="lily-transfer__item">

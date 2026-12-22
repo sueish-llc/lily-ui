@@ -10,6 +10,7 @@ import {
   type CardMove,
 } from '../../utils/cardDrag';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-card-fan';
 
@@ -20,11 +21,11 @@ export interface CardFanProps extends HTMLAttributes<HTMLDivElement> {
   defaultIndex?: number;
   /** Called when another card comes to the front. */
   onIndexChange?: (index: number) => void;
-  /** Accessible name of the group. @default 'Cards' */
+  /** Accessible name of the group. @default 'Cards' in the current language */
   label?: string;
-  /** Accessible name of the button that goes back. @default 'Previous card' */
+  /** Accessible name of the button that goes back. @default 'Previous card' in the current language */
   previousLabel?: string;
-  /** Accessible name of the button that goes on. @default 'Next card' */
+  /** Accessible name of the button that goes on. @default 'Next card' in the current language */
   nextLabel?: string;
   /** Each child is one card. */
   children?: ReactNode;
@@ -51,9 +52,9 @@ export const CardFan = forwardRef<HTMLDivElement, CardFanProps>(function CardFan
     index: indexProp,
     defaultIndex = 0,
     onIndexChange,
-    label = 'Cards',
-    previousLabel = 'Previous card',
-    nextLabel = 'Next card',
+    label,
+    previousLabel,
+    nextLabel,
     className,
     children,
     onKeyDown,
@@ -61,6 +62,7 @@ export const CardFan = forwardRef<HTMLDivElement, CardFanProps>(function CardFan
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const cards = Children.toArray(children);
   const count = cards.length;
   const stackRef = useRef<HTMLDivElement>(null);
@@ -117,7 +119,7 @@ export const CardFan = forwardRef<HTMLDivElement, CardFanProps>(function CardFan
       className={cx(CLASS, className)}
       role="group"
       aria-roledescription="carousel"
-      aria-label={label}
+      aria-label={label ?? messages.cards}
       {...rest}
       onKeyDown={handleKeyDown}
     >
@@ -148,7 +150,7 @@ export const CardFan = forwardRef<HTMLDivElement, CardFanProps>(function CardFan
           <button
             type="button"
             className={`${CLASS}__button`}
-            aria-label={previousLabel}
+            aria-label={previousLabel ?? messages.previousCard}
             onClick={() => press('back')}
           >
             <svg className={`${CLASS}__icon`} viewBox="0 0 24 24" aria-hidden="true">
@@ -162,7 +164,7 @@ export const CardFan = forwardRef<HTMLDivElement, CardFanProps>(function CardFan
             ref={nextRef}
             type="button"
             className={`${CLASS}__button`}
-            aria-label={nextLabel}
+            aria-label={nextLabel ?? messages.nextCard}
             onClick={() => press('left')}
           >
             <svg className={`${CLASS}__icon`} viewBox="0 0 24 24" aria-hidden="true">

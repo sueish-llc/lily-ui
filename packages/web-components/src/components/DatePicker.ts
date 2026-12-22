@@ -186,10 +186,6 @@ export class LilyDatePicker extends LilyElement {
     return (((this.numAttr('week-starts-on', 1) % 7) + 7) % 7) as Weekday;
   }
 
-  private get locale(): Intl.LocalesArgument {
-    return this.attr('locale');
-  }
-
   private get baseId(): string {
     return this.attr('id') ?? this.reactId;
   }
@@ -387,7 +383,7 @@ export class LilyDatePicker extends LilyElement {
     const size = this.attr('size', 'md');
     const invalid = this.boolAttr('invalid');
     const placeholder = this.attr('placeholder', 'YYYY-MM-DD')!;
-    const toggleLabel = this.attr('toggle-label', 'Choose date')!;
+    const toggleLabel = this.attr('toggle-label', this.messages.chooseDate)!;
     const name = this.attr('name');
     const required = this.boolAttr('required');
     const baseId = this.baseId;
@@ -514,7 +510,7 @@ export class LilyDatePicker extends LilyElement {
       class: `${CLASS}__nav`,
       attrs: {
         type: 'button',
-        'aria-label': 'Previous month',
+        'aria-label': this.messages.previousMonth,
         disabled: prevDisabled ? '' : null,
       },
       html: chevronIcon('left'),
@@ -537,7 +533,7 @@ export class LilyDatePicker extends LilyElement {
       class: `${CLASS}__nav`,
       attrs: {
         type: 'button',
-        'aria-label': 'Next month',
+        'aria-label': this.messages.nextMonth,
         disabled: nextDisabled ? '' : null,
       },
       html: chevronIcon('right'),

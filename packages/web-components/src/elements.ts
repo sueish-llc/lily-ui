@@ -112,6 +112,7 @@ import { LilyBloomProgress } from './components/BloomProgress';
 import { LilyExpandCard } from './components/ExpandCard';
 import { LilyCardTable } from './components/CardTable';
 import { LilyPetalCover } from './components/PetalCover';
+import { LilyLocaleProvider } from './components/LocaleProvider';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -250,6 +251,7 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-expand-card', LilyExpandCard],
   ['lily-card-table', LilyCardTable],
   ['lily-petal-cover', LilyPetalCover],
+  ['lily-locale-provider', LilyLocaleProvider],
 ];
 
 /**

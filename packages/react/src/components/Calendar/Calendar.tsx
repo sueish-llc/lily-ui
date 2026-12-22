@@ -5,6 +5,7 @@ import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
 import { getDateTimeFormat, today, toPlainDate, toUtcDate, type PlainDateInput } from '../../utils/datetime';
 import type { Weekday } from '../DatePicker';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CalendarProps {
   /** Selected date (controlled). */
@@ -23,7 +24,7 @@ export interface CalendarProps {
   locale?: Intl.LocalesArgument;
   /** Which weekday the grid starts on. @default 1 (Monday) */
   weekStartsOn?: Weekday;
-  /** Accessible label for the grid. @default 'Calendar' */
+  /** Accessible label for the grid. @default 'Calendar' in the current language */
   'aria-label'?: string;
   className?: string;
 }
@@ -57,9 +58,10 @@ function toBound(input: PlainDateInput | undefined): Temporal.PlainDate | undefi
  * ```
  */
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
-  { value: valueProp, defaultValue = null, onChange, min, max, isDateDisabled, locale, weekStartsOn = 1, className, 'aria-label': label = 'Calendar', ...rest },
+  { value: valueProp, defaultValue = null, onChange, min, max, isDateDisabled, locale: ownLocale, weekStartsOn = 1, className, 'aria-label': label, ...rest },
   ref,
 ) {
+  const { locale, messages } = useLocale(ownLocale);
   const [selected, setSelected] = useControllableState<Temporal.PlainDate | null>({
     value: valueProp,
     defaultValue,
@@ -85,17 +87,17 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   return (
     <div ref={ref} className={cx('lily-calendar', className)} {...rest}>
       <div className="lily-calendar__header">
-        <button type="button" className="lily-calendar__nav" aria-label="前の月" onClick={() => setView(view.subtract({ months: 1 }))}>
+        <button type="button" className="lily-calendar__nav" aria-label={messages.previousMonth} onClick={() => setView(view.subtract({ months: 1 }))}>
           <span aria-hidden="true">‹</span>
         </button>
         <span className="lily-calendar__title" aria-live="polite">
           {fmt(view, locale, { year: 'numeric', month: 'long' })}
         </span>
-        <button type="button" className="lily-calendar__nav" aria-label="次の月" onClick={() => setView(view.add({ months: 1 }))}>
+        <button type="button" className="lily-calendar__nav" aria-label={messages.nextMonth} onClick={() => setView(view.add({ months: 1 }))}>
           <span aria-hidden="true">›</span>
         </button>
       </div>
-      <div className="lily-calendar__grid" role="group" aria-label={label}>
+      <div className="lily-calendar__grid" role="group" aria-label={label ?? messages.calendar}>
         {weekdays.map((wd, i) => (
           <span key={i} className="lily-calendar__weekday" aria-hidden="true">
             {wd}

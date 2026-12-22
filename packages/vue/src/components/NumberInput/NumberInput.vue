@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 import { useControlAttrs, useFieldControl } from '../../composables/field';
@@ -26,8 +27,9 @@ const props = withDefaults(
     decrementLabel?: string;
     incrementLabel?: string;
   }>(),
-  { step: 1, size: 'md', disabled: false, decrementLabel: 'Decrease', incrementLabel: 'Increase' },
+  { step: 1, size: 'md', disabled: false, decrementLabel: undefined, incrementLabel: undefined },
 );
+const { messages } = useLocale();
 
 const controlAttrs = useControlAttrs();
 const fieldAttrs = useFieldControl(() => ({ ...controlAttrs.value, id: props.id }));
@@ -56,7 +58,7 @@ function onInput(e: Event): void {
     <button
       type="button"
       class="lily-number-input__btn"
-      :aria-label="decrementLabel"
+      :aria-label="decrementLabel ?? messages.decrease"
       :disabled="disabled || atMin"
       @click="model = clamp(base - step)"
     >
@@ -78,7 +80,7 @@ function onInput(e: Event): void {
     <button
       type="button"
       class="lily-number-input__btn"
-      :aria-label="incrementLabel"
+      :aria-label="incrementLabel ?? messages.increase"
       :disabled="disabled || atMax"
       @click="model = clamp(base + step)"
     >

@@ -78,8 +78,8 @@ export class LilyCodeBlock extends LilyElement {
     const language = this.attr('language');
     const showLineNumbers = this.boolAttr('show-line-numbers');
     const copyable = this.getAttribute('copyable') !== 'false';
-    const copyLabel = this.attr('copy-label', 'Copy')!;
-    const copiedLabel = this.attr('copied-label', 'Copied')!;
+    const copyLabel = this.attr('copy-label', this.messages.copy)!;
+    const copiedLabel = this.attr('copied-label', this.messages.copied)!;
 
     const root = h('div', { class: CLASS });
 

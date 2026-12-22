@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { formatRelative, toInstant, type InstantInput } from '../../utils/datetime';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type RelativeTimeValue =
   | Temporal.PlainDate
@@ -63,9 +64,10 @@ function isoString(value: RelativeTimeValue): string {
  * ```
  */
 export const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(function RelativeTime(
-  { value, base, locale, numeric = 'auto', live = false, updateInterval = 30_000, className, ...rest },
+  { value, base, locale: ownLocale, numeric = 'auto', live = false, updateInterval = 30_000, className, ...rest },
   ref,
 ) {
+  const { locale } = useLocale(ownLocale);
   const [, setTick] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 

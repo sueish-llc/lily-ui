@@ -22,6 +22,8 @@ keyboard behavior exactly. Only the authoring idioms differ.
 - Styling lives entirely in `@lily-ui/css`; these packages emit class names only.
 - Keep all ARIA roles/states and keyboard interactions identical to React.
 - `cx()` (same implementation in every package) builds class strings.
+- Don't write texts such as "Close" in a component. Add them in Japanese and English to
+  `src/utils/messages.ts`; see [Language of built-in texts](localization.md).
 
 ## Vue conventions (`packages/vue/src/components/<Name>/<Name>.vue`)
 

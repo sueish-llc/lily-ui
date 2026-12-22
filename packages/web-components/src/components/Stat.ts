@@ -26,7 +26,7 @@ export class LilyStat extends LilyElement {
       const d = h('span', { class: ['lily-stat__delta', trend !== 'neutral' && `lily-stat__delta--${trend}`] });
       if (arrow) d.appendChild(h('span', { class: 'lily-stat__arrow', attrs: { 'aria-hidden': 'true' }, text: arrow }));
       if (trend !== 'neutral') {
-        const word = trend === 'up' ? this.attr('up-label', 'increase')! : this.attr('down-label', 'decrease')!;
+        const word = trend === 'up' ? this.attr('up-label', this.messages.trendUp)! : this.attr('down-label', this.messages.trendDown)!;
         d.appendChild(h('span', { class: 'lily-visually-hidden', text: `${word}: ` }));
       }
       d.appendChild(document.createTextNode(delta));

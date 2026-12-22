@@ -72,12 +72,12 @@ export class LilyAppShell extends LilyElement {
     define('lily-skip-link', LilySkipLink);
     const skip = document.createElement('lily-skip-link');
     skip.setAttribute('href', `#${mainId}`);
-    skip.textContent = this.attr('skip-label', 'Skip to main content')!;
+    skip.textContent = this.attr('skip-label', this.messages.skipToContent)!;
 
     const sidebar = h('div', { class: `${CLASS}__sidebar`, attrs: { id: this.sidebarId } });
     const close = h('button', {
       class: ['lily-close', `${CLASS}__close`],
-      attrs: { type: 'button', 'aria-label': this.attr('close-label', 'Close menu') },
+      attrs: { type: 'button', 'aria-label': this.attr('close-label', this.messages.closeMenu) },
     });
     close.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));
     sidebar.append(close, ...(this.regions?.sidebar ?? []));
@@ -89,7 +89,7 @@ export class LilyAppShell extends LilyElement {
       class: `${CLASS}__toggle`,
       attrs: {
         type: 'button',
-        'aria-label': this.attr('open-label', 'Open menu'),
+        'aria-label': this.attr('open-label', this.messages.openMenu),
         'aria-expanded': 'false',
         'aria-controls': this.sidebarId,
       },
@@ -107,7 +107,7 @@ export class LilyAppShell extends LilyElement {
       toggle.setAttribute('aria-expanded', 'true');
       sidebar.setAttribute('role', 'dialog');
       sidebar.setAttribute('aria-modal', 'true');
-      sidebar.setAttribute('aria-label', this.attr('sidebar-label', 'Menu')!);
+      sidebar.setAttribute('aria-label', this.attr('sidebar-label', this.messages.menu)!);
       this.cleanups.push(() => {
         root.setAttribute('data-open', 'false');
         toggle.setAttribute('aria-expanded', 'false');

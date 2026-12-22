@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 import CopyButton from '../CopyButton/CopyButton.vue';
@@ -29,8 +30,9 @@ const props = withDefaults(
     /** Label shown after a successful copy. */
     copiedLabel?: string;
   }>(),
-  { showLineNumbers: false, copyable: true, copyLabel: 'Copy', copiedLabel: 'Copied' },
+  { showLineNumbers: false, copyable: true, copyLabel: undefined, copiedLabel: undefined },
 );
+const { messages } = useLocale();
 
 const CLASS = 'lily-code-block';
 
@@ -46,8 +48,8 @@ const lines = computed(() => (props.code ?? '').split('\n'));
         v-if="copyable"
         :value="code ?? ''"
         size="sm"
-        :copy-label="copyLabel"
-        :copied-label="copiedLabel"
+        :copy-label="copyLabel ?? messages.copy"
+        :copied-label="copiedLabel ?? messages.copied"
         :class="`${CLASS}__copy`"
       />
     </div>

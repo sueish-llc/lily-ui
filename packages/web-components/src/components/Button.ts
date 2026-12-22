@@ -79,7 +79,7 @@ export class LilyButton extends LilyElement {
     root.append(
       h('span', { class: 'lily-button__spinner', attrs: { 'aria-hidden': 'true' } }),
       content,
-      h('span', { class: 'lily-visually-hidden', text: this.attr('loading-label', 'Loading') }),
+      h('span', { class: 'lily-visually-hidden', text: this.attr('loading-label', this.messages.loading) }),
     );
     return { root, slot: content };
   }

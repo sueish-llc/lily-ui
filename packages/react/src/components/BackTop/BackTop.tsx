@@ -3,11 +3,12 @@
 import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { prefersReducedMotion } from '../../motion/level';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface BackTopProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Scroll distance (px) before the button appears. @default 400 */
   visibilityHeight?: number;
-  /** Accessible label. @default 'Back to top' */
+  /** Accessible label. @default 'Back to top' in the current language */
   label?: string;
   /** Custom icon (defaults to an up arrow). */
   children?: ReactNode;
@@ -23,9 +24,10 @@ export interface BackTopProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * ```
  */
 export const BackTop = forwardRef<HTMLButtonElement, BackTopProps>(function BackTop(
-  { visibilityHeight = 400, label = 'Back to top', className, children, onClick, ...rest },
+  { visibilityHeight = 400, label, className, children, onClick, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export const BackTop = forwardRef<HTMLButtonElement, BackTopProps>(function Back
       ref={ref}
       type="button"
       className={cx('lily-back-top', className)}
-      aria-label={label}
+      aria-label={label ?? messages.backToTop}
       hidden={!visible}
       onClick={(e) => {
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });

@@ -68,7 +68,7 @@ export class LilyErrorSummary extends LilyElement {
       h(`h${level}` as 'h2', {
         class: 'lily-error-summary__title',
         attrs: { id: this.titleId },
-        text: this.attr('title', 'There is a problem'),
+        text: this.attr('title', this.messages.errorSummary),
       }),
     );
 

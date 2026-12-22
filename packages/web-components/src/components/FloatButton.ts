@@ -89,7 +89,7 @@ export class LilyFloatButtonGroup extends LilyElement {
 
   protected build(): BuildResult {
     const position = this.attr('position', 'bottom-right');
-    const triggerLabel = this.attr('trigger-label', 'Toggle actions');
+    const triggerLabel = this.attr('trigger-label', this.messages.toggleActions);
 
     const root = h('div', {
       class: [

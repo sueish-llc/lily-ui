@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type StatTrend = 'up' | 'down' | 'neutral';
 
@@ -14,7 +17,7 @@ export interface StatProps extends HTMLAttributes<HTMLDivElement> {
   trend?: StatTrend;
   /** Supporting note under the value. */
   help?: ReactNode;
-  /** SR words for the trend. @default { up: 'increase', down: 'decrease' } */
+  /** SR words for the trend. @default 'increase' and 'decrease' in the current language */
   trendLabels?: { up: string; down: string };
 }
 
@@ -29,9 +32,10 @@ export interface StatProps extends HTMLAttributes<HTMLDivElement> {
  * ```
  */
 export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
-  { label, value, delta, trend = 'neutral', help, trendLabels = { up: 'increase', down: 'decrease' }, className, ...rest },
+  { label, value, delta, trend = 'neutral', help, trendLabels, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const arrow = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '';
   return (
     <div ref={ref} className={cx('lily-stat', className)} {...rest}>
@@ -45,7 +49,7 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
             </span>
           )}
           {trend !== 'neutral' && (
-            <span className="lily-visually-hidden">{trend === 'up' ? trendLabels.up : trendLabels.down}: </span>
+            <span className="lily-visually-hidden">{trend === 'up' ? (trendLabels?.up ?? messages.trendUp) : (trendLabels?.down ?? messages.trendDown)}: </span>
           )}
           {delta}
         </span>

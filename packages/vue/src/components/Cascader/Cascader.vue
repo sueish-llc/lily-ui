@@ -8,6 +8,7 @@ export interface CascaderOption {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -37,6 +38,7 @@ const columns = computed(() => {
   }
   return cols;
 });
+const { messages } = useLocale();
 
 function pick(depth: number, opt: CascaderOption): void {
   model.value = [...model.value.slice(0, depth), opt.value];
@@ -44,7 +46,7 @@ function pick(depth: number, opt: CascaderOption): void {
 </script>
 
 <template>
-  <div :class="cx('lily-cascader')" role="group" :aria-label="ariaLabel ?? 'Cascader'" v-bind="ariaLabel ? {} : groupAttrs">
+  <div :class="cx('lily-cascader')" role="group" :aria-label="ariaLabel ?? messages.cascader" v-bind="ariaLabel ? {} : groupAttrs">
     <div v-for="(col, depth) in columns" :key="depth" class="lily-cascader__column">
       <button
         v-for="opt in col"

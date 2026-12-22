@@ -41,10 +41,12 @@ function build(child: Child): ReactNode {
 
 createRoot(document.getElementById('root')!).render(
   <lily.ThemeProvider>
-    {currentCase().view.map((node, index) => (
-      <div key={index} style={{ marginBlock: 12 }}>
-        {build(node)}
-      </div>
-    ))}
+    <lily.LocaleProvider locale="ja">
+      {currentCase().view.map((node, index) => (
+        <div key={index} style={{ marginBlock: 12 }}>
+          {build(node)}
+        </div>
+      ))}
+    </lily.LocaleProvider>
   </lily.ThemeProvider>,
 );

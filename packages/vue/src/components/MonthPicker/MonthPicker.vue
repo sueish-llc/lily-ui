@@ -24,6 +24,7 @@ export function formatMonth(
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useField, useFieldControl } from '../../composables/field';
@@ -52,8 +53,9 @@ const props = withDefaults(
     toggleLabel?: string;
     id?: string;
   }>(),
-  { disabled: false, size: 'md', alignEnd: false, toggleLabel: 'Choose month' },
+  { disabled: false, size: 'md', alignEnd: false, toggleLabel: undefined },
 );
+const { locale: dateLocale, messages } = useLocale(() => props.locale);
 
 /** Selected month; bind with `v-model`. Pass `null` for "no selection". */
 const selected = defineModel<Temporal.PlainYearMonth | null>({ default: null });
@@ -154,8 +156,8 @@ const nextDisabled = computed(() => maxYm.value != null && viewYear.value >= max
 
 const triggerText = computed(() =>
   selected.value
-    ? formatMonth(selected.value, props.locale, { year: 'numeric', month: 'long' })
-    : props.toggleLabel,
+    ? formatMonth(selected.value, dateLocale.value, { year: 'numeric', month: 'long' })
+    : (props.toggleLabel ?? messages.value.chooseMonth),
 );
 
 function onGridKeyDown(e: KeyboardEvent) {
@@ -216,7 +218,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
       aria-haspopup="dialog"
       :aria-expanded="open"
       :aria-controls="open ? popupId : undefined"
-      :aria-label="selected ? `${toggleLabel}: ${triggerText}` : toggleLabel"
+      :aria-label="selected ? `${(toggleLabel ?? messages.chooseMonth)}: ${triggerText}` : (toggleLabel ?? messages.chooseMonth)"
       :aria-labelledby="labelledBy"
       :aria-describedby="fieldAttrs['aria-describedby']"
       :disabled="disabled"
@@ -246,7 +248,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
         <button
           type="button"
           :class="`${CLASS}__nav`"
-          aria-label="Previous year"
+          :aria-label="messages.previousYear"
           :disabled="prevDisabled"
           @click="viewYear -= 1"
         >
@@ -258,7 +260,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
         <button
           type="button"
           :class="`${CLASS}__nav`"
-          aria-label="Next year"
+          :aria-label="messages.nextYear"
           :disabled="nextDisabled"
           @click="viewYear += 1"
         >
@@ -282,12 +284,12 @@ function onTriggerKeyDown(e: KeyboardEvent) {
           :tabindex="ym.equals(focused) ? 0 : -1"
           :aria-pressed="selected != null && ym.equals(selected)"
           :aria-disabled="!isSelectable(ym) || undefined"
-          :aria-label="formatMonth(ym, locale, { year: 'numeric', month: 'short' })"
+          :aria-label="formatMonth(ym, dateLocale, { year: 'numeric', month: 'short' })"
           @click="selectMonth(ym)"
           @keydown="onGridKeyDown"
           @focus="focused = ym"
         >
-          {{ formatMonth(ym, locale, { month: 'short' }) }}
+          {{ formatMonth(ym, dateLocale, { month: 'short' }) }}
         </button>
       </div>
     </div>

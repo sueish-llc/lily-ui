@@ -1,4 +1,13 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import type { Messages } from '../utils/messages';
+
+/** What a status is called when there is no label for it. */
+const STATUS_LABELS: Partial<Record<string, keyof Messages>> = {
+  success: 'statusSuccess',
+  warning: 'statusWarning',
+  danger: 'statusError',
+  info: 'statusInfo',
+};
 
 /** Avatar size, mapped to the control-height tokens. */
 export type AvatarSize = 'sm' | 'md' | 'lg';
@@ -36,7 +45,9 @@ export class LilyAvatar extends LilyElement {
     const src = this.attr('src');
     const name = this.attr('name') ?? this.attr('alt');
     const status = this.attr('status');
-    const labelParts = [name, status ? (this.attr('status-label') ?? status) : null].filter(Boolean) as string[];
+    const statusKey = status && STATUS_LABELS[status];
+    const statusText = this.attr('status-label') ?? (statusKey ? this.messages[statusKey] : status);
+    const labelParts = [name, statusText].filter(Boolean) as string[];
     const label = labelParts.length > 0 ? labelParts.join(', ') : null;
 
     const root = h('span', {

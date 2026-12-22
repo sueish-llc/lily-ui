@@ -48,7 +48,7 @@ export class LilyNumberInput extends LilyElement {
 
     const dec = h('button', {
       class: 'lily-number-input__btn',
-      attrs: { type: 'button', 'aria-label': this.attr('decrement-label', 'Decrease')! },
+      attrs: { type: 'button', 'aria-label': this.attr('decrement-label', this.messages.decrease)! },
     });
     dec.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '−' }));
 
@@ -71,7 +71,7 @@ export class LilyNumberInput extends LilyElement {
 
     const inc = h('button', {
       class: 'lily-number-input__btn',
-      attrs: { type: 'button', 'aria-label': this.attr('increment-label', 'Increase')! },
+      attrs: { type: 'button', 'aria-label': this.attr('increment-label', this.messages.increase)! },
     });
     inc.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '+' }));
 

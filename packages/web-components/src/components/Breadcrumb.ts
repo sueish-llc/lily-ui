@@ -31,7 +31,7 @@ export class LilyBreadcrumb extends LilyElement {
 
   protected build(): BuildResult {
     const divider = this.attr('divider', '/');
-    const ariaLabel = this.attr('label', 'Breadcrumb');
+    const ariaLabel = this.attr('label', this.messages.breadcrumb);
 
     let items: BreadcrumbItem[] = [];
     try {

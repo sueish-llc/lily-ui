@@ -1,6 +1,7 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { trapFocus, lockScroll, listenDismiss } from '../base/interactions';
 import { exit } from '../base/presence';
+import { setLocaleOrigin } from '../base/locale';
 
 /** Size of the modal dialog. */
 export type ModalSize = 'sm' | 'md' | 'lg';
@@ -70,6 +71,11 @@ export class LilyModal extends LilyElement {
     return { root: h('template') as unknown as HTMLElement, slot: null };
   }
 
+  /** Only the text changes: building the dialog again would move focus. */
+  override localeChanged(): void {
+    this.portal?.querySelector('.lily-close')?.setAttribute('aria-label', this.messages.close);
+  }
+
   private requestClose(): void {
     this.dispatchEvent(new CustomEvent('close', { bubbles: true }));
   }
@@ -116,7 +122,7 @@ export class LilyModal extends LilyElement {
       header.appendChild(h('h2', { class: `${CLASS}__title`, attrs: { id: this.titleId }, text: title }));
       const close = h('button', {
         class: 'lily-close',
-        attrs: { type: 'button', 'aria-label': 'Close' },
+        attrs: { type: 'button', 'aria-label': this.messages.close },
       });
       close.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));
       close.addEventListener('click', () => this.requestClose());
@@ -135,6 +141,7 @@ export class LilyModal extends LilyElement {
     if (footer.hasChildNodes()) dialog.appendChild(footer);
 
     backdrop.appendChild(dialog);
+    setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);
     this.portal = backdrop;
     this.dialog = dialog;

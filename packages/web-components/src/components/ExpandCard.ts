@@ -1,6 +1,7 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { listenDismiss, lockScroll, trapFocus } from '../base/interactions';
 import { expandMorph } from '../utils/expandMorph';
+import { setLocaleOrigin } from '../base/locale';
 
 const CLASS = 'lily-expand-card';
 
@@ -52,6 +53,15 @@ export class LilyExpandCard extends LilyElement {
     this.setOpen(false);
   }
 
+  private get closeLabel(): string {
+    return this.attr('close-label') ?? this.messages.close;
+  }
+
+  /** Only the text changes: building the card again would close the dialog. */
+  override localeChanged(): void {
+    this.dialog?.querySelector('.lily-close')?.setAttribute('aria-label', this.closeLabel);
+  }
+
   private show(): void {
     expandMorph(this.card, () => this.dialog, () => this.setOpen(true));
   }
@@ -77,7 +87,7 @@ export class LilyExpandCard extends LilyElement {
 
     const close = h('button', {
       class: 'lily-close',
-      attrs: { type: 'button', 'aria-label': this.attr('close-label', 'Close') },
+      attrs: { type: 'button', 'aria-label': this.closeLabel },
       html: '<span aria-hidden="true">&times;</span>',
     });
     close.addEventListener('click', () => this.hide());
@@ -94,7 +104,9 @@ export class LilyExpandCard extends LilyElement {
     });
     if (this.media) dialog.append(this.picture(this.media.cloneNode(true)));
     dialog.append(content);
-    document.body.append(h('div', { class: 'lily-backdrop', children: [dialog] }));
+    const backdrop = h('div', { class: 'lily-backdrop', children: [dialog] });
+    setLocaleOrigin(backdrop, this);
+    document.body.append(backdrop);
     this.dialog = dialog;
     this.cleanups = [lockScroll(), listenDismiss(dialog, () => this.hide()), trapFocus(dialog)];
   }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { focusElement, isPlainClick } from '../../utils/focusTarget';
 
 /**
@@ -20,6 +21,7 @@ const props = withDefaults(
   }>(),
   { href: '#main' },
 );
+const { messages } = useLocale();
 
 function onClick(event: MouseEvent): void {
   if (event.defaultPrevented || !isPlainClick(event)) return;
@@ -33,5 +35,5 @@ function onClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <a class="lily-skip-link" :href="href" @click="onClick"><slot>Skip to main content</slot></a>
+  <a class="lily-skip-link" :href="href" @click="onClick"><slot>{{ messages.skipToContent }}</slot></a>
 </template>

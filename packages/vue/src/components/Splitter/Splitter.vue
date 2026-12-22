@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, onUnmounted, ref } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -20,8 +21,9 @@ const props = withDefaults(
     step?: number;
     handleLabel?: string;
   }>(),
-  { orientation: 'horizontal', min: 10, max: 90, step: 5, handleLabel: 'Resize panels' },
+  { orientation: 'horizontal', min: 10, max: 90, step: 5, handleLabel: undefined },
 );
+const { messages } = useLocale();
 
 const model = defineModel<number>({ default: 50 });
 const containerRef = ref<HTMLElement>();
@@ -109,7 +111,7 @@ function onKeydown(e: KeyboardEvent): void {
       role="separator"
       tabindex="0"
       :aria-orientation="vertical ? 'horizontal' : 'vertical'"
-      :aria-label="handleLabel"
+      :aria-label="handleLabel ?? messages.resizePanels"
       :aria-valuenow="Math.round(model)"
       :aria-valuemin="min"
       :aria-valuemax="max"

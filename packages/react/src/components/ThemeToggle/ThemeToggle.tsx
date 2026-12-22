@@ -6,13 +6,14 @@ import { flushSync } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { bloomTransition } from '../../utils/bloomTransition';
 import { useTheme } from '../../providers/ThemeProvider';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-theme-toggle';
 const RAYS = [0, 60, 120, 180, 240, 300];
 
 export interface ThemeToggleProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  /** Accessible name. The button is pressed while this is true. @default 'Dark theme' */
+  /** Accessible name. The button is pressed while this is true. @default 'Dark theme' in the current language */
   label?: string;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
@@ -33,16 +34,17 @@ export interface ThemeToggleProps
  * ```
  */
 export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(function ThemeToggle(
-  { label = 'Dark theme', size = 'md', className, onClick, ...rest },
+  { label, size = 'md', className, onClick, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const { resolvedTheme, toggle } = useTheme();
 
   return (
     <button
       ref={ref}
       type="button"
-      aria-label={label}
+      aria-label={label ?? messages.darkTheme}
       {...rest}
       className={cx(CLASS, size !== 'md' && `${CLASS}--${size}`, className)}
       aria-pressed={resolvedTheme === 'dark'}

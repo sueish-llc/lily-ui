@@ -5,6 +5,7 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CascaderOption {
   value: string;
@@ -40,6 +41,7 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
   { options, value: valueProp, defaultValue = [], onChange, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const [path, setPath] = useControllableState<string[]>({
     value: valueProp,
     defaultValue,
@@ -65,7 +67,7 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
       ref={ref}
       className={cx('lily-cascader', className)}
       role="group"
-      aria-label="Cascader"
+      aria-label={messages.cascader}
       {...groupProps}
       {...others}
     >

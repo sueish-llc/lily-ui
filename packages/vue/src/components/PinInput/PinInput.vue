@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
+import { fillMessage } from '../../utils/messages';
 import { computed, ref } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -22,8 +24,9 @@ const props = withDefaults(
     disabled?: boolean;
     label?: string;
   }>(),
-  { length: 6, type: 'numeric', mask: false, size: 'md', disabled: false, label: 'Digit' },
+  { length: 6, type: 'numeric', mask: false, size: 'md', disabled: false, label: undefined },
 );
+const { messages } = useLocale();
 
 const { groupAttrs, controlId, invalid, required } = useFieldGroup();
 const model = defineModel<string>({ default: '' });
@@ -102,7 +105,7 @@ function onPaste(i: number, e: ClipboardEvent): void {
       maxlength="1"
       :disabled="disabled"
       :value="ch"
-      :aria-label="`${label} ${i + 1}`"
+      :aria-label="label ? `${label} ${i + 1}` : fillMessage(messages.pinDigit, { index: i + 1 })"
       :aria-invalid="invalid"
       :required="required"
       @input="onInput(i, $event)"
