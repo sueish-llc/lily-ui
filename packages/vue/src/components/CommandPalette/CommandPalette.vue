@@ -11,6 +11,7 @@ export interface CommandItem {
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
+import { useDismiss } from '../../composables/interactions';
 
 /**
  * CommandPalette — a ⌘K overlay with a search field and a filtered, grouped
@@ -31,6 +32,7 @@ const emit = defineEmits<{ select: [id: string] }>();
 const query = ref('');
 const active = ref(0);
 const inputRef = ref<HTMLInputElement>();
+const dialogRef = ref<HTMLElement | null>(null);
 const reactId = useId();
 const listId = `${reactId}-list`;
 
@@ -57,6 +59,9 @@ watch(open, (v) => {
   }
 });
 
+// The backdrop's own handler covers outside clicks.
+useDismiss(dialogRef, open, () => (open.value = false), { outsideClick: false });
+
 function globalKey(e: KeyboardEvent): void {
   if (props.hotkey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
@@ -80,9 +85,6 @@ function onKeydown(e: KeyboardEvent): void {
   } else if (e.key === 'Enter' && filtered.value[active.value]) {
     e.preventDefault();
     choose(filtered.value[active.value]!);
-  } else if (e.key === 'Escape') {
-    e.preventDefault();
-    open.value = false;
   }
 }
 </script>
@@ -90,6 +92,7 @@ function onKeydown(e: KeyboardEvent): void {
 <template>
   <div v-if="open" class="lily-command-palette" @pointerdown="open = false">
     <div
+      ref="dialogRef"
       class="lily-command-palette__dialog"
       role="dialog"
       aria-modal="true"

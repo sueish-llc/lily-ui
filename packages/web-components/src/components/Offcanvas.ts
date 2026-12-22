@@ -149,11 +149,12 @@ export class LilyOffcanvas extends LilyElement {
     this.panel = panel;
 
     this.cleanups.push(lockScroll());
-    this.cleanups.push(trapFocus(panel));
     // Escape + backdrop (outside) click both dismiss.
     this.cleanups.push(
       listenDismiss(panel, () => this.requestClose(), { outsideClick: true }),
     );
+    // After listenDismiss: a field that opens its popup on focus must stack above.
+    this.cleanups.push(trapFocus(panel));
   }
 
   /**

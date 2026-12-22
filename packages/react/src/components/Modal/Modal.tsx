@@ -60,9 +60,10 @@ export function Modal({
   // enter/exit visuals (and honors the motion tier automatically).
   const { isPresent, state, ref: presenceRef } = usePresence(open);
 
-  // Focus trap, scroll lock and dismissal track the *open* prop (not presence),
-  // so they engage/release immediately while the visual exit finishes.
-  useFocusTrap(dialogRef, open);
+  // Focus trap, scroll lock and dismissal follow the *open* prop on close, so
+  // they release immediately while the visual exit finishes.
+  // The node exists only once mounted and present, so trap from then on.
+  useFocusTrap(dialogRef, open && mounted && isPresent);
   useScrollLock(open);
   // Escape always closes; clicking the backdrop (outside the dialog) closes
   // only when allowed. This keeps keyboard + pointer dismissal in one place.

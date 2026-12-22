@@ -200,8 +200,9 @@ export class LilyDrawer extends LilyElement {
     this.panel = panel;
 
     this.cleanups.push(lockScroll());
-    this.cleanups.push(trapFocus(panel));
     this.cleanups.push(listenDismiss(panel, () => this.requestClose(), { outsideClick: true }));
+    // After listenDismiss: a field that opens its popup on focus must stack above.
+    this.cleanups.push(trapFocus(panel));
   }
 
   private closeOverlay(): void {

@@ -90,7 +90,21 @@ export class LilyCombobox extends LilyElement {
       render();
     };
 
+    // Listen only while open, so a closed combobox never swallows Escape.
+    const syncDismiss = () => {
+      if (this.open && !this.dispose) {
+        this.dispose = listenDismiss(root, () => {
+          this.open = false;
+          render();
+        });
+      } else if (!this.open) {
+        this.dispose?.();
+        this.dispose = null;
+      }
+    };
+
     const render = () => {
+      syncDismiss();
       const list = matches();
       input.setAttribute('aria-expanded', String(this.open));
       if (this.open && list[this.active]) input.setAttribute('aria-activedescendant', `${listboxId}-${this.active}`);
@@ -148,20 +162,14 @@ export class LilyCombobox extends LilyElement {
       } else if (e.key === 'Enter' && this.open && list[this.active]) {
         e.preventDefault();
         choose(list[this.active]!);
-      } else if (e.key === 'Escape') {
-        this.open = false;
-        render();
       }
     });
 
     root.append(input, listbox);
-    render();
-
+    // The previous listener pointed at the element this build replaces.
     this.dispose?.();
-    this.dispose = listenDismiss(root, () => {
-      this.open = false;
-      render();
-    });
+    this.dispose = null;
+    render();
 
     return { root, slot: null };
   }

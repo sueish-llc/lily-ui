@@ -136,11 +136,12 @@ export class LilyModal extends LilyElement {
     this.dialog = dialog;
 
     this.cleanups.push(lockScroll());
-    this.cleanups.push(trapFocus(dialog));
     // Escape always closes; the backdrop (outside) click closes only when allowed.
     this.cleanups.push(
       listenDismiss(dialog, () => this.requestClose(), { outsideClick: closeOnBackdrop }),
     );
+    // After listenDismiss: a field that opens its popup on focus must stack above.
+    this.cleanups.push(trapFocus(dialog));
   }
 
   /**

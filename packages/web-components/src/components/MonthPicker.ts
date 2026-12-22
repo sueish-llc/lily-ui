@@ -87,7 +87,6 @@ export class LilyMonthPicker extends LilyElement {
   private seeded = false;
 
   private dismissCleanup: (() => void) | null = null;
-  private escapeCleanup: (() => void) | null = null;
   private toggleEl: HTMLButtonElement | null = null;
   private gridEl: HTMLElement | null = null;
 
@@ -273,30 +272,16 @@ export class LilyMonthPicker extends LilyElement {
 
     this.dismissCleanup?.();
     this.dismissCleanup = null;
-    this.escapeCleanup?.();
-    this.escapeCleanup = null;
     this.gridEl = null;
 
     if (open) {
-      this.dismissCleanup = listenDismiss(
-        root,
-        () => {
-          this.open = false;
-          this.rerender();
-        },
-        { escape: false },
-      );
-
-      const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          e.stopPropagation();
-          this.open = false;
-          this.rerender();
-          this.toggleEl?.focus();
-        }
-      };
-      document.addEventListener('keydown', onKey);
-      this.escapeCleanup = () => document.removeEventListener('keydown', onKey);
+      // Escape returns focus to the toggle (the WAI-ARIA dialog expectation);
+      // an outside click leaves focus where the user clicked.
+      this.dismissCleanup = listenDismiss(root, (reason) => {
+        this.open = false;
+        this.rerender();
+        if (reason === 'escape') this.toggleEl?.focus();
+      });
 
       root.appendChild(this.buildPopup(popupId, titleId, alignEnd));
     }
@@ -397,8 +382,6 @@ export class LilyMonthPicker extends LilyElement {
   disconnectedCallback(): void {
     this.dismissCleanup?.();
     this.dismissCleanup = null;
-    this.escapeCleanup?.();
-    this.escapeCleanup = null;
   }
 }
 

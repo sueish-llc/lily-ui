@@ -228,22 +228,12 @@ export function DatePicker({
     }
   }
 
-  // Close on outside click; Escape is handled separately so we can restore
-  // focus to the toggle (the WAI-ARIA dialog expectation).
-  useDismiss(rootRef, open, () => setOpen(false), { escape: false });
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  // Escape returns focus to the toggle (the WAI-ARIA dialog expectation); an
+  // outside click leaves focus where the user clicked.
+  useDismiss(rootRef, open, (reason) => {
+    setOpen(false);
+    if (reason === 'escape') toggleRef.current?.focus();
+  });
 
   // Move DOM focus to the active day when navigating with the keyboard.
   useEffect(() => {

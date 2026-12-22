@@ -93,6 +93,7 @@ export {
   useDismiss,
   type DismissOptions,
 } from './composables/interactions';
+export type { DismissReason } from './utils/dismissLayers';
 
 // Scrollspy
 export { useScrollspy, type UseScrollspyOptions } from './composables/scrollspy';

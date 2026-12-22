@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useDismiss } from '../../composables/interactions';
 import Tree from '../Tree/Tree.vue';
 
 export interface TreeNode {
@@ -69,15 +70,6 @@ function onTriggerKeyDown(e: KeyboardEvent) {
   if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
     if (!props.disabled) isOpen.value = true;
-  } else if (e.key === 'Escape') {
-    isOpen.value = false;
-  }
-}
-
-function onPanelKeyDown(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    e.stopPropagation();
-    isOpen.value = false;
   }
 }
 
@@ -85,20 +77,18 @@ function handleTriggerClick() {
   if (!props.disabled) isOpen.value = !isOpen.value;
 }
 
-// Close on outside click
 const rootEl = ref<HTMLElement | null>(null);
-function onDocumentPointerDown(e: PointerEvent) {
-  if (rootEl.value && !rootEl.value.contains(e.target as Node)) {
-    isOpen.value = false;
-  }
-}
-onMounted(() => document.addEventListener('pointerdown', onDocumentPointerDown, true));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPointerDown, true));
+const triggerEl = ref<HTMLButtonElement | null>(null);
+useDismiss(rootEl, isOpen, (reason) => {
+  isOpen.value = false;
+  if (reason === 'escape') triggerEl.value?.focus();
+});
 </script>
 
 <template>
   <div ref="rootEl" :class="cx('lily-tree-select')">
     <button
+      ref="triggerEl"
       type="button"
       :class="cx(
         'lily-tree-select__trigger',
@@ -134,7 +124,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       :aria-label="ariaLabel"
       :class="cx('lily-tree-select__panel', 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')"
       :hidden="!isOpen"
-      @keydown="onPanelKeyDown"
     >
       <Tree
         :nodes="nodes"

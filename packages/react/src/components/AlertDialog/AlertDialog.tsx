@@ -77,7 +77,8 @@ export function AlertDialog({
 
   const { isPresent, state, ref: presenceRef } = usePresence(open);
 
-  useFocusTrap(dialogRef, open);
+  // The node exists only once mounted and present, so trap from then on.
+  useFocusTrap(dialogRef, open && mounted && isPresent);
   useScrollLock(open);
   // Escape closes; backdrop clicks do NOT (outsideClick: false per spec).
   useDismiss(dialogRef, open, onClose, { outsideClick: false });

@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useDismiss } from '../../hooks';
 
 export interface CommandItem {
   /** Stable id passed to `onSelect`. */
@@ -58,6 +59,7 @@ export function CommandPalette({
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const reactId = useId();
   const listId = `${reactId}-list`;
 
@@ -73,6 +75,9 @@ export function CommandPalette({
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [hotkey, open, onOpenChange]);
+
+  // The backdrop's own handler covers outside clicks.
+  useDismiss(dialogRef, open, () => onOpenChange(false), { outsideClick: false });
 
   // Reset + focus on open.
   useEffect(() => {
@@ -105,9 +110,6 @@ export function CommandPalette({
     } else if (e.key === 'Enter' && filtered[active]) {
       e.preventDefault();
       choose(filtered[active]!);
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      onOpenChange(false);
     }
   };
 
@@ -116,6 +118,7 @@ export function CommandPalette({
   return (
     <div className="lily-command-palette" onPointerDown={() => onOpenChange(false)}>
       <div
+        ref={dialogRef}
         className="lily-command-palette__dialog"
         role="dialog"
         aria-modal="true"

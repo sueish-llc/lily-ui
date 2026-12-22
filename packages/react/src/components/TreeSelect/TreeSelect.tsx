@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { mergeRefs } from '../../utils/mergeRefs';
 import { useControllableState, useDismiss } from '../../hooks';
 import { useFieldControl } from '../FormField';
 import { Tree } from '../Tree/Tree';
@@ -98,6 +99,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
   const reactId = useId();
   const popupId = `${reactId}-popup`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const fieldProps = useFieldControl<{
     id?: string;
@@ -117,7 +119,10 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
     onChange: onChange as (v: string | null) => void,
   });
 
-  useDismiss(rootRef, open, () => setOpen(false));
+  useDismiss(rootRef, open, (reason) => {
+    setOpen(false);
+    if (reason === 'escape') triggerRef.current?.focus();
+  });
 
   const displayLabel = selected ? (findLabel(nodes, selected) ?? selected) : null;
 
@@ -130,17 +135,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
     if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       setOpen(true);
-    } else if (e.key === 'Escape') {
-      setOpen(false);
     }
-  };
-
-  const onPanelKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      setOpen(false);
-    }
-    // Arrow/Enter/Space/Home/End are handled by the inner Tree component.
   };
 
   return (
@@ -149,7 +144,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
       className={cx(CLASS, className)}
     >
       <button
-        ref={ref}
+        ref={mergeRefs(ref, triggerRef)}
         id={triggerId}
         type="button"
         className={cx(`${CLASS}__trigger`, size !== 'md' && `${CLASS}__trigger--${size}`, disabled && `${CLASS}__trigger--disabled`)}
@@ -168,14 +163,12 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
         <ChevronIcon />
       </button>
 
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- dialog panel forwards Escape/arrow keys to the inner Tree */}
       <div
         id={popupId}
         role="dialog"
         aria-label={rest['aria-label'] ?? fieldProps['aria-label']}
         className={cx(`${CLASS}__panel`, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')}
         hidden={!open}
-        onKeyDown={onPanelKeyDown}
       >
         <Tree
           nodes={nodes}
