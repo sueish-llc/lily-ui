@@ -10,6 +10,22 @@ Lily UI は主要書体に LINE Seed を推奨しています。Web フォント
 
 ## セットアップ
 
+npm を使うなら、[Fontsource](https://fontsource.org/fonts/line-seed-jp) が配布しているパッケージを入れるのが簡単です。アプリで最初に読み込まれるファイルに、次のインポートを書きます。
+
+```bash
+npm install @fontsource/line-seed-jp
+```
+
+```ts
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
+```
+
+書体名は Lily UI の指定と同じなので、ほかの設定は要りません。フォントは文字の範囲ごとに別のファイルに分かれていて、ブラウザは画面に出る文字を含むファイルだけを読み込みます。
+
+### 自分でファイルを置く場合
+
 1. LINE Seed JP を <https://seed.line.me/index_jp.html> からダウンロードします。
 2. `.woff2` ファイルを、アプリが静的アセットを配信する場所に置きます（たとえば `public/fonts/`）。
 3. フォントフェイスを読み込みます。やり方は次のいずれかです。

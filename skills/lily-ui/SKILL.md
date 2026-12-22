@@ -40,6 +40,9 @@ toasts, and [a shop page](examples/bouquet-shop.tsx) built around Lily's motion.
 - Import `@lily-ui/css/styles` in the app entry, before your own CSS.
 - Wrap the app in `ThemeProvider defaultMode="system"`. With server rendering, also put
   `ThemeScript` in `<head>`.
+- Load the typeface. Lily is drawn for LINE Seed JP but doesn't ship it, so without this step the
+  page falls back to a font of the system. Install `@fontsource/line-seed-jp` and import its
+  `400.css`, `700.css` and `800.css` in the app entry. Skip it only if the project has its own font.
 - Wrap it in `ToastProvider` if you use `useToast`.
 - Set `<html lang>` and a page title.
 - Date and time components need the Temporal API. Add `temporal-polyfill` and import
