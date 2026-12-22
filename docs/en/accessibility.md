@@ -33,9 +33,9 @@ the picture.
   text and links, use `--lily-color-*-text` (`primary-text` / `accent-text` /
   `danger-text` / `warning-text` / `success-text` / `info-text`). The solid
   action/status fills (`primary` / `danger` / `success` / `info`) are deepened so
-  their on-fill text (white in light mode, near-black in dark mode) clears 7:1 in
-  the default state — **filled controls are AAA**. `warning` keeps its yellow with
-  near-black text (8.7:1; its transient hover is ~6.3:1). `accent` (藤 fuji) stays
+  their on-fill text (white in light mode, near-black in dark mode) clears 7:1,
+  also on hover and while pressed. `warning` keeps its yellow with near-black text
+  (8.7:1, and 12:1 or more on hover). `accent` (藤 fuji) stays
   vivid for emphasis/decoration — no component renders body text on it.
 - **Screen-reader utilities**: `.lily-visually-hidden`.
 - **Bypass blocks (2.4.1)**: put `SkipLink` first on the page so keyboard users can jump past navigation.

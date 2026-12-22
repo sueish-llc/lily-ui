@@ -12,6 +12,7 @@ import {
   type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { keepInView } from '../../utils/keepInView';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldControl } from '../FormField';
@@ -26,6 +27,10 @@ import { useControllableState, useDismiss } from '../../hooks';
 import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-datepicker';
+
+const placePopup = (popup: HTMLElement | null) => {
+  if (popup) keepInView(popup);
+};
 
 /** Day-of-week the calendar grid starts on: 0 = Sunday … 6 = Saturday. */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -377,6 +382,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
 
       {open && (
         <div
+          ref={placePopup}
           id={popupId}
           role="dialog"
           aria-modal="false"

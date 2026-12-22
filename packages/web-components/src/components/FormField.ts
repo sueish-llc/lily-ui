@@ -202,7 +202,9 @@ export class LilyFormField extends LilyElement {
       text = button.querySelector('span') ?? button;
       if (!text.id) text.id = `${field.label.id}-text`;
     }
-    this.wireAttr(button, 'aria-labelledby', `${field.label.id} ${text.id}`);
+    const hint = button.querySelector('.lily-file-upload__hint');
+    const parts = [field.label.id, text.id, hint?.id].filter(Boolean);
+    this.wireAttr(button, 'aria-labelledby', parts.join(' '));
 
     const monthPicker = button.closest('.lily-month-picker');
     monthPicker?.classList.toggle('lily-month-picker--invalid', field.invalid);

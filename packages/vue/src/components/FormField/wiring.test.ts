@@ -54,7 +54,7 @@ describe('FormField', () => {
   it.each<[string, Component, object, string]>([
     ['MonthPicker', L.MonthPicker, {}, 'Field* Choose month'],
     ['TreeSelect', L.TreeSelect, { nodes: [], placeholder: 'Pick' }, 'Field* Pick'],
-    ['FileUpload', L.FileUpload, { label: 'Drop' }, 'Field* Drop'],
+    ['FileUpload', L.FileUpload, { label: 'Drop', hint: '5 MB' }, 'Field* Drop 5 MB'],
   ])('names the %s button by the label and its text', async (_n, c, props, name) => {
     const { container } = await field(c, props);
     const button = container.querySelector('button')!;

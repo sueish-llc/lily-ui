@@ -27,11 +27,16 @@ export function formatMonth(
 import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
+import { keepInView } from '../../utils/keepInView';
 import { useField, useFieldControl } from '../../composables/field';
 import { toPlainYearMonth, type PlainYearMonthInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
 const CLASS = 'lily-month-picker';
+
+const placePopup = (popup: unknown) => {
+  if (popup instanceof HTMLElement) keepInView(popup);
+};
 
 /**
  * MonthPicker — pick a calendar month from a 12-month grid with prev/next year
@@ -239,6 +244,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
     <div
       v-if="open"
       :id="popupId"
+      :ref="placePopup"
       role="dialog"
       aria-modal="false"
       :aria-labelledby="titleId"

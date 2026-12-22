@@ -35,8 +35,8 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
   await page.clock.setFixedTime('2026-06-15T10:00:00+09:00');
 
   const pictures = new Map<string, Buffer>();
-  const picture = async (label: string) => {
-    pictures.set(label, await page.screenshot({ animations: 'disabled', fullPage: true }));
+  const picture = async (label: string, fullPage: boolean) => {
+    pictures.set(label, await page.screenshot({ animations: 'disabled', fullPage }));
   };
 
   await page.setViewportSize({ width: 1024, height: 720 });
@@ -50,7 +50,7 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
     await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ width, height: 720 });
     await settle(page);
-    await picture(`${colorScheme}-${width}`);
+    await picture(`${colorScheme}-${width}`, true);
   }
 
   await page.emulateMedia({ colorScheme: 'light' });
@@ -62,7 +62,9 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
     const stop = (await page.evaluate(describePage)).focus;
     stops.push(stop);
     if (stop === null) break;
-    await picture(`tab-${index}`);
+    // Only what is on the screen: for the full page the browser shrinks the window
+    // for a moment, and AppShell then hides its sidebar and the focus in it.
+    await picture(`tab-${index}`, false);
   }
   await page.close();
   return { errors, dom: dom.join('\n'), stops, pictures };

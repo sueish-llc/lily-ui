@@ -24,3 +24,25 @@ test('a calendar works with the keyboard', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
 });
+
+test('an open calendar stays on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  // A field inside padded content, such as a card, starts further in.
+  await page.locator('form').evaluate((form) => (form.style.paddingInline = '48px'));
+  const field = page.locator('form').getByRole('textbox', { name: '開始日' });
+  await field.fill('2026-01-15');
+  await page.locator('form').getByRole('button', { name: 'Choose date' }).click();
+  await expect(page.locator('[data-date="2026-01-15"]')).toBeFocused();
+
+  const box = (await page.locator('form [role="dialog"]').boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  const overflow = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+  expect(await overflow()).toBe(0);
+
+  await page.getByRole('button', { name: 'Next month' }).click();
+  expect(await overflow()).toBe(0);
+});

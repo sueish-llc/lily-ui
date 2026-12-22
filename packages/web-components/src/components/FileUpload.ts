@@ -45,7 +45,7 @@ export class LilyFileUpload extends LilyElement {
 
     const dropzone = h('button', {
       class: 'lily-file-upload__dropzone',
-      attrs: { type: 'button', disabled: disabled ? '' : null, 'aria-describedby': hintId },
+      attrs: { type: 'button', disabled: disabled ? '' : null },
     });
     dropzone.appendChild(h('span', { text: this.attr('label', this.messages.dropFiles)! }));
     if (hint) dropzone.appendChild(h('span', { class: 'lily-file-upload__hint', attrs: { id: hintId }, text: hint }));

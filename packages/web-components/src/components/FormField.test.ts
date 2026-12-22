@@ -48,7 +48,7 @@ describe('lily-form-field', () => {
   it.each([
     ['lily-month-picker', '', 'Field* Choose month'],
     ['lily-tree-select', 'placeholder="Pick"', 'Field* Pick'],
-    ['lily-file-upload', 'label="Drop"', 'Field* Drop'],
+    ['lily-file-upload', 'label="Drop" hint="5 MB"', 'Field* Drop 5 MB'],
   ])('names the %s button by the label and its text', async (tag, attrs, name) => {
     const body = await field(`<${tag} ${attrs}></${tag}>`);
     const button = body.querySelector('button')!;

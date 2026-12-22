@@ -1,6 +1,7 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { listenDismiss } from '../base/interactions';
 import { getDateTimeFormat, toPlainYearMonth, toUTCDate, type PlainYearMonthInput } from '../utils/datetime';
+import { keepInView } from '../utils/keepInView';
 
 const CLASS = 'lily-month-picker';
 
@@ -369,6 +370,8 @@ export class LilyMonthPicker extends LilyElement {
 
   protected update(): void {
     super.update();
+    const popup = this.querySelector<HTMLElement>(`.${CLASS}__popup`);
+    if (popup) keepInView(popup);
     if (this.open && this.focusCell) {
       this.focusCell = false;
       const el = this.gridEl?.querySelector<HTMLButtonElement>(

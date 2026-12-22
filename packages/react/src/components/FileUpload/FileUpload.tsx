@@ -96,7 +96,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
     'aria-describedby'?: string;
     'aria-invalid'?: AriaAttributes['aria-invalid'];
     required?: boolean;
-  }>({ 'aria-describedby': hintId });
+  }>({});
   const textId = `${reactId}-text`;
 
   const accept_ = (incoming: File[]) => {
@@ -126,7 +126,8 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
           fieldProps['aria-invalid'] && 'lily-file-upload__dropzone--invalid',
         )}
         id={field ? fieldProps.id : undefined}
-        aria-labelledby={field ? `${field.labelId} ${textId}` : undefined}
+        // All of the visible text, so that voice control can find the button.
+        aria-labelledby={field ? cx(field.labelId, textId, hintId) : undefined}
         disabled={disabled}
         aria-describedby={fieldProps['aria-describedby']}
         onClick={() => inputRef.current?.click()}

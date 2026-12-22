@@ -1,6 +1,7 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { listenDismiss } from '../base/interactions';
 import { getDateTimeFormat, today, toUTCDate, type PlainDateInput } from '../utils/datetime';
+import { keepInView } from '../utils/keepInView';
 
 const CLASS = 'lily-datepicker';
 
@@ -317,6 +318,7 @@ export class LilyDatePicker extends LilyElement {
       const popup = this.buildPopup();
       this.popupEl?.replaceWith(popup);
       this.popupEl = popup;
+      keepInView(popup);
     }
   }
 
@@ -621,6 +623,8 @@ export class LilyDatePicker extends LilyElement {
   /** Move DOM focus to the active day after a navigation-triggered rerender. */
   protected update(): void {
     super.update();
+    const popup = this.querySelector<HTMLElement>(`.${CLASS}__popup`);
+    if (popup) keepInView(popup);
     if (this.open && this.focusDay) {
       this.focusDay = false;
       const el = this.gridEl?.querySelector<HTMLButtonElement>(

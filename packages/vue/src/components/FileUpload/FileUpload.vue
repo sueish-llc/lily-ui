@@ -54,7 +54,7 @@ const reactId = useId();
 const textId = `${reactId}-text`;
 const hintId = computed(() => (props.hint ? `${props.id ?? reactId}-hint` : undefined));
 const field = useField();
-const fieldAttrs = useFieldControl(() => ({ 'aria-describedby': hintId.value }));
+const fieldAttrs = useFieldControl(() => ({}));
 
 function accept_(incoming: File[]): void {
   model.value = props.multiple ? [...model.value, ...incoming] : incoming.slice(0, 1);
@@ -83,7 +83,7 @@ function removeAt(i: number): void {
         dragging && 'lily-file-upload__dropzone--dragging',
         field?.invalid && 'lily-file-upload__dropzone--invalid',
       )"
-      :aria-labelledby="field ? `${field.labelId} ${textId}` : undefined"
+      :aria-labelledby="field ? cx(field.labelId, textId, hintId) : undefined"
       :disabled="disabled"
       :aria-describedby="fieldAttrs['aria-describedby']"
       @click="inputEl?.click()"
