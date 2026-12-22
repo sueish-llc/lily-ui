@@ -1,12 +1,22 @@
 'use client';
 
-import { forwardRef, useState, type AriaAttributes, type KeyboardEvent } from 'react';
+import {
+  forwardRef,
+  useState,
+  type AriaAttributes,
+  type HTMLAttributes,
+  type KeyboardEvent,
+} from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState } from '../../hooks';
 import { useFieldControl } from '../FormField';
 import { Chip } from '../Chip';
 
-export interface TagInputProps {
+export interface TagInputProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled list of tags. */
   value?: string[];
   /** Initial tags when uncontrolled. @default [] */
@@ -21,12 +31,9 @@ export interface TagInputProps {
   unique?: boolean;
   /** Disable adding/removing. @default false */
   disabled?: boolean;
-  /** Accessible label for the group/field. */
-  'aria-label'?: string;
   /** Builds the remove button label for a tag. @default `Remove ${tag}` */
   removeLabel?: (tag: string) => string;
   id?: string;
-  className?: string;
 }
 
 /**
@@ -40,18 +47,39 @@ export interface TagInputProps {
  * ```
  */
 export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagInput(
-  { value: valueProp, defaultValue = [], onChange, placeholder, delimiters = [','], unique = true, disabled = false, removeLabel = (t) => `Remove ${t}`, id, className, ...rest },
+  {
+    value: valueProp,
+    defaultValue = [],
+    onChange,
+    placeholder,
+    delimiters = [','],
+    unique = true,
+    disabled = false,
+    removeLabel = (t) => `Remove ${t}`,
+    id,
+    className,
+    ...rest
+  },
   ref,
 ) {
-  const [tags, setTags] = useControllableState<string[]>({ value: valueProp, defaultValue, onChange });
+  const [tags, setTags] = useControllableState<string[]>({
+    value: valueProp,
+    defaultValue,
+    onChange,
+  });
   const [draft, setDraft] = useState('');
+  const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl<{
     id?: string;
     'aria-label'?: string;
     'aria-describedby'?: string;
     'aria-invalid'?: AriaAttributes['aria-invalid'];
     required?: boolean;
-  }>({ id, 'aria-label': rest['aria-label'] });
+  }>({
+    id,
+    'aria-label': naming['aria-label'],
+    'aria-describedby': naming['aria-describedby'],
+  });
 
   const addTag = (raw: string) => {
     const t = raw.trim();
@@ -76,13 +104,19 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
 
   return (
     <div
+      {...others}
       ref={ref}
       className={cx('lily-tag-input', disabled && 'lily-tag-input--disabled', className)}
       role="group"
       aria-label={fieldProps['aria-label']}
+      aria-labelledby={naming['aria-labelledby']}
     >
       {tags.map((tag, i) => (
-        <Chip key={`${tag}-${i}`} onRemove={disabled ? undefined : () => removeAt(i)} removeLabel={removeLabel(tag)}>
+        <Chip
+          key={`${tag}-${i}`}
+          onRemove={disabled ? undefined : () => removeAt(i)}
+          removeLabel={removeLabel(tag)}
+        >
           {tag}
         </Chip>
       ))}

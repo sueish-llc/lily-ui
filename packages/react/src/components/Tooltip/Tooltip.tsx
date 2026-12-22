@@ -1,15 +1,20 @@
 'use client';
 
 import {
+  forwardRef,
   cloneElement,
   useId,
   useState,
   type ReactElement,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
 
-export interface TooltipProps {
+export interface TooltipProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'content' | 'children'
+> {
   /** The tooltip text. */
   content: ReactNode;
   /**
@@ -36,8 +41,12 @@ const CLASS = 'lily-tooltip';
  * <Tooltip content="Delete"><button aria-label="Delete">🗑</button></Tooltip>
  * ```
  */
-export function Tooltip({ content, children }: TooltipProps) {
-  const id = useId();
+export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
+  { content, children, className, ...rest },
+  ref,
+) {
+  const reactId = useId();
+  const id = rest.id ?? reactId;
   const [open, setOpen] = useState(false);
 
   const trigger = cloneElement(children, {
@@ -64,13 +73,21 @@ export function Tooltip({ content, children }: TooltipProps) {
     <span style={{ position: 'relative', display: 'inline-flex' }}>
       {trigger}
       <span
+        {...rest}
+        ref={ref}
         role="tooltip"
         id={id}
-        className={cx(CLASS, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')}
+        className={cx(
+          CLASS,
+          'lily-animate',
+          'lily-animate--fade-in',
+          'lily-animate--snappy',
+          className,
+        )}
         hidden={!open}
       >
         {content}
       </span>
     </span>
   );
-}
+});

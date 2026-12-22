@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   createContext,
   useCallback,
   useContext,
@@ -10,6 +11,7 @@ import {
   useState,
   type AriaAttributes,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
 
@@ -82,23 +84,29 @@ export function useFieldControl<
  * @param firstControl Whether the first input takes `controlId`, so clicking the
  * label focuses it. Pass `false` when the label should not activate anything
  * (e.g. radios, which it would select).
+ * @param own The component's own naming attributes, which win over the field's label.
  */
-export function useFieldGroup(firstControl = true) {
+export function useFieldGroup(
+  firstControl = true,
+  own: Pick<AriaAttributes, 'aria-label' | 'aria-labelledby' | 'aria-describedby'> = {},
+) {
   const field = useField();
   const registerControl = field?.registerControl;
   useEffect(
     () => (firstControl ? undefined : registerControl?.(null)),
     [firstControl, registerControl],
   );
+  const label = own['aria-label'];
+  const labelledBy = own['aria-labelledby'] ?? (label ? undefined : field?.labelId);
   return {
     controlId: field?.controlId,
-    groupProps: field
-      ? {
-          role: 'group',
-          'aria-labelledby': field.labelId,
-          'aria-describedby': joinIds(field.helpId, field.errorId),
-        }
-      : {},
+    groupProps: {
+      // A name has no effect without a role.
+      ...((label || labelledBy) && { role: 'group' }),
+      ...(label && { 'aria-label': label }),
+      ...(labelledBy && { 'aria-labelledby': labelledBy }),
+      'aria-describedby': joinIds(own['aria-describedby'], field?.helpId, field?.errorId),
+    },
     invalid: field?.invalid || undefined,
     required: field?.required || undefined,
   };
@@ -109,7 +117,7 @@ function joinIds(...ids: (string | undefined)[]): string | undefined {
   return ids.filter(Boolean).join(' ') || undefined;
 }
 
-export interface FormFieldProps {
+export interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {
   /** Field label text. */
   label: ReactNode;
   /** Optional help/hint text below the control. */
@@ -127,7 +135,6 @@ export interface FormFieldProps {
   hideLabel?: boolean;
   /** The control (Input, Select, …). */
   children: ReactNode;
-  className?: string;
 }
 
 const CLASS = 'lily-field';
@@ -149,16 +156,20 @@ const CLASS = 'lily-field';
  * </FormField>
  * ```
  */
-export function FormField({
-  label,
-  help,
-  error,
-  required = false,
-  controlId: controlIdProp,
-  hideLabel = false,
-  className,
-  children,
-}: FormFieldProps) {
+export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function FormField(
+  {
+    label,
+    help,
+    error,
+    required = false,
+    controlId: controlIdProp,
+    hideLabel = false,
+    className,
+    children,
+    ...rest
+  },
+  ref,
+) {
   const base = useId();
   const controlId = controlIdProp ?? `${base}-control`;
   const labelId = `${base}-label`;
@@ -181,7 +192,7 @@ export function FormField({
 
   return (
     <FieldContext.Provider value={context}>
-      <div className={cx(CLASS, className)}>
+      <div ref={ref} className={cx(CLASS, className)} {...rest}>
         <label
           id={labelId}
           className={cx('lily-label', hideLabel && 'lily-visually-hidden')}
@@ -208,4 +219,4 @@ export function FormField({
       </div>
     </FieldContext.Provider>
   );
-}
+});

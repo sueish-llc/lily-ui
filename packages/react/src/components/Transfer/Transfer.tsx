@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, useState } from 'react';
+import { forwardRef, useState, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 import { Button } from '../Button';
@@ -12,7 +13,10 @@ export interface TransferItem {
   disabled?: boolean;
 }
 
-export interface TransferProps {
+export interface TransferProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** All available items. */
   items: TransferItem[];
   /** Controlled values currently in the target list. */
@@ -27,7 +31,6 @@ export interface TransferProps {
   toTargetLabel?: string;
   /** Label for the move-to-source button. @default 'Remove selected' */
   toSourceLabel?: string;
-  className?: string;
 }
 
 /**
@@ -40,12 +43,27 @@ export interface TransferProps {
  * ```
  */
 export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Transfer(
-  { items, value: valueProp, defaultValue = [], onChange, titles = ['Available', 'Selected'], toTargetLabel = 'Add selected', toSourceLabel = 'Remove selected', className },
+  {
+    items,
+    value: valueProp,
+    defaultValue = [],
+    onChange,
+    titles = ['Available', 'Selected'],
+    toTargetLabel = 'Add selected',
+    toSourceLabel = 'Remove selected',
+    className,
+    ...rest
+  },
   ref,
 ) {
-  const [target, setTarget] = useControllableState<string[]>({ value: valueProp, defaultValue, onChange });
+  const [target, setTarget] = useControllableState<string[]>({
+    value: valueProp,
+    defaultValue,
+    onChange,
+  });
   const [checked, setChecked] = useState<Set<string>>(new Set());
-  const { groupProps } = useFieldGroup(false);
+  const [naming, others] = splitNaming(rest);
+  const { groupProps } = useFieldGroup(false, naming);
   const targetSet = new Set(target);
 
   const sourceItems = items.filter((it) => !targetSet.has(it.value));
@@ -59,12 +77,16 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
   };
 
   const moveToTarget = () => {
-    const moving = sourceItems.filter((it) => checked.has(it.value) && !it.disabled).map((it) => it.value);
+    const moving = sourceItems
+      .filter((it) => checked.has(it.value) && !it.disabled)
+      .map((it) => it.value);
     setTarget([...target, ...moving]);
     setChecked(new Set([...checked].filter((v) => !moving.includes(v))));
   };
   const moveToSource = () => {
-    const moving = targetItems.filter((it) => checked.has(it.value) && !it.disabled).map((it) => it.value);
+    const moving = targetItems
+      .filter((it) => checked.has(it.value) && !it.disabled)
+      .map((it) => it.value);
     setTarget(target.filter((v) => !moving.includes(v)));
     setChecked(new Set([...checked].filter((v) => !moving.includes(v))));
   };
@@ -94,13 +116,25 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
   const hasTargetChecked = targetItems.some((it) => checked.has(it.value));
 
   return (
-    <div ref={ref} className={cx('lily-transfer', className)} {...groupProps}>
+    <div ref={ref} className={cx('lily-transfer', className)} {...groupProps} {...others}>
       {renderList(titles[0], sourceItems)}
       <div className="lily-transfer__actions">
-        <Button size="sm" variant="outline" aria-label={toTargetLabel} disabled={!hasSourceChecked} onClick={moveToTarget}>
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label={toTargetLabel}
+          disabled={!hasSourceChecked}
+          onClick={moveToTarget}
+        >
           <span aria-hidden="true">›</span>
         </Button>
-        <Button size="sm" variant="outline" aria-label={toSourceLabel} disabled={!hasTargetChecked} onClick={moveToSource}>
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label={toSourceLabel}
+          disabled={!hasTargetChecked}
+          onClick={moveToSource}
+        >
           <span aria-hidden="true">‹</span>
         </Button>
       </div>

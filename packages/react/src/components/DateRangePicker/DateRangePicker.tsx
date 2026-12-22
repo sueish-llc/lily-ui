@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, type ReactNode, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { FieldContext, useFieldGroup } from '../FormField/FormField';
 import { useControllableState } from '../../hooks';
 import { DatePicker, type Weekday } from '../DatePicker';
@@ -10,7 +11,10 @@ import type { PlainDateInput } from '../../utils/datetime';
 /** A `[start, end]` date range (either side may be `null`). */
 export type DateRange = [Temporal.PlainDate | null, Temporal.PlainDate | null];
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled `[start, end]` range. */
   value?: DateRange;
   /** Initial range when uncontrolled. @default [null, null] */
@@ -33,7 +37,6 @@ export interface DateRangePickerProps {
   endLabel?: string;
   /** Separator between the two fields. @default '–' */
   separator?: ReactNode;
-  className?: string;
 }
 
 /**
@@ -46,47 +49,73 @@ export interface DateRangePickerProps {
  * <DateRangePicker onChange={([from, to]) => …} />
  * ```
  */
-export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(function DateRangePicker(
-  { value: valueProp, defaultValue = [null, null], onChange, min, max, locale, weekStartsOn = 1, disabled = false, startLabel = 'Start date', endLabel = 'End date', separator = '–', className },
-  ref,
-) {
-  const [range, setRange] = useControllableState<DateRange>({ value: valueProp, defaultValue, onChange });
-  const { groupProps, controlId, invalid, required } = useFieldGroup();
-  const [start, end] = range;
+export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
+  function DateRangePicker(
+    {
+      value: valueProp,
+      defaultValue = [null, null],
+      onChange,
+      min,
+      max,
+      locale,
+      weekStartsOn = 1,
+      disabled = false,
+      startLabel = 'Start date',
+      endLabel = 'End date',
+      separator = '–',
+      className,
+      ...rest
+    },
+    ref,
+  ) {
+    const [range, setRange] = useControllableState<DateRange>({
+      value: valueProp,
+      defaultValue,
+      onChange,
+    });
+    const [naming, others] = splitNaming(rest);
+    const { groupProps, controlId, invalid, required } = useFieldGroup(true, naming);
+    const [start, end] = range;
 
-  return (
-    <div ref={ref} className={cx('lily-date-range-picker', className)} {...groupProps}>
-      {/* The field labels the group; the two pickers must not claim its ids. */}
-      <FieldContext.Provider value={null}>
-      <DatePicker
-        id={controlId}
-        invalid={invalid}
-        required={required}
-        value={start}
-        max={end ?? max}
-        min={min}
-        locale={locale}
-        weekStartsOn={weekStartsOn}
-        disabled={disabled}
-        inputProps={{ 'aria-label': startLabel }}
-        onChange={(d) => setRange([d, end])}
-      />
-      <span className="lily-date-range-picker__sep" aria-hidden="true">
-        {separator}
-      </span>
-      <DatePicker
-        invalid={invalid}
-        required={required}
-        value={end}
-        min={start ?? min}
-        max={max}
-        locale={locale}
-        weekStartsOn={weekStartsOn}
-        disabled={disabled}
-        inputProps={{ 'aria-label': endLabel }}
-        onChange={(d) => setRange([start, d])}
-      />
-      </FieldContext.Provider>
-    </div>
-  );
-});
+    return (
+      <div
+        ref={ref}
+        className={cx('lily-date-range-picker', className)}
+        {...groupProps}
+        {...others}
+      >
+        {/* The field labels the group; the two pickers must not claim its ids. */}
+        <FieldContext.Provider value={null}>
+          <DatePicker
+            id={controlId}
+            invalid={invalid}
+            required={required}
+            value={start}
+            max={end ?? max}
+            min={min}
+            locale={locale}
+            weekStartsOn={weekStartsOn}
+            disabled={disabled}
+            inputProps={{ 'aria-label': startLabel }}
+            onChange={(d) => setRange([d, end])}
+          />
+          <span className="lily-date-range-picker__sep" aria-hidden="true">
+            {separator}
+          </span>
+          <DatePicker
+            invalid={invalid}
+            required={required}
+            value={end}
+            min={start ?? min}
+            max={max}
+            locale={locale}
+            weekStartsOn={weekStartsOn}
+            disabled={disabled}
+            inputProps={{ 'aria-label': endLabel }}
+            onChange={(d) => setRange([start, d])}
+          />
+        </FieldContext.Provider>
+      </div>
+    );
+  },
+);

@@ -1,13 +1,17 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
-export interface TimePickerProps {
+export interface TimePickerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled time (a `Temporal.PlainTime`), or `null`. */
   value?: Temporal.PlainTime | null;
   /** Initial time when uncontrolled. @default null */
@@ -27,7 +31,6 @@ export interface TimePickerProps {
   /** Accessible label for the AM/PM select. @default 'AM/PM' */
   meridiemLabel?: string;
   id?: string;
-  className?: string;
 }
 
 /**
@@ -43,7 +46,20 @@ export interface TimePickerProps {
  * ```
  */
 export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(
-  { value: valueProp, defaultValue = null, onChange, minuteStep = 5, hour12 = false, disabled = false, hourLabel = 'Hour', minuteLabel = 'Minute', meridiemLabel = 'AM/PM', id, className },
+  {
+    value: valueProp,
+    defaultValue = null,
+    onChange,
+    minuteStep = 5,
+    hour12 = false,
+    disabled = false,
+    hourLabel = 'Hour',
+    minuteLabel = 'Minute',
+    meridiemLabel = 'AM/PM',
+    id,
+    className,
+    ...rest
+  },
   ref,
 ) {
   const [value, setValue] = useControllableState<Temporal.PlainTime | null>({
@@ -51,13 +67,16 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     defaultValue,
     onChange,
   });
-  const { groupProps, controlId, invalid, required } = useFieldGroup();
+  const [naming, others] = splitNaming(rest);
+  const { groupProps, controlId, invalid, required } = useFieldGroup(true, naming);
   const h = value ? value.hour : null;
   const m = value ? value.minute : null;
 
   const minutes = Array.from({ length: Math.ceil(60 / minuteStep) }, (_, i) => i * minuteStep);
   const meridiem = h == null ? '' : h < 12 ? 'AM' : 'PM';
-  const dispHours = hour12 ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : Array.from({ length: 24 }, (_, i) => i);
+  const dispHours = hour12
+    ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    : Array.from({ length: 24 }, (_, i) => i);
   const dispHour = h == null ? '' : hour12 ? (h % 12 === 0 ? 12 : h % 12) : h;
 
   const compose = (nextH: number | null, nextM: number | null, nextMer: string) => {
@@ -74,7 +93,13 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
   };
 
   return (
-    <div ref={ref} className={cx('lily-time-picker', className)} id={id} {...groupProps}>
+    <div
+      ref={ref}
+      className={cx('lily-time-picker', className)}
+      id={id}
+      {...groupProps}
+      {...others}
+    >
       <select
         id={controlId}
         className="lily-select"
@@ -83,7 +108,9 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
         required={required}
         disabled={disabled}
         value={dispHour}
-        onChange={(e) => compose(e.target.value === '' ? null : Number(e.target.value), m, meridiem)}
+        onChange={(e) =>
+          compose(e.target.value === '' ? null : Number(e.target.value), m, meridiem)
+        }
       >
         <option value="">--</option>
         {dispHours.map((hr) => (
@@ -102,7 +129,13 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
         required={required}
         disabled={disabled}
         value={m ?? ''}
-        onChange={(e) => compose(hour12 ? (dispHour === '' ? null : Number(dispHour)) : h, e.target.value === '' ? null : Number(e.target.value), meridiem)}
+        onChange={(e) =>
+          compose(
+            hour12 ? (dispHour === '' ? null : Number(dispHour)) : h,
+            e.target.value === '' ? null : Number(e.target.value),
+            meridiem,
+          )
+        }
       >
         <option value="">--</option>
         {minutes.map((mn) => (

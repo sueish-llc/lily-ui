@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
@@ -9,7 +17,7 @@ import { useFocusTrap, useDismiss, useScrollLock, usePresence } from '../../hook
 /** Semantic intent of the alert dialog. */
 export type AlertDialogStatus = 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'neutral';
 
-export interface AlertDialogProps {
+export interface AlertDialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Whether the dialog is open. */
   open: boolean;
   /**
@@ -28,7 +36,6 @@ export interface AlertDialogProps {
   actions?: ReactNode;
   /** Semantic intent — tints the icon area. @default 'primary' */
   status?: AlertDialogStatus;
-  className?: string;
 }
 
 const CLASS = 'lily-alert-dialog';
@@ -60,15 +67,10 @@ const CLASS = 'lily-alert-dialog';
  * </AlertDialog>
  * ```
  */
-export function AlertDialog({
-  open,
-  onClose,
-  title,
-  children,
-  actions,
-  status = 'primary',
-  className,
-}: AlertDialogProps) {
+export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(function AlertDialog(
+  { open, onClose, title, children, actions, status = 'primary', className, ...rest },
+  ref,
+) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descId = useId();
@@ -101,7 +103,7 @@ export function AlertDialog({
       data-state={state}
     >
       <div
-        ref={mergeRefs(dialogRef, presenceRef)}
+        ref={mergeRefs(ref, dialogRef, presenceRef)}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -115,6 +117,7 @@ export function AlertDialog({
           'lily-animate--snappy',
           className,
         )}
+        {...rest}
       >
         <div className={`${CLASS}__header`}>
           <h2 id={titleId} className={`${CLASS}__title`}>
@@ -129,4 +132,4 @@ export function AlertDialog({
     </div>,
     document.body,
   );
-}
+});

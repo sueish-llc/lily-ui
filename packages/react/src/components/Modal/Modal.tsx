@@ -1,13 +1,21 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useFocusTrap, useDismiss, useScrollLock, usePresence } from '../../hooks';
 import { CloseButton } from '../CloseButton';
 
-export interface ModalProps {
+export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Whether the modal is open. */
   open: boolean;
   /** Called when the modal requests to close (Escape, backdrop, close button). */
@@ -22,7 +30,6 @@ export interface ModalProps {
   closeOnBackdrop?: boolean;
   /** Body content. */
   children: ReactNode;
-  className?: string;
 }
 
 const CLASS = 'lily-modal';
@@ -41,16 +48,20 @@ const CLASS = 'lily-modal';
  * </Modal>
  * ```
  */
-export function Modal({
-  open,
-  onClose,
-  title,
-  footer,
-  size = 'md',
-  closeOnBackdrop = true,
-  children,
-  className,
-}: ModalProps) {
+export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
+  {
+    open,
+    onClose,
+    title,
+    footer,
+    size = 'md',
+    closeOnBackdrop = true,
+    children,
+    className,
+    ...rest
+  },
+  ref,
+) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const title_id = useId();
   const [mounted, setMounted] = useState(false);
@@ -77,9 +88,17 @@ export function Modal({
   const dialogAnim = open ? 'zoom-in' : 'zoom-out';
 
   return createPortal(
-    <div className={cx('lily-backdrop', 'lily-animate', `lily-animate--${backdropAnim}`, 'lily-animate--snappy')} data-state={state}>
+    <div
+      className={cx(
+        'lily-backdrop',
+        'lily-animate',
+        `lily-animate--${backdropAnim}`,
+        'lily-animate--snappy',
+      )}
+      data-state={state}
+    >
       <div
-        ref={mergeRefs(dialogRef, presenceRef)}
+        ref={mergeRefs(ref, dialogRef, presenceRef)}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? title_id : undefined}
@@ -92,6 +111,7 @@ export function Modal({
           'lily-animate--snappy',
           className,
         )}
+        {...rest}
       >
         {title && (
           <div className={`${CLASS}__header`}>
@@ -107,4 +127,4 @@ export function Modal({
     </div>,
     document.body,
   );
-}
+});

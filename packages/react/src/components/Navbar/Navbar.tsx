@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { forwardRef, useId, useState, type ReactNode, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 
-export interface NavbarProps {
+export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   /** Brand/logo content (links to home). */
   brand?: ReactNode;
   /** href for the brand. @default '#' */
@@ -14,7 +14,6 @@ export interface NavbarProps {
   label?: string;
   /** Label for the mobile toggle button. @default 'Toggle navigation' */
   toggleLabel?: string;
-  className?: string;
 }
 
 const CLASS = 'lily-navbar';
@@ -33,19 +32,23 @@ const CLASS = 'lily-navbar';
  * </Navbar>
  * ```
  */
-export function Navbar({
-  brand,
-  brandHref = '#',
-  children,
-  label = 'Main',
-  toggleLabel = 'Toggle navigation',
-  className,
-}: NavbarProps) {
+export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
+  {
+    brand,
+    brandHref = '#',
+    children,
+    label = 'Main',
+    toggleLabel = 'Toggle navigation',
+    className,
+    ...rest
+  },
+  ref,
+) {
   const id = useId();
   const [open, setOpen] = useState(false);
 
   return (
-    <nav aria-label={label} className={cx(CLASS, className)}>
+    <nav ref={ref} aria-label={label} className={cx(CLASS, className)} {...rest}>
       {brand && (
         <a className={`${CLASS}__brand`} href={brandHref}>
           {brand}
@@ -61,12 +64,9 @@ export function Navbar({
       >
         <span aria-hidden="true">&#9776;</span>
       </button>
-      <div
-        id={id}
-        className={cx(`${CLASS}__collapse`, open && `${CLASS}__collapse--open`)}
-      >
+      <div id={id} className={cx(`${CLASS}__collapse`, open && `${CLASS}__collapse--open`)}>
         {children}
       </div>
     </nav>
   );
-}
+});

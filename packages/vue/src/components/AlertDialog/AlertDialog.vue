@@ -40,6 +40,8 @@ const props = withDefaults(
   { status: 'primary' },
 );
 
+// `class` and other attributes belong on the dialog, not on the backdrop or portal.
+defineOptions({ inheritAttrs: false });
 const emit = defineEmits<{ close: [] }>();
 defineSlots<{
   default?: () => unknown;
@@ -94,6 +96,7 @@ const dialogClass = computed(() =>
         :aria-describedby="descId"
         :data-state="state"
         :class="dialogClass"
+        v-bind="$attrs"
       >
         <div :class="`${CLASS}__header`">
           <h2 :id="titleId" :class="`${CLASS}__title`">{{ title }}</h2>

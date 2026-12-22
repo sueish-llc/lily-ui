@@ -1,13 +1,17 @@
 'use client';
 
-import { forwardRef, type CSSProperties } from 'react';
+import { forwardRef, type CSSProperties, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export type RangeDualValue = [number, number];
 
-export interface RangeDualProps {
+export interface RangeDualProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Minimum bound. @default 0 */
   min?: number;
   /** Maximum bound. @default 100 */
@@ -27,7 +31,6 @@ export interface RangeDualProps {
   /** Accessible label for the upper thumb. @default 'Maximum' */
   maxLabel?: string;
   id?: string;
-  className?: string;
 }
 
 /**
@@ -41,7 +44,21 @@ export interface RangeDualProps {
  * ```
  */
 export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function RangeDual(
-  { min = 0, max = 100, step = 1, value: valueProp, defaultValue, onChange, disabled = false, minLabel = 'Minimum', maxLabel = 'Maximum', id, className },
+  {
+    min = 0,
+    max = 100,
+    step = 1,
+    value: valueProp,
+    defaultValue,
+    onChange,
+    disabled = false,
+    minLabel = 'Minimum',
+    maxLabel = 'Maximum',
+    id,
+    className,
+    style,
+    ...rest
+  },
   ref,
 ) {
   const [value, setValue] = useControllableState<RangeDualValue>({
@@ -49,16 +66,24 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
     defaultValue: defaultValue ?? [min, max],
     onChange,
   });
-  const { groupProps, controlId, invalid } = useFieldGroup();
+  const [naming, others] = splitNaming(rest);
+  const { groupProps, controlId, invalid } = useFieldGroup(true, naming);
   const [lo, hi] = value;
   const pct = (v: number) => ((v - min) / (max - min)) * 100;
-  const style = {
+  const rangeStyle = {
+    ...style,
     '--lily-range-min': `${pct(lo)}%`,
     '--lily-range-max': `${pct(hi)}%`,
   } as CSSProperties;
 
   return (
-    <div ref={ref} className={cx('lily-range-dual', className)} style={style} {...groupProps}>
+    <div
+      ref={ref}
+      className={cx('lily-range-dual', className)}
+      style={rangeStyle}
+      {...groupProps}
+      {...others}
+    >
       <span className="lily-range-dual__track" aria-hidden="true" />
       <span className="lily-range-dual__fill" aria-hidden="true" />
       <input
