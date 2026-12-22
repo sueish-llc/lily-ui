@@ -144,11 +144,12 @@ export class LilyAlertDialog extends LilyElement {
     this.dialog = dialog;
 
     this.cleanups.push(lockScroll());
-    this.cleanups.push(trapFocus(dialog));
     // Escape closes; backdrop clicks do NOT (outsideClick: false).
     this.cleanups.push(
       listenDismiss(dialog, () => this.requestClose(), { outsideClick: false }),
     );
+    // After listenDismiss: a field that opens its popup on focus must stack above.
+    this.cleanups.push(trapFocus(dialog));
   }
 
   private closeAnimated(): void {

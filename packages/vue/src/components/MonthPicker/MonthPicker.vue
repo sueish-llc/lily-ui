@@ -120,19 +120,10 @@ function selectMonth(ym: Temporal.PlainYearMonth) {
   closePopup(true);
 }
 
-useDismiss(rootRef, open, () => (open.value = false), { escape: false });
-
-watch(open, (isOpen, _prev, onCleanup) => {
-  if (!isOpen) return;
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      open.value = false;
-      toggleRef.value?.focus();
-    }
-  };
-  document.addEventListener('keydown', onKey);
-  onCleanup(() => document.removeEventListener('keydown', onKey));
+// Escape returns focus to the toggle; an outside click leaves focus alone.
+useDismiss(rootRef, open, (reason) => {
+  open.value = false;
+  if (reason === 'escape') toggleRef.value?.focus();
 });
 
 watch([open, focused, viewYear], async () => {

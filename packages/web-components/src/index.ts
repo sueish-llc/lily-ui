@@ -22,6 +22,7 @@ export { defineLilyElements, elements } from './elements';
 // Base + helpers (for building custom Lily elements)
 export { LilyElement, h, define, uid, FORM_CONTROL_ATTRS, type BuildResult } from './base/LilyElement';
 export { lockScroll, trapFocus, listenDismiss, type DismissOptions } from './base/interactions';
+export type { DismissReason } from './base/dismissLayers';
 
 // Utilities
 export { cx, type ClassValue } from './utils/cx';

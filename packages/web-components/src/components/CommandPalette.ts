@@ -1,4 +1,5 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { listenDismiss } from '../base/interactions';
 
 export interface CommandItem {
   id: string;
@@ -28,6 +29,8 @@ export class LilyCommandPalette extends LilyElement {
     }
   };
 
+  private dismissCleanup: (() => void) | null = null;
+
   static get observedAttributes(): string[] {
     return ['open', 'items', 'placeholder', 'empty-text', 'hotkey', 'label'];
   }
@@ -39,6 +42,8 @@ export class LilyCommandPalette extends LilyElement {
 
   disconnectedCallback(): void {
     document.removeEventListener('keydown', this.onGlobalKey);
+    this.dismissCleanup?.();
+    this.dismissCleanup = null;
   }
 
   private setOpen(open: boolean): void {
@@ -59,6 +64,9 @@ export class LilyCommandPalette extends LilyElement {
   }
 
   protected build(): BuildResult {
+    this.dismissCleanup?.();
+    this.dismissCleanup = null;
+
     const open = this.boolAttr('open');
     if (!open) {
       this.wasOpen = false;
@@ -154,11 +162,11 @@ export class LilyCommandPalette extends LilyElement {
       } else if (e.key === 'Enter' && rows[this.active]) {
         e.preventDefault();
         choose(rows[this.active]!);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        this.setOpen(false);
       }
     });
+
+    // The backdrop's own handler covers outside clicks.
+    this.dismissCleanup = listenDismiss(dialog, () => this.setOpen(false), { outsideClick: false });
 
     dialog.append(input, list);
     root.appendChild(dialog);

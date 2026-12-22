@@ -89,8 +89,6 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     } else if (e.key === 'Enter' && open && matches[active]) {
       e.preventDefault();
       choose(matches[active]!);
-    } else if (e.key === 'Escape') {
-      setOpen(false);
     }
   };
 

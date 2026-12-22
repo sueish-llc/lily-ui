@@ -17,7 +17,7 @@ const CLASS = 'lily-dropdown';
 
 <template>
   <li role="none">
-    <button type="button" role="menuitem" :class="cx(`${CLASS}__item`)" v-bind="$attrs">
+    <button type="button" role="menuitem" tabindex="-1" :class="cx(`${CLASS}__item`)" v-bind="$attrs">
       <slot />
     </button>
   </li>

@@ -152,20 +152,12 @@ export function MonthPicker({
     closePopup(true);
   }
 
-  useDismiss(rootRef, open, () => setOpen(false), { escape: false });
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  // Escape returns focus to the toggle (the WAI-ARIA dialog expectation); an
+  // outside click leaves focus where the user clicked.
+  useDismiss(rootRef, open, (reason) => {
+    setOpen(false);
+    if (reason === 'escape') toggleRef.current?.focus();
+  });
 
   useEffect(() => {
     if (!open || !focusCellRef.current) return;

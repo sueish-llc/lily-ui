@@ -244,22 +244,10 @@ function commitText() {
   }
 }
 
-// Close on outside click; Escape is handled separately so we can restore
-// focus to the toggle (the WAI-ARIA dialog expectation).
-useDismiss(rootRef, open, () => (open.value = false), { escape: false });
-
-// Escape closes and returns focus to the toggle.
-watch(open, (isOpen, _prev, onCleanup) => {
-  if (!isOpen) return;
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      open.value = false;
-      toggleRef.value?.focus();
-    }
-  };
-  document.addEventListener('keydown', onKey);
-  onCleanup(() => document.removeEventListener('keydown', onKey));
+// Escape returns focus to the toggle; an outside click leaves focus alone.
+useDismiss(rootRef, open, (reason) => {
+  open.value = false;
+  if (reason === 'escape') toggleRef.value?.focus();
 });
 
 // Move DOM focus to the active day when navigating with the keyboard.

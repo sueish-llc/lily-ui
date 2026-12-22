@@ -170,8 +170,6 @@ export class LilyTreeSelect extends LilyElement {
       if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         if (!this.boolAttr('disabled')) this.setOpen(true);
-      } else if (e.key === 'Escape') {
-        this.setOpen(false);
       }
     });
     root.appendChild(trigger);
@@ -190,13 +188,6 @@ export class LilyTreeSelect extends LilyElement {
         ...(label ? { 'aria-label': label } : {}),
         ...(this.isOpen ? {} : { hidden: '' }),
       },
-    });
-
-    panel.addEventListener('keydown', (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        this.setOpen(false);
-      }
     });
 
     // --- Embedded tree ---
@@ -325,7 +316,12 @@ export class LilyTreeSelect extends LilyElement {
 
     // Wire dismiss after DOM is in place.
     if (this.isOpen) {
-      this.dismissCleanup = listenDismiss(root, () => this.setOpen(false));
+      this.dismissCleanup = listenDismiss(root, (reason) => {
+        this.setOpen(false);
+        if (reason === 'escape') {
+          this.querySelector<HTMLElement>(`.${CLASS}__trigger`)?.focus();
+        }
+      });
     }
 
     return { root, slot: null };

@@ -89,7 +89,8 @@ export function Drawer({
   // Hooks must run unconditionally; they no-op when not an open overlay.
   const overlayOpen = isOverlay && open;
   const { isPresent, state, ref: presenceRef } = usePresence(overlayOpen);
-  useFocusTrap(panelRef, overlayOpen);
+  // The node exists only once mounted and present, so trap from then on.
+  useFocusTrap(panelRef, overlayOpen && mounted && isPresent);
   useScrollLock(overlayOpen);
   useDismiss(panelRef, overlayOpen, () => onClose?.(), { outsideClick: true });
 

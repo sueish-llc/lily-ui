@@ -3,6 +3,8 @@
  * elements. Each returns a cleanup function.
  */
 
+import { pushDismissLayer, type DismissReason } from './dismissLayers';
+
 const FOCUSABLE =
   'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
@@ -33,9 +35,12 @@ export function trapFocus(node: HTMLElement): () => void {
 
   const getFocusable = () =>
     Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-      (e) => e.offsetParent !== null || e === document.activeElement,
+      (e) => e.tabIndex >= 0 && (e.offsetParent !== null || e === document.activeElement),
     );
 
+  // Move focus inside. The container is the fallback when nothing in it is
+  // focusable, so it has to accept programmatic focus.
+  if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
   (getFocusable()[0] ?? node).focus();
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -48,7 +53,7 @@ export function trapFocus(node: HTMLElement): () => void {
       return;
     }
     const activeEl = document.activeElement;
-    if (e.shiftKey && activeEl === first) {
+    if (e.shiftKey && (activeEl === first || activeEl === node)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && activeEl === last) {
@@ -70,28 +75,23 @@ export interface DismissOptions {
 }
 
 /**
- * Call `onDismiss` on Escape or click/tap outside `node`. Used by overlays
+ * Call `onDismiss` on Escape or a click/tap outside `node`. Used by overlays
  * (Dropdown, Popover, Modal, Offcanvas…).
+ *
+ * Open overlays form a stack: Escape dismisses only the topmost one, and clicks
+ * do not reach overlays beneath an open modal. Call this only while the overlay
+ * is open, and before moving focus into it, so nested popups stack above it.
  */
 export function listenDismiss(
   node: HTMLElement,
-  onDismiss: () => void,
+  onDismiss: (reason: DismissReason) => void,
   options: DismissOptions = {},
 ): () => void {
   const { escape = true, outsideClick = true } = options;
-
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (escape && e.key === 'Escape') onDismiss();
-  };
-  const onPointerDown = (e: PointerEvent) => {
-    if (!outsideClick) return;
-    if (!node.contains(e.target as Node)) onDismiss();
-  };
-
-  document.addEventListener('keydown', onKeyDown);
-  document.addEventListener('pointerdown', onPointerDown, true);
-  return () => {
-    document.removeEventListener('keydown', onKeyDown);
-    document.removeEventListener('pointerdown', onPointerDown, true);
-  };
+  return pushDismissLayer({
+    node: () => node,
+    escape: () => escape,
+    outsideClick: () => outsideClick,
+    dismiss: onDismiss,
+  });
 }

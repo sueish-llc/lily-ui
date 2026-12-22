@@ -80,8 +80,6 @@ function onKeydown(e: KeyboardEvent): void {
   } else if (e.key === 'Enter' && open.value && matches.value[activeIdx.value]) {
     e.preventDefault();
     choose(matches.value[activeIdx.value]!);
-  } else if (e.key === 'Escape') {
-    open.value = false;
   }
 }
 </script>

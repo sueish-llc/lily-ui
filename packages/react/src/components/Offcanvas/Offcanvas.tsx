@@ -67,7 +67,8 @@ export function Offcanvas({
   // drives unmount (honors the motion tier automatically).
   const { isPresent, state, ref: presenceRef } = usePresence(open);
 
-  useFocusTrap(panelRef, open);
+  // The node exists only once mounted and present, so trap from then on.
+  useFocusTrap(panelRef, open && mounted && isPresent);
   useScrollLock(open);
   // Escape + backdrop (outside) click both dismiss, handled in one hook.
   useDismiss(panelRef, open, onClose, { outsideClick: true });
