@@ -12,14 +12,14 @@ export interface CascaderOption {
  * Options are a JSON `options` attribute; the path seeds from a comma-joined
  * `value`. Dispatches a `change` event whose `detail` is the path array.
  *
- * Attributes: `options`, `value`, `label`.
+ * Attributes: `options`, `value`, `aria-label`.
  */
 export class LilyCascader extends LilyElement {
   private path: string[] = [];
   private initialized = false;
 
   static get observedAttributes(): string[] {
-    return ['options', 'value', 'label'];
+    return ['options', 'value', 'aria-label'];
   }
 
   private parse(): CascaderOption[] {
@@ -50,7 +50,7 @@ export class LilyCascader extends LilyElement {
       } else break;
     }
 
-    const root = h('div', { class: 'lily-cascader', attrs: { role: 'group', 'aria-label': this.attr('label', 'Cascader')! } });
+    const root = h('div', { class: 'lily-cascader', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Cascader')! } });
     columns.forEach((col, depth) => {
       const column = h('div', { class: 'lily-cascader__column' });
       for (const opt of col) {

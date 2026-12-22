@@ -4,7 +4,7 @@ export type HoverCardPlacement = 'top' | 'bottom' | 'left' | 'right';
 </script>
 
 <script setup lang="ts">
-import { ref, useId, onBeforeUnmount } from 'vue';
+import { computed, onBeforeUnmount, ref, useAttrs, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { SlotTrigger } from '../../utils/SlotTrigger';
 import { useDismiss } from '../../composables/interactions';
@@ -44,7 +44,11 @@ withDefaults(
 /** Open state; bind with `v-model:open`. */
 const open = defineModel<boolean>('open', { default: false });
 
-const id = useId();
+// `class` and other attributes belong on the popup, not on the wrapper.
+defineOptions({ inheritAttrs: false });
+const attrs = useAttrs();
+const generatedId = useId();
+const id = computed(() => (attrs.id as string | undefined) ?? generatedId);
 const rootRef = ref<HTMLSpanElement | null>(null);
 const CLASS = 'lily-hover-card';
 
@@ -83,6 +87,7 @@ onBeforeUnmount(clear);
   >
     <SlotTrigger :nodes="$slots.default?.()" :aria-describedby="open ? id : undefined" />
     <div
+      v-bind="$attrs"
       :id="id"
       role="tooltip"
       :class="cx(CLASS, `${CLASS}--${placement}`, 'lily-animate', 'lily-animate--zoom-in', 'lily-animate--snappy')"

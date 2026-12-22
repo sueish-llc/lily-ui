@@ -103,6 +103,16 @@ $prefix: cfg.$prefix;
 
   // Chevron drawn with an inline SVG (uses currentColor via mask not needed).
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7480' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+
+  &--sm {
+    height: fn.var-ref('control-h-sm');
+    font-size: fn.var-ref('text-sm');
+  }
+
+  &--lg {
+    height: fn.var-ref('control-h-lg');
+    font-size: fn.var-ref('text-lg');
+  }
 }
 
 // --- Checkbox / radio / switch ---------------------------------------------

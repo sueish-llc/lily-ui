@@ -5,7 +5,7 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * input keeps spinbutton semantics; the buttons add a pointer affordance.
  * Dispatches a `change` event whose `detail` is the value (`null` when empty).
  *
- * Attributes: `value`, `min`, `max`, `step`, `size`, `disabled`, `id`, `label`,
+ * Attributes: `value`, `min`, `max`, `step`, `size`, `disabled`, `id`, `aria-label`,
  * `decrement-label`, `increment-label`.
  */
 export class LilyNumberInput extends LilyElement {
@@ -13,7 +13,7 @@ export class LilyNumberInput extends LilyElement {
   private initialized = false;
 
   static get observedAttributes(): string[] {
-    return ['value', 'min', 'max', 'step', 'size', 'disabled', 'id', 'name', 'placeholder', 'required', 'readonly', 'label', 'decrement-label', 'increment-label'];
+    return ['value', 'min', 'max', 'step', 'size', 'disabled', 'id', 'name', 'placeholder', 'required', 'readonly', 'aria-label', 'decrement-label', 'increment-label'];
   }
 
   private optNum(name: string): number | undefined {
@@ -58,7 +58,7 @@ export class LilyNumberInput extends LilyElement {
         type: 'number',
         inputmode: 'decimal',
         id: this.attr('id') ?? null,
-        'aria-label': this.attr('label') ?? null,
+        'aria-label': this.attr('aria-label') ?? null,
         value: this.value ?? '',
         min,
         max,

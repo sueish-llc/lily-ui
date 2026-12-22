@@ -56,7 +56,7 @@ export class LilyOffcanvas extends LilyElement {
   private closing = false;
 
   static get observedAttributes(): string[] {
-    return ['open', 'title', 'placement'];
+    return ['open', 'title', 'placement', 'aria-label'];
   }
 
   connectedCallback(): void {
@@ -119,6 +119,7 @@ export class LilyOffcanvas extends LilyElement {
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': title ? this.titleId : null,
+        'aria-label': !title ? this.attr('aria-label') : null,
         'data-state': 'open',
       },
     });

@@ -7,7 +7,7 @@ import { Drawer } from './Drawer';
 describe('Drawer a11y', () => {
   it('permanent drawer has no violations', async () => {
     const { container } = render(
-      <Drawer variant="permanent" anchor="left" ariaLabel="セクション">
+      <Drawer variant="permanent" placement="start" aria-label="セクション">
         <nav aria-label="セクション">
           <ul>
             <li>
@@ -22,7 +22,7 @@ describe('Drawer a11y', () => {
 
   it('temporary drawer (open) has no violations', async () => {
     render(
-      <Drawer open onClose={() => {}} anchor="left" title="メニュー">
+      <Drawer open onClose={() => {}} placement="start" title="メニュー">
         <nav aria-label="メニュー">
           <ul>
             <li>

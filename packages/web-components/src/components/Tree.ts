@@ -18,7 +18,7 @@ interface FlatNode {
  * Nodes are a JSON `nodes` attribute (`{ id, label, children? }`). Dispatches a
  * `select` event whose `detail` is the selected id.
  *
- * Attributes: `nodes`, `default-expanded` (comma-joined ids), `selected`, `label`.
+ * Attributes: `nodes`, `default-expanded` (comma-joined ids), `selected`, `aria-label`.
  */
 export class LilyTree extends LilyElement {
   private expanded = new Set<string>();
@@ -28,7 +28,7 @@ export class LilyTree extends LilyElement {
   private refs = new Map<string, HTMLLIElement>();
 
   static get observedAttributes(): string[] {
-    return ['nodes', 'default-expanded', 'selected', 'label'];
+    return ['nodes', 'default-expanded', 'selected', 'aria-label'];
   }
 
   private parse(): TreeNode[] {
@@ -125,7 +125,7 @@ export class LilyTree extends LilyElement {
     const renderList = (list: TreeNode[], level: number): HTMLElement => {
       const ul = h('ul', {
         class: level === 0 ? 'lily-tree' : 'lily-tree__group',
-        attrs: { role: level === 0 ? 'tree' : 'group', 'aria-label': level === 0 ? this.attr('label') ?? null : null },
+        attrs: { role: level === 0 ? 'tree' : 'group', 'aria-label': level === 0 ? this.attr('aria-label') ?? null : null },
       });
       for (const node of list) {
         const hasChildren = !!node.children?.length;

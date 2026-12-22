@@ -42,7 +42,7 @@ export class LilyModal extends LilyElement {
   private closing = false;
 
   static get observedAttributes(): string[] {
-    return ['open', 'title', 'size', 'close-on-backdrop'];
+    return ['open', 'title', 'size', 'close-on-backdrop', 'aria-label'];
   }
 
   connectedCallback(): void {
@@ -106,6 +106,7 @@ export class LilyModal extends LilyElement {
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': title ? this.titleId : null,
+        'aria-label': !title ? this.attr('aria-label') : null,
         'data-state': 'open',
       },
     });

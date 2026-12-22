@@ -40,6 +40,19 @@ $root: '.#{cfg.class-name(tag-input)}';
     }
   }
 
+  &--sm {
+    padding-block: 0;
+
+    #{$root}__field {
+      font-size: fn.var-ref('text-sm');
+    }
+  }
+
+  &--lg #{$root}__field {
+    height: fn.var-ref('control-h-md');
+    font-size: fn.var-ref('text-lg');
+  }
+
   &--disabled {
     background-color: fn.var-ref('color-bg-subtle');
     cursor: not-allowed;

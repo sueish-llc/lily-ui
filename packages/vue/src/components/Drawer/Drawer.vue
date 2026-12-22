@@ -2,7 +2,7 @@
 /** How the drawer relates to the rest of the page. */
 export type DrawerVariant = 'temporary' | 'persistent' | 'permanent';
 /** Edge the drawer is anchored to. */
-export type DrawerAnchor = 'left' | 'right' | 'top' | 'bottom';
+export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
 </script>
 
 <script setup lang="ts">
@@ -14,15 +14,15 @@ import type { AnimationName } from '../../composables/animations';
 import CloseButton from '../CloseButton/CloseButton.vue';
 
 /** Slide animation per edge (temporary only) — enter slides in, exit reverses. */
-const ENTER_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-in-left',
-  right: 'slide-in-right',
+const ENTER_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-in-left',
+  end: 'slide-in-right',
   top: 'slide-in-down',
   bottom: 'slide-in-up',
 };
-const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-out-left',
-  right: 'slide-out-right',
+const EXIT_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-out-left',
+  end: 'slide-out-right',
   top: 'slide-out-up',
   bottom: 'slide-out-down',
 };
@@ -34,8 +34,8 @@ const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
  *
  * @example
  * ```vue
- * <Drawer :open="open" anchor="left" title="Menu" @close="open = false">…</Drawer>
- * <Drawer variant="permanent" anchor="left" aria-label="Sections">…</Drawer>
+ * <Drawer :open="open" placement="start" title="Menu" @close="open = false">…</Drawer>
+ * <Drawer variant="permanent" placement="start" aria-label="Sections">…</Drawer>
  * ```
  */
 const props = withDefaults(
@@ -44,14 +44,14 @@ const props = withDefaults(
     open?: boolean;
     /** Relationship to the page. */
     variant?: DrawerVariant;
-    /** Edge to anchor to. */
-    anchor?: DrawerAnchor;
+    /** Edge to attach to. */
+    placement?: DrawerPlacement;
     /** Visible title; also the accessible name (temporary). */
     title?: string;
     /** Accessible name when there is no visible title (e.g. a nav drawer). */
     ariaLabel?: string;
   }>(),
-  { open: false, variant: 'temporary', anchor: 'left' },
+  { open: false, variant: 'temporary', placement: 'start' },
 );
 
 // `class` and other attributes belong on the dialog, not on the backdrop or portal.
@@ -70,7 +70,7 @@ const hasTitle = computed(() => !!props.title || !!slots.title);
 const onClose = () => emit('close');
 
 const { isPresent, state, node: presenceRef } = usePresence(overlayOpen);
-const panelAnim = computed(() => (props.open ? ENTER_ANIM[props.anchor] : EXIT_ANIM[props.anchor]));
+const panelAnim = computed(() => (props.open ? ENTER_ANIM[props.placement] : EXIT_ANIM[props.placement]));
 const backdropAnim = computed(() => (props.open ? 'fade-in' : 'fade-out'));
 
 useFocusTrap(panelRef, overlayOpen);
@@ -101,7 +101,7 @@ const setPanel = (el: Element | ComponentPublicInstance | null) => {
           cx(
             CLASS,
             `${CLASS}--temporary`,
-            `${CLASS}--${anchor}`,
+            `${CLASS}--${placement}`,
             'lily-animate',
             `lily-animate--${panelAnim}`,
             'lily-animate--snappy',
@@ -125,7 +125,7 @@ const setPanel = (el: Element | ComponentPublicInstance | null) => {
     :aria-label="ariaLabel"
     :aria-labelledby="hasTitle ? titleId : undefined"
     :data-open="variant === 'persistent' ? String(open) : undefined"
-    :class="cx(CLASS, `${CLASS}--${variant}`, `${CLASS}--${anchor}`)"
+    :class="cx(CLASS, `${CLASS}--${variant}`, `${CLASS}--${placement}`)"
     v-bind="$attrs"
   >
     <div v-if="hasTitle" :class="`${CLASS}__header`">

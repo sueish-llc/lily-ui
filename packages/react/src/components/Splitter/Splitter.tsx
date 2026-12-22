@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useRef, type CSSProperties, type HTMLAttributes,
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
 
-export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** Start (first) pane content. */
   start: ReactNode;
   /** End (second) pane content. */
@@ -12,11 +12,11 @@ export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   /** Split direction. @default 'horizontal' */
   orientation?: 'horizontal' | 'vertical';
   /** Controlled size of the start pane, in percent. */
-  size?: number;
+  value?: number;
   /** Initial size of the start pane, in percent. @default 50 */
-  defaultSize?: number;
+  defaultValue?: number;
   /** Called with the new start-pane percent. */
-  onChange?: (size: number) => void;
+  onChange?: (value: number) => void;
   /** Minimum start-pane percent. @default 10 */
   min?: number;
   /** Maximum start-pane percent. @default 90 */
@@ -33,14 +33,14 @@ export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
  *
  * @example
  * ```tsx
- * <Splitter start={<Nav />} end={<Main />} defaultSize={30} />
+ * <Splitter start={<Nav />} end={<Main />} defaultValue={30} />
  * ```
  */
 export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Splitter(
-  { start, end, orientation = 'horizontal', size: sizeProp, defaultSize = 50, onChange, min = 10, max = 90, step = 5, handleLabel = 'Resize panels', className, style, ...rest },
+  { start, end, orientation = 'horizontal', value: valueProp, defaultValue = 50, onChange, min = 10, max = 90, step = 5, handleLabel = 'Resize panels', className, style, ...rest },
   ref,
 ) {
-  const [size, setSize] = useControllableState({ value: sizeProp, defaultValue: defaultSize, onChange });
+  const [size, setSize] = useControllableState({ value: valueProp, defaultValue, onChange });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const vertical = orientation === 'vertical';
   const clamp = (n: number) => Math.max(min, Math.min(max, n));

@@ -30,6 +30,11 @@ $root: '.#{cfg.class-name(chip)}';
     font-size: fn.var-ref('text-xs');
   }
 
+  &--lg {
+    padding-inline: fn.var-ref('space-4');
+    font-size: fn.var-ref('text-md');
+  }
+
   // Room for a full-size remove target without extra height around it.
   &:has(> &__remove) {
     padding-block: 0;

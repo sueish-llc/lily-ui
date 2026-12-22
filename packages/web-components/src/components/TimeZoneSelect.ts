@@ -34,7 +34,8 @@ function supportedTimeZones(): readonly string[] {
  * and the `change` event detail are the IANA id string that the `Temporal` API
  * consumes.
  *
- * Attributes: `value` (IANA id), `placeholder`, `disabled`, `aria-label`.
+ * Attributes: `value` (IANA id), `placeholder`, `disabled`, `size`,
+ * `aria-label`.
  *
  * @example
  * ```html
@@ -43,19 +44,20 @@ function supportedTimeZones(): readonly string[] {
  */
 export class LilyTimeZoneSelect extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['value', 'placeholder', 'disabled', 'aria-label'];
+    return ['value', 'placeholder', 'disabled', 'size', 'aria-label'];
   }
 
   protected build(): BuildResult {
     const disabled = this.boolAttr('disabled');
     const placeholder = this.attr('placeholder');
     const value = this.attr('value') ?? '';
+    const size = this.attr('size', 'md');
     const ariaLabel = this.attr('aria-label');
 
     const root = h('span', { class: 'lily-time-zone-select' });
 
     const select = h('select', {
-      class: 'lily-select',
+      class: ['lily-select', size !== 'md' && `lily-select--${size}`],
       attrs: { disabled: disabled ? '' : null, 'aria-label': ariaLabel ?? null },
     }) as HTMLSelectElement;
 

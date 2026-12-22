@@ -14,11 +14,11 @@ export interface MenuItemDef {
  * and arrow-key navigation. Items are a JSON `items` attribute. Dispatches a
  * `select` event whose `detail` is `{ value, index }`.
  *
- * Attributes: `items`, `label`.
+ * Attributes: `items`, `aria-label`.
  */
 export class LilyMenu extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['items', 'label'];
+    return ['items', 'aria-label'];
   }
 
   private parse(): MenuItemDef[] {
@@ -34,7 +34,7 @@ export class LilyMenu extends LilyElement {
 
   protected build(): BuildResult {
     const items = this.parse();
-    const root = h('div', { class: 'lily-menu', attrs: { role: 'menu', 'aria-label': this.attr('label') ?? null } });
+    const root = h('div', { class: 'lily-menu', attrs: { role: 'menu', 'aria-label': this.attr('aria-label') ?? null } });
 
     const enabled = items.map((it, i) => (!it.divider && !it.disabled ? i : -1)).filter((i) => i >= 0);
     const buttons = new Map<number, HTMLButtonElement>();

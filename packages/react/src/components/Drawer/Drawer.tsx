@@ -19,18 +19,18 @@ import type { AnimationName } from '../../motion/animations';
 /** How the drawer relates to the rest of the page. */
 export type DrawerVariant = 'temporary' | 'persistent' | 'permanent';
 /** Edge the drawer is anchored to. */
-export type DrawerAnchor = 'left' | 'right' | 'top' | 'bottom';
+export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
 
 /** Slide animation per edge (temporary only) — enter slides in, exit reverses. */
-const ENTER_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-in-left',
-  right: 'slide-in-right',
+const ENTER_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-in-left',
+  end: 'slide-in-right',
   top: 'slide-in-down',
   bottom: 'slide-in-up',
 };
-const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-out-left',
-  right: 'slide-out-right',
+const EXIT_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-out-left',
+  end: 'slide-out-right',
   top: 'slide-out-up',
   bottom: 'slide-out-down',
 };
@@ -45,15 +45,10 @@ export interface DrawerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   onClose?: () => void;
   /** Relationship to the page. @default 'temporary' */
   variant?: DrawerVariant;
-  /** Edge to anchor to. @default 'left' */
-  anchor?: DrawerAnchor;
+  /** Edge to attach to. @default 'start' */
+  placement?: DrawerPlacement;
   /** Visible title; also becomes the dialog's accessible name (temporary). */
   title?: ReactNode;
-  /**
-   * Accessible name when there is no visible `title` (e.g. a navigation drawer).
-   * Applied as `aria-label`.
-   */
-  ariaLabel?: string;
   /** Drawer content. */
   children: ReactNode;
 }
@@ -74,8 +69,8 @@ const CLASS = 'lily-drawer';
  *
  * @example
  * ```tsx
- * <Drawer open={open} onClose={close} anchor="left" title="Menu">…</Drawer>
- * <Drawer variant="permanent" anchor="left" ariaLabel="Sections">…</Drawer>
+ * <Drawer open={open} onClose={close} placement="start" title="Menu">…</Drawer>
+ * <Drawer variant="permanent" placement="start" aria-label="Sections">…</Drawer>
  * ```
  */
 export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
@@ -83,9 +78,8 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     open = false,
     onClose,
     variant = 'temporary',
-    anchor = 'left',
+    placement = 'start',
     title,
-    ariaLabel,
     children,
     className,
     ...rest
@@ -107,7 +101,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   useScrollLock(overlayOpen);
   useDismiss(panelRef, overlayOpen, () => onClose?.(), { outsideClick: true });
 
-  const anchorClass = `${CLASS}--${anchor}`;
+  const placementClass = `${CLASS}--${placement}`;
   const hasTitle = title != null && title !== '';
 
   // ── In-flow variants (permanent / persistent): no portal, no trap ─────────
@@ -115,10 +109,9 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     return (
       <div
         ref={mergeRefs(ref, panelRef)}
-        aria-label={ariaLabel}
         aria-labelledby={hasTitle ? titleId : undefined}
         data-open={variant === 'persistent' ? String(open) : undefined}
-        className={cx(CLASS, `${CLASS}--${variant}`, anchorClass, className)}
+        className={cx(CLASS, `${CLASS}--${variant}`, placementClass, className)}
         {...rest}
       >
         {(hasTitle || (onClose && variant === 'persistent')) && (
@@ -139,7 +132,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   // ── Temporary overlay ──────────────────────────────────────────────────────
   if (!mounted || !isPresent) return null;
 
-  const panelAnim = open ? ENTER_ANIM[anchor] : EXIT_ANIM[anchor];
+  const panelAnim = open ? ENTER_ANIM[placement] : EXIT_ANIM[placement];
 
   return createPortal(
     <div
@@ -155,13 +148,12 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         ref={mergeRefs(ref, panelRef, presenceRef)}
         role="dialog"
         aria-modal="true"
-        aria-label={!hasTitle ? ariaLabel : undefined}
         aria-labelledby={hasTitle ? titleId : undefined}
         data-state={state}
         className={cx(
           CLASS,
           `${CLASS}--temporary`,
-          anchorClass,
+          placementClass,
           'lily-animate',
           `lily-animate--${panelAnim}`,
           'lily-animate--snappy',

@@ -27,7 +27,7 @@ export default function SidebarNav({ groups, labels }: SidebarNavProps) {
   const isDesktop = useIsDesktop();
   if (!isDesktop) return null;
   return (
-    <Drawer variant="permanent" anchor="left" className="docs-drawer">
+    <Drawer variant="permanent" placement="start" className="docs-drawer">
       <NavList groups={groups} labels={labels} />
     </Drawer>
   );

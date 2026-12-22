@@ -167,7 +167,7 @@ export { LilyTooltip } from './components/Tooltip';
 export { LilyPopover } from './components/Popover';
 export { LilyModal, type ModalSize } from './components/Modal';
 export { LilyOffcanvas, type OffcanvasPlacement } from './components/Offcanvas';
-export { LilyDrawer, type DrawerVariant, type DrawerAnchor } from './components/Drawer';
+export { LilyDrawer, type DrawerVariant, type DrawerPlacement } from './components/Drawer';
 export { LilyCarousel } from './components/Carousel';
 
 // Primitives

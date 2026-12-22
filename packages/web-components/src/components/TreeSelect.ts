@@ -33,14 +33,14 @@ function findLabel(nodes: TreeNode[], id: string): string | undefined {
  * opens) combined with the Tree navigation.
  *
  * Attributes: `nodes` (JSON), `value`, `placeholder`, `disabled` (boolean),
- * `size` (`sm`|`md`|`lg`), `multiple` (boolean), `label` (aria-label).
+ * `size` (`sm`|`md`|`lg`), `multiple` (boolean), `aria-label`.
  *
  * Dispatches a `change` CustomEvent whose `detail` is the selected node id.
  *
  * @example
  * ```html
  * <lily-tree-select
- *   label="Category"
+ *   aria-label="Category"
  *   placeholder="Select a category"
  *   nodes='[{"id":"a","label":"A","children":[{"id":"a1","label":"A1"}]}]'
  * ></lily-tree-select>
@@ -63,7 +63,7 @@ export class LilyTreeSelect extends LilyElement {
   }
 
   static get observedAttributes(): string[] {
-    return ['nodes', 'value', 'placeholder', 'disabled', 'size', 'multiple', 'label'];
+    return ['nodes', 'value', 'placeholder', 'disabled', 'size', 'multiple', 'aria-label'];
   }
 
   attributeChangedCallback(
@@ -123,7 +123,7 @@ export class LilyTreeSelect extends LilyElement {
     const disabled = this.boolAttr('disabled');
     const size = this.attr('size', 'md');
     const placeholder = this.attr('placeholder', '');
-    const label = this.attr('label');
+    const label = this.attr('aria-label');
 
     if (this.treeFocusedId === null && nodes.length > 0) {
       this.treeFocusedId = nodes[0]!.id;

@@ -71,7 +71,7 @@ function labelledName(el: Element): string {
 describe('lily-tree-select name', () => {
   it('holds the label and the visible value (WCAG 2.5.3)', () => {
     document.body.innerHTML =
-      '<lily-tree-select label="Category" placeholder="Pick one"></lily-tree-select>';
+      '<lily-tree-select aria-label="Category" placeholder="Pick one"></lily-tree-select>';
     const trigger = document.querySelector('.lily-tree-select__trigger')!;
     expect(labelledName(trigger)).toBe('Category Pick one');
   });

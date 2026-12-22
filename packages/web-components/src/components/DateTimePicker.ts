@@ -88,7 +88,7 @@ function chevronIcon(dir: 'left' | 'right'): string {
  * - `Enter`/`Space` selects, `Escape` closes
  *
  * Attributes: `value` (ISO datetime), `min`, `max`, `locale`, `week-starts-on`,
- * `minute-step`, `disabled`, `size`, `status`, `align-end`, `toggle-label`,
+ * `minute-step`, `disabled`, `size`, `invalid`, `align-end`, `toggle-label`,
  * `id`, `name`. Dispatches a `change` event whose `detail` is the new ISO
  * datetime string (or `null` when cleared).
  *
@@ -130,7 +130,7 @@ export class LilyDateTimePicker extends LilyElement {
       'minute-step',
       'disabled',
       'size',
-      'status',
+      'invalid',
       'align-end',
       'toggle-label',
       'id',
@@ -372,7 +372,7 @@ export class LilyDateTimePicker extends LilyElement {
     this.syncFromValue();
 
     const disabled = this.boolAttr('disabled');
-    const invalid = this.attr('status') === 'danger';
+    const invalid = this.boolAttr('invalid');
     const alignEnd = this.boolAttr('align-end');
     const size = this.attr('size', 'md')!;
     const toggleLabel = this.attr('toggle-label', 'Choose date and time')!;
