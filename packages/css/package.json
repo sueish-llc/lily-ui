@@ -13,15 +13,22 @@
   "type": "module",
   "sideEffects": true,
   "exports": {
-    "./styles": "./dist/lily-ui.css",
-    "./styles/fonts": "./dist/fonts.css",
+    "./styles": {
+      "types": "./src/styles.d.ts",
+      "default": "./dist/lily-ui.css"
+    },
+    "./styles/fonts": {
+      "types": "./src/styles.d.ts",
+      "default": "./dist/fonts.css"
+    },
     "./scss": "./src/styles/index.scss",
     "./scss/*": "./src/styles/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "src/styles"
+    "src/styles",
+    "src/styles.d.ts"
   ],
   "scripts": {
     "build": "pnpm run build:main && pnpm run build:fonts",

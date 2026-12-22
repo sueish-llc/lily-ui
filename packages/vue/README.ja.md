@@ -2,25 +2,24 @@
 
 # @lily-ui/vue
 
-Lily UI の、アクセシブル（WCAG 2.1 AAA）で SSR / SSG に対応した Vue 3 コンポーネントライブラリです。マークアップ、振る舞い、ARIA 属性の紐付け、型を提供し、見た目のスタイルは [`@lily-ui/css`](../css) が担います。コンポーネントの構成は [`@lily-ui/react`](../react) と一対一で対応していて、クラス名も DOM もアクセシビリティも同じです。
+Lily UI の Vue 3 コンポーネントライブラリです。SSR と SSG に対応し、アクセシビリティは WCAG 2.1 の AAA を目標にしています。マークアップ、振る舞い、ARIA 属性の設定、型を提供し、見た目のスタイルは [`@lily-ui/css`](../css) が担います。コンポーネントの構成は [`@lily-ui/react`](../react) と一対一で対応していて、クラス名、DOM の構造、ARIA 属性、キーボード操作をそろえています。
 
 ## インストール
 
+0.2.0 以降の手順です。日付の部品に必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+
 ```bash
-pnpm add @lily-ui/vue @lily-ui/css vue
+npm install @lily-ui/vue @lily-ui/css
 ```
 
 ```vue
 <script setup lang="ts">
-// アプリのエントリで一度だけ読み込みます。
 import '@lily-ui/css/styles';
-import { ThemeProvider, Button } from '@lily-ui/vue';
+import { Button } from '@lily-ui/vue';
 </script>
 
 <template>
-  <ThemeProvider default-mode="system">
-    <Button status="primary" @click="$emit('hello')">こんにちは</Button>
-  </ThemeProvider>
+  <Button>保存する</Button>
 </template>
 ```
 

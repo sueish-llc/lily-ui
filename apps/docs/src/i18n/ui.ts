@@ -17,7 +17,7 @@ const ja: Dict = {
   'site.name': 'Lily UI',
   'site.tagline': 'トークンで彩る、アクセシブルなデザインシステム',
   'site.description':
-    'React・Vue・Web Components のどれでも同じ見た目と操作感になる、WCAG 2.1 AAA 準拠のデザインシステムです。',
+    'React・Vue・Web Components のどれでも同じ見た目と操作感になる、UI の部品集です。アクセシビリティは WCAG 2.1 の AAA を目標にしています。',
 
   'nav.components': 'コンポーネント',
   'nav.foundations': '基礎',
@@ -64,27 +64,6 @@ const ja: Dict = {
 
   'lang.switch': '言語',
 
-  'home.hero.eyebrow': 'デザインシステム',
-  'home.hero.cta.components': 'コンポーネントを見る',
-  'home.hero.cta.github': 'GitHub で見る',
-  'home.frameworks.title': '3 つのフレームワークで、同じ部品を',
-  'home.frameworks.body':
-    'React・Vue・Web Components のどれを選んでも、画面に表示される結果も、キーボードでの操作感も同じです。チームやページごとに、使い慣れたものを選べます。',
-  'home.principles.title': '設計の指針',
-  'home.principles.a11y.title': 'だれにとっても使いやすく',
-  'home.principles.a11y.body':
-    '文字は背景との差をしっかり取って読みやすく、操作はキーボードだけでも完結します。いま操作している場所も常に見え、動きは控えめです。見やすさの国際基準 WCAG の最高ランク AAA に合わせています。',
-  'home.principles.tokens.title': 'デザイントークン',
-  'home.principles.tokens.body':
-    '色・余白・角丸・影は、あらかじめ名前を付けた値（トークン）で指定します。数値やカラーコードを毎回直接書くことはありません。',
-  'home.principles.theming.title': 'テーマ（ライト・ダーク）',
-  'home.principles.theming.body':
-    '同じ名前の値にライトとダーク両方の色を用意してあるので、どの部品もどちらのモードでもきれいに表示されます。',
-  'home.principles.ai.title': 'AI Ready',
-  'home.principles.ai.body':
-    '部品の名前や設定項目、ファイルの並べ方をそろえてあるので、決まりに沿うだけで正しいコードを書けます。AI にコードを書かせるときも迷いません。',
-  'home.catalog.title': 'コンポーネント一覧',
-
   'comp.summary': '概要',
   'comp.playground': 'プレイグラウンド',
   'comp.preview': 'プレビュー',
@@ -112,7 +91,7 @@ const ja: Dict = {
   'a11y.keyboard': 'マウスがなくても、キーボードだけですべての操作ができます。',
   'a11y.focus': 'いまどこを操作しているかを示す枠（フォーカスの囲み）が、常にはっきり見えます。',
   'a11y.motion': '利用者が「画面の動きを減らす」設定にしているときは、過剰なアニメーションを止めます。',
-  'a11y.note': 'どのコンポーネントも、だれにとっても使いやすいように、見やすさの国際基準 WCAG の最高ランク AAA（WCAG 2.1 AAA）を満たすよう作っています。',
+  'a11y.note': 'どのコンポーネントも、だれにとっても使いやすいように、見やすさの国際基準 WCAG の最高ランク AAA（WCAG 2.1 AAA）を目標に作っています。',
 
   'footer.builtWith': 'このサイト自体、Lily UI のトークンで作っています。',
   'footer.license': 'MIT License',
@@ -124,7 +103,7 @@ const en: Dict = {
   'site.name': 'Lily UI',
   'site.tagline': 'An accessible design system, colored by tokens',
   'site.description':
-    'A WCAG 2.1 AAA design system that renders identically across React, Vue, and Web Components.',
+    'UI components with the same look in React, Vue, and Web Components. The accessibility target is WCAG 2.1 AAA.',
 
   'nav.components': 'Components',
   'nav.foundations': 'Foundations',
@@ -172,27 +151,6 @@ const en: Dict = {
 
   'lang.switch': 'Language',
 
-  'home.hero.eyebrow': 'Design system',
-  'home.hero.cta.components': 'Browse components',
-  'home.hero.cta.github': 'View on GitHub',
-  'home.frameworks.title': 'One component set, three frameworks',
-  'home.frameworks.body':
-    'Whether you pick React, Vue, or Web Components, the rendered HTML, class names, and keyboard behavior are identical. Choose per team or per page.',
-  'home.principles.title': 'Design principles',
-  'home.principles.a11y.title': 'WCAG 2.1 AAA',
-  'home.principles.a11y.body':
-    '7:1 body contrast, full keyboard support, visible focus, reduced motion. We target AAA, not AA.',
-  'home.principles.tokens.title': 'Token-driven',
-  'home.principles.tokens.body':
-    'Color, spacing, radius, and shadow are all named tokens — never raw values or hex codes.',
-  'home.principles.theming.title': 'Light / dark',
-  'home.principles.theming.body':
-    'The same token names carry both light and dark values, so every component holds up in either mode.',
-  'home.principles.ai.title': 'AI-friendly',
-  'home.principles.ai.body':
-    'Uniform prop names, class names, and file layout let an agent infer correct code from convention.',
-  'home.catalog.title': 'Component catalog',
-
   'comp.summary': 'Overview',
   'comp.playground': 'Playground',
   'comp.preview': 'Preview',
@@ -220,7 +178,7 @@ const en: Dict = {
   'a11y.keyboard': 'Every interaction works with the keyboard alone.',
   'a11y.focus': 'The focus ring is always visible.',
   'a11y.motion': 'Respects prefers-reduced-motion and stops excessive motion.',
-  'a11y.note': 'Every component is designed to meet WCAG 2.1 AAA.',
+  'a11y.note': 'The target for every component is WCAG 2.1 AAA.',
 
   'footer.builtWith': 'This site itself is built with Lily UI tokens.',
   'footer.license': 'MIT License',

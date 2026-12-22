@@ -2,7 +2,7 @@
   "name": "lily-ui-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "Lily UI — a token-driven, accessible (WCAG 2.1 AAA), SSR/SSG-ready design system. Ships as a framework-agnostic CSS library (@lily-ui/css) plus matching component libraries for React (@lily-ui/react), Vue (@lily-ui/vue), and Web Components (@lily-ui/web-components).",
+  "description": "Lily UI — a token-driven, accessible (built for WCAG 2.1 AAA), SSR/SSG-ready design system. Ships as a framework-agnostic CSS library (@lily-ui/css) plus matching component libraries for React (@lily-ui/react), Vue (@lily-ui/vue), and Web Components (@lily-ui/web-components).",
   "type": "module",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319",
