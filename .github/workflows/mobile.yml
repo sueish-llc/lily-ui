@@ -13,11 +13,6 @@ on:
 permissions:
   contents: read
 
-env:
-  APPIUM: 4.1.0
-  XCUITEST: 13.11.1
-  UIAUTOMATOR2: 10.8.8
-
 jobs:
   # ---------------------------------------------------------------------------
   # The pages to test. Built once, as a phone keeps the runner busy enough.
@@ -51,11 +46,15 @@ jobs:
   # Safari in the iPhone Simulator.
   # ---------------------------------------------------------------------------
   ios:
-    name: iPhone Simulator (Safari)
+    name: iPhone Simulator (Safari) ${{ matrix.mac }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26-intel, macos-26]
     needs: pages
-    runs-on: macos-26-intel # The ones with Apple chips are often taken.
+    runs-on: ${{ matrix.mac }}
     # A Mac can take a while to get, so a new push waits for the running tests.
-    concurrency: mobile-ios-${{ github.ref }}
+    concurrency: mobile-ios-${{ github.ref }}-${{ matrix.mac }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,6 +77,11 @@ jobs:
           xcrun simctl boot "$UDID"
 
       - name: Install Appium
+        env:
+          APPIUM: 3.9.1
+          # Newer ones compile an addon on Macs with Intel chips, for over 10 minutes.
+          XCUITEST: 12.12.3
+          npm_config_omit: optional # For real phones only.
         run: |
           npm install --global "appium@$APPIUM"
           appium driver install --source=npm "appium-xcuitest-driver@$XCUITEST"
@@ -94,7 +98,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: mobile-ios
+          name: mobile-${{ matrix.mac }}
           path: apps/e2e/test-results/mobile
 
   # ---------------------------------------------------------------------------
@@ -128,6 +132,9 @@ jobs:
           path: apps/e2e/dist
 
       - name: Install Appium
+        env:
+          APPIUM: 4.1.0
+          UIAUTOMATOR2: 10.8.8
         run: |
           npm install --global "appium@$APPIUM"
           appium driver install --source=npm "appium-uiautomator2-driver@$UIAUTOMATOR2"

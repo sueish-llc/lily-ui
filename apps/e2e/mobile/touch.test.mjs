@@ -75,7 +75,8 @@ for (const [name, target] of [
     await makeLong();
     await sleep(500);
     await device.swipe(await device.place(target), 0, -160, 300, 200);
-    await device.until('the page has scrolled', () => window.scrollY > 100);
+    // Hiding the toolbar of the browser takes a part of the 160px.
+    await device.until('the page has scrolled', () => window.scrollY > 60);
     await sleep(500);
     t.diagnostic(`scrolled ${await scrolled()}px`);
   });
@@ -92,33 +93,6 @@ test('FlipCard: turns with a swipe and with a tap', async () => {
   await sleep(800);
   await device.tap({ x: card.left + 60, y: card.top + 20 });
   await device.until('the front is shown', pressed, 'false');
-});
-
-test('PROBE', async () => {
-  const felt = () => device.run(() => window.felt.splice(0).join(' | '));
-  for (const [dx, wait] of [
-    [0.4, 800],
-    [0.4, 3000],
-    [0.1, 800],
-    [-0.4, 800],
-  ]) {
-    await device.show('FlipCard');
-    const card = await device.place('.lily-flip-card');
-    await device.swipe(card, card.width * dx, 0);
-    await sleep(wait);
-    console.log('PROBE swipe', dx, wait, await felt());
-    for (const [x, y] of [
-      [60, 20],
-      [card.width / 2, card.height / 2],
-      [100, card.height + 150],
-      [60, 20],
-    ]) {
-      await device.tap({ x: card.left + x, y: card.top + y });
-      await sleep(1500);
-      console.log('PROBE tap', x, y, await felt());
-    }
-    console.log('PROBE screen', await device.screen());
-  }
 });
 
 test('BeforeAfter: the edge follows the finger', async () => {

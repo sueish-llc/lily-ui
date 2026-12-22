@@ -26,7 +26,9 @@ const CAPABILITIES = {
     browserName: 'Chrome',
     'appium:automationName': 'UiAutomator2',
     'appium:uiautomator2ServerInstallTimeout': 120_000,
-    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre'] },
+    'goog:chromeOptions': {
+      args: ['--no-first-run', '--disable-fre', '--disable-features=Translate'],
+    },
   },
 }[platform];
 if (!CAPABILITIES) throw new Error('MOBILE must be ios or android');
