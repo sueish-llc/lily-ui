@@ -107,7 +107,7 @@ export default function HeaderNav({ groups, primaryLinks, labels }: HeaderNavPro
       <div onClickCapture={onNavClick}>
         <Drawer
           variant="temporary"
-          anchor="left"
+          placement="start"
           open={open}
           onClose={() => setOpen(false)}
           title={labels.menu}

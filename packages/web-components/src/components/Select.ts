@@ -10,6 +10,8 @@ import { LilyElement, h, FORM_CONTROL_ATTRS, type BuildResult } from '../base/Li
  * `aria-label`, `aria-describedby`, `aria-invalid`) are forwarded to the inner
  * `<select>`. Authored children (`<option>` elements) are slotted inside.
  *
+ * Attributes: `size`, plus the native attributes above.
+ *
  * @example
  * ```html
  * <lily-form-field label="Country">
@@ -22,11 +24,14 @@ import { LilyElement, h, FORM_CONTROL_ATTRS, type BuildResult } from '../base/Li
  */
 export class LilySelect extends LilyElement {
   static get observedAttributes(): string[] {
-    return [...FORM_CONTROL_ATTRS];
+    return ['size', ...FORM_CONTROL_ATTRS];
   }
 
   protected build(): BuildResult {
-    const inner = h('select', { class: 'lily-select' });
+    const size = this.attr('size', 'md');
+    const inner = h('select', {
+      class: ['lily-select', size !== 'md' && `lily-select--${size}`],
+    });
 
     this.forwardAttrs(inner, FORM_CONTROL_ATTRS);
 

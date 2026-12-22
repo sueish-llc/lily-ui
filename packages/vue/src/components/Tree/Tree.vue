@@ -12,11 +12,11 @@ import TreeBranch, { TreeKey, type TreeNode } from './TreeBranch.vue';
  *
  * @example
  * ```vue
- * <Tree label="ファイル" :nodes="tree" :default-expanded="['src']" @select="open" />
+ * <Tree aria-label="ファイル" :nodes="tree" :default-expanded="['src']" @select="open" />
  * ```
  */
 const props = withDefaults(
-  defineProps<{ nodes: TreeNode[]; defaultExpanded?: string[]; defaultSelected?: string | null; label?: string }>(),
+  defineProps<{ nodes: TreeNode[]; defaultExpanded?: string[]; defaultSelected?: string | null; ariaLabel?: string }>(),
   { defaultExpanded: () => [], defaultSelected: null },
 );
 const emit = defineEmits<{ select: [id: string]; 'expanded-change': [ids: string[]] }>();
@@ -109,7 +109,7 @@ provide(TreeKey, {
   expandedSet: () => expandedSet.value,
   selected: () => selected.value,
   focusedId: () => focusedId.value,
-  label: props.label,
+  label: props.ariaLabel,
   toggle,
   select,
   setFocused,

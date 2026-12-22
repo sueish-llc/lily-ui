@@ -54,8 +54,8 @@ export interface DateTimePickerProps extends Omit<
   disabled?: boolean;
   /** Control size. @default 'md' */
   size?: Extract<SizeToken, 'sm' | 'md' | 'lg'>;
-  /** Semantic status (used for the invalid/danger boundary styling). */
-  status?: 'danger';
+  /** Mark the field as invalid. @default false */
+  invalid?: boolean;
   /** Align the calendar popup to the field's end (right) edge. @default false */
   alignEnd?: boolean;
   /** Accessible label for the calendar toggle button. @default 'Choose date and time' */
@@ -124,7 +124,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
       minuteStep = 5,
       disabled = false,
       size = 'md',
-      status,
+      invalid = false,
       alignEnd = false,
       toggleLabel = 'Choose date and time',
       id,
@@ -144,7 +144,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     }>({
       id,
       'aria-describedby': naming['aria-describedby'],
-      'aria-invalid': status === 'danger' || undefined,
+      'aria-invalid': invalid || undefined,
     });
     const isInvalid = Boolean(fieldProps['aria-invalid']);
     const baseId = fieldProps.id ?? reactId;

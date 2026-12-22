@@ -81,7 +81,8 @@ const props = withDefaults(
     minuteStep?: number;
     disabled?: boolean;
     size?: 'sm' | 'md' | 'lg';
-    status?: 'danger';
+    /** Mark the field as invalid. */
+    invalid?: boolean;
     alignEnd?: boolean;
     toggleLabel?: string;
     id?: string;
@@ -103,7 +104,7 @@ const selected = defineModel<Temporal.PlainDateTime | null>({ default: null });
 const reactId = useId();
 const fieldAttrs = useFieldControl(() => ({
   id: props.id,
-  'aria-invalid': props.status === 'danger' || undefined,
+  'aria-invalid': props.invalid || undefined,
 }));
 const isInvalid = computed(() => Boolean(fieldAttrs.value['aria-invalid']));
 const baseId = computed(() => fieldAttrs.value.id ?? reactId);

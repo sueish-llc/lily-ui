@@ -14,7 +14,7 @@ function safeParse(iso: string): Temporal.PlainDate | null {
  * `<lily-calendar>` — an inline month grid for date selection. Dispatches a
  * `change` event whose `detail` is the selected ISO date string.
  *
- * Attributes: `value`, `min`, `max`, `locale`, `week-starts-on`, `label`.
+ * Attributes: `value`, `min`, `max`, `locale`, `week-starts-on`, `aria-label`.
  */
 export class LilyCalendar extends LilyElement {
   private value: Temporal.PlainDate | null = null;
@@ -31,7 +31,7 @@ export class LilyCalendar extends LilyElement {
   private focusSelectedDay = false;
 
   static get observedAttributes(): string[] {
-    return ['value', 'min', 'max', 'locale', 'week-starts-on', 'label'];
+    return ['value', 'min', 'max', 'locale', 'week-starts-on', 'aria-label'];
   }
 
   attributeChangedCallback(name?: string, oldValue?: string | null, newValue?: string | null): void {
@@ -89,7 +89,7 @@ export class LilyCalendar extends LilyElement {
     header.append(prev, h('span', { class: 'lily-calendar__title', attrs: { 'aria-live': 'polite' }, text: fmt(this.view, { year: 'numeric', month: 'long' }) }), next);
     root.appendChild(header);
 
-    const grid = h('div', { class: 'lily-calendar__grid', attrs: { role: 'group', 'aria-label': this.attr('label', 'Calendar')! } });
+    const grid = h('div', { class: 'lily-calendar__grid', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Calendar')! } });
     for (const wd of weekdays) grid.appendChild(h('span', { class: 'lily-calendar__weekday', attrs: { 'aria-hidden': 'true' }, text: wd }));
     for (const d of days) {
       const outside = d.month !== this.view.month;

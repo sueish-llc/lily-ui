@@ -7,7 +7,7 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * `[startIso, endIso]` tuple (each side `null` when empty).
  *
  * Attributes: `start`, `end`, `min`, `max`, `locale`, `week-starts-on`,
- * `disabled`, `start-label`, `end-label`, `separator`, `id`.
+ * `disabled`, `size`, `start-label`, `end-label`, `separator`, `id`.
  */
 export class LilyDateRangePicker extends LilyElement {
   private start: string | null = null;
@@ -15,7 +15,7 @@ export class LilyDateRangePicker extends LilyElement {
   private initialized = false;
 
   static get observedAttributes(): string[] {
-    return ['start', 'end', 'min', 'max', 'locale', 'week-starts-on', 'disabled', 'start-label', 'end-label', 'separator', 'id'];
+    return ['start', 'end', 'min', 'max', 'locale', 'week-starts-on', 'disabled', 'size', 'start-label', 'end-label', 'separator', 'id'];
   }
 
   protected build(): BuildResult {
@@ -29,6 +29,7 @@ export class LilyDateRangePicker extends LilyElement {
     const locale = this.attr('locale');
     const weekStartsOn = this.attr('week-starts-on');
     const disabled = this.boolAttr('disabled');
+    const size = this.attr('size');
 
     const root = h('div', { class: 'lily-date-range-picker', attrs: { id: this.attr('id') ?? null } });
 
@@ -37,6 +38,7 @@ export class LilyDateRangePicker extends LilyElement {
       if (value) dp.setAttribute('value', value);
       if (locale) dp.setAttribute('locale', locale);
       if (weekStartsOn) dp.setAttribute('week-starts-on', weekStartsOn);
+      if (size) dp.setAttribute('size', size);
       if (disabled) dp.setAttribute('disabled', '');
       dp.setAttribute('aria-label', label);
       return dp;

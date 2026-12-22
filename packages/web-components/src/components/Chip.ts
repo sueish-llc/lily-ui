@@ -7,7 +7,7 @@ export type ChipStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info' |
  * removable (`removable`); these modes are mutually exclusive (removable wins).
  * A removable chip dispatches a bubbling `remove` event from its host.
  *
- * Attributes: `status`, `small`, `selected`, `clickable`, `removable`, `remove-label`.
+ * Attributes: `status`, `size`, `selected`, `clickable`, `removable`, `remove-label`.
  *
  * @example
  * ```html
@@ -17,18 +17,19 @@ export type ChipStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info' |
  */
 export class LilyChip extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['status', 'small', 'selected', 'clickable', 'removable', 'remove-label'];
+    return ['status', 'size', 'selected', 'clickable', 'removable', 'remove-label'];
   }
 
   protected build(): BuildResult {
     const status = this.attr('status', 'neutral');
+    const size = this.attr('size', 'md');
     const selected = this.boolAttr('selected');
     const removable = this.boolAttr('removable');
     const asButton = this.boolAttr('clickable') && !removable;
     const dataStatus = status !== 'neutral' && !selected ? status : null;
     const classes = [
       'lily-chip',
-      this.boolAttr('small') && 'lily-chip--sm',
+      size !== 'md' && `lily-chip--${size}`,
       selected && 'lily-chip--selected',
       asButton && 'lily-chip--clickable',
     ];

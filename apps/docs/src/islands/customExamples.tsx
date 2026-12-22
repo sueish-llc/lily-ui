@@ -120,7 +120,7 @@ function DrawerDemo() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>ドロワーを開く</Button>
-      <Drawer open={open} onClose={() => setOpen(false)} anchor="left" title="メニュー">
+      <Drawer open={open} onClose={() => setOpen(false)} placement="start" title="メニュー">
         ドロワーの中身です。
       </Drawer>
     </>
@@ -604,7 +604,7 @@ function Example() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>ドロワーを開く</Button>
-      <Drawer open={open} onClose={() => setOpen(false)} anchor="left" title="メニュー">
+      <Drawer open={open} onClose={() => setOpen(false)} placement="start" title="メニュー">
         ドロワーの中身です。
       </Drawer>
     </>
@@ -618,12 +618,12 @@ const open = ref(false);
 
 <template>
   <Button @click="open = true">ドロワーを開く</Button>
-  <Drawer :open="open" anchor="left" title="メニュー" @close="open = false">
+  <Drawer :open="open" placement="start" title="メニュー" @close="open = false">
     ドロワーの中身です。
   </Drawer>
 </template>`,
     wc: `<lily-button id="open">ドロワーを開く</lily-button>
-<lily-drawer id="dr" anchor="left" title="メニュー">ドロワーの中身です。</lily-drawer>
+<lily-drawer id="dr" placement="start" title="メニュー">ドロワーの中身です。</lily-drawer>
 <script type="module">
   import '@lily-ui/web-components';
   const dr = document.getElementById('dr');

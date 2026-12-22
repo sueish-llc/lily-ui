@@ -14,10 +14,10 @@ import { useFieldGroup } from '../../composables/field';
  *
  * @example
  * ```vue
- * <ColorPicker v-model="color" label="テーマ色" />
+ * <ColorPicker v-model="color" aria-label="テーマ色" />
  * ```
  */
-const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; label?: string }>(), {
+const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; ariaLabel?: string }>(), {
   swatches: () => DEFAULT_SWATCHES,
   custom: true,
   customLabel: 'Custom',
@@ -31,7 +31,7 @@ const customId = useId();
 
 <template>
   <div :class="cx('lily-color-picker')">
-    <div class="lily-color-picker__swatches" role="group" :aria-label="label ?? 'Color'" v-bind="label ? {} : groupAttrs">
+    <div class="lily-color-picker__swatches" role="group" :aria-label="ariaLabel ?? 'Color'" v-bind="ariaLabel ? {} : groupAttrs">
       <button
         v-for="hex in swatches"
         :key="hex"

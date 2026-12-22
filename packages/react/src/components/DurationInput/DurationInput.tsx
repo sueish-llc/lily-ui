@@ -19,8 +19,8 @@ export interface DurationInputProps
   disabled?: boolean;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Status modifier. */
-  status?: 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'neutral';
+  /** Mark the fields as invalid. @default false */
+  invalid?: boolean;
   /** Native `name` forwarded to a hidden serialization input. */
   name?: string;
   /** `id` applied to the wrapping group element. */
@@ -74,7 +74,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
     withSeconds = false,
     disabled = false,
     size = 'md',
-    status,
+    invalid: invalidProp = false,
     name,
     id,
     hoursLabel = 'Hours',
@@ -96,7 +96,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
   const s = dur ? dur.seconds : null;
 
   const uid = useId();
-  const { groupProps, controlId, invalid, required } = useFieldGroup();
+  const { groupProps, controlId, invalid: fieldInvalid, required } = useFieldGroup();
+  const invalid = invalidProp || fieldInvalid;
   const hourId = controlId ?? `${uid}-h`;
   const minId = `${uid}-m`;
   const secId = `${uid}-s`;
@@ -108,7 +109,6 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
   const rootClasses = cx(
     'lily-duration-input',
     size !== 'md' && `lily-duration-input--${size}`,
-    status && `lily-duration-input--${status}`,
     className,
   );
 

@@ -52,8 +52,10 @@ const props = withDefaults(
     /** Optional placeholder shown as a disabled first option. */
     placeholder?: string;
     disabled?: boolean;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
   }>(),
-  { disabled: false },
+  { disabled: false, size: 'md' },
 );
 
 const model = defineModel<string>({ default: '' });
@@ -72,7 +74,7 @@ function onChange(e: Event) {
   <span :class="[cx('lily-time-zone-select'), $attrs.class]">
     <select
       v-bind="fieldAttrs"
-      class="lily-select"
+      :class="cx('lily-select', size !== 'md' && `lily-select--${size}`)"
       :disabled="disabled"
       :value="model"
       @change="onChange"

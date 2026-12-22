@@ -19,10 +19,15 @@ import { useFieldControl } from '../../composables/field';
  * </FormField>
  * ```
  */
-const props = defineProps<{
-  /** Bound value (`v-model`). */
-  modelValue?: string | number;
-}>();
+const props = withDefaults(
+  defineProps<{
+    /** Bound value (`v-model`). */
+    modelValue?: string | number;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
+  }>(),
+  { size: 'md' },
+);
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
@@ -37,7 +42,7 @@ const selectAttrs = computed(() =>
     : { ...fieldAttrs.value, value: props.modelValue },
 );
 
-const classes = computed(() => cx('lily-select'));
+const classes = computed(() => cx('lily-select', props.size !== 'md' && `lily-select--${props.size}`));
 </script>
 
 <template>

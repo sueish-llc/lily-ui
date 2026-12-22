@@ -31,6 +31,8 @@ export interface TagInputProps extends Omit<
   unique?: boolean;
   /** Disable adding/removing. @default false */
   disabled?: boolean;
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Builds the remove button label for a tag. @default `Remove ${tag}` */
   removeLabel?: (tag: string) => string;
   id?: string;
@@ -54,7 +56,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
     placeholder,
     delimiters = [','],
     unique = true,
-    disabled = false,
+    disabled = false, size = 'md',
     removeLabel = (t) => `Remove ${t}`,
     id,
     className,
@@ -106,7 +108,8 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
     <div
       {...others}
       ref={ref}
-      className={cx('lily-tag-input', disabled && 'lily-tag-input--disabled', className)}
+      className={cx('lily-tag-input', size !== 'md' && `lily-tag-input--${size}`,
+        disabled && 'lily-tag-input--disabled', className)}
       role="group"
       aria-label={fieldProps['aria-label']}
       aria-labelledby={naming['aria-labelledby']}

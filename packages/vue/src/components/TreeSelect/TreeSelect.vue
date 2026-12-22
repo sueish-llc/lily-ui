@@ -147,7 +147,7 @@ useDismiss(rootEl, isOpen, (reason) => {
       <Tree
         :nodes="nodes"
         :default-selected="selected"
-        :label="ariaLabel"
+        :aria-label="ariaLabel"
         class="lily-tree-select__tree"
         @select="handleSelect"
       />

@@ -7,8 +7,8 @@ export type ChipStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info' |
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   /** Semantic color. @default 'neutral' */
   status?: ChipStatus;
-  /** Smaller size. @default false */
-  small?: boolean;
+  /** Size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Selected/active (e.g. a filter chip). Renders a solid fill + `aria-pressed`. */
   selected?: boolean;
   /** Make the whole chip a toggle button. Ignored when `onRemove` is set. */
@@ -33,14 +33,14 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
  * ```
  */
 export const Chip = forwardRef<HTMLSpanElement, ChipProps>(function Chip(
-  { status = 'neutral', small = false, selected = false, clickable = false, onRemove, removeLabel = 'Remove', className, children, ...rest },
+  { status = 'neutral', size = 'md', selected = false, clickable = false, onRemove, removeLabel = 'Remove', className, children, ...rest },
   ref,
 ) {
   const removable = typeof onRemove === 'function';
   const asButton = clickable && !removable;
   const classes = cx(
     'lily-chip',
-    small && 'lily-chip--sm',
+    size !== 'md' && `lily-chip--${size}`,
     selected && 'lily-chip--selected',
     asButton && 'lily-chip--clickable',
     className,

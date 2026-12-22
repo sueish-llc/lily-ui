@@ -9,7 +9,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
  * are `"HH:MM"` strings.
  *
  * Attributes: `value` (`"HH:MM"`), `minute-step`, `hour12`, `disabled`,
- * `hour-label`, `minute-label`, `meridiem-label`, `id`.
+ * `size`, `hour-label`, `minute-label`, `meridiem-label`, `id`.
  */
 export class LilyTimePicker extends LilyElement {
   private value: Temporal.PlainTime | null = null;
@@ -27,7 +27,7 @@ export class LilyTimePicker extends LilyElement {
   private meridiemSelEl: HTMLSelectElement | null = null;
 
   static get observedAttributes(): string[] {
-    return ['value', 'minute-step', 'hour12', 'disabled', 'hour-label', 'minute-label', 'meridiem-label', 'id'];
+    return ['value', 'minute-step', 'hour12', 'disabled', 'size', 'hour-label', 'minute-label', 'meridiem-label', 'id'];
   }
 
   attributeChangedCallback(name?: string, oldValue?: string | null, newValue?: string | null): void {
@@ -91,6 +91,7 @@ export class LilyTimePicker extends LilyElement {
     const minuteStep = this.numAttr('minute-step', 5);
     const hour12 = this.boolAttr('hour12');
     const disabled = this.boolAttr('disabled');
+    const size = this.attr('size', 'md');
     const hVal = this.value ? this.value.hour : null;
     const mVal = this.value ? this.value.minute : null;
     const meridiem0 = hVal == null ? '' : hVal < 12 ? 'AM' : 'PM';
@@ -101,7 +102,7 @@ export class LilyTimePicker extends LilyElement {
     const root = h('div', { class: 'lily-time-picker', attrs: { id: this.attr('id') ?? null } });
 
     const mkSelect = (label: string, opts: { value: string; text: string }[], current: string): HTMLSelectElement => {
-      const sel = h('select', { class: 'lily-select', attrs: { 'aria-label': label, disabled: disabled ? '' : null } }) as HTMLSelectElement;
+      const sel = h('select', { class: ['lily-select', size !== 'md' && `lily-select--${size}`], attrs: { 'aria-label': label, disabled: disabled ? '' : null } }) as HTMLSelectElement;
       for (const o of opts) sel.appendChild(h('option', { attrs: { value: o.value }, text: o.text }));
       sel.value = current;
       return sel;

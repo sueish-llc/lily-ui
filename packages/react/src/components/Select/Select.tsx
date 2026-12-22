@@ -4,7 +4,10 @@ import { forwardRef, type SelectHTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../FormField';
 
-export type SelectProps = SelectHTMLAttributes<HTMLSelectElement>;
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
+}
 
 const CLASS = 'lily-select';
 
@@ -26,12 +29,12 @@ const CLASS = 'lily-select';
  * ```
  */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { className, children, ...rest },
+  { size = 'md', className, children, ...rest },
   ref,
 ) {
   const fieldProps = useFieldControl(rest);
   return (
-    <select ref={ref} className={cx(CLASS, className)} {...fieldProps}>
+    <select ref={ref} className={cx(CLASS, size !== 'md' && `${CLASS}--${size}`, className)} {...fieldProps}>
       {children}
     </select>
   );

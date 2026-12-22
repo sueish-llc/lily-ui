@@ -35,6 +35,14 @@ Every component:
 | `block`     | `boolean`                                                                | `false` | Stretch to fill container width.                                 |
 | `className` | `string`                                                                 | —       | Merged after library classes.                                    |
 
+Also use the same name for the same concept in every component and package:
+
+- `placement` for the edge or side something sits on (`start`, `end`, `top`, `bottom`);
+- `invalid` for a control whose value is wrong (not `status="danger"`);
+- `value` / `defaultValue` for what the user changes, never `size` or another name;
+- `aria-label` to name an element that shows no label of its own, in all three packages. Don't add a
+  new `label` prop that only sets `aria-label`.
+
 ### Class-name scheme (BEM-ish)
 
 ```

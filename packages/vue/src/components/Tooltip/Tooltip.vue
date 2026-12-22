@@ -3,7 +3,7 @@
 </script>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue';
+import { computed, ref, useAttrs, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { SlotTrigger } from '../../utils/SlotTrigger';
 
@@ -24,7 +24,11 @@ defineProps<{
   content?: string;
 }>();
 
-const id = useId();
+// `class` and other attributes belong on the popup, not on the wrapper.
+defineOptions({ inheritAttrs: false });
+const attrs = useAttrs();
+const generatedId = useId();
+const id = computed(() => (attrs.id as string | undefined) ?? generatedId);
 const open = ref(false);
 const CLASS = 'lily-tooltip';
 </script>
@@ -39,6 +43,7 @@ const CLASS = 'lily-tooltip';
   >
     <SlotTrigger :nodes="$slots.default?.()" :aria-describedby="open ? id : undefined" />
     <span
+      v-bind="$attrs"
       :id="id"
       role="tooltip"
       :class="cx(CLASS, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')"

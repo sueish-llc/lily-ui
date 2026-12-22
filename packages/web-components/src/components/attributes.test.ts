@@ -54,3 +54,24 @@ it('Modal puts the child with slot="footer" in the footer', () => {
   mount('<lily-modal open title="T"><button slot="footer">OK</button></lily-modal>');
   expect(document.querySelector('.lily-modal__footer button')).not.toBeNull();
 });
+
+it.each(['modal', 'drawer', 'offcanvas'])('%s without a title is named by aria-label', (name) => {
+  mount(`<lily-${name} open aria-label="Settings">Body</lily-${name}>`);
+  expect(document.querySelector('[role="dialog"]')!.getAttribute('aria-label')).toBe('Settings');
+});
+
+it.each([
+  ['date-picker', '.lily-datepicker--lg'],
+  ['date-range-picker', '.lily-datepicker--lg'],
+  ['select', '.lily-select--lg'],
+  ['tag-input', '.lily-tag-input--lg'],
+  ['time-picker', '.lily-select--lg'],
+  ['time-zone-select', '.lily-select--lg'],
+])('%s takes a size', (name, selector) => {
+  expect(mount(`<lily-${name} size="lg"></lily-${name}>`).querySelector(selector)).not.toBeNull();
+});
+
+it('DurationInput marks its fields as invalid', () => {
+  const el = mount('<lily-duration-input invalid></lily-duration-input>');
+  expect(el.querySelectorAll('input[aria-invalid="true"]')).toHaveLength(2);
+});

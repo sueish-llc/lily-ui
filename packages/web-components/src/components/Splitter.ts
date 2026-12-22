@@ -5,7 +5,7 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * divider. The first two element children become the start / end panes.
  * Dispatches a `change` event whose `detail` is the start-pane percent.
  *
- * Attributes: `orientation`, `size`, `min`, `max`, `step`, `handle-label`.
+ * Attributes: `orientation`, `value`, `min`, `max`, `step`, `handle-label`.
  */
 export class LilySplitter extends LilyElement {
   private captured: Element[] | null = null;
@@ -14,14 +14,14 @@ export class LilySplitter extends LilyElement {
   /** Tears down the in-flight drag's window listeners (and pending frame). */
   private dragCleanup: (() => void) | null = null;
   // Live references into the built DOM so attribute changes (notably a
-  // controlled `size` echo during a drag) patch flex-basis / ARIA in place
+  // controlled `value` echo during a drag) patch flex-basis / ARIA in place
   // instead of rebuilding — a rebuild would detach the measured root mid-drag
   // (getBoundingClientRect() → 0 → Infinity) and drop handle focus.
   private rootEl: HTMLElement | null = null;
   private handleEl: HTMLElement | null = null;
 
   static get observedAttributes(): string[] {
-    return ['orientation', 'size', 'min', 'max', 'step', 'handle-label'];
+    return ['orientation', 'value', 'min', 'max', 'step', 'handle-label'];
   }
 
   connectedCallback(): void {
@@ -37,7 +37,7 @@ export class LilySplitter extends LilyElement {
 
   attributeChangedCallback(name?: string): void {
     if (this.captured === null) return;
-    if (name === 'size') this.value = this.numAttr('size', this.value);
+    if (name === 'value') this.value = this.numAttr('value', this.value);
     if (!this.initialized || this.rootEl === null) {
       this.render2();
       return;
@@ -92,7 +92,7 @@ export class LilySplitter extends LilyElement {
 
   private render2(): void {
     if (!this.initialized) {
-      this.value = this.numAttr('size', 50);
+      this.value = this.numAttr('value', 50);
       this.initialized = true;
     }
     const vertical = this.vertical;

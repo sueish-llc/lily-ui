@@ -6,20 +6,20 @@ import type { AnimationName } from '../utils/animations';
 /** How the drawer relates to the rest of the page. */
 export type DrawerVariant = 'temporary' | 'persistent' | 'permanent';
 /** Edge the drawer is anchored to. */
-export type DrawerAnchor = 'left' | 'right' | 'top' | 'bottom';
+export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
 
 const CLASS = 'lily-drawer';
 
 /** Slide animation per edge (temporary only) — enter slides in, exit reverses. */
-const ENTER_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-in-left',
-  right: 'slide-in-right',
+const ENTER_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-in-left',
+  end: 'slide-in-right',
   top: 'slide-in-down',
   bottom: 'slide-in-up',
 };
-const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
-  left: 'slide-out-left',
-  right: 'slide-out-right',
+const EXIT_ANIM: Record<DrawerPlacement, AnimationName> = {
+  start: 'slide-out-left',
+  end: 'slide-out-right',
   top: 'slide-out-up',
   bottom: 'slide-out-down',
 };
@@ -33,13 +33,14 @@ const EXIT_ANIM: Record<DrawerAnchor, AnimationName> = {
  * - **persistent**: sits in the normal flow and collapses open/closed.
  * - **permanent**: always visible, in the normal flow.
  *
- * Attributes: `open`, `title`, `variant`, `anchor`. Dispatches `close` (temporary
+ * Attributes: `open`, `title`, `variant`, `placement`, `aria-label` (without a
+ * `title`). Dispatches `close` (temporary
  * / persistent) on Escape, backdrop click, or the close button.
  *
  * @example
  * ```html
- * <lily-drawer open anchor="left" title="Menu">…</lily-drawer>
- * <lily-drawer variant="permanent" anchor="left">…</lily-drawer>
+ * <lily-drawer open placement="start" title="Menu">…</lily-drawer>
+ * <lily-drawer variant="permanent" placement="start">…</lily-drawer>
  * ```
  */
 export class LilyDrawer extends LilyElement {
@@ -54,7 +55,7 @@ export class LilyDrawer extends LilyElement {
   private closing = false;
 
   static get observedAttributes(): string[] {
-    return ['open', 'title', 'variant', 'anchor'];
+    return ['open', 'title', 'variant', 'placement', 'aria-label'];
   }
 
   connectedCallback(): void {
@@ -83,8 +84,8 @@ export class LilyDrawer extends LilyElement {
   private get variant(): DrawerVariant {
     return (this.attr('variant', 'temporary') ?? 'temporary') as DrawerVariant;
   }
-  private get anchor(): DrawerAnchor {
-    return (this.attr('anchor', 'left') ?? 'left') as DrawerAnchor;
+  private get placement(): DrawerPlacement {
+    return (this.attr('placement', 'start') ?? 'start') as DrawerPlacement;
   }
 
   private requestClose(): void {
@@ -133,9 +134,10 @@ export class LilyDrawer extends LilyElement {
     const variant = this.variant;
     const title = this.attr('title');
     const panel = h('div', {
-      class: [CLASS, `${CLASS}--${variant}`, `${CLASS}--${this.anchor}`],
+      class: [CLASS, `${CLASS}--${variant}`, `${CLASS}--${this.placement}`],
       attrs: {
         'aria-labelledby': title ? this.titleId : null,
+        'aria-label': !title ? this.attr('aria-label') : null,
         'data-open': variant === 'persistent' ? String(this.boolAttr('open')) : null,
       },
     });
@@ -159,14 +161,14 @@ export class LilyDrawer extends LilyElement {
 
   // ── temporary overlay (portaled) ───────────────────────────────────────────
   private openOverlay(): void {
-    const anchor = this.anchor;
+    const placement = this.placement;
 
     if (this.closing && this.portal && this.panel) {
       this.closing = false;
       this.portal.className = this.cx('lily-backdrop', 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy');
       this.portal.setAttribute('data-state', 'open');
-      this.panel.classList.remove(`lily-animate--${EXIT_ANIM[anchor]}`);
-      this.panel.classList.add(`lily-animate--${ENTER_ANIM[anchor]}`);
+      this.panel.classList.remove(`lily-animate--${EXIT_ANIM[placement]}`);
+      this.panel.classList.add(`lily-animate--${ENTER_ANIM[placement]}`);
       this.panel.setAttribute('data-state', 'open');
       return;
     }
@@ -178,7 +180,7 @@ export class LilyDrawer extends LilyElement {
       attrs: { 'data-state': 'open' },
     });
     const panel = h('div', {
-      class: [CLASS, `${CLASS}--temporary`, `${CLASS}--${anchor}`, 'lily-animate', `lily-animate--${ENTER_ANIM[anchor]}`, 'lily-animate--snappy'],
+      class: [CLASS, `${CLASS}--temporary`, `${CLASS}--${placement}`, 'lily-animate', `lily-animate--${ENTER_ANIM[placement]}`, 'lily-animate--snappy'],
       attrs: {
         role: 'dialog',
         'aria-modal': 'true',
@@ -211,15 +213,15 @@ export class LilyDrawer extends LilyElement {
     for (const fn of this.cleanups) fn();
     this.cleanups = [];
 
-    const anchor = this.anchor;
+    const placement = this.placement;
     if (this.portal) {
       this.portal.classList.remove('lily-animate--fade-in');
       this.portal.classList.add('lily-animate--fade-out');
       this.portal.setAttribute('data-state', 'closed');
     }
     if (this.panel) {
-      this.panel.classList.remove(`lily-animate--${ENTER_ANIM[anchor]}`);
-      this.panel.classList.add(`lily-animate--${EXIT_ANIM[anchor]}`);
+      this.panel.classList.remove(`lily-animate--${ENTER_ANIM[placement]}`);
+      this.panel.classList.add(`lily-animate--${EXIT_ANIM[placement]}`);
     }
     const target = this.panel ?? this.portal;
     if (target) exit(target, () => this.closing && this.teardownPortal());

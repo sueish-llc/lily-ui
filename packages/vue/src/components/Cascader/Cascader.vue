@@ -18,10 +18,10 @@ import { useFieldGroup } from '../../composables/field';
  *
  * @example
  * ```vue
- * <Cascader v-model="path" :options="regions" label="地域" />
+ * <Cascader v-model="path" :options="regions" aria-label="地域" />
  * ```
  */
-const props = defineProps<{ options: CascaderOption[]; label?: string }>();
+const props = defineProps<{ options: CascaderOption[]; ariaLabel?: string }>();
 const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string[]>({ default: () => [] });
 
@@ -44,7 +44,7 @@ function pick(depth: number, opt: CascaderOption): void {
 </script>
 
 <template>
-  <div :class="cx('lily-cascader')" role="group" :aria-label="label ?? 'Cascader'" v-bind="label ? {} : groupAttrs">
+  <div :class="cx('lily-cascader')" role="group" :aria-label="ariaLabel ?? 'Cascader'" v-bind="ariaLabel ? {} : groupAttrs">
     <div v-for="(col, depth) in columns" :key="depth" class="lily-cascader__column">
       <button
         v-for="opt in col"

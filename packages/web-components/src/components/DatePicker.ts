@@ -108,7 +108,7 @@ function chevronIcon(dir: 'left' | 'right'): string {
  * - `Enter`/`Space` selects, `Escape` closes
  *
  * Attributes: `value` (ISO `YYYY-MM-DD`), `min`, `max`, `locale`,
- * `week-starts-on`, `disabled`, `invalid`, `align-end`, `placeholder`,
+ * `week-starts-on`, `disabled`, `size`, `invalid`, `align-end`, `placeholder`,
  * `toggle-label`, `id`, `name`, `required`. The `isDateDisabled` predicate is
  * exposed as a JS property (it cannot be an attribute). Dispatches a `change`
  * event whose `detail` is the new ISO date string (or `null` when cleared).
@@ -160,6 +160,7 @@ export class LilyDatePicker extends LilyElement {
       'locale',
       'week-starts-on',
       'disabled',
+      'size',
       'invalid',
       'align-end',
       'placeholder',
@@ -383,6 +384,7 @@ export class LilyDatePicker extends LilyElement {
     this.syncFromValue();
 
     const disabled = this.boolAttr('disabled');
+    const size = this.attr('size', 'md');
     const invalid = this.boolAttr('invalid');
     const placeholder = this.attr('placeholder', 'YYYY-MM-DD')!;
     const toggleLabel = this.attr('toggle-label', 'Choose date')!;
@@ -395,6 +397,7 @@ export class LilyDatePicker extends LilyElement {
     const root = h('div', {
       class: [
         CLASS,
+        size !== 'md' && `${CLASS}--${size}`,
         (invalid || this.parseError) && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
       ],

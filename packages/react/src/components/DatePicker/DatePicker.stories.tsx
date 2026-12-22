@@ -88,3 +88,20 @@ export const AlignedEnd: Story = {
 export const Disabled: Story = {
   args: { defaultValue: Temporal.PlainDate.from('2026-05-15'), disabled: true },
 };
+
+export const Sizes: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        gap: 'var(--lily-space-3)',
+        justifyItems: 'start',
+      }}
+    >
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <DatePicker key={size} size={size} aria-label={`Date (${size})`} />
+      ))}
+    </div>
+  ),
+};

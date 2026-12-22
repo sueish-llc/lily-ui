@@ -202,7 +202,7 @@ export type { ModalSize } from './components/Modal/Modal.vue';
 export { default as Offcanvas } from './components/Offcanvas/Offcanvas.vue';
 export type { OffcanvasPlacement } from './components/Offcanvas/Offcanvas.vue';
 export { default as Drawer } from './components/Drawer/Drawer.vue';
-export type { DrawerVariant, DrawerAnchor } from './components/Drawer/Drawer.vue';
+export type { DrawerVariant, DrawerPlacement } from './components/Drawer/Drawer.vue';
 export { default as Carousel } from './components/Carousel/Carousel.vue';
 
 // --- Primitives ------------------------------------------------------------

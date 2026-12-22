@@ -22,8 +22,8 @@ const props = withDefaults(
   defineProps<{
     /** Semantic color. */
     status?: ChipStatus;
-    /** Smaller size. */
-    small?: boolean;
+    /** Size. */
+    size?: 'sm' | 'md' | 'lg';
     /** Selected/active (e.g. a filter chip). */
     selected?: boolean;
     /** Make the whole chip a toggle button. Ignored when `removable`. */
@@ -33,7 +33,7 @@ const props = withDefaults(
     /** Accessible label for the remove button. */
     removeLabel?: string;
   }>(),
-  { status: 'neutral', small: false, selected: false, clickable: false, removable: false, removeLabel: 'Remove' },
+  { status: 'neutral', size: 'md', selected: false, clickable: false, removable: false, removeLabel: 'Remove' },
 );
 
 const emit = defineEmits<{ (e: 'remove'): void }>();
@@ -42,7 +42,7 @@ const asButton = computed(() => props.clickable && !props.removable);
 const classes = computed(() =>
   cx(
     'lily-chip',
-    props.small && 'lily-chip--sm',
+    props.size !== 'md' && `lily-chip--${props.size}`,
     props.selected && 'lily-chip--selected',
     asButton.value && 'lily-chip--clickable',
   ),

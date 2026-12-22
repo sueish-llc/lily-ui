@@ -47,7 +47,7 @@ afterEach(() => {
 
 describe('lily-splitter markup', () => {
   it('renders the handle exactly like the React source of truth', () => {
-    const { handle } = mount({ size: '40', min: '20', max: '80', 'handle-label': 'Resize' });
+    const { handle } = mount({ value: '40', min: '20', max: '80', 'handle-label': 'Resize' });
     expect(handle.tagName).toBe('DIV');
     expect(handle.getAttribute('role')).toBe('separator');
     expect(handle.getAttribute('tabindex')).toBe('0');
@@ -59,20 +59,20 @@ describe('lily-splitter markup', () => {
   });
 });
 
-describe('lily-splitter controlled size', () => {
-  it('patches a size attribute change in place instead of rebuilding', () => {
-    const { el, root, handle } = mount({ size: '50' });
-    el.setAttribute('size', '30');
+describe('lily-splitter controlled value', () => {
+  it('patches a value attribute change in place instead of rebuilding', () => {
+    const { el, root, handle } = mount({ value: '50' });
+    el.setAttribute('value', '30');
     expect(el.querySelector('.lily-splitter')).toBe(root);
     expect(el.querySelector('.lily-splitter__handle')).toBe(handle);
     expect(root.style.getPropertyValue('--lily-splitter-size')).toBe('30%');
     expect(handle.getAttribute('aria-valuenow')).toBe('30');
   });
 
-  it('keeps the measured root attached while a controlled host echoes size during a drag', () => {
-    const { el, root, handle } = mount({ size: '50' });
+  it('keeps the measured root attached while a controlled host echoes value during a drag', () => {
+    const { el, root, handle } = mount({ value: '50' });
     el.addEventListener('change', (e) =>
-      el.setAttribute('size', String((e as CustomEvent<number>).detail)),
+      el.setAttribute('value', String((e as CustomEvent<number>).detail)),
     );
 
     handle.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true }));
@@ -96,7 +96,7 @@ describe('lily-splitter controlled size', () => {
 
 describe('lily-splitter drag end', () => {
   it('flushes the last pointermove on pointerup instead of discarding it', () => {
-    const { el, handle } = mount({ size: '50' });
+    const { el, handle } = mount({ value: '50' });
     const seen: number[] = [];
     el.addEventListener('change', (e) => seen.push((e as CustomEvent<number>).detail));
 
@@ -117,7 +117,7 @@ describe('lily-splitter drag end', () => {
 
 describe('lily-splitter disconnect during drag', () => {
   it('discards the pending flush against a detached (zero-size) root instead of applying NaN', () => {
-    const { el, root, handle } = mount({ size: '50' });
+    const { el, root, handle } = mount({ value: '50' });
     const seen: number[] = [];
     el.addEventListener('change', (e) => seen.push((e as CustomEvent<number>).detail));
 
@@ -144,9 +144,9 @@ describe('lily-splitter disconnect during drag', () => {
 
 describe('lily-splitter keyboard', () => {
   it('keeps focus on the handle after arrow-key resizing with a controlled echo', () => {
-    const { el, handle } = mount({ size: '50' });
+    const { el, handle } = mount({ value: '50' });
     el.addEventListener('change', (e) =>
-      el.setAttribute('size', String((e as CustomEvent<number>).detail)),
+      el.setAttribute('value', String((e as CustomEvent<number>).detail)),
     );
 
     handle.focus();

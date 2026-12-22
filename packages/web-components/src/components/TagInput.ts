@@ -7,7 +7,7 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * `detail` is the string array.
  *
  * Attributes: `value`, `placeholder`, `delimiters` (comma-joined), `unique`,
- * `disabled`, `label`, `remove-label`.
+ * `disabled`, `size`, `aria-label`, `remove-label`.
  */
 export class LilyTagInput extends LilyElement {
   private tags: string[] = [];
@@ -15,7 +15,7 @@ export class LilyTagInput extends LilyElement {
   private initialized = false;
 
   static get observedAttributes(): string[] {
-    return ['value', 'placeholder', 'delimiters', 'unique', 'disabled', 'label', 'remove-label'];
+    return ['value', 'placeholder', 'delimiters', 'unique', 'disabled', 'size', 'aria-label', 'remove-label'];
   }
 
   private emit(): void {
@@ -64,12 +64,13 @@ export class LilyTagInput extends LilyElement {
       this.initialized = true;
     }
     const disabled = this.boolAttr('disabled');
+    const size = this.attr('size', 'md');
     const delimiters = (this.attr('delimiters') ?? ',').split('');
     const removeLabel = (t: string) => `${this.attr('remove-label', 'Remove')!} ${t}`;
 
     const root = h('div', {
-      class: ['lily-tag-input', disabled && 'lily-tag-input--disabled'],
-      attrs: { role: 'group', 'aria-label': this.attr('label') ?? null },
+      class: ['lily-tag-input', size !== 'md' && `lily-tag-input--${size}`, disabled && 'lily-tag-input--disabled'],
+      attrs: { role: 'group', 'aria-label': this.attr('aria-label') ?? null },
     });
 
     this.tags.forEach((tag, i) => {

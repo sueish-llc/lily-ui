@@ -23,7 +23,7 @@ const props = withDefaults(
     isDateDisabled?: (d: Temporal.PlainDate) => boolean;
     locale?: Intl.LocalesArgument;
     weekStartsOn?: Weekday;
-    label?: string;
+    ariaLabel?: string;
   }>(),
   { weekStartsOn: 1 },
 );
@@ -76,7 +76,7 @@ function isToday(d: Temporal.PlainDate): boolean {
         <span aria-hidden="true">›</span>
       </button>
     </div>
-    <div class="lily-calendar__grid" role="group" :aria-label="label ?? 'Calendar'">
+    <div class="lily-calendar__grid" role="group" :aria-label="ariaLabel ?? 'Calendar'">
       <span v-for="(wd, i) in weekdays" :key="i" class="lily-calendar__weekday" aria-hidden="true">{{ wd }}</span>
       <button
         v-for="d in days"
