@@ -75,10 +75,9 @@ for (const [name, target] of [
     await makeLong();
     await sleep(500);
     await device.swipe(await device.place(target), 0, -160, 300, 200);
-    await sleep(800);
-    const y = await scrolled();
-    t.diagnostic(`scrolled ${y}px`);
-    assert.ok(y > 60, `scrolled ${y}px`);
+    await device.until('the page has scrolled', () => window.scrollY > 100);
+    await sleep(500);
+    t.diagnostic(`scrolled ${await scrolled()}px`);
   });
 }
 
@@ -95,18 +94,42 @@ test('FlipCard: turns with a swipe and with a tap', async () => {
   await device.until('the front is shown', pressed, 'false');
 });
 
+test('PROBE', async () => {
+  const felt = () => device.run(() => window.felt.splice(0).join(' | '));
+  for (const [dx, wait] of [
+    [0.4, 800],
+    [0.4, 3000],
+    [0.1, 800],
+    [-0.4, 800],
+  ]) {
+    await device.show('FlipCard');
+    const card = await device.place('.lily-flip-card');
+    await device.swipe(card, card.width * dx, 0);
+    await sleep(wait);
+    console.log('PROBE swipe', dx, wait, await felt());
+    for (const [x, y] of [
+      [60, 20],
+      [card.width / 2, card.height / 2],
+      [100, card.height + 150],
+      [60, 20],
+    ]) {
+      await device.tap({ x: card.left + x, y: card.top + y });
+      await sleep(1500);
+      console.log('PROBE tap', x, y, await felt());
+    }
+    console.log('PROBE screen', await device.screen());
+  }
+});
+
 test('BeforeAfter: the edge follows the finger', async () => {
   await device.show('BeforeAfter');
   const box = await device.place('.lily-before-after');
   await device.swipe({ x: box.left + box.width * 0.3, y: box.y }, box.width * 0.4, 0, 600);
-  const edge = await device.run(() =>
-    parseFloat(
-      document
-        .querySelector('.lily-before-after')
-        .style.getPropertyValue('--lily-before-after-place'),
-    ),
-  );
-  assert.ok(Math.abs(edge - 70) < 8, `the edge is at ${edge}%`);
+  // The page may be a few frames behind the finger.
+  await device.until('the edge is at 70%', () => {
+    const { style } = document.querySelector('.lily-before-after');
+    return Math.abs(parseFloat(style.getPropertyValue('--lily-before-after-place')) - 70) < 8;
+  });
 });
 
 test('PetalCover: a finger sweeps petals away', async () => {

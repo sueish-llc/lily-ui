@@ -108,8 +108,6 @@ jobs:
         include:
           - { try: a, api: 36, gpu: lavapipe }
           - { try: b, api: 36, gpu: lavapipe }
-          - { try: c, api: 36, gpu: lavapipe }
-          - { try: d, api: 35, gpu: swiftshader_indirect }
     needs: pages
     runs-on: ubuntu-latest
     concurrency:

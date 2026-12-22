@@ -107,6 +107,13 @@ export async function openDevice() {
     });
   };
 
+  /** The texts on the screen, also those of the system. */
+  async function screen() {
+    const source = await native(() => call('GET', '/source'));
+    const texts = source.match(/(?:text|content-desc|label|package)="[^"]+"/g) ?? [];
+    return [...new Set(texts)].join(' ');
+  }
+
   /** How to get from a place in the page to one on the screen. */
   let toScreen;
 
@@ -143,11 +150,7 @@ export async function openDevice() {
     }
     if (!felt) {
       // Something of the system may lie on top, such as a dialog.
-      const source = await native(() => call('GET', '/source'));
-      const texts = source.match(/(?:text|content-desc|label|package)="[^"]+"/g) ?? [];
-      throw new Error(
-        `The page does not feel touches. On the screen: ${[...new Set(texts)].join(' ')}`,
-      );
+      throw new Error(`The page does not feel touches. On the screen: ${await screen()}`);
     }
     const [a, b] = felt;
     await run(() => document.getElementById('calibrate').remove());
@@ -162,6 +165,7 @@ export async function openDevice() {
     capabilities,
     run,
     until,
+    screen,
 
     /** Show an example of `parity/cases.ts` built with one of the packages. */
     async show(name, { pack = 'react', touch = true } = {}) {
