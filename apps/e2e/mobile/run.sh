@@ -17,4 +17,4 @@ appium --log-level error:debug --log "$OUT/appium.log" \
 for url in http://127.0.0.1:4723/status http://localhost:6100/react.html; do
   curl --silent --output /dev/null --retry 60 --retry-all-errors --retry-delay 1 "$url"
 done
-node --test mobile/touch.test.mjs
+for _ in $(seq ${REPEAT:-1}); do node --test mobile/touch.test.mjs; done

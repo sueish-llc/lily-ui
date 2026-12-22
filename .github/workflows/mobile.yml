@@ -107,9 +107,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { try: a }
-          - { try: b }
-          - { try: c }
+          - { try: a, api: 35, emu: '-gpu swiftshader_indirect' }
+          - { try: b, api: 35, emu: '-gpu swiftshader_indirect' }
+          - { try: c, api: 36, emu: '-gpu lavapipe -feature -Vulkan' }
+          - { try: d, api: 36, emu: '-gpu lavapipe -feature -Vulkan' }
     needs: pages
     runs-on: ubuntu-latest
     concurrency:
@@ -146,15 +147,16 @@ jobs:
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           MOBILE: android
+          REPEAT: 3
         with:
-          api-level: 36
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
           cores: 4
           ram-size: 4096M
           # With SwiftShader the whole emulator goes down when a Marquee is shown.
-          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window ${{ matrix.emu }} -no-snapshot -noaudio -no-boot-anim
           disable-animations: false # It also turns on reduced motion in Chrome.
           script: apps/e2e/mobile/run.sh
 
