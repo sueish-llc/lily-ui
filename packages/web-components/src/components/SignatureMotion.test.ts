@@ -171,3 +171,40 @@ describe('lily-expand-card', () => {
     }
   });
 });
+
+describe('lily-card-table', () => {
+  it('makes a card of each child, shuffles and lines up', () => {
+    document.documentElement.setAttribute('data-motion', 'none');
+    const host = mount('<lily-card-table label="Photos"><p>A</p><p>B</p></lily-card-table>');
+    const onShuffle = vi.fn();
+    host.addEventListener('shuffle', (e) => onShuffle((e as CustomEvent).detail));
+    const cards = Array.from(document.querySelectorAll('li'));
+    button('Shuffle').click();
+    expect([0, 1]).toContain(onShuffle.mock.calls[0]![0]);
+    button('Line up').click();
+    expect(cards[1]!.style.getPropertyValue('--lily-card-table-x')).toBe('0.0px');
+    host.setAttribute('tidy-label', '並べる');
+    expect(button('並べる')).toBeDefined();
+    document.body.append(host);
+    expect(Array.from(document.querySelectorAll('li')).map((c) => c.textContent)).toEqual(['A', 'B']);
+    document.documentElement.removeAttribute('data-motion');
+  });
+});
+
+describe('lily-petal-cover', () => {
+  it('uncovers the content, moves focus there and covers it again', () => {
+    const host = mount('<lily-petal-cover><p>10% off</p></lily-petal-cover>');
+    const onReveal = vi.fn();
+    host.addEventListener('reveal', onReveal);
+    const content = document.querySelector('p')!.parentElement!;
+    const el = button('Blow the petals away');
+    expect(content.hasAttribute('inert')).toBe(true);
+    el.click();
+    expect(onReveal).toHaveBeenCalledOnce();
+    expect(content.hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe(content);
+    expect(el.textContent).toBe('Cover with petals');
+    el.click();
+    expect(content.hasAttribute('inert')).toBe(true);
+  });
+});

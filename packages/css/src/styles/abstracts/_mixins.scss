@@ -149,6 +149,26 @@ $_palette-roles: (
   box-shadow: 0 0 0 5px fn.var-ref('color-bg-surface');
 }
 
+/// A quiet button with text, for the controls that belong to a component.
+@mixin pill-button {
+  min-height: fn.var-ref('control-h-md');
+  padding: fn.var-ref('space-2') fn.var-ref('space-4');
+  font: inherit;
+  font-weight: fn.var-ref('weight-bold');
+  color: fn.var-ref('color-fg-default');
+  touch-action: manipulation;
+  cursor: pointer;
+  background-color: fn.var-ref('color-bg-surface');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+  border-radius: fn.var-ref('radius-pill');
+
+  &:hover {
+    background-color: fn.var-ref('color-bg-subtle');
+  }
+
+  @include focus-ring;
+}
+
 /// Visually hide content while keeping it available to assistive tech.
 @mixin visually-hidden {
   position: absolute;

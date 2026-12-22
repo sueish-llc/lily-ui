@@ -47,7 +47,7 @@ Components).
 
 ## Data display
 
-Avatar & AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions /
+Avatar & AvatarGroup / Badge / Card / CardFan / CardTable / Chip / Countdown / Descriptions /
 ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## Media
@@ -56,7 +56,7 @@ Carousel / FlowerField / Icon / Image / Watermark
 
 ## Disclosure
 
-Accordion / Collapse / Presence
+Accordion / Collapse / PetalCover / Presence
 
 ## Feedback
 

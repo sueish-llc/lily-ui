@@ -1,0 +1,62 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// PetalCover — content under a layer of petals, drawn on a canvas on top.
+// `data-state` is `covered`, `touched` (some petals are gone) or `revealed`.
+// =============================================================================
+
+$root: '.#{cfg.class-name(petal-cover)}';
+
+#{$root} {
+  display: grid;
+  gap: fn.var-ref('space-4');
+
+  &__stage {
+    position: relative;
+    display: grid;
+    min-height: fn.var-ref('size-xs');
+    overflow: hidden;
+    touch-action: pan-y;
+    color: fn.var-ref('color-fg-default');
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-2xl');
+
+    #{$root}:not([data-state='revealed']) & {
+      cursor: grab;
+      user-select: none;
+    }
+  }
+
+  &__content {
+    align-self: center;
+    padding: fn.var-ref('space-6');
+    border-radius: fn.var-ref('radius-2xl');
+
+    // Nothing shows between the petals before the first ones are gone.
+    [data-state='covered'] > * > & {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: fn.var-ref('space-1') solid fn.var-ref('color-focus-ring');
+      outline-offset: calc(#{fn.var-ref('space-2')} * -1);
+    }
+  }
+
+  &__petals {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__button {
+    justify-self: center;
+
+    @include mx.pill-button;
+  }
+}

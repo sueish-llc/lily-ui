@@ -137,6 +137,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'Cards stacked like a folding fan. Swipe sideways to turn them, or use the buttons or arrow keys.',
     },
   },
+  CardTable: {
+    summary: {
+      ja: '机に広げたカードを、つかんで投げたり、ぶつけて混ぜたりできる部品。ボタンでカードを切ると、1枚が選ばれます。並べて見ることもできます。',
+      en: 'Cards on a table that can be thrown and pushed into each other. A button shuffles them and picks one, and another lines them up.',
+    },
+  },
   Carousel: {
     summary: {
       ja: '複数の項目を切り替えて見せるスライドショー。自動送りは、カーソルを重ねている間やキーボードで操作している間は止まります。',
@@ -369,6 +375,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '入力した文字を表示して確かめられるパスワード欄。貼り付けやパスワードマネージャーも使えます。送信すると文字は再び隠れます。',
       en: 'A password field whose text you can show while typing. Pasting and password managers work, and submitting hides the text again.',
+    },
+  },
+  PetalCover: {
+    summary: {
+      ja: '花びらの下に中身を隠す部品。指やカーソルで払うか、ボタンを押すと現れます。クーポンやメッセージに向いています。',
+      en: 'Content hidden under petals. Sweep them away with a finger or the pointer, or press the button. It suits coupons and messages.',
     },
   },
   PetalMenu: {
