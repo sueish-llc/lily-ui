@@ -1,5 +1,6 @@
 // A form with checks, a confirmation and a result.
 // The app entry imports 'temporal-polyfill/global' first, then '@lily-ui/css/styles'.
+// It renders this inside <LocaleProvider locale="ja">.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertDialog,
@@ -115,8 +116,6 @@ export function BookingForm() {
               required
             >
               <DatePicker
-                locale="ja-JP"
-                toggleLabel="カレンダーを開く"
                 min={addDays(today(), 1)}
                 value={date}
                 onChange={setDate}

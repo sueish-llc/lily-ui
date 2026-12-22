@@ -62,9 +62,9 @@ petalTransition(() => flushSync(() => setOpened(true)));
 bloomTransition(() => flushSync(() => setView('detail')), event.currentTarget);
 ```
 
-- `FlowerField` takes the page heading as its children and is the full width of the page. Its two
-  buttons have English names by default: set all four `…Label` props.
-- `CardFan` needs `label`, `previousLabel` and `nextLabel`.
+- `FlowerField` takes the page heading as its children and is the full width of the page. It
+  brings its own two buttons, so leave room for them at the bottom.
+- Give `CardFan` a `label` that says what the cards are.
 - `RollingNumber` is not announced when it changes. Wrap it in an `aria-live="polite"` element if
   people need to hear the new number.
 
