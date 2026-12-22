@@ -47,8 +47,20 @@ async function request(method, path, body) {
 
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
+/** The phone may still be busy, and the driver of Chrome is downloaded on the way. */
+async function start(wanted, attempts = 3) {
+  try {
+    return await request('POST', '/session', wanted);
+  } catch (error) {
+    if (attempts === 1) throw error;
+    console.log(String(error));
+    await sleep(10_000);
+    return start(wanted, attempts - 1);
+  }
+}
+
 export async function openDevice() {
-  const { sessionId, capabilities } = await request('POST', '/session', {
+  const { sessionId, capabilities } = await start({
     capabilities: { alwaysMatch: { ...CAPABILITIES, 'appium:newCommandTimeout': 300 } },
   });
   const call = (method, path, body) => request(method, `/session/${sessionId}${path}`, body);
