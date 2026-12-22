@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: ['fixtures/react.html', 'fixtures/vue.html', 'fixtures/web-components.html'],
     },
   },

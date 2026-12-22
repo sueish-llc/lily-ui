@@ -1,0 +1,190 @@
+@use 'sass:list';
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// BloomSlider — a native range with a lily growing from its thumb.
+// JS sets `--lily-bloom-slider-value` (0 to 1) and `--lily-bloom-slider-bend`.
+// =============================================================================
+
+$root: '.#{cfg.class-name(bloom-slider)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+$value: var(--lily-bloom-slider-value, 0);
+$bend: var(--lily-bloom-slider-bend, 0deg);
+$thumb: fn.var-ref('control-h-md');
+$side: fn.var-ref('space-2');
+
+// The line is thin, but the whole height of the input can be pressed.
+@mixin track {
+  box-sizing: border-box;
+  height: fn.var-ref('space-2');
+  background: linear-gradient(
+      to right,
+      fn.var-ref('color-primary') var(--lily-bloom-slider-fill),
+      transparent var(--lily-bloom-slider-fill)
+    )
+    fn.var-ref('color-bg-subtle');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+  border-radius: fn.var-ref('radius-pill');
+
+  #{$root}:dir(rtl) & {
+    background-image: linear-gradient(
+      to left,
+      fn.var-ref('color-primary') var(--lily-bloom-slider-fill),
+      transparent var(--lily-bloom-slider-fill)
+    );
+  }
+}
+
+// A round thumb inside a transparent area of the full control height.
+@mixin thumb {
+  box-sizing: border-box;
+  width: $thumb;
+  height: $thumb;
+  cursor: grab;
+  background: fn.var-ref('color-primary') content-box;
+  border: 0;
+  border-radius: fn.var-ref('radius-pill');
+}
+
+#{$root} {
+  --lily-bloom-slider-size: calc(#{fn.var-ref('space-20')} * 1.15);
+  --lily-bloom-slider-fill: calc(#{$thumb} / 2 + #{$value} * (100% - #{$thumb}));
+
+  position: relative;
+  width: 100%;
+
+  // The open flower is wider than the thumb it stands on.
+  padding-inline: $side;
+  padding-top: calc(var(--lily-bloom-slider-size) * 0.9);
+
+  &__input {
+    display: block;
+    width: 100%;
+    height: $thumb;
+    margin: 0;
+    appearance: none;
+    touch-action: pan-y;
+    cursor: pointer;
+    background: transparent;
+    border-radius: fn.var-ref('radius-md');
+
+    @include mx.focus-ring;
+
+    &::-webkit-slider-runnable-track {
+      @include track;
+    }
+
+    &::-moz-range-track {
+      @include track;
+    }
+
+    &::-webkit-slider-thumb {
+      @include thumb;
+
+      margin-top: calc((#{fn.var-ref('space-2')} - #{$thumb}) / 2 - #{fn.var-ref('border-thin')});
+      padding: fn.var-ref('space-3');
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include thumb;
+
+      padding: fn.var-ref('space-3');
+    }
+
+    &:active::-webkit-slider-thumb {
+      cursor: grabbing;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+
+      &::-webkit-slider-thumb {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // --- The lily: its foot stands on the thumb ---------------------------------
+  &__flower {
+    position: absolute;
+    bottom: calc(#{$thumb} / 2 + #{fn.var-ref('space-1')});
+    inset-inline-start: calc(
+      #{$side} + #{$thumb} / 2 + #{$value} * (100% - #{$thumb} - 2 * #{$side}) - var(--lily-bloom-slider-size) / 4
+    );
+    width: calc(var(--lily-bloom-slider-size) / 2);
+    max-width: none;
+    height: calc(var(--lily-bloom-slider-size) * 13 / 12);
+    pointer-events: none;
+    overflow: visible;
+    transform: rotate(calc(#{$bend} * 0.6));
+    transform-origin: 50% 100%;
+
+    :has(> &):has(:disabled) & {
+      opacity: 0.6;
+    }
+  }
+
+  &__stem {
+    fill: none;
+    stroke: fn.var-ref('color-success');
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+
+  &__leaf {
+    fill: fn.var-ref('color-success');
+    transform: rotate(calc(#{$bend} * 0.3));
+    transform-origin: 59px 116px;
+  }
+
+  // The head turns further than the stem, so the whole flower seems to curve.
+  &__head {
+    transform: rotate(calc(#{$bend} * 0.9)) scale(calc(0.72 + 0.38 * #{$value}));
+    transition: scale fn.var-ref('duration-base');
+  }
+
+  &__petal {
+    fill: fn.var-ref('color-primary-400');
+    stroke: fn.var-ref('color-bg-surface');
+    stroke-width: 1.5;
+    transform: rotate(calc(var(--lily-petal-side) * (4deg + 34deg * #{$value})));
+    transition: transform fn.var-ref('duration-slow') fn.var-ref('ease-spring');
+  }
+
+  &__stamen {
+    fill: none;
+    stroke: fn.var-ref('color-warning-500');
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transform: rotate(calc(var(--lily-petal-side) * 24deg)) scale(clamp(0, 2 * #{$value} - 0.6, 1.1));
+    transition: transform fn.var-ref('duration-slow') fn.var-ref('ease-spring');
+  }
+
+  // Outer petals first, the middle one in front.
+  $sides: (-2, 2, -1, 1, 0);
+
+  @each $side in $sides {
+    &__petal:nth-of-type(5n + #{list.index($sides, $side)}) {
+      --lily-petal-side: #{$side};
+    }
+  }
+
+  #{$minimal} &__petal,
+  #{$minimal} &__stamen,
+  #{$none} &__petal,
+  #{$none} &__stamen {
+    transition: none;
+  }
+
+  @include mx.respect-reduced-motion {
+    &__petal,
+    &__stamen {
+      transition: none !important;
+    }
+  }
+}

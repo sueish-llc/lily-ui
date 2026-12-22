@@ -1,0 +1,196 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// ExpandCard — a card that grows from its place into a dialog.
+// The movement is a view transition: JS marks the element that moves with
+// `data-morph`, and <html> with `data-lily-expand` while it runs.
+// =============================================================================
+
+$root: '.#{cfg.class-name(expand-card)}';
+$parts: (media, title, summary);
+
+#{$root} {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: fn.var-ref('color-fg-default');
+  background-color: fn.var-ref('color-bg-surface');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  border-radius: fn.var-ref('radius-xl');
+  box-shadow: fn.var-ref('shadow-sm');
+  transition: box-shadow fn.var-ref('duration-base') fn.var-ref('ease-standard');
+
+  &:hover {
+    box-shadow: fn.var-ref('shadow-lg');
+  }
+
+  // The card has moved into the dialog. It keeps its place and its focus.
+  &[data-state='open'] {
+    opacity: 0;
+  }
+
+  &:has(#{$root}__trigger:focus-visible) {
+    @include mx.focus-ring-style;
+  }
+
+  &__media {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    > * {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: fn.var-ref('space-2');
+    padding: fn.var-ref('space-4');
+  }
+
+  &__title {
+    width: fit-content;
+    margin: 0;
+    font-size: fn.var-ref('text-lg');
+    font-weight: fn.var-ref('weight-bold');
+    line-height: fn.var-ref('leading-snug');
+  }
+
+  &__trigger {
+    min-width: fn.var-ref('control-h-md');
+    min-height: fn.var-ref('control-h-md');
+    padding: 0;
+
+    // The height does not push the text around it away.
+    margin-block: calc((1lh - #{fn.var-ref('control-h-md')}) / 2);
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: 0;
+
+    // The card shows the ring.
+    outline: none;
+
+    &:focus-visible,
+    #{$root}:hover & {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    // Makes the whole card clickable.
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+
+  &__summary {
+    width: fit-content;
+    margin: 0;
+    color: fn.var-ref('color-fg-muted');
+  }
+
+  // --- Dialog -----------------------------------------------------------------
+  &__dialog {
+    position: relative;
+    z-index: fn.var-ref('z-modal');
+    width: 100%;
+    max-width: fn.var-ref('size-lg');
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: fn.var-ref('color-fg-default');
+    background-color: fn.var-ref('color-bg-surface');
+    border-radius: fn.var-ref('radius-2xl');
+    box-shadow: fn.var-ref('shadow-xl');
+
+    #{$root}__content {
+      padding: fn.var-ref('space-6');
+    }
+
+    #{$root}__title {
+      font-size: fn.var-ref('text-2xl');
+    }
+  }
+
+  // Stays in the corner while the details scroll, and takes no room.
+  &__close {
+    position: sticky;
+    top: fn.var-ref('space-3');
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+    padding-inline: fn.var-ref('space-3');
+
+    > * {
+      flex: none;
+      color: fn.var-ref('color-fg-default');
+      background-color: fn.var-ref('color-bg-surface');
+      border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+      border-radius: fn.var-ref('radius-pill');
+    }
+  }
+
+  &__details {
+    margin-top: fn.var-ref('space-2');
+    line-height: fn.var-ref('leading-ja');
+  }
+}
+
+[data-lily-expand] {
+  [data-morph] {
+    view-transition-name: lily-expand-card;
+  }
+
+  @each $part in $parts {
+    [data-morph] #{$root}__#{$part} {
+      view-transition-name: lily-expand-#{$part};
+    }
+
+    &::view-transition-group(lily-expand-#{$part}) {
+      animation-duration: fn.var-ref('duration-bloom');
+      animation-timing-function: fn.var-ref('ease-spring');
+    }
+  }
+
+  &::view-transition-group(lily-expand-card) {
+    overflow: clip;
+    background-color: fn.var-ref('color-bg-surface');
+    border-radius: fn.var-ref('radius-xl');
+    box-shadow: fn.var-ref('shadow-xl');
+    animation-duration: fn.var-ref('duration-bloom');
+    animation-timing-function: fn.var-ref('ease-spring');
+  }
+
+  // The text keeps its shape while the frame grows around it.
+  &::view-transition-old(lily-expand-card),
+  &::view-transition-new(lily-expand-card) {
+    height: 100%;
+    object-fit: none;
+    object-position: top;
+  }
+
+  &::view-transition-group(lily-expand-media) {
+    overflow: clip;
+    border-radius: fn.var-ref('radius-xl') fn.var-ref('radius-xl') 0 0;
+  }
+
+  // The picture fills its frame at both ends instead of being squeezed.
+  &::view-transition-old(lily-expand-media),
+  &::view-transition-new(lily-expand-media) {
+    height: 100%;
+    object-fit: cover;
+  }
+}

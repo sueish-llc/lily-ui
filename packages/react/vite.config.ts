@@ -1,5 +1,4 @@
 /// <reference types="vitest/config" />
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -12,19 +11,17 @@ import react from '@vitejs/plugin-react';
  *   granularity — importing `Button` does not ship every other component.
  * - react / react-dom / @lily-ui/css are externalized (peer dependencies):
  *   the React package contains no styles itself.
- * - Rollup drops `'use client'`, so it is put back on the modules that declare
- *   it. Modules without it keep working as React Server Components.
+ * - `'use client'` stays at the top of the modules that declare it. Modules
+ *   without it keep working as React Server Components (checked by
+ *   scripts/check-rsc.mjs).
  */
-const isClientModule = (id: string | null) =>
-  id !== null && /\/src\/.*\.tsx?$/.test(id) && readFileSync(id, 'utf8').startsWith("'use client'");
-
 export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
       entry: {
-        index: resolve(__dirname, 'src/index.ts'),
-        tokens: resolve(__dirname, 'src/tokens/index.ts'),
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        tokens: resolve(import.meta.dirname, 'src/tokens/index.ts'),
       },
       formats: ['es', 'cjs'],
       // With preserveModules every module is an entry chunk; `name` is its
@@ -32,10 +29,10 @@ export default defineConfig({
       fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
     },
     sourcemap: true,
-    rollupOptions: {
-      onwarn(warning, warn) {
-        if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
-      },
+    // Fixed on purpose: Vite raises its default with each major, which would
+    // quietly drop older browsers for the people using this package.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    rolldownOptions: {
       external: [
         'react',
         'react-dom',
@@ -45,7 +42,6 @@ export default defineConfig({
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',
-        banner: (chunk) => (isClientModule(chunk.facadeModuleId) ? "'use client';" : ''),
       },
     },
   },

@@ -1,4 +1,4 @@
-import { create } from '@storybook/theming/create';
+import { create } from 'storybook/theming/create';
 
 // Brand the Storybook chrome with the same 彩 worldview as the docs site:
 // 笹百合 (rose) as the primary, 藤 (fuji) as the accent, on the warm neutral

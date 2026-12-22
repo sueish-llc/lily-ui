@@ -15,18 +15,35 @@ const config: StorybookConfig = {
     '../stories/**/*.stories.@(ts|tsx)',
   ],
   addons: [
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
+    '@storybook/addon-docs',
     // Runs axe-core in the Storybook UI so a11y issues are visible per story.
     '@storybook/addon-a11y',
+  ],
+  // Order the sidebar by what a component is, matching the docs catalog, with
+  // the Introduction cover first and anything uncategorised last.
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Foundations',
+        'Layout',
+        'Typography',
+        'Actions',
+        'Data Display',
+        'Media',
+        'Forms',
+        'Navigation',
+        'Disclosure',
+        'Feedback',
+        'Overlay',
+        'Cross-framework',
+        '*',
+      ],
+    },
   ],
   framework: {
     name: '@storybook/react-vite',
     options: {},
-  },
-  docs: { autodocs: 'tag' },
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
   },
   // The React renderer also hosts the Vue + Web Components implementations (see
   // ../src/multiframework.tsx). We compile the sibling packages from source so
