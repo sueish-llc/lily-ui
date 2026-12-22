@@ -21,8 +21,8 @@ $root: '.#{cfg.class-name(color-picker)}';
   }
 
   &__swatch {
-    inline-size: fn.var-ref('space-6');
-    block-size: fn.var-ref('space-6');
+    inline-size: fn.var-ref('control-h-sm');
+    block-size: fn.var-ref('control-h-sm');
     padding: 0;
     cursor: pointer;
     border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');

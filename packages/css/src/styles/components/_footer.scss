@@ -22,4 +22,13 @@ $root: '.#{cfg.class-name(footer)}';
     justify-content: space-between;
     padding: fn.var-ref('space-6') fn.var-ref('space-4');
   }
+
+  // Navigation links in the footer stand alone, so they get full-size targets.
+  :where(nav) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: fn.var-ref('control-h-sm');
+    min-block-size: fn.var-ref('control-h-sm');
+  }
 }

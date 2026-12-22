@@ -44,9 +44,18 @@ $root: '.#{cfg.class-name(rating)}';
     }
   }
 
+  // The label already pads each star out to a full target; drop the gap.
+  &__label + &__label {
+    margin-inline-start: calc(-1 * #{fn.var-ref('space-1')});
+  }
+
   // Interactive label wraps a visually-hidden radio + a star glyph.
   &__label {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: fn.var-ref('control-h-sm');
+    min-block-size: fn.var-ref('control-h-sm');
     cursor: pointer;
 
     &:has(input:focus-visible) {

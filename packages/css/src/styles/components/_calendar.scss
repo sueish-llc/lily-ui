@@ -11,6 +11,7 @@ $root: '.#{cfg.class-name(calendar)}';
 
 #{$root} {
   display: inline-block;
+  max-inline-size: 100%;
   padding: fn.var-ref('space-3');
   background-color: fn.var-ref('color-bg-surface');
   border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
@@ -50,8 +51,9 @@ $root: '.#{cfg.class-name(calendar)}';
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: fn.var-ref('space-1');
+
+    // Full-size day cells that narrow together when seven of them do not fit.
+    grid-template-columns: repeat(7, minmax(0, fn.var-ref('control-h-sm')));
   }
 
   &__weekday {
@@ -65,8 +67,9 @@ $root: '.#{cfg.class-name(calendar)}';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 1;
-    min-inline-size: fn.var-ref('control-h-sm');
+    min-inline-size: 0;
+    block-size: fn.var-ref('control-h-sm');
+    padding: 0;
     font-size: fn.var-ref('text-sm');
     color: fn.var-ref('color-fg-default');
     cursor: pointer;

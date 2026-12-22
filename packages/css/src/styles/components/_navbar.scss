@@ -19,6 +19,9 @@ $root: '.#{cfg.class-name(navbar)}';
   border-bottom: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
 
   &__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: fn.var-ref('control-h-sm');
     margin-right: auto;
     font-size: fn.var-ref('text-lg');
     font-weight: fn.var-ref('weight-extrabold');
@@ -28,6 +31,10 @@ $root: '.#{cfg.class-name(navbar)}';
 
   &__toggle {
     display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-2');
     cursor: pointer;
     background: transparent;

@@ -14,7 +14,9 @@ $root: '.#{cfg.class-name(number-input)}';
   display: inline-flex;
   align-items: stretch;
   max-width: 100%;
-  height: fn.var-ref('control-h-md');
+
+  // The border sits outside the buttons, so they keep their full height.
+  height: calc(#{fn.var-ref('control-h-md')} + 2 * #{fn.var-ref('border-thin')});
   overflow: hidden;
   background-color: fn.var-ref('color-bg-surface');
   border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
@@ -27,11 +29,11 @@ $root: '.#{cfg.class-name(number-input)}';
   }
 
   &--sm {
-    height: fn.var-ref('control-h-sm');
+    height: calc(#{fn.var-ref('control-h-sm')} + 2 * #{fn.var-ref('border-thin')});
   }
 
   &--lg {
-    height: fn.var-ref('control-h-lg');
+    height: calc(#{fn.var-ref('control-h-lg')} + 2 * #{fn.var-ref('border-thin')});
   }
 
   &__field {

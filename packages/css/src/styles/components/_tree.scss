@@ -24,6 +24,7 @@ $root: '.#{cfg.class-name(tree)}';
     display: flex;
     gap: fn.var-ref('space-1');
     align-items: center;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-1') fn.var-ref('space-2');
     color: fn.var-ref('color-fg-default');
     cursor: pointer;
@@ -67,15 +68,5 @@ $root: '.#{cfg.class-name(tree)}';
   // Leaf nodes have no toggle — keep the label text aligned with branches.
   &__spacer {
     inline-size: fn.var-ref('space-4');
-  }
-
-  // Touch input: give each row a comfortable tap target (WCAG 2.5.5 Target
-  // Size, AAA). The whole row selects/expands, so enlarging the label row is
-  // enough. Fine pointers (mouse) keep the denser rows above.
-  @media (pointer: coarse) {
-    &__label {
-      min-block-size: fn.var-ref('space-12'); // 48px (≥ 44px AAA target)
-      padding-block: fn.var-ref('space-2');
-    }
   }
 }
