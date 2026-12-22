@@ -131,13 +131,16 @@ DatePicker, TimePicker and the other date and time components use the Temporal A
 npm install temporal-polyfill
 ```
 
-Put this line at the top of the file that loads first: `src/main.tsx` for React and `src/main.ts` for Vue and Web Components in the Vite templates.
+Put these lines at the top of the file that loads first: `src/main.tsx` for React and `src/main.ts` for Vue and Web Components in the Vite templates.
 
 ```ts
 import 'temporal-polyfill/global';
+import 'temporal-polyfill/types/global';
 ```
 
-In Next.js, put the same line in two files: `app/layout.tsx` for the server, and `instrumentation-client.ts`, next to the `app` folder, for the browser. DatePicker reads today's date, so wrap it in `<Suspense>` if the build reports an error about `Date.now()`.
+The second line adds the types for TypeScript. JavaScript projects don't need it.
+
+In Next.js, put the same lines in two files: `app/layout.tsx` for the server, and `instrumentation-client.ts`, next to the `app` folder, for the browser. DatePicker reads today's date, so wrap it in `<Suspense>` if the build reports an error about `Date.now()`.
 
 ```tsx
 import { Suspense } from 'react';

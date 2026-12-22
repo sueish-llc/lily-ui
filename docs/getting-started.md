@@ -131,13 +131,16 @@ DatePicker や TimePicker は Temporal API を使います。未対応のブラ�
 npm install temporal-polyfill
 ```
 
-次の1行を、アプリで最初に読み込まれるファイルの先頭に書きます。Vite のひな形では、React は `src/main.tsx`、Vue と Web Components は `src/main.ts` です。
+次の2行を、アプリで最初に読み込まれるファイルの先頭に書きます。Vite のひな形では、React は `src/main.tsx`、Vue と Web Components は `src/main.ts` です。
 
 ```ts
 import 'temporal-polyfill/global';
+import 'temporal-polyfill/types/global';
 ```
 
-Next.js では、同じ1行を2か所に書きます。サーバー用が `app/layout.tsx`、ブラウザ用が `instrumentation-client.ts` です。`instrumentation-client.ts` は、`app` フォルダと同じ階層に作ります。DatePicker は今日の日付を読むので、ビルドで `Date.now()` に関するエラーが出たら、コンポーネントを `<Suspense>` で囲んでください。
+2行目は TypeScript の型定義を読み込みます。JavaScript のプロジェクトでは要りません。
+
+Next.js では、同じ2行を2か所に書きます。サーバー用が `app/layout.tsx`、ブラウザ用が `instrumentation-client.ts` です。`instrumentation-client.ts` は、`app` フォルダと同じ階層に作ります。DatePicker は今日の日付を取得するので、ビルドで `Date.now()` に関するエラーが出たら、コンポーネントを `<Suspense>` で囲んでください。
 
 ```tsx
 import { Suspense } from 'react';
