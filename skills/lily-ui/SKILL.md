@@ -48,6 +48,8 @@ toasts, and [a shop page](examples/bouquet-shop.tsx) built around Lily's motion.
 - Date and time components need the Temporal API. Add `temporal-polyfill` and import
   `temporal-polyfill/global` first in the entry. Without it they throw in browsers that lack
   Temporal. Their values are `Temporal.PlainDate`, `Temporal.PlainTime` and so on, never strings.
+  If TypeScript does not know `Temporal.PlainDate`, also import `temporal-polyfill/types/global`.
+  Without its types, these values accept anything.
 
 ## Pick the right component
 

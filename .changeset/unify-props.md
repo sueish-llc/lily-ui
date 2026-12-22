@@ -5,7 +5,7 @@
 '@lily-ui/web-components': minor
 ---
 
-Use the same prop names for the same thing in every component. This breaks existing code that uses the old names:
+**Breaking:** use the same prop names for the same thing in every component. The old names no longer work:
 
 | Component | Before | After | Packages |
 | --- | --- | --- | --- |

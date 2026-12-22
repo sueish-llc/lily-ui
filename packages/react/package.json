@@ -23,8 +23,8 @@
     },
     "./tokens": {
       "types": "./dist/tokens/index.d.ts",
-      "import": "./dist/tokens.js",
-      "require": "./dist/tokens.cjs"
+      "import": "./dist/tokens/index.js",
+      "require": "./dist/tokens/index.cjs"
     },
     "./package.json": "./package.json"
   },

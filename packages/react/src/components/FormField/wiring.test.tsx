@@ -31,7 +31,7 @@ describe.each<[string, ReactElement, string, RegExp]>([
   ['MonthPicker', <L.MonthPicker key="1" />, 'button', /^Field.*Choose month$/],
   ['TreeSelect', <L.TreeSelect key="1" nodes={[]} placeholder="Pick" />, 'button', /^Field.*Pick$/],
   ['TimeZoneSelect', <L.TimeZoneSelect key="1" zones={['UTC']} />, 'combobox', /^Field/],
-  ['FileUpload', <L.FileUpload key="1" label="Drop" />, 'button', /^Field.*Drop$/],
+  ['FileUpload', <L.FileUpload key="1" label="Drop" hint="5 MB" />, 'button', /^Field.*Drop 5 MB$/],
   ['Checkbox', <L.Checkbox key="1" label="Own" />, 'checkbox', /^Field.*Own$/],
   ['Checkbox without a label', <L.Checkbox key="1" />, 'checkbox', /^Field/],
   ['Switch', <L.Switch key="1" label="Own" />, 'switch', /^Field.*Own$/],

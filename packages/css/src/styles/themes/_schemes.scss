@@ -16,8 +16,8 @@
 // text, >= 4.5:1 large text; >= 3:1 for non-text / UI boundaries). The solid
 // status/action fills (primary, danger, success, info) are deepened so their
 // on-fill text (white in light mode, near-black in dark mode) clears 7:1 in the
-// default state — filled controls are AAA, not just AA. (`warning` keeps its
-// yellow with near-black text; its transient hover is ~6.3:1 / AAA-large.) The
+// default, hover and active states. (`warning` keeps its yellow with near-black
+// text and lightens on hover.) The
 // `accent` (藤) ramp stays vivid for emphasis & decoration — no component
 // renders body text on an accent fill. The color-*-text tokens carry AAA for
 // small colored text on neutral surfaces. See docs/accessibility.md.
