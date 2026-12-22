@@ -9,6 +9,7 @@ Vue uses the same names. The Web Components tag is `lily-` and the name in kebab
 
 - `Affix`: Stick its content to the top (or bottom) of the viewport once scrolled into position, using CSS `position: sticky`.
 - `AppShell`: The frame of an app screen: sidebar, header and main content.
+- `BloomReveal`: Content that appears through an opening flower when it scrolls into view.
 - `Col`: A column in the 12-column Row grid.
 - `Container`: Centers page content and constrains its max width.
 - `Divider`: A separator rule.
@@ -16,6 +17,7 @@ Vue uses the same names. The Web Components tag is `lily-` and the name in kebab
 - `Ratio`: Maintains an aspect ratio for embedded content (iframe, video, img).
 - `Row`: Flex container for Cols in the 12-column grid.
 - `ScrollArea`: A scroll container with a slim, themed scrollbar that is consistent across browsers.
+- `ScrollStack`: Cards that pile up at the top of the window while the page scrolls.
 - `Splitter`: Two resizable panes with a draggable, keyboard-operable divider (`role="separator"`).
 - `Stack`: One-dimensional flex layout with a consistent gap.
 - `VisuallyHidden`: Hides content visually while keeping it available to assistive technologies (the classic sr-only technique).
@@ -106,7 +108,9 @@ Vue uses the same names. The Web Components tag is `lily-` and the name in kebab
 - `Descriptions`: A key/value definition list rendered as `<dl>`.
 - `DescriptionsItem`: A single key/value pair inside `Descriptions`.
 - `ExpandCard`: A card that grows from its place into a dialog with the details, and shrinks back when closed.
+- `FlipCard`: A card with a front and a back.
 - `ListGroup`: A flexible series of content items.
+- `Marquee`: An endless band of logos, photos or short reviews.
 - `RelativeTime`: Renders a `<time>` element with human-readable relative text such as "3分前" or "in 2 hours".
 - `RollingNumber`: A number whose digits roll to the new value when it changes.
 - `Stat`: A KPI tile (label, value, optional trend delta).
@@ -115,6 +119,7 @@ Vue uses the same names. The Web Components tag is `lily-` and the name in kebab
 
 ## Media
 
+- `BeforeAfter`: Two pictures in the same place, with an edge to drag between them.
 - `Carousel`: A slideshow for cycling through items.
 - `FlowerField`: A field of lilies that sways, and bends and opens under the pointer.
 - `Icon`: A sizing/color wrapper around any inline SVG or glyph.

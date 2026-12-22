@@ -13,6 +13,11 @@ settles. Ordinary feedback (dialogs, menus, toasts) already moves. Add the parts
 | Header of a landing page                | `FlowerField`, once per page                                 |
 | A few things to compare or browse       | `CardFan`; the front card can be the choice                  |
 | A picture or card with more to read     | `ExpandCard`                                                 |
+| A question and answer, or a word card   | `FlipCard`, also inside `CardFan` and `CardTable`            |
+| Two states of one picture               | `BeforeAfter`; also tell the difference in text or `alt`     |
+| Photos and cards further down a page    | `BloomReveal`, never the first heading                       |
+| Features or steps told while scrolling  | `ScrollStack`                                                |
+| Customer logos or short reviews         | `Marquee`, once per page                                     |
 | Drawing one of several cards, for fun   | `CardTable`                                                  |
 | A coupon or a surprise                  | `PetalCover`                                                 |
 | A total that changes with the input     | `RollingNumber`                                              |
@@ -79,5 +84,5 @@ bloomTransition(() => flushSync(() => setView('detail')), event.currentTarget);
   something also leaves.
 - `lily-fx` classes decorate a heading or a card, such as `lily-fx lily-fx--lift`. Keep looping ones
   to one per page.
-- Nothing but `FlowerField` may keep moving on its own for more than five seconds without a button to
-  stop it. `FlowerField` brings that button.
+- Only `FlowerField` and `Marquee` keep moving on their own, and both bring a button that stops them.
+  Anything else that moves for more than five seconds needs such a button too.

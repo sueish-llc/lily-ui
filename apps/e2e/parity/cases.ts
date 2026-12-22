@@ -1107,6 +1107,44 @@ export const cases: ParityCase[] = [
       el('CardTable', { label: '花' }, ...['百合', '桜', 'すみれ'].map((text) => el('div', {}, el('CardBody', {}, text)))),
     ],
   },
+  ...[false, true].map((flipped) => ({
+    name: flipped ? 'FlipCard/flipped' : 'FlipCard',
+    view: [el('FlipCard', { back: p('裏の説明です'), defaultFlipped: flag(flipped) }, p('表'))],
+  })),
+  {
+    name: 'FlipCard/on a table',
+    view: [
+      el(
+        'CardTable',
+        { label: '花' },
+        ...['百合', '桜'].map((text) => el('FlipCard', { back: p(text) }, p('おもて'))),
+      ),
+    ],
+  },
+  {
+    name: 'Marquee',
+    view: [
+      el('Marquee', { 'aria-label': '取扱店' }, ...['百合', '桜', 'すみれ'].map((text) => button(text))),
+    ],
+  },
+  {
+    name: 'BeforeAfter',
+    view: [30, 100].map((value) =>
+      el('BeforeAfter', {
+        'aria-label': '庭を比べる',
+        defaultValue: value,
+        before: el('img', { src: PICTURE, alt: '5月' }),
+        after: el('img', { src: PICTURE.replace('red', 'blue'), alt: '6月' }),
+        beforeLabel: '5月',
+        afterLabel: '6月',
+      }),
+    ),
+  },
+  { name: 'BloomReveal', view: [el('BloomReveal', {}, p('百合'))] },
+  {
+    name: 'ScrollStack',
+    view: [el('ScrollStack', {}, ...['選ぶ', '届く'].map((text) => el('div', {}, el('CardBody', {}, text))))],
+  },
   { name: 'PetalCover', view: [el('PetalCover', {}, el('h2', {}, '10%オフ'))] },
   {
     name: 'PetalCover/revealed',

@@ -32,7 +32,10 @@ import {
   ErrorSummary,
   FormField,
   Input,
+  BeforeAfter,
+  Card,
   ExpandCard,
+  FlipCard,
   PetalMenu,
   RollingNumber,
   SkipLink,
@@ -46,6 +49,28 @@ export interface CustomExample {
   react: string;
   vue: string;
   wc: string;
+}
+
+/** The same lily in May and in June, drawn so that the preview needs no image. */
+function LilyPicture({ label, open }: { label: string; open?: boolean }) {
+  return (
+    <svg viewBox="0 0 320 200" role="img" aria-label={label}>
+      <rect
+        width="320"
+        height="200"
+        fill={open ? 'var(--lily-color-info-100)' : 'var(--lily-color-neutral-300)'}
+      />
+      {(open ? [0, 60, 120, 180, 240, 300] : [-10, 0, 10]).map((turn) => (
+        <path
+          key={turn}
+          d="M160 100C135 75 125 45 160 10C195 45 185 75 160 100Z"
+          fill={open ? 'var(--lily-color-primary-300)' : 'var(--lily-color-success-300)'}
+          stroke={open ? 'var(--lily-color-primary-500)' : 'var(--lily-color-success-500)'}
+          transform={`rotate(${turn} 160 100)`}
+        />
+      ))}
+    </svg>
+  );
 }
 
 const YEN = { style: 'currency', currency: 'JPY' } as const;
@@ -884,6 +909,78 @@ const items = [
 <script type="module">
   document.querySelector('#add').addEventListener('select', (event) => add(event.detail.item.label));
 </script>`,
+  },
+
+  FlipCard: {
+    render: () => (
+      <FlipCard
+        style={{ width: 'min(100%, 16rem)' }}
+        flipLabel="カードを裏返す"
+        back={<Card.Body>山に咲く、淡い桃色の百合です。</Card.Body>}
+      >
+        <Card.Body>ササユリ</Card.Body>
+      </FlipCard>
+    ),
+    react: `import { Card, FlipCard } from '@lily-ui/react';
+
+<FlipCard
+  flipLabel="カードを裏返す"
+  back={<Card.Body>山に咲く、淡い桃色の百合です。</Card.Body>}
+>
+  <Card.Body>ササユリ</Card.Body>
+</FlipCard>`,
+    vue: `<script setup lang="ts">
+import { CardBody, FlipCard } from '@lily-ui/vue';
+</script>
+
+<template>
+  <FlipCard flip-label="カードを裏返す">
+    <CardBody>ササユリ</CardBody>
+    <template #back><CardBody>山に咲く、淡い桃色の百合です。</CardBody></template>
+  </FlipCard>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-flip-card flip-label="カードを裏返す">
+  <lily-card-body>ササユリ</lily-card-body>
+  <lily-card-body slot="back">山に咲く、淡い桃色の百合です。</lily-card-body>
+</lily-flip-card>`,
+  },
+
+  BeforeAfter: {
+    render: () => (
+      <BeforeAfter
+        style={{ width: 'min(100%, 28rem)' }}
+        aria-label="5月と6月の庭を比べる"
+        beforeLabel="5月"
+        afterLabel="6月"
+        before={<LilyPicture label="つぼみの百合" />}
+        after={<LilyPicture open label="咲いた百合" />}
+      />
+    ),
+    react: `import { BeforeAfter } from '@lily-ui/react';
+
+<BeforeAfter
+  aria-label="5月と6月の庭を比べる"
+  beforeLabel="5月"
+  afterLabel="6月"
+  before={<img src="/may.jpg" alt="つぼみの百合" />}
+  after={<img src="/june.jpg" alt="咲いた百合" />}
+/>`,
+    vue: `<script setup lang="ts">
+import { BeforeAfter } from '@lily-ui/vue';
+</script>
+
+<template>
+  <BeforeAfter aria-label="5月と6月の庭を比べる" before-label="5月" after-label="6月">
+    <template #before><img src="/may.jpg" alt="つぼみの百合" /></template>
+    <template #after><img src="/june.jpg" alt="咲いた百合" /></template>
+  </BeforeAfter>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-before-after aria-label="5月と6月の庭を比べる" before-label="5月" after-label="6月">
+  <img slot="before" src="/may.jpg" alt="つぼみの百合" />
+  <img slot="after" src="/june.jpg" alt="咲いた百合" />
+</lily-before-after>`,
   },
 
   ExpandCard: {

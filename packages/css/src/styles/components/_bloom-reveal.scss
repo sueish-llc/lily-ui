@@ -1,0 +1,14 @@
+@use '../abstracts/config' as cfg;
+
+// =============================================================================
+// BloomReveal — content that appears through an opening flower. Only JS sets the
+// hidden state, so the content shows without it. The flower itself is animated in JS.
+// =============================================================================
+
+$root: '.#{cfg.class-name(bloom-reveal)}';
+
+@media not print {
+  #{$root}[data-state='hidden'] {
+    opacity: 0; // a clip path would make the browser report it as out of view
+  }
+}

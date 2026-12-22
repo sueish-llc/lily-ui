@@ -10,8 +10,8 @@ Storybook and on the docs site.
 
 ## Layout
 
-Affix / AppShell / Container / Divider / Footer / Grid (Row & Col, responsive 12-column) /
-Ratio / ScrollArea / Splitter / Stack / VisuallyHidden
+Affix / AppShell / BloomReveal / Container / Divider / Footer / Grid (Row & Col, responsive 12-column) /
+Ratio / ScrollArea / ScrollStack / Splitter / Stack / VisuallyHidden
 
 ## Typography
 
@@ -48,11 +48,11 @@ Components).
 ## Data display
 
 Avatar & AvatarGroup / Badge / Card / CardFan / CardTable / Chip / Countdown / Descriptions /
-ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
+ExpandCard / FlipCard / ListGroup / Marquee / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## Media
 
-Carousel / FlowerField / Icon / Image / Watermark
+BeforeAfter / Carousel / FlowerField / Icon / Image / Watermark
 
 ## Disclosure
 
