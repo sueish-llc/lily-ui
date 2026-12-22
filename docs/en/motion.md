@@ -187,6 +187,50 @@ React / Vue / Web Components export `EFFECT_NAMES`, `effectClass()`, and the
 
 ---
 
+## 5. Blooming motion
+
+Five components share one motion, taken from a lily opening.
+
+| Component | Motion |
+| --- | --- |
+| `BloomToggle` | A press opens the bud, one petal after another. |
+| `CardFan` | Cards stacked like a folding fan turn with a sideways swipe. |
+| `FlowerField` | Flowers bend and open where you touch them. Use it behind a page heading. |
+| `RollingNumber` | Each digit rolls to its new value. |
+| `ThemeToggle` | The new theme opens as a flower from the button. |
+
+### Rules
+
+- An answer to an action starts at the thing the user touched or pressed.
+- It goes slightly past the end once, then settles. It never bounces repeatedly. The stems in `FlowerField` and the flower shape of `ThemeToggle` are exceptions.
+- Neighbours, such as petals and digits, follow each other, `--lily-stagger` apart.
+- Only the breeze in `FlowerField` keeps moving without input, and a button stops it. Some of its flowers also open by themselves when the field appears.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--lily-duration-bloom` | 900ms | The time one flower takes to open |
+| `--lily-ease-spring` | `cubic-bezier(0.3, 1.4, 0.4, 1)` | Overshoots once, then settles |
+| `--lily-stagger` | 45ms | Delay between neighbours |
+
+### With less motion
+
+Under reduced motion and `data-motion="none"` only the result is shown. `FlowerField` becomes a still picture. Under `minimal` the petals of `BloomToggle` open together, the breeze stops (flowers still answer a touch), `CardFan` fades briefly, and `RollingNumber` and the theme change are instant.
+
+### Use it for other changes
+
+`bloomTransition` runs the flower from `ThemeToggle` on any change.
+
+```ts
+import { bloomTransition } from '@lily-ui/react';
+
+// The second argument is the element or point the flower opens from.
+bloomTransition(() => showNextPage(), event.currentTarget);
+```
+
+Browsers without View Transitions switch without animation. Wrap React state updates in `flushSync`.
+
+---
+
 ## Accessibility (AAA)
 
 - With reduced motion, the global reset (`_reset.scss`) caps durations at about

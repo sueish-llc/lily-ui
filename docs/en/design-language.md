@@ -113,6 +113,10 @@ See [typography.md](typography.md) for details. The essentials:
 Default is `--lily-duration-base` (200ms) with `--lily-ease-standard`.
 `prefers-reduced-motion` is respected globally at the reset layer.
 
+For signature moments, such as a flower opening, use `--lily-duration-bloom` (900ms) with
+`--lily-ease-spring`. Keep them for answers to a press or a swipe, and use few per screen. The rules are
+under "Blooming motion" in [motion.md](motion.md).
+
 ## Checklist
 
 - Is color going through semantic tokens? No raw values inline?

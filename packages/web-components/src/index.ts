@@ -244,3 +244,11 @@ export { LilyMark } from './components/Mark';
 export { LilyTreeSelect } from './components/TreeSelect';
 export { LilyWatermark } from './components/Watermark';
 export { LilyThemeOverride } from './components/ThemeOverride';
+
+// Signature motion
+export { LilyBloomToggle } from './components/BloomToggle';
+export { LilyCardFan } from './components/CardFan';
+export { LilyFlowerField } from './components/FlowerField';
+export { LilyRollingNumber } from './components/RollingNumber';
+export { LilyThemeToggle } from './components/ThemeToggle';
+export { bloomTransition } from './utils/bloomTransition';

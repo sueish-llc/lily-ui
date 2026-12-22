@@ -1,0 +1,188 @@
+@use 'sass:list';
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// BloomToggle — a like / favorite button whose bud opens into a lily.
+// Off is an outlined bud, on is a filled flower, so the state never depends on
+// color alone. `--lily-bloom-toggle-flower` sets the size of the flower.
+// =============================================================================
+
+$root: '.#{cfg.class-name(bloom-toggle)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+$center: 50px 50px; // center of the 100 × 100 viewBox
+
+#{$root} {
+  --lily-bloom-toggle-flower: #{fn.var-ref('space-8')};
+
+  display: inline-flex;
+  gap: fn.var-ref('space-2');
+  align-items: center;
+  justify-content: center;
+  min-width: fn.var-ref('control-h-md');
+  min-height: fn.var-ref('control-h-md');
+  padding: fn.var-ref('space-1');
+  font: inherit;
+  font-weight: fn.var-ref('weight-bold');
+  color: fn.var-ref('color-fg-muted');
+  touch-action: manipulation;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: fn.var-ref('radius-pill');
+  transition: scale fn.var-ref('duration-slow') fn.var-ref('ease-spring');
+
+  @include mx.focus-ring;
+
+  &:active:not(:disabled) {
+    scale: 0.94;
+    transition-duration: fn.var-ref('duration-fast');
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &[aria-pressed='true'] {
+    color: fn.var-ref('color-primary-text');
+  }
+
+  &--sm {
+    --lily-bloom-toggle-flower: #{fn.var-ref('space-6')};
+
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-sm');
+  }
+
+  &--lg {
+    --lily-bloom-toggle-flower: #{fn.var-ref('space-10')};
+
+    min-width: fn.var-ref('control-h-lg');
+    min-height: fn.var-ref('control-h-lg');
+  }
+
+  // With visible text the button needs room beside the letters.
+  &--text {
+    padding-inline: fn.var-ref('space-3') fn.var-ref('space-4');
+  }
+
+  &__flower {
+    flex: none;
+    width: var(--lily-bloom-toggle-flower);
+    height: var(--lily-bloom-toggle-flower);
+    overflow: visible;
+  }
+
+  // --- Petals: closed they overlap as a twisted bud ---------------------------
+  &__petal {
+    fill: transparent;
+    stroke: currentcolor;
+    stroke-width: 7;
+    stroke-linejoin: round;
+    transform: rotate(calc(var(--lily-bloom-angle) + 40deg)) scale(0.56, 0.68);
+    transform-origin: $center;
+    transition:
+      transform fn.var-ref('duration-slow') fn.var-ref('ease-decelerate'),
+      fill fn.var-ref('duration-base');
+
+    [aria-pressed='true'] > * > & {
+      fill: currentcolor;
+      stroke: fn.var-ref('color-bg-surface');
+      stroke-width: 2;
+      transform: rotate(var(--lily-bloom-angle));
+      transition:
+        transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring'),
+        fill fn.var-ref('duration-fast');
+      transition-delay: calc(var(--lily-bloom-order) * #{fn.var-ref('stagger')});
+    }
+  }
+
+  &__stamen {
+    fill: none;
+    stroke: fn.var-ref('color-bg-surface');
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform: rotate(calc(var(--lily-bloom-angle) + 30deg)) scale(0);
+    transform-origin: $center;
+    transition: transform fn.var-ref('duration-base') fn.var-ref('ease-decelerate');
+
+    [aria-pressed='true'] > * > & {
+      transform: rotate(calc(var(--lily-bloom-angle) + 30deg));
+      transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+      transition-delay: calc((var(--lily-bloom-order) + 4) * #{fn.var-ref('stagger')});
+    }
+  }
+
+  // --- Pollen: thrown once, only by a press -----------------------------------
+  &__pollen {
+    fill: currentcolor;
+    opacity: 0;
+    transform-origin: $center;
+
+    [data-burst] > * > & {
+      animation: lily-bloom-pollen fn.var-ref('duration-bloom') fn.var-ref('ease-decelerate');
+      animation-delay: calc(3 * #{fn.var-ref('stagger')});
+    }
+  }
+
+  // Back three petals first, then the front three.
+  $order: (0, 2, 4, 1, 3, 5);
+
+  @each $slot in $order {
+    $i: list.index($order, $slot);
+
+    &__petal:nth-of-type(6n + #{$i}),
+    &__stamen:nth-of-type(6n + #{$i}),
+    &__pollen:nth-of-type(6n + #{$i}) {
+      --lily-bloom-angle: #{$slot * 60deg};
+      --lily-bloom-order: #{$i - 1};
+    }
+  }
+
+  #{$minimal} &__pollen,
+  #{$none} &__pollen {
+    display: none;
+  }
+
+  #{$minimal} &__petal,
+  #{$minimal} &__stamen {
+    transition-delay: 0ms !important;
+    transition-duration: fn.var-ref('duration-base') !important;
+  }
+
+  #{$none} &,
+  #{$none} &__petal,
+  #{$none} &__stamen {
+    transition: none !important;
+  }
+
+  @include mx.respect-reduced-motion {
+    &__pollen {
+      display: none;
+    }
+
+    &__petal,
+    &__stamen {
+      transition-delay: 0ms !important;
+    }
+  }
+}
+
+@keyframes lily-bloom-pollen {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--lily-bloom-angle) + 30deg)) translateY(-24px) scale(0.4);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--lily-bloom-angle) + 54deg)) translateY(-66px);
+  }
+}

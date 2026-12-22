@@ -343,6 +343,26 @@ export const exampleNodes: Record<string, ExampleNode> = {
   Spinner: { c: 'Spinner' },
   Rating: { c: 'Rating', p: { label: '評価', defaultValue: 3 } },
   ColorPicker: { c: 'ColorPicker', p: { 'aria-label': 'テーマ色', defaultValue: '#d22879' } },
+  BloomToggle: { c: 'BloomToggle', p: { label: 'お気に入り' } },
+  CardFan: {
+    c: 'CardFan',
+    p: { label: '百合の種類', previousLabel: '前のカード', nextLabel: '次のカード' },
+    k: [
+      { c: 'CardBody', k: ['ササユリ'] },
+      { c: 'CardBody', k: ['ヤマユリ'] },
+      { c: 'CardBody', k: ['テッポウユリ'] },
+    ],
+  },
+  FlowerField: {
+    c: 'FlowerField',
+    p: {
+      stopBreezeLabel: '風を止める',
+      startBreezeLabel: '風を吹かせる',
+      openLabel: '花を咲かせる',
+      closeLabel: 'つぼみに戻す',
+    },
+    k: [{ c: 'Heading', p: { level: 2 }, k: ['百合が咲きました'] }],
+  },
   PasswordInput: {
     c: 'FormField',
     p: { label: 'パスワード' },

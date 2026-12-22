@@ -190,3 +190,11 @@ export * from './components/Watermark';
 
 // Hooks
 export * from './hooks';
+
+// Signature motion
+export * from './components/BloomToggle';
+export * from './components/CardFan';
+export * from './components/FlowerField';
+export * from './components/RollingNumber';
+export * from './components/ThemeToggle';
+export { bloomTransition } from './utils/bloomTransition';

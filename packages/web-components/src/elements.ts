@@ -101,6 +101,11 @@ import { LilyErrorSummary } from './components/ErrorSummary';
 import { LilyPasswordInput } from './components/PasswordInput';
 import { LilyAppShell } from './components/AppShell';
 import { LilySideNav } from './components/SideNav';
+import { LilyBloomToggle } from './components/BloomToggle';
+import { LilyCardFan } from './components/CardFan';
+import { LilyFlowerField } from './components/FlowerField';
+import { LilyRollingNumber } from './components/RollingNumber';
+import { LilyThemeToggle } from './components/ThemeToggle';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -228,6 +233,11 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-password-input', LilyPasswordInput],
   ['lily-app-shell', LilyAppShell],
   ['lily-side-nav', LilySideNav],
+  ['lily-bloom-toggle', LilyBloomToggle],
+  ['lily-card-fan', LilyCardFan],
+  ['lily-flower-field', LilyFlowerField],
+  ['lily-rolling-number', LilyRollingNumber],
+  ['lily-theme-toggle', LilyThemeToggle],
 ];
 
 /**

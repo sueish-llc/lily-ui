@@ -32,7 +32,9 @@ import {
   ErrorSummary,
   FormField,
   Input,
+  RollingNumber,
   SkipLink,
+  ThemeToggle,
   type ErrorSummaryItem,
   type ThemeColorOverrides,
 } from '@lily-ui/react';
@@ -42,6 +44,20 @@ export interface CustomExample {
   react: string;
   vue: string;
   wc: string;
+}
+
+const YEN = { style: 'currency', currency: 'JPY' } as const;
+
+function RollingNumberDemo() {
+  const [count, setCount] = React.useState(3);
+  return (
+    <Stack gap="4">
+      <div aria-live="polite" style={{ fontSize: 'var(--lily-text-4xl)' }}>
+        <RollingNumber value={count * 480} locale="ja-JP" format={YEN} />
+      </div>
+      <Button onClick={() => setCount(count + 1)}>1個増やす</Button>
+    </Stack>
+  );
 }
 
 function ErrorSummaryDemo() {
@@ -770,6 +786,80 @@ const slides = ['1 枚目', '2 枚目', '3 枚目'];
 </template>`,
     wc: `<!-- once per app: import '@lily-ui/web-components'; -->
 <lily-carousel label="お知らせ" controls indicators slides='["1 枚目","2 枚目","3 枚目"]'></lily-carousel>`,
+  },
+
+  RollingNumber: {
+    render: () => <RollingNumberDemo />,
+    react: `import { useState } from 'react';
+import { Button, RollingNumber } from '@lily-ui/react';
+
+export function Total() {
+  const [count, setCount] = useState(3);
+  return (
+    <>
+      <div aria-live="polite">
+        <RollingNumber
+          value={count * 480}
+          locale="ja-JP"
+          format={{ style: 'currency', currency: 'JPY' }}
+        />
+      </div>
+      <Button onClick={() => setCount(count + 1)}>1個増やす</Button>
+    </>
+  );
+}`,
+    vue: `<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, RollingNumber } from '@lily-ui/vue';
+const count = ref(3);
+</script>
+
+<template>
+  <div aria-live="polite">
+    <RollingNumber
+      :value="count * 480"
+      locale="ja-JP"
+      :format="{ style: 'currency', currency: 'JPY' }"
+    />
+  </div>
+  <Button @click="count++">1個増やす</Button>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<div aria-live="polite">
+  <lily-rolling-number id="total" value="1440" locale="ja-JP" format='{"style":"currency","currency":"JPY"}'></lily-rolling-number>
+</div>
+<lily-button id="add">1個増やす</lily-button>
+
+<script type="module">
+  const total = document.querySelector('#total');
+  document.querySelector('#add').addEventListener('click', () => {
+    total.setAttribute('value', Number(total.getAttribute('value')) + 480);
+  });
+</script>`,
+  },
+
+  ThemeToggle: {
+    render: () => (
+      <ThemeProvider>
+        <ThemeToggle label="ダークテーマ" />
+      </ThemeProvider>
+    ),
+    react: `import { ThemeProvider, ThemeToggle } from '@lily-ui/react';
+
+<ThemeProvider>
+  <ThemeToggle label="ダークテーマ" />
+</ThemeProvider>`,
+    vue: `<script setup lang="ts">
+import { ThemeProvider, ThemeToggle } from '@lily-ui/vue';
+</script>
+
+<template>
+  <ThemeProvider>
+    <ThemeToggle label="ダークテーマ" />
+  </ThemeProvider>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-theme-toggle label="ダークテーマ"></lily-theme-toggle>`,
   },
 
   ErrorSummary: {

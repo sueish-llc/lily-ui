@@ -91,6 +91,8 @@ primary は主要ボタン・リンク・選択状態に、accent は強調と�
 
 既定は `--lily-duration-base`（200ms）+ `--lily-ease-standard`。`prefers-reduced-motion` はリセットで全体に尊重します。
 
+花がひらくような、見せ場になる動きには、`--lily-duration-bloom`（900ms）+ `--lily-ease-spring` を使います。使うのは、押す・払うなどの操作に応える場面だけにし、1つの画面で多用しないでください。決まりごとは [motion.md](motion.md) の「花がひらく動き」にまとめています。
+
 ## チェックリスト
 
 - 色はセマンティックトークン経由か。生値の直書きはないか。

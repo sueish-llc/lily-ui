@@ -72,6 +72,8 @@
     #{cfg.css-var-name('ease-#{$key}')}: #{$value};
   }
 
+  #{cfg.css-var-name('stagger')}: #{p.$stagger};
+
   // Z-index
   @each $key, $value in p.$z-index {
     #{cfg.css-var-name('z-#{$key}')}: #{$value};

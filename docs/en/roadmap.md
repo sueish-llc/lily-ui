@@ -19,7 +19,8 @@ CodeBlock / Kbd & Code / Link / Mark / Text & Heading
 
 ## Actions
 
-Button / ButtonGroup / CloseButton / CopyButton / FloatButton / Toolbar
+BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton /
+ThemeToggle / Toolbar
 
 ## Forms
 
@@ -46,12 +47,12 @@ Components).
 
 ## Data display
 
-Avatar & AvatarGroup / Badge / Card / Chip / Countdown / Descriptions /
-ListGroup / RelativeTime / Stat / Table / Timeline
+Avatar & AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions /
+ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## Media
 
-Carousel / Icon / Image / Watermark
+Carousel / FlowerField / Icon / Image / Watermark
 
 ## Disclosure
 
