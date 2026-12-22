@@ -26,7 +26,7 @@ const CAPABILITIES = {
     browserName: 'Chrome',
     'appium:automationName': 'UiAutomator2',
     'appium:uiautomator2ServerInstallTimeout': 120_000,
-    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre', ...(process.env.CHROME_ARGS ?? '').split(' ').filter(Boolean)] },
+    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre'] },
   },
 }[platform];
 if (!CAPABILITIES) throw new Error('MOBILE must be ios or android');
@@ -136,7 +136,12 @@ export async function openDevice() {
       });
       felt = await soon(3000, () => window.touched.length === 2 && window.touched);
     }
-    if (!felt) throw new Error('The page does not feel touches');
+    if (!felt) {
+      // Something of the system may lie on top, such as a dialog.
+      const source = await native(() => call('GET', '/source'));
+      const texts = source.match(/(?:text|content-desc|label|package)="[^"]+"/g) ?? [];
+      throw new Error(`The page does not feel touches. On the screen: ${[...new Set(texts)].join(' ')}`);
+    }
     const [a, b] = felt;
     await run(() => document.getElementById('calibrate').remove());
     const scale = (spots[1].x - spots[0].x) / (b[0] - a[0]);

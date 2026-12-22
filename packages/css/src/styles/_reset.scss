@@ -24,6 +24,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: fn.var-ref('font-sans');
   font-size: fn.var-ref('text-md');
   font-weight: fn.var-ref('weight-regular');

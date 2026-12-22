@@ -75,7 +75,8 @@ $prefix: cfg.$prefix;
 
   &--sm {
     height: fn.var-ref('control-h-sm');
-    font-size: fn.var-ref('text-sm');
+
+    @include mx.field-text('text-sm');
   }
 
   &--lg {
@@ -106,7 +107,8 @@ $prefix: cfg.$prefix;
 
   &--sm {
     height: fn.var-ref('control-h-sm');
-    font-size: fn.var-ref('text-sm');
+
+    @include mx.field-text('text-sm');
   }
 
   &--lg {

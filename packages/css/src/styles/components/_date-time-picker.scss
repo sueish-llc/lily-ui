@@ -76,7 +76,7 @@ $root: '.#{cfg.class-name(date-time-picker)}';
   }
 
   &--sm #{$root}__input {
-    font-size: fn.var-ref('text-sm');
+    @include mx.field-text('text-sm');
   }
 
   &--lg #{$root}__input,

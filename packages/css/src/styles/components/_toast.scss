@@ -13,7 +13,9 @@ $root: '.#{cfg.class-name(toast)}';
   display: flex;
   flex-direction: column;
   gap: fn.var-ref('space-2');
-  padding: fn.var-ref('space-4');
+  padding: calc(#{fn.var-ref('space-4')} + #{fn.safe-area(top)})
+    calc(#{fn.var-ref('space-4')} + #{fn.safe-area(inline)})
+    calc(#{fn.var-ref('space-4')} + #{fn.safe-area(bottom)});
   pointer-events: none;
 
   &--top-end {

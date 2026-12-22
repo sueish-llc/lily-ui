@@ -106,10 +106,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { try: a, api: 36, emu: '-feature -Vulkan', chrome: '' }
-          - { try: b, api: 36, emu: '', chrome: '--disable-gpu' }
-          - { try: c, api: 35, emu: '', chrome: '' }
-          - { try: d, api: 36, emu: '', chrome: '--disable-features=Vulkan' }
+          - { try: a, api: 36, gpu: swangle_indirect }
+          - { try: b, api: 35, gpu: swiftshader_indirect }
+          - { try: c, api: 34, gpu: swiftshader_indirect }
+          - { try: d, api: 36, gpu: lavapipe }
     needs: pages
     runs-on: ubuntu-latest
     concurrency:
@@ -144,7 +144,6 @@ jobs:
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           MOBILE: android
-          CHROME_ARGS: ${{ matrix.chrome }}
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -152,8 +151,7 @@ jobs:
           profile: pixel_7
           cores: 4
           ram-size: 4096M
-          # Without Vulkan, which took the whole emulator down in the middle of the tests.
-          emulator-options: -no-window -gpu swiftshader_indirect ${{ matrix.emu }} -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
           disable-animations: false # It also turns on reduced motion in Chrome.
           script: apps/e2e/mobile/run.sh
 
