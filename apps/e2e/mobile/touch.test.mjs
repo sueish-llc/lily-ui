@@ -74,9 +74,16 @@ for (const [name, target] of [
     await device.show(name);
     await makeLong();
     await sleep(500);
-    await device.swipe(await device.place(target), 0, -160, 300, 200);
-    // Less than the finger moved, as it first hides the toolbar of the browser.
-    await device.until('the page has scrolled', () => window.scrollY > 20);
+    const height = await device.run(() => window.innerHeight);
+    await device.swipe(await device.place(target), 0, -160, 600, 200);
+    // The browser takes the finger over, first to hide its toolbar and then to scroll.
+    await device.until(
+      'the page has scrolled',
+      (height) =>
+        window.felt.some((line) => line.includes(' pointercancel ')) &&
+        (window.scrollY > 0 || window.innerHeight > height),
+      height,
+    );
     await sleep(500);
     t.diagnostic(`scrolled ${await scrolled()}px`);
   });
