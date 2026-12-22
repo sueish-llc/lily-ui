@@ -137,6 +137,8 @@
 @use 'components/bloom-progress';
 @use 'components/expand-card';
 @use 'components/petals';
+@use 'components/card-table';
+@use 'components/petal-cover';
 
 // Theming helpers
 @use 'components/theme-override';

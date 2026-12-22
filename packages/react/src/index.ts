@@ -204,3 +204,6 @@ export * from './components/BloomProgress';
 export * from './components/ExpandCard';
 export { scatterPetals } from './utils/scatterPetals';
 export type { ScatterPetalsOptions } from './utils/scatterPetals';
+export * from './components/CardTable';
+export * from './components/PetalCover';
+export { petalTransition } from './utils/petalTransition';

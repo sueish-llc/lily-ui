@@ -195,10 +195,16 @@ $open: '[data-state=\'open\']';
   }
 
   @for $count from 1 through 6 {
+    // Two petals lie side by side; otherwise the first points up.
+    $first: 0deg;
+
+    @if $count == 2 {
+      $first: -90deg;
+    }
+
     @for $i from 1 through $count {
       &[data-count='#{$count}'] &__item:nth-child(#{$i}) {
-        // Two petals lie side by side; otherwise the first points up.
-        --lily-petal-angle: #{if($count == 2, -90deg, 0deg) + math.div(360deg, $count) * ($i - 1)};
+        --lily-petal-angle: #{$first + math.div(360deg, $count) * ($i - 1)};
       }
     }
   }

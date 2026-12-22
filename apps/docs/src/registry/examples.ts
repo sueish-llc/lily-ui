@@ -359,6 +359,21 @@ export const exampleNodes: Record<string, ExampleNode> = {
       { c: 'CardBody', k: ['テッポウユリ'] },
     ],
   },
+  CardTable: {
+    c: 'CardTable',
+    p: { label: '花のカード', shuffleLabel: 'カードを切る', tidyLabel: '並べる' },
+    k: [
+      { c: 'CardBody', k: ['百合'] },
+      { c: 'CardBody', k: ['桜'] },
+      { c: 'CardBody', k: ['すみれ'] },
+      { c: 'CardBody', k: ['ひまわり'] },
+    ],
+  },
+  PetalCover: {
+    c: 'PetalCover',
+    p: { revealLabel: '花びらを吹き飛ばす', coverLabel: '花びらで隠す' },
+    k: [{ c: 'Text', k: ['次回のお買い物が10%オフ'] }],
+  },
   FlowerField: {
     c: 'FlowerField',
     p: {

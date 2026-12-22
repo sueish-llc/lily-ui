@@ -110,6 +110,8 @@ import { LilyPetalMenu } from './components/PetalMenu';
 import { LilyBloomSlider } from './components/BloomSlider';
 import { LilyBloomProgress } from './components/BloomProgress';
 import { LilyExpandCard } from './components/ExpandCard';
+import { LilyCardTable } from './components/CardTable';
+import { LilyPetalCover } from './components/PetalCover';
 
 /**
  * The full registry of Lily custom elements as `[tag-name, constructor]` pairs.
@@ -246,6 +248,8 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-bloom-slider', LilyBloomSlider],
   ['lily-bloom-progress', LilyBloomProgress],
   ['lily-expand-card', LilyExpandCard],
+  ['lily-card-table', LilyCardTable],
+  ['lily-petal-cover', LilyPetalCover],
 ];
 
 /**

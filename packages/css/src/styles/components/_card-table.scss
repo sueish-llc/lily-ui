@@ -1,0 +1,76 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// CardTable — cards on a table, to be picked up and thrown. Every card keeps its
+// cell in the grid; JS moves it away from there with the four custom properties
+// `--lily-card-table-x`, `-y`, `-turn` and `-layer`.
+// =============================================================================
+
+$root: '.#{cfg.class-name(card-table)}';
+
+#{$root} {
+  // Narrowest card before the rows get fewer cards.
+  --lily-card-table-width: #{fn.var-ref('size-xs')};
+
+  display: grid;
+  gap: fn.var-ref('space-4');
+
+  &__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--lily-card-table-width), 42%), 1fr));
+    gap: fn.var-ref('space-4');
+    padding: fn.var-ref('space-4');
+    margin: 0;
+    overflow: clip;
+    list-style: none;
+    touch-action: pan-y;
+    background-color: fn.var-ref('color-bg-subtle');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-2xl');
+    isolation: isolate;
+  }
+
+  &__card {
+    position: relative;
+    z-index: var(--lily-card-table-layer, 0);
+    overflow: hidden;
+    color: fn.var-ref('color-fg-default');
+    cursor: grab;
+    user-select: none;
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-xl');
+    box-shadow: fn.var-ref('shadow-md');
+    translate: var(--lily-card-table-x, 0) var(--lily-card-table-y, 0);
+    rotate: var(--lily-card-table-turn, 0deg);
+    transition:
+      scale fn.var-ref('duration-slow') fn.var-ref('ease-spring'),
+      box-shadow fn.var-ref('duration-base');
+
+    // Picked up from the table.
+    &[data-held] {
+      cursor: grabbing;
+      box-shadow: fn.var-ref('shadow-xl');
+      scale: 1.06;
+    }
+
+    @include mx.respect-reduced-motion {
+      transition: none;
+    }
+  }
+
+  // Equal columns keep the two buttons the same size, whatever their labels.
+  &__controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: fn.var-ref('space-3');
+    justify-self: center;
+  }
+
+  &__button {
+    @include mx.pill-button;
+  }
+}
