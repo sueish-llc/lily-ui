@@ -162,7 +162,7 @@ const ja: HomeCopy = {
     reduced: '動きを減らす設定のため、花びらは表示していません。',
   },
   start: {
-    title: '始め方',
+    title: '利用方法',
     body: 'フレームワークを選んでください。',
     framework: 'フレームワーク',
     self: '手動でインストールする',

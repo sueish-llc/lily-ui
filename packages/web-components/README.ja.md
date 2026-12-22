@@ -10,7 +10,7 @@ Lily のスタイルはグローバルな [`@lily-ui/css`](../css) 層（素の�
 
 ## インストール
 
-0.2.0 以降の手順です。フォントの読み込み方と、日付のコンポーネントに必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+0.2.0 以降の手順です。フォントの読み込み方と、日付のコンポーネントに必要な準備は[利用方法](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
 
 ```bash
 npm install @lily-ui/web-components @lily-ui/css
