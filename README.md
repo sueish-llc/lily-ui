@@ -23,6 +23,7 @@ system (recommended face: LINE Seed, SIL Open Font License 1.1).
 | [`@lily-ui/web-components`](packages/web-components) | Framework-agnostic custom elements (`<lily-*>`, light-DOM). Styling via `@lily-ui/css`. | ✅         |
 | [`@lily-ui/storybook`](apps/storybook) | Storybook docs / preview site.                                                         | 🚫 private |
 | [`@lily-ui/docs`](apps/docs)           | Brand / documentation site (Astro), deployed to GitHub Pages.                          | 🚫 private |
+| [`@lily-ui/e2e`](apps/e2e)             | Real-browser tests and the accessibility audit.                                        | 🚫 private |
 
 ## Quick start
 

@@ -190,7 +190,9 @@ export class LilyCombobox extends LilyElement {
       this.active = 0;
       render();
     });
-    input.addEventListener('focus', openList);
+    input.addEventListener('focus', () => {
+      if (!this.isRestoringFocus) openList();
+    });
     input.addEventListener('blur', () => {
       // Moving the element also blurs it; only the user leaving counts.
       if (input.isConnected) commitText();

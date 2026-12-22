@@ -9,15 +9,18 @@
 ├── packages/
 │   ├── css/            @lily-ui/css   — CSS/SCSS design library (tokens, themes,
 │   │   └── src/styles/                  utilities, component styles)
-│   └── react/          @lily-ui/react — React components (markup, behavior, ARIA,
-│       └── src/                         types). No styles of its own.
+│   ├── react/          @lily-ui/react — React components (markup, behavior, ARIA,
+│   │   └── src/                         types). No styles of its own.
+│   ├── vue/            @lily-ui/vue   — the same components for Vue
+│   └── web-components/ @lily-ui/web-components — the same as custom elements
 ├── apps/
-│   └── storybook/      @lily-ui/storybook — docs site (private)
+│   ├── storybook/      @lily-ui/storybook — docs site (private)
+│   └── e2e/            @lily-ui/e2e — real-browser tests and a11y audit (private)
 ├── docs/               human docs
 └── .changeset/         versioning/release
 ```
 
-管理には pnpm workspaces を使っています。`@lily-ui/css` と `@lily-ui/react` は Changesets でバージョンを連動させているので、いつも一緒にリリースされます。
+管理には pnpm workspaces を使っています。公開する四つのパッケージ（`@lily-ui/css`、`@lily-ui/react`、`@lily-ui/vue`、`@lily-ui/web-components`）は、Changesets でいつも同じバージョンにそろえてリリースします。
 
 ## パッケージを二つに分けている理由
 

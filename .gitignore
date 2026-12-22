@@ -5,6 +5,7 @@ storybook-static
 *.log
 .DS_Store
 coverage
+test-results
 .vite
 .cache
 .turbo

@@ -22,25 +22,49 @@ $root: '.#{cfg.class-name(hover-card)}';
     display: none;
   }
 
+  // Bridges the gap to the trigger, so the card stays open however slowly the
+  // pointer moves onto it (WCAG 1.4.13).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
   // --- Placement -----------------------------------------------------------
   &--bottom {
     inset-block-start: calc(100% + #{fn.var-ref('space-2')});
     inset-inline-start: 0;
+
+    &::before {
+      inset-block: calc(-1 * #{fn.var-ref('space-2')}) 100%;
+    }
   }
 
   &--top {
     inset-block-end: calc(100% + #{fn.var-ref('space-2')});
     inset-inline-start: 0;
+
+    &::before {
+      inset-block: 100% calc(-1 * #{fn.var-ref('space-2')});
+    }
   }
 
   &--right {
     inset-inline-start: calc(100% + #{fn.var-ref('space-2')});
     inset-block-start: 0;
+
+    &::before {
+      inset-inline: calc(-1 * #{fn.var-ref('space-2')}) 100%;
+    }
   }
 
   &--left {
     inset-inline-end: calc(100% + #{fn.var-ref('space-2')});
     inset-block-start: 0;
+
+    &::before {
+      inset-inline: 100% calc(-1 * #{fn.var-ref('space-2')});
+    }
   }
 
   &__body {

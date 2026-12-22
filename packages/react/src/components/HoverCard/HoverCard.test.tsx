@@ -34,6 +34,17 @@ describe('HoverCard', () => {
     expect(screen.getByRole('tooltip', { hidden: true })).toHaveAttribute('hidden');
   });
 
+  it('stays open while the pointer is on the card', () => {
+    setup({ openDelay: 0, closeDelay: 100 });
+    const trigger = screen.getByRole('button', { name: 'Trigger' });
+    fireEvent.mouseEnter(trigger);
+    act(() => void vi.runAllTimers());
+    const card = screen.getByRole('tooltip');
+    fireEvent.mouseLeave(trigger, { relatedTarget: card });
+    act(() => void vi.runAllTimers());
+    expect(card).not.toHaveAttribute('hidden');
+  });
+
   it('opens immediately on focus and closes on blur (keyboard path)', () => {
     setup();
     const trigger = screen.getByRole('button', { name: 'Trigger' });

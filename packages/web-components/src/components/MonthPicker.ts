@@ -359,7 +359,7 @@ export class LilyMonthPicker extends LilyElement {
       btn.addEventListener('click', () => this.selectMonth(ym));
       btn.addEventListener('keydown', (e) => this.onGridKeyDown(e));
       btn.addEventListener('focus', () => {
-        this.focused = ym;
+        if (!this.isRestoringFocus) this.focused = ym;
       });
       grid.appendChild(btn);
     }
