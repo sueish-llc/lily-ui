@@ -189,20 +189,25 @@ React / Vue / Web Components export `EFFECT_NAMES`, `effectClass()`, and the
 
 ## 5. Blooming motion
 
-Eleven components share one motion, taken from a lily opening.
+Sixteen components share one kind of motion, taken from a lily opening and from the feel of things moved by hand.
 
 | Component | Motion |
 | --- | --- |
+| `BeforeAfter` | The edge between two pictures bends like cloth as you move it. |
 | `BloomToggle` | A press opens the bud, one petal after another. |
 | `BloomProgress` | Petals open one by one as the work moves on. |
+| `BloomReveal` | Photos and cards appear through an opening flower when they scroll into view. |
 | `BloomSlider` | The stem bends as the thumb moves, and a higher value opens the flower further. |
 | `CardFan` | Cards stacked like a folding fan turn with a sideways swipe. |
 | `CardTable` | Cards on a table can be picked up, thrown and mixed by hand. |
 | `ExpandCard` | The card you press grows from its place and shows the details. |
+| `FlipCard` | A click or a sideways swipe turns the card over, in the direction of the swipe. |
 | `FlowerField` | Flowers bend and open where you touch them. Use it behind a page heading. |
+| `Marquee` | A band drifts past. Throw it, and the items swing until it is back at its own pace. |
 | `PetalCover` | Sweep the petals away with a finger to see what is under them. |
 | `PetalMenu` | The button opens into a flower, and each petal is a menu entry. |
 | `RollingNumber` | Each digit rolls to its new value. |
+| `ScrollStack` | Cards pile up as the page scrolls. |
 | `ThemeToggle` | The new theme opens as a flower from the button. |
 
 ### Rules
@@ -210,7 +215,7 @@ Eleven components share one motion, taken from a lily opening.
 - An answer to an action starts at the thing the user touched or pressed.
 - It goes slightly past the end once, then settles. It never bounces repeatedly. A card thrown in `CardTable` slides to a stop and bounces off the edge. The stems in `FlowerField` and `BloomSlider` and the flower shape of `ThemeToggle` are exceptions.
 - Neighbours, such as petals and digits, follow each other, `--lily-stagger` apart.
-- Only the breeze in `FlowerField` keeps moving without input, and a button stops it. Some of its flowers also open by themselves when the field appears, and `CardTable` deals its cards once when it comes into view.
+- Only the breeze in `FlowerField` and the band in `Marquee` keep moving without input, and a button stops each of them. `Marquee` also waits while the mouse or the keyboard focus is on it. Some of its flowers also open by themselves when the field appears, and `CardTable` deals its cards once when it comes into view. `BeforeAfter` sways once then, to show that it can be moved.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -220,7 +225,7 @@ Eleven components share one motion, taken from a lily opening.
 
 ### With less motion
 
-Under reduced motion and `data-motion="none"` only the result is shown. `FlowerField` becomes a still picture. Under `minimal` the petals of `BloomToggle` and `PetalMenu` open together, the stem of `BloomSlider` stays straight, `CardTable` starts in rows and rearranges at once, `PetalCover` skips the last burst of petals, the breeze stops (flowers still answer a touch), `CardFan` fades briefly, and `RollingNumber`, `BloomProgress`, `ExpandCard` and the theme change are instant.
+Under reduced motion and `data-motion="none"` only the result is shown. `FlowerField` becomes a still picture, `Marquee` shows all its items in rows, and `ScrollStack` is an ordinary list. Under `minimal` the petals of `BloomToggle` and `PetalMenu` open together, the stem of `BloomSlider` stays straight, `CardTable` starts in rows and rearranges at once, `PetalCover` skips the last burst of petals, `BloomReveal` hides nothing, `Marquee` and `ScrollStack` stand still, the breeze stops (flowers still answer a touch), `CardFan` fades briefly, and `RollingNumber`, `BloomProgress`, `ExpandCard`, `FlipCard`, `BeforeAfter` and the theme change are instant.
 
 ### Use it for other changes
 

@@ -137,6 +137,36 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'Cards stacked like a folding fan. Swipe sideways to turn them, or use the buttons or arrow keys.',
     },
   },
+  FlipCard: {
+    summary: {
+      ja: '表と裏のあるカード。押すか横に払うと裏返ります。CardTable や CardFan のカードにも使え、その場合は押したときだけ裏返ります。',
+      en: 'A card with a front and a back. Click it or swipe it sideways to turn it. It also works in CardTable and CardFan.',
+    },
+  },
+  Marquee: {
+    summary: {
+      ja: 'ロゴや口コミが横に流れ続ける帯。指やマウスで払うと、早送りしたり戻したりできます。ボタンで止めることもできます。',
+      en: 'An endless band of logos or reviews. Throw it forward or back by hand, or stop it with a button.',
+    },
+  },
+  BeforeAfter: {
+    summary: {
+      ja: '変化の前と後の写真を重ね、境目を動かして見比べる部品。キーボードでも動かせます。',
+      en: 'Two pictures in one place, with an edge to move between them. It works by keyboard too.',
+    },
+  },
+  BloomReveal: {
+    summary: {
+      ja: 'スクロールで画面に入ると、中身が花の形にひらいて現れる部品。写真やカードに使います。',
+      en: 'Photos and cards that appear through an opening flower when they scroll into view.',
+    },
+  },
+  ScrollStack: {
+    summary: {
+      ja: 'スクロールに合わせて、次のカードが前のカードに重なっていく一覧。手順や特長の紹介に向いています。',
+      en: 'Cards that pile up as the page scrolls. Good for steps or features.',
+    },
+  },
   CardTable: {
     summary: {
       ja: '机に広げたカードを、つかんで投げたり、ぶつけて混ぜたりできる部品。ボタンでカードを切ると、1枚が選ばれます。並べて見ることもできます。',

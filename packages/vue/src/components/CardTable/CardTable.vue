@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Comment, Fragment, onBeforeUnmount, onMounted, ref, useSlots, type VNode } from 'vue';
+import { onBeforeUnmount, onMounted, ref, useSlots } from 'vue';
 import { createCardTable, type CardTableController } from '../../utils/cardTable';
+import { flattenSlot } from '../../utils/flattenSlot';
 
 /**
  * CardTable — cards spread out on a table, to be picked up, thrown and pushed
@@ -37,14 +38,6 @@ const slots = useSlots();
 const list = ref<HTMLUListElement | null>(null);
 let table: CardTableController | null = null;
 
-function flatten(nodes: VNode[]): VNode[] {
-  return nodes.flatMap((node) => {
-    if (node.type === Fragment) return flatten(node.children as VNode[]);
-    const blank = typeof node.children === 'string' && !node.children.trim();
-    return node.type === Comment || (typeof node.type === 'symbol' && blank) ? [] : [node];
-  });
-}
-
 onMounted(() => {
   table = createCardTable(list.value!, (index) => emit('shuffle', index));
 });
@@ -54,7 +47,7 @@ onBeforeUnmount(() => table?.destroy());
 <template>
   <div :class="CLASS" role="group" :aria-label="label">
     <ul ref="list" :class="`${CLASS}__list`">
-      <li v-for="(card, i) in flatten(slots.default?.() ?? [])" :key="i" :class="`${CLASS}__card`">
+      <li v-for="(card, i) in flattenSlot(slots.default?.() ?? [])" :key="i" :class="`${CLASS}__card`">
         <component :is="card" />
       </li>
     </ul>
