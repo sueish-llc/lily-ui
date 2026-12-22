@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    // Typecheck against the packages' source, as CI doesn't build them first.
+    // The fixtures themselves are bundled from `dist`.
+    "paths": {
+      "@lily-ui/react": ["../../packages/react/src/index.ts"],
+      "@lily-ui/vue": ["../../packages/vue/src/index.ts"],
+      "@lily-ui/web-components/define": ["../../packages/web-components/src/define.ts"]
+    }
+  },
+  "include": ["*.ts", "fixtures", "tests"]
+}

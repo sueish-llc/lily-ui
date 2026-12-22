@@ -43,8 +43,11 @@ the picture.
 - **Accessible authentication (WCAG 2.2, 3.3.8)**: `PasswordInput` allows pasting and password managers, and can show the typed text.
 - **Correct roles/states** in components (e.g. `aria-busy` on loading buttons,
   `aria-disabled` for non-native disabled controls).
-- **Automated checks**: every component has a `*.a11y.test.tsx` (vitest-axe) and
-  is verified by the Storybook a11y addon (CI fails on violations).
+- **Automated checks**: every component has a `*.a11y.test.tsx` (vitest-axe). In CI,
+  [kikori](https://github.com/vivil/kikori) also opens the component stories in a
+  real browser and audits them up to WCAG 2.2 AAA, and any new failure fails the
+  build. The audit uses the light theme. Accepted failures are listed with their
+  reasons in [`audit-known.json`](../../apps/e2e/audit-known.json).
 
 ## What you are responsible for
 

@@ -9,16 +9,20 @@
 ├── packages/
 │   ├── css/            @lily-ui/css   — CSS/SCSS design library (tokens, themes,
 │   │   └── src/styles/                  utilities, component styles)
-│   └── react/          @lily-ui/react — React components (markup, behavior, ARIA,
-│       └── src/                         types). No styles of its own.
+│   ├── react/          @lily-ui/react — React components (markup, behavior, ARIA,
+│   │   └── src/                         types). No styles of its own.
+│   ├── vue/            @lily-ui/vue   — the same components for Vue
+│   └── web-components/ @lily-ui/web-components — the same as custom elements
 ├── apps/
-│   └── storybook/      @lily-ui/storybook — docs site (private)
+│   ├── storybook/      @lily-ui/storybook — docs site (private)
+│   └── e2e/            @lily-ui/e2e — real-browser tests and a11y audit (private)
 ├── docs/               human docs
 └── .changeset/         versioning/release
 ```
 
-Managed with **pnpm workspaces**. `@lily-ui/css` and `@lily-ui/react` are
-version-linked via Changesets so they always release together.
+Managed with **pnpm workspaces**. The four published packages
+(`@lily-ui/css`, `@lily-ui/react`, `@lily-ui/vue`, `@lily-ui/web-components`)
+always release together with the same version, via Changesets.
 
 ## Why two packages
 

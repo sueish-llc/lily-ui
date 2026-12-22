@@ -575,7 +575,7 @@ export class LilyDateTimePicker extends LilyElement {
         btn.addEventListener('click', () => this.selectDate(date));
         btn.addEventListener('keydown', (e) => this.onGridKeyDown(e));
         btn.addEventListener('focus', () => {
-          this.focusedDate = date;
+          if (!this.isRestoringFocus) this.focusedDate = date;
         });
         td.appendChild(btn);
         tr.appendChild(td);

@@ -39,7 +39,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@lily-ui/css": "workspace:^",
+    "@lily-ui/css": "workspace:>=0.1.0 <1.0.0",
     "react": ">=18",
     "react-dom": ">=18"
   },

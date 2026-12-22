@@ -128,6 +128,8 @@ export class LilyDatePicker extends LilyElement {
   private reactId = uid();
   private open = false;
   private parseError = false;
+  /** Whether the input was invalid for another reason than its text. */
+  private wasInvalid = false;
   private selected: Temporal.PlainDate | null = null;
   private text = '';
   private todayDate: Temporal.PlainDate = today();
@@ -145,7 +147,9 @@ export class LilyDatePicker extends LilyElement {
   private seeded = false;
 
   private dismissCleanup: (() => void) | null = null;
+  private inputEl: HTMLInputElement | null = null;
   private toggleEl: HTMLButtonElement | null = null;
+  private popupEl: HTMLElement | null = null;
   private gridEl: HTMLTableElement | null = null;
 
   static get observedAttributes(): string[] {
@@ -193,7 +197,13 @@ export class LilyDatePicker extends LilyElement {
   attributeChangedCallback(name?: string, oldValue?: string | null, newValue?: string | null): void {
     // `setAttribute` fires this even when the value is unchanged, which is how
     // a host reverts an ignored `change` (string comparison alone misses it).
-    if (name === 'value') this.valueAttrDirty = true;
+    if (name === 'value') {
+      this.valueAttrDirty = true;
+      // A host echoing the selection back needs no new DOM, and rebuilding while
+      // the text field blurs would drop the click or focus that is on its way.
+      const parsed = newValue ? safeParse(newValue) : null;
+      if (this.seeded && String(parsed) === String(this.selected)) return;
+    }
     super.attributeChangedCallback(name, oldValue, newValue);
   }
 
@@ -287,30 +297,46 @@ export class LilyDatePicker extends LilyElement {
     this.closePopup(true);
   }
 
-  private commitText(): void {
+  /**
+   * Commit the typed text. The field is patched in place rather than rebuilt:
+   * this runs on blur, when focus or a click is on its way to another element.
+   */
+  private commitText(next?: EventTarget | null): void {
     const trimmed = this.text.trim();
-    if (trimmed === '') {
-      this.setSelected(null);
-      this.text = '';
-      this.parseError = false;
-      this.rerender();
-      return;
+    const parsed = trimmed === '' ? null : safeParse(trimmed);
+    const valid = trimmed === '' || (parsed !== null && this.isSelectable(parsed));
+    this.setParseError(!valid);
+    if (!valid) return;
+
+    this.text = parsed ? parsed.toString() : '';
+    if (this.inputEl) this.inputEl.value = this.text;
+    if (String(parsed) === String(this.selected)) return;
+    if (parsed) this.focusedDate = parsed;
+    this.setSelected(parsed);
+
+    // Show the new date in an open calendar, unless the user is heading there.
+    if (this.open && !(next instanceof Node && this.popupEl?.contains(next))) {
+      const popup = this.buildPopup();
+      this.popupEl?.replaceWith(popup);
+      this.popupEl = popup;
     }
-    let parsed: Temporal.PlainDate | null = null;
-    try {
-      parsed = Temporal.PlainDate.from(trimmed, { overflow: 'reject' });
-    } catch {
-      parsed = null;
+  }
+
+  private setParseError(parseError: boolean): void {
+    if (parseError === this.parseError) return;
+    this.parseError = parseError;
+    const input = this.inputEl;
+    if (!input) return;
+    const root = input.closest(`.${CLASS}`);
+    if (parseError) {
+      // An enclosing form field may have marked the input as invalid already.
+      this.wasInvalid = input.hasAttribute('aria-invalid');
+      input.setAttribute('aria-invalid', 'true');
+      root?.classList.add(`${CLASS}--invalid`);
+    } else if (!this.wasInvalid) {
+      input.removeAttribute('aria-invalid');
+      root?.classList.remove(`${CLASS}--invalid`);
     }
-    if (parsed && this.isSelectable(parsed)) {
-      this.setSelected(parsed);
-      this.text = parsed.toString();
-      this.focusedDate = parsed;
-      this.parseError = false;
-    } else {
-      this.parseError = true;
-    }
-    this.rerender();
   }
 
   private onGridKeyDown(e: KeyboardEvent): void {
@@ -357,14 +383,12 @@ export class LilyDatePicker extends LilyElement {
 
     const disabled = this.boolAttr('disabled');
     const invalid = this.boolAttr('invalid');
-    const alignEnd = this.boolAttr('align-end');
     const placeholder = this.attr('placeholder', 'YYYY-MM-DD')!;
     const toggleLabel = this.attr('toggle-label', 'Choose date')!;
     const name = this.attr('name');
     const required = this.boolAttr('required');
     const baseId = this.baseId;
     const popupId = `${baseId}-popup`;
-    const titleId = `${baseId}-title`;
     const { open } = this;
 
     const root = h('div', {
@@ -396,7 +420,9 @@ export class LilyDatePicker extends LilyElement {
     input.addEventListener('input', () => {
       this.text = input.value;
     });
-    input.addEventListener('blur', () => this.commitText());
+    input.addEventListener('blur', (e) => this.commitText(e.relatedTarget));
+    this.inputEl = input;
+    this.wasInvalid = invalid;
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -432,6 +458,7 @@ export class LilyDatePicker extends LilyElement {
     this.dismissCleanup?.();
     this.dismissCleanup = null;
     this.gridEl = null;
+    this.popupEl = null;
 
     if (open) {
       // Escape returns focus to the toggle (the WAI-ARIA dialog expectation);
@@ -442,14 +469,17 @@ export class LilyDatePicker extends LilyElement {
         if (reason === 'escape') this.toggleEl?.focus();
       });
 
-      root.appendChild(this.buildPopup(popupId, titleId, alignEnd));
+      root.appendChild((this.popupEl = this.buildPopup()));
     }
 
     // Fully built; no authored children are slotted.
     return { root, slot: null };
   }
 
-  private buildPopup(popupId: string, titleId: string, alignEnd: boolean): HTMLElement {
+  private buildPopup(): HTMLElement {
+    const popupId = `${this.baseId}-popup`;
+    const titleId = `${this.baseId}-title`;
+    const alignEnd = this.boolAttr('align-end');
     const viewMonth = this.focusedDate.toPlainYearMonth();
     const weeks = buildWeeks(viewMonth, this.weekStartsOn);
     const headerRow = weeks[0] ?? [];
@@ -574,7 +604,7 @@ export class LilyDatePicker extends LilyElement {
         btn.addEventListener('click', () => this.selectDate(date));
         btn.addEventListener('keydown', (e) => this.onGridKeyDown(e));
         btn.addEventListener('focus', () => {
-          this.focusedDate = date;
+          if (!this.isRestoringFocus) this.focusedDate = date;
         });
         td.appendChild(btn);
         tr.appendChild(td);

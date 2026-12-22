@@ -1,0 +1,239 @@
+{
+  "layout-app-shell--default": {
+    "reason": "Intended: skip links are 1px until they take focus. The other links in the story are plain text.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "layout-splitter--horizontal": {
+    "reason": "Intended: the divider looks thin, and its hit area is wider than its box.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "layout-splitter--vertical": {
+    "reason": "Intended: the divider looks thin, and its hit area is wider than its box.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "layout-visually-hidden--focusable": {
+    "reason": "Intended: skip links are 1px until they take focus. The other links in the story are plain text.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "typography-link--default": {
+    "reason": "Intended: inline text links are exempt from the target size.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "typography-link--quiet": {
+    "reason": "Intended: inline text links are exempt from the target size.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "actions-button--variants": {
+    "reason": "Intended: inline text links are exempt from the target size.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  },
+  "data-display-descriptions--two-columns": {
+    "reason": "To fix: long words overflow by 5px at 320px wide.",
+    "allowed": {
+      "1.4.10": 2
+    }
+  },
+  "data-display-stat--default": {
+    "reason": "To fix: text overlaps once the text spacing is widened.",
+    "allowed": {
+      "1.4.12": 1
+    }
+  },
+  "data-display-stat--row": {
+    "reason": "To fix: text overlaps once the text spacing is widened.",
+    "allowed": {
+      "1.4.12": 2
+    }
+  },
+  "media-carousel--default": {
+    "reason": "To fix: the contrast of the demo slide, and buttons that sit on top of the slide.",
+    "allowed": {
+      "1.4.3": 1,
+      "2.4.12": 5
+    }
+  },
+  "forms-file-upload--default": {
+    "reason": "Intended: the native input is visually hidden, and the button next to it opens the picker.",
+    "allowed": {
+      "2.5.5": 1,
+      "2.5.8": 1
+    }
+  },
+  "forms-file-upload--single": {
+    "reason": "Intended: the native input is visually hidden, and the button next to it opens the picker.",
+    "allowed": {
+      "2.5.5": 1,
+      "2.5.8": 1
+    }
+  },
+  "forms-month-picker--playground": {
+    "reason": "To fix: the name of each month button does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 10
+    }
+  },
+  "forms-month-picker--controlled": {
+    "reason": "To fix: the name of each month button does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 10
+    }
+  },
+  "forms-month-picker--with-min-max": {
+    "reason": "To fix: the name of each month button does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 10
+    }
+  },
+  "forms-password-input--default": {
+    "reason": "Intended: the show/hide button sits inside the field.",
+    "allowed": {
+      "2.4.12": 1
+    }
+  },
+  "forms-password-input--states": {
+    "reason": "To fix: text overlaps once the text spacing is widened.",
+    "allowed": {
+      "2.4.12": 1
+    }
+  },
+  "forms-password-input--sizes": {
+    "reason": "Intended: the show/hide button sits inside the field.",
+    "allowed": {
+      "2.4.12": 3
+    }
+  },
+  "forms-pin-input--masked": {
+    "reason": "Intended: a pasted code is spread over the boxes by the component, so the paste event is handled.",
+    "allowed": {
+      "3.3.8": 4
+    }
+  },
+  "forms-range-dual--default": {
+    "reason": "Intended: the two thumbs share one track.",
+    "allowed": {
+      "2.4.12": 2
+    }
+  },
+  "forms-time-zone-select--playground": {
+    "reason": "To fix: the stories show the select without a label.",
+    "allowed": {
+      "4.1.2": 1
+    }
+  },
+  "forms-time-zone-select--controlled": {
+    "reason": "To fix: the stories show the select without a label.",
+    "allowed": {
+      "4.1.2": 1
+    }
+  },
+  "forms-time-zone-select--fixed-list": {
+    "reason": "To fix: the stories show the select without a label.",
+    "allowed": {
+      "4.1.2": 1
+    }
+  },
+  "forms-time-zone-select--with-placeholder": {
+    "reason": "To fix: the stories show the select without a label.",
+    "allowed": {
+      "4.1.2": 1
+    }
+  },
+  "forms-time-zone-select--disabled": {
+    "reason": "To fix: the stories show the select without a label.",
+    "allowed": {
+      "4.1.2": 1
+    }
+  },
+  "forms-tree-select--default": {
+    "reason": "To fix: the name of the trigger does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 1
+    }
+  },
+  "forms-tree-select--disabled": {
+    "reason": "To fix: the name of the trigger does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 1
+    }
+  },
+  "forms-tree-select--with-value": {
+    "reason": "To fix: the name of the trigger does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 1
+    }
+  },
+  "forms-tree-select--sizes": {
+    "reason": "To fix: the name of the trigger does not contain its visible text.",
+    "allowed": {
+      "2.5.3": 3
+    }
+  },
+  "navigation-skip-link--default": {
+    "reason": "Intended: skip links are 1px until they take focus. The other links in the story are plain text.",
+    "allowed": {
+      "2.5.5": 4
+    }
+  },
+  "navigation-tree--default": {
+    "reason": "To fix: the focus ring of a tree item is slightly too thin.",
+    "allowed": {
+      "2.4.13": 1
+    }
+  },
+  "feedback-result--error": {
+    "reason": "To fix: the title is a paragraph, not a heading.",
+    "allowed": {
+      "1.3.1": 1
+    }
+  },
+  "feedback-result--info": {
+    "reason": "To fix: the title is a paragraph, not a heading.",
+    "allowed": {
+      "1.3.1": 1
+    }
+  },
+  "feedback-result--not-found": {
+    "reason": "To fix: the title is a paragraph, not a heading.",
+    "allowed": {
+      "1.3.1": 1
+    }
+  },
+  "feedback-result--forbidden": {
+    "reason": "To fix: the title is a paragraph, not a heading.",
+    "allowed": {
+      "1.3.1": 1
+    }
+  },
+  "feedback-result--server-error": {
+    "reason": "To fix: the title is a paragraph, not a heading.",
+    "allowed": {
+      "1.3.1": 1
+    }
+  },
+  "feedback-spinner--sizes": {
+    "reason": "To fix: text overlaps once the text spacing is widened.",
+    "allowed": {
+      "1.4.12": 1
+    }
+  },
+  "overlay-hovercard--default": {
+    "reason": "Intended: inline text links are exempt from the target size.",
+    "allowed": {
+      "2.5.5": 1
+    }
+  }
+}

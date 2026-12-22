@@ -67,11 +67,23 @@ pnpm typecheck
 pnpm test
 ```
 
+CI also runs these in a real browser. Install it once with
+`pnpm --filter @lily-ui/e2e exec playwright install chromium`:
+
+```bash
+pnpm --filter @lily-ui/e2e e2e                   # keyboard behavior in all three packages
+pnpm build-storybook                             # needed by the audit
+pnpm --filter @lily-ui/e2e run audit forms-input # WCAG audit of the stories matching the text
+```
+
+If the audit reports a failure that is intended, add it to
+`apps/e2e/audit-known.json` with the reason.
+
 ## Releasing
 
 We use [Changesets](https://github.com/changesets/changesets):
 
 ```bash
-pnpm changeset   # describe your change (the four public packages version together)
+pnpm changeset   # describe your change (the four public packages always share one version)
 # on merge to main, CI versions & publishes via npm trusted publishing
 ```

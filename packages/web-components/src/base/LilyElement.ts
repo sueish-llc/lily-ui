@@ -32,6 +32,8 @@ export interface BuildResult {
 export abstract class LilyElement extends HTMLElement {
   /** The host's original authored child nodes (captured once, then re-homed). */
   private _slotted: Node[] | null = null;
+  /** True while {@link update} puts focus back, i.e. the user didn't move it. */
+  protected isRestoringFocus = false;
 
   connectedCallback(): void {
     if (this._slotted === null) {
@@ -58,14 +60,24 @@ export abstract class LilyElement extends HTMLElement {
    */
   protected abstract build(): BuildResult;
 
-  /** Re-render: rebuild the tree and move the authored children into it. */
+  /**
+   * Re-render: rebuild the tree and move the authored children into it. Focus
+   * inside the element stays where it was, so keyboard users keep their place.
+   */
   protected update(): void {
+    const focused = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    const path = focused && pathTo(focused, this);
     const { root, slot } = this.build();
     const target = slot ?? root;
     if (this._slotted) {
       for (const node of this._slotted) target.appendChild(node);
     }
     this.replaceChildren(root);
+    if (path) {
+      this.isRestoringFocus = true;
+      restoreFocus(focused as HTMLElement, path, this);
+      this.isRestoringFocus = false;
+    }
   }
 
   /** Force a re-render from subclasses (e.g. after internal state changes). */
@@ -163,6 +175,24 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   if (options.html !== undefined) el.innerHTML = options.html;
   if (options.children) el.append(...options.children);
   return el;
+}
+
+/** Child indexes leading from `host` to `el`, or `null` when it isn't inside. */
+function pathTo(el: Element, host: Element): number[] | null {
+  if (el === host || !host.contains(el)) return null;
+  const path: number[] = [];
+  for (let node = el; node !== host; node = node.parentElement!) {
+    path.unshift(Array.prototype.indexOf.call(node.parentElement!.children, node));
+  }
+  return path;
+}
+
+/** Focus `el` again, or the element that took its place at `path`. */
+function restoreFocus(el: HTMLElement, path: number[], host: Element): void {
+  const target = host.contains(el)
+    ? el
+    : path.reduce<Element | undefined>((node, index) => node?.children[index], host);
+  if (target?.tagName === el.tagName) (target as HTMLElement).focus({ preventScroll: true });
 }
 
 let _uidCounter = 0;
