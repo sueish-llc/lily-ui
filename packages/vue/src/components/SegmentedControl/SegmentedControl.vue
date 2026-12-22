@@ -13,12 +13,12 @@ import { useFieldGroup } from '../../composables/field';
 
 /**
  * SegmentedControl — a single-select toggle group built on native radios.
- * Bind the value with `v-model`; provide `label` for the group's accessible name.
+ * Bind the value with `v-model`; provide `aria-label` for the group's accessible name.
  *
  * @example
  * ```vue
  * <SegmentedControl
- *   label="表示"
+ *   aria-label="表示"
  *   v-model="view"
  *   :options="[{ value: 'list', label: 'リスト' }, { value: 'grid', label: 'グリッド' }]"
  * />
@@ -30,7 +30,7 @@ const props = withDefaults(
     name?: string;
     size?: 'sm' | 'md' | 'lg';
     block?: boolean;
-    label?: string;
+    ariaLabel?: string;
   }>(),
   { size: 'md', block: false },
 );
@@ -50,8 +50,8 @@ const classes = computed(() =>
     v-bind="groupAttrs"
     :class="classes"
     role="radiogroup"
-    :aria-label="label"
-    :aria-labelledby="label ? undefined : groupAttrs['aria-labelledby']"
+    :aria-label="ariaLabel"
+    :aria-labelledby="ariaLabel ? undefined : groupAttrs['aria-labelledby']"
     :aria-invalid="invalid"
     :aria-required="required"
   >

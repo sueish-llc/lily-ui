@@ -70,6 +70,25 @@ $root: '.#{cfg.class-name(datepicker)}';
     }
   }
 
+  // Size variants map to the shared control height tokens.
+  &--sm #{$root}__input,
+  &--sm #{$root}__toggle {
+    height: fn.var-ref('control-h-sm');
+  }
+
+  &--sm #{$root}__input {
+    font-size: fn.var-ref('text-sm');
+  }
+
+  &--lg #{$root}__input,
+  &--lg #{$root}__toggle {
+    height: fn.var-ref('control-h-lg');
+  }
+
+  &--lg #{$root}__input {
+    font-size: fn.var-ref('text-lg');
+  }
+
   &__toggle {
     display: inline-flex;
     flex: 0 0 auto;

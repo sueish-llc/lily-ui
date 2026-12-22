@@ -10,7 +10,7 @@ import Chip from '../Chip/Chip.vue';
  *
  * @example
  * ```vue
- * <TagInput v-model="emails" label="宛先" placeholder="メールを入力" />
+ * <TagInput v-model="emails" aria-label="宛先" placeholder="メールを入力" />
  * ```
  */
 const props = withDefaults(
@@ -19,11 +19,13 @@ const props = withDefaults(
     delimiters?: string[];
     unique?: boolean;
     disabled?: boolean;
-    label?: string;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
+    ariaLabel?: string;
     removeLabel?: (tag: string) => string;
     id?: string;
   }>(),
-  { unique: true, disabled: false, delimiters: () => [','], removeLabel: (t: string) => `Remove ${t}` },
+  { unique: true, disabled: false, size: 'md', delimiters: () => [','], removeLabel: (t: string) => `Remove ${t}` },
 );
 
 const fieldAttrs = useFieldControl(() => ({ id: props.id }));
@@ -57,9 +59,9 @@ function onKeydown(e: KeyboardEvent): void {
 
 <template>
   <div
-    :class="cx('lily-tag-input', disabled && 'lily-tag-input--disabled')"
+    :class="cx('lily-tag-input', size !== 'md' && `lily-tag-input--${size}`, disabled && 'lily-tag-input--disabled')"
     role="group"
-    :aria-label="label"
+    :aria-label="ariaLabel"
     @click="inputEl?.focus()"
   >
     <Chip

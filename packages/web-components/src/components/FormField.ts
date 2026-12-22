@@ -166,7 +166,7 @@ export class LilyFormField extends LilyElement {
     if (!isRadioGroup) this.wireAttr(group, 'role', 'group');
     // A label set on the control itself wins over the field's.
     const host = group.parentElement?.closest('lily-rating, lily-segmented-control, lily-cascader, lily-color-picker');
-    if (!host?.hasAttribute('label')) this.wireAttr(group, 'aria-labelledby', field.label.id);
+    if (!host?.matches('[label], [aria-label]')) this.wireAttr(group, 'aria-labelledby', field.label.id);
     this.describe(group, field);
 
     if (isRadioGroup) {

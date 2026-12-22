@@ -35,13 +35,15 @@ function supportedTimeZones(): readonly string[] {
 }
 
 export interface TimeZoneSelectProps
-  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'defaultValue' | 'onChange'> {
+  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'defaultValue' | 'onChange' | 'size'> {
   /** Selected IANA time-zone id (controlled). */
   value?: string;
   /** Initial IANA time-zone id (uncontrolled). */
   defaultValue?: string;
   /** Called with the newly selected IANA time-zone id. */
   onChange?: (value: string) => void;
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Restrict the list to a fixed set of IANA ids (defaults to the runtime list). */
   zones?: readonly string[];
   /** Optional placeholder shown as a disabled first option. */
@@ -61,7 +63,7 @@ export interface TimeZoneSelectProps
  */
 export const TimeZoneSelect = forwardRef<HTMLSelectElement, TimeZoneSelectProps>(
   function TimeZoneSelect(
-    { value: valueProp, defaultValue, onChange, zones, placeholder, className, disabled, ...rest },
+    { value: valueProp, defaultValue, onChange, zones, placeholder, size = 'md', className, disabled, ...rest },
     ref,
   ) {
     const [value, setValue] = useControllableState<string | undefined>({
@@ -78,7 +80,7 @@ export const TimeZoneSelect = forwardRef<HTMLSelectElement, TimeZoneSelectProps>
         <select
           {...fieldProps}
           ref={ref}
-          className="lily-select"
+          className={cx('lily-select', size !== 'md' && `lily-select--${size}`)}
           disabled={disabled}
           value={value ?? ''}
           onChange={(e) => setValue(e.target.value)}

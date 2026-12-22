@@ -31,6 +31,8 @@ export interface DateRangePickerProps extends Omit<
   weekStartsOn?: Weekday;
   /** Disable both fields. @default false */
   disabled?: boolean;
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Accessible label for the start field. @default 'Start date' */
   startLabel?: string;
   /** Accessible label for the end field. @default 'End date' */
@@ -60,6 +62,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       locale,
       weekStartsOn = 1,
       disabled = false,
+      size = 'md',
       startLabel = 'Start date',
       endLabel = 'End date',
       separator = '–',
@@ -96,6 +99,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             locale={locale}
             weekStartsOn={weekStartsOn}
             disabled={disabled}
+            size={size}
             inputProps={{ 'aria-label': startLabel }}
             onChange={(d) => setRange([d, end])}
           />
@@ -111,6 +115,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             locale={locale}
             weekStartsOn={weekStartsOn}
             disabled={disabled}
+            size={size}
             inputProps={{ 'aria-label': endLabel }}
             onChange={(d) => setRange([start, d])}
           />

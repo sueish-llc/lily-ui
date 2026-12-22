@@ -61,13 +61,6 @@ const NAV = [
   },
 ];
 
-/** `aria-label` in React is a `label` prop in the other two. */
-const labelled = (label: string) => ({
-  react: { 'aria-label': label },
-  vue: { label },
-  'web-components': { label },
-});
-
 const inField = (name: string, props: ViewNode['props'] = {}, ...children: ViewNode[]) =>
   el('FormField', { label: '項目', error: '確認してください' }, el(name, props, ...children));
 
@@ -241,8 +234,8 @@ export const cases: ParityCase[] = [
         {
           orientation,
           handleLabel: '幅を変える',
-          defaultSize: 30,
-          vue: { defaultSize: undefined, modelValue: 30, start: p('左'), end: p('右') },
+          defaultValue: 30,
+          vue: { start: p('左'), end: p('右') },
           react: { start: p('左'), end: p('右') },
           'web-components': { start: p('左'), end: p('右') },
         },
@@ -352,7 +345,7 @@ export const cases: ParityCase[] = [
     name: 'Chip',
     view: [
       ...STATUSES.map((status) => el('Chip', { status }, 'React')),
-      el('Chip', { small: true }, '小'),
+      ...SIZES.map((size) => el('Chip', { size }, '花')),
       el('Chip', { clickable: true, selected: true }, '選択中'),
       el('Chip', { clickable: true }, '選べる'),
       el(
@@ -454,7 +447,7 @@ export const cases: ParityCase[] = [
   {
     name: 'Tree',
     view: [
-      el('Tree', { nodes: TREE, defaultExpanded: ['flowers'], defaultSelected: 'lily', ...labelled('分類'), 'web-components': { label: '分類', defaultExpanded: undefined, 'default-expanded': 'flowers' } }),
+      el('Tree', { nodes: TREE, defaultExpanded: ['flowers'], defaultSelected: 'lily', 'aria-label': '分類', 'web-components': { defaultExpanded: undefined, 'default-expanded': 'flowers' } }),
     ],
   },
   {
@@ -517,6 +510,7 @@ export const cases: ParityCase[] = [
   {
     name: 'Select',
     view: [
+      ...SIZES.map((size) => el('Select', { 'aria-label': '国', size }, el('option', {}, '日本'))),
       el('Select', { 'aria-label': '国' }, ...OPTIONS.map((o) => el('option', { value: o.value }, o.label))),
       el('Select', { 'aria-label': '国', disabled: true }, el('option', {}, '日本')),
       inField('Select', {}, el('option', {}, '日本')),
@@ -610,9 +604,7 @@ export const cases: ParityCase[] = [
         el('NumberInput', {
           size,
           defaultValue: 3,
-          react: { 'aria-label': '数' },
-          vue: { ariaLabel: '数' },
-          'web-components': { label: '数' },
+          'aria-label': '数',
         }),
       ),
       el('NumberInput', { defaultValue: 0, min: 0, disabled: true }),
@@ -630,8 +622,9 @@ export const cases: ParityCase[] = [
   {
     name: 'TagInput',
     view: [
-      el('TagInput', { defaultValue: ['赤', '青'], placeholder: '追加', ...labelled('色') }),
-      el('TagInput', { defaultValue: ['赤'], disabled: true, ...labelled('色') }),
+      ...SIZES.map((size) => el('TagInput', { defaultValue: ['赤'], size, 'aria-label': '色' })),
+      el('TagInput', { defaultValue: ['赤', '青'], placeholder: '追加', 'aria-label': '色' }),
+      el('TagInput', { defaultValue: ['赤'], disabled: true, 'aria-label': '色' }),
     ],
   },
   {
@@ -666,25 +659,25 @@ export const cases: ParityCase[] = [
           size,
           name: `s-${size}`,
           defaultValue: 'jp',
-          ...labelled('国'),
+          'aria-label': '国',
         }),
       ),
-      el('SegmentedControl', { options: OPTIONS, block: true, name: 's-block', ...labelled('国') }),
+      el('SegmentedControl', { options: OPTIONS, block: true, name: 's-block', 'aria-label': '国' }),
     ],
   },
   {
     name: 'Combobox',
     view: [
       ...SIZES.map((size) =>
-        el('Combobox', { options: OPTIONS, size, placeholder: '選ぶ', ...labelled('国') }),
+        el('Combobox', { options: OPTIONS, size, placeholder: '選ぶ', 'aria-label': '国' }),
       ),
-      el('Combobox', { options: OPTIONS, disabled: true, defaultValue: 'jp', ...labelled('国') }),
+      el('Combobox', { options: OPTIONS, disabled: true, defaultValue: 'jp', 'aria-label': '国' }),
       inField('Combobox', { options: OPTIONS }),
     ],
   },
   {
     name: 'Combobox/open',
-    view: [el('Combobox', { options: OPTIONS, defaultValue: 'jp', ...labelled('国') })],
+    view: [el('Combobox', { options: OPTIONS, defaultValue: 'jp', 'aria-label': '国' })],
     act: async (page) => {
       await page.getByRole('combobox').focus();
       await page.keyboard.press('ArrowDown');
@@ -694,7 +687,7 @@ export const cases: ParityCase[] = [
   {
     name: 'Cascader',
     view: [
-      el('Cascader', { options: PATHS, defaultValue: ['jp', 'tokyo'], ...labelled('場所'), 'web-components': { label: '場所', defaultValue: 'jp,tokyo' } }),
+      el('Cascader', { options: PATHS, defaultValue: ['jp', 'tokyo'], 'aria-label': '場所', 'web-components': { defaultValue: 'jp,tokyo' } }),
     ],
   },
   {
@@ -726,12 +719,12 @@ export const cases: ParityCase[] = [
   {
     name: 'ColorPicker',
     view: [
-      el('ColorPicker', { defaultValue: '#ff0000', ...labelled('色') }),
+      el('ColorPicker', { defaultValue: '#ff0000', 'aria-label': '色' }),
       el('ColorPicker', {
         swatches: ['#ff0000', '#00ff00'],
         custom: false,
-        ...labelled('色'),
-        'web-components': { label: '色', swatches: '#ff0000,#00ff00' },
+        'aria-label': '色',
+        'web-components': { swatches: '#ff0000,#00ff00' },
       }),
     ],
   },
@@ -749,13 +742,14 @@ export const cases: ParityCase[] = [
   {
     name: 'Calendar',
     view: [
-      el('Calendar', { defaultValue: date('2026-06-10'), min: '2026-06-03', locale: 'ja', ...labelled('日付') }),
+      el('Calendar', { defaultValue: date('2026-06-10'), min: '2026-06-03', locale: 'ja', 'aria-label': '日付' }),
     ],
   },
   {
     name: 'DatePicker',
     view: [
       el('DatePicker', { defaultValue: date('2026-06-10'), locale: 'ja' }),
+      ...SIZES.map((size) => el('DatePicker', { size, placeholder: 'YYYY-MM-DD' })),
       el('DatePicker', { disabled: true }),
       el('DatePicker', { invalid: true }),
       inField('DatePicker'),
@@ -785,7 +779,7 @@ export const cases: ParityCase[] = [
         el('DateTimePicker', { size, defaultValue: dateTime('2026-06-10T09:30'), locale: 'ja' }),
       ),
       el('DateTimePicker', { disabled: true }),
-      el('DateTimePicker', { status: 'danger' }),
+      el('DateTimePicker', { invalid: true }),
     ],
   },
   {
@@ -822,6 +816,7 @@ export const cases: ParityCase[] = [
   {
     name: 'TimePicker',
     view: [
+      ...SIZES.map((size) => el('TimePicker', { size })),
       el('TimePicker', { defaultValue: Temporal.PlainTime.from('09:30'), 'web-components': { defaultValue: '09:30' } }),
       el('TimePicker', { defaultValue: Temporal.PlainTime.from('21:30'), hour12: true, 'web-components': { defaultValue: '21:30' } }),
       el('TimePicker', { disabled: true }),
@@ -832,6 +827,7 @@ export const cases: ParityCase[] = [
     name: 'TimeZoneSelect',
     view: [
       el('TimeZoneSelect', { defaultValue: 'Asia/Tokyo', 'aria-label': '時間帯' }),
+      ...SIZES.map((size) => el('TimeZoneSelect', { defaultValue: 'Asia/Tokyo', size, 'aria-label': '時間帯' })),
       el('TimeZoneSelect', { disabled: true, 'aria-label': '時間帯' }),
     ],
   },
@@ -842,7 +838,7 @@ export const cases: ParityCase[] = [
         el('DurationInput', { size, withSeconds: true, defaultValue: Temporal.Duration.from('PT1H30M') }),
       ),
       el('DurationInput', { disabled: true }),
-      el('DurationInput', { status: 'danger' }),
+      el('DurationInput', { invalid: true }),
     ],
   },
 
@@ -896,7 +892,7 @@ export const cases: ParityCase[] = [
     view: [
       el('Menu', {
         items: [{ label: '複製', value: 'copy', icon: '★', shortcut: '⌘D' }, { divider: true }, { label: '削除', disabled: true }],
-        ...labelled('操作'),
+        'aria-label': '操作',
       }),
     ],
   },
@@ -1029,7 +1025,7 @@ export const cases: ParityCase[] = [
   })),
   {
     name: 'Drawer/permanent',
-    view: ['left', 'right'].map((anchor) => el('Drawer', { variant: 'permanent', anchor, title: 'メニュー' }, p('本文です'))),
+    view: ['start', 'end'].map((placement) => el('Drawer', { variant: 'permanent', placement, title: 'メニュー' }, p('本文です'))),
   },
   {
     name: 'Dropdown',
@@ -1161,9 +1157,7 @@ function treeSelect(props: ViewNode['props']) {
   return el('TreeSelect', {
     nodes: TREE,
     ...props,
-    react: { 'aria-label': '分類' },
-    vue: { ariaLabel: '分類' },
-    'web-components': { label: '分類' },
+    'aria-label': '分類',
   });
 }
 

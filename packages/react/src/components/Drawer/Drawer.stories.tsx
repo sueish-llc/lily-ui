@@ -13,9 +13,9 @@ const meta = {
       control: 'inline-radio',
       options: ['temporary', 'persistent', 'permanent'],
     },
-    anchor: {
+    placement: {
       control: 'inline-radio',
-      options: ['left', 'right', 'top', 'bottom'],
+      options: ['start', 'end', 'top', 'bottom'],
     },
   },
 } satisfies Meta<typeof Drawer>;
@@ -46,7 +46,7 @@ export const Temporary: Story = {
       return (
         <>
           <Button onClick={() => setOpen(true)}>{t('Open drawer', 'ドロワーを開く')}</Button>
-          <Drawer open={open} onClose={() => setOpen(false)} anchor="left" title={t('Menu', 'メニュー')}>
+          <Drawer open={open} onClose={() => setOpen(false)} placement="start" title={t('Menu', 'メニュー')}>
             <Nav locale={locale} />
           </Drawer>
         </>
@@ -63,7 +63,7 @@ export const Permanent: Story = {
     const t = makeT(locale);
     return (
       <div style={{ display: 'flex', minHeight: '14rem', border: '1px solid var(--lily-color-border-default)' }}>
-        <Drawer variant="permanent" anchor="left" ariaLabel={t('Sections', 'セクション')}>
+        <Drawer variant="permanent" placement="start" aria-label={t('Sections', 'セクション')}>
           <Nav locale={locale} />
         </Drawer>
         <main style={{ padding: 'var(--lily-space-4)' }}>{t('Main content', '本文')}</main>
@@ -81,7 +81,7 @@ export const Persistent: Story = {
       const [open, setOpen] = useState(true);
       return (
         <div style={{ display: 'flex', minHeight: '14rem', border: '1px solid var(--lily-color-border-default)' }}>
-          <Drawer variant="persistent" anchor="left" open={open} ariaLabel={t('Sections', 'セクション')}>
+          <Drawer variant="persistent" placement="start" open={open} aria-label={t('Sections', 'セクション')}>
             <Nav locale={locale} />
           </Drawer>
           <main style={{ padding: 'var(--lily-space-4)' }}>

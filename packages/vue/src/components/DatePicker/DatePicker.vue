@@ -104,6 +104,8 @@ const props = withDefaults(
     weekStartsOn?: Weekday;
     /** Disable the whole control. */
     disabled?: boolean;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
     /** Mark the field as invalid (combined with internal parse errors). */
     invalid?: boolean;
     /** Align the calendar popup to the field's end (right) edge. @default false */
@@ -127,6 +129,7 @@ const props = withDefaults(
   {
     weekStartsOn: 1,
     disabled: false,
+    size: 'md',
     invalid: false,
     alignEnd: false,
     placeholder: 'YYYY-MM-DD',
@@ -351,6 +354,7 @@ function dayClass(date: Temporal.PlainDate): string {
     :class="
       cx(
         CLASS,
+        size !== 'md' && `${CLASS}--${size}`,
         (isInvalid || parseError) && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
       )

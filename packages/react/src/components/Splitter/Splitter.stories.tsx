@@ -17,7 +17,7 @@ export const Horizontal: Story = {
     return (
       <div style={{ height: 200, border: '1px solid var(--lily-color-border-default)' }}>
         <Splitter
-          defaultSize={35}
+          defaultValue={35}
           start={<div className="lily-p-3">{t('Sidebar', 'サイドバー')}</div>}
           end={<div className="lily-p-3">{t('Main', 'メイン')}</div>}
         />
@@ -33,7 +33,7 @@ export const Vertical: Story = {
       <div style={{ height: 300, border: '1px solid var(--lily-color-border-default)' }}>
         <Splitter
           orientation="vertical"
-          defaultSize={40}
+          defaultValue={40}
           start={<div className="lily-p-3">{t('Top', '上')}</div>}
           end={<div className="lily-p-3">{t('Bottom', '下')}</div>}
         />

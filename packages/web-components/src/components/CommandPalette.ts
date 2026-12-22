@@ -15,7 +15,7 @@ export interface CommandItem {
  * Dispatches `select` (detail = command id) and `open-change` (detail = boolean).
  *
  * Attributes: `open`, `items` (JSON), `placeholder`, `empty-text`, `hotkey`
- * (`false` to disable), `label`.
+ * (`false` to disable), `aria-label`.
  */
 export class LilyCommandPalette extends LilyElement {
   private query = '';
@@ -32,7 +32,7 @@ export class LilyCommandPalette extends LilyElement {
   private dismissCleanup: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
-    return ['open', 'items', 'placeholder', 'empty-text', 'hotkey', 'label'];
+    return ['open', 'items', 'placeholder', 'empty-text', 'hotkey', 'aria-label'];
   }
 
   connectedCallback(): void {
@@ -96,7 +96,7 @@ export class LilyCommandPalette extends LilyElement {
 
     const dialog = h('div', {
       class: 'lily-command-palette__dialog',
-      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': this.attr('label', 'Command palette')! },
+      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': this.attr('aria-label', 'Command palette')! },
     });
     dialog.addEventListener('pointerdown', (e) => e.stopPropagation());
 

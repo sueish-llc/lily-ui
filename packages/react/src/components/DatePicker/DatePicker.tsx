@@ -51,6 +51,8 @@ export interface DatePickerProps extends Omit<
   weekStartsOn?: Weekday;
   /** Disable the whole control. */
   disabled?: boolean;
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Mark the field as invalid (combined with internal parse errors). */
   invalid?: boolean;
   /** Align the calendar popup to the field's end (right) edge. @default false */
@@ -131,6 +133,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
     locale,
     weekStartsOn = 1,
     disabled = false,
+    size = 'md',
     invalid = false,
     alignEnd = false,
     placeholder = 'YYYY-MM-DD',
@@ -317,6 +320,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
       ref={mergeRefs(ref, rootRef)}
       className={cx(
         CLASS,
+        size !== 'md' && `${CLASS}--${size}`,
         (isInvalid || parseError) && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
         className,

@@ -75,9 +75,17 @@ $root: '.#{cfg.class-name(date-time-picker)}';
     height: fn.var-ref('control-h-sm');
   }
 
+  &--sm #{$root}__input {
+    font-size: fn.var-ref('text-sm');
+  }
+
   &--lg #{$root}__input,
   &--lg #{$root}__toggle {
     height: fn.var-ref('control-h-lg');
+  }
+
+  &--lg #{$root}__input {
+    font-size: fn.var-ref('text-lg');
   }
 
   &__toggle {

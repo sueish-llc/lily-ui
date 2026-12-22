@@ -23,15 +23,18 @@ const props = withDefaults(
     minuteStep?: number;
     hour12?: boolean;
     disabled?: boolean;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
     hourLabel?: string;
     minuteLabel?: string;
     meridiemLabel?: string;
     id?: string;
   }>(),
-  { minuteStep: 5, hour12: false, disabled: false, hourLabel: 'Hour', minuteLabel: 'Minute', meridiemLabel: 'AM/PM' },
+  { minuteStep: 5, hour12: false, disabled: false, size: 'md', hourLabel: 'Hour', minuteLabel: 'Minute', meridiemLabel: 'AM/PM' },
 );
 
 const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+const selectClass = computed(() => cx('lily-select', props.size !== 'md' && `lily-select--${props.size}`));
 const model = defineModel<Temporal.PlainTime | null>({ default: null });
 
 const h = computed(() => (model.value ? model.value.hour : null));
@@ -74,16 +77,16 @@ function onMeridiem(e: Event): void {
 
 <template>
   <div :id="id" :class="cx('lily-time-picker')" v-bind="groupAttrs">
-    <select :id="controlId" class="lily-select" :aria-label="hourLabel" :aria-invalid="invalid" :required="required" :disabled="disabled" :value="dispHour" @change="onHour">
+    <select :id="controlId" :class="selectClass" :aria-label="hourLabel" :aria-invalid="invalid" :required="required" :disabled="disabled" :value="dispHour" @change="onHour">
       <option value="">--</option>
       <option v-for="hr in dispHours" :key="hr" :value="hr">{{ pad2(hr) }}</option>
     </select>
     <span class="lily-time-picker__sep" aria-hidden="true">:</span>
-    <select class="lily-select" :aria-label="minuteLabel" :aria-invalid="invalid" :required="required" :disabled="disabled" :value="m ?? ''" @change="onMinute">
+    <select :class="selectClass" :aria-label="minuteLabel" :aria-invalid="invalid" :required="required" :disabled="disabled" :value="m ?? ''" @change="onMinute">
       <option value="">--</option>
       <option v-for="mn in minutes" :key="mn" :value="mn">{{ pad2(mn) }}</option>
     </select>
-    <select v-if="hour12" class="lily-select" :aria-label="meridiemLabel" :disabled="disabled" :value="meridiem" @change="onMeridiem">
+    <select v-if="hour12" :class="selectClass" :aria-label="meridiemLabel" :disabled="disabled" :value="meridiem" @change="onMeridiem">
       <option value="AM">AM</option>
       <option value="PM">PM</option>
     </select>

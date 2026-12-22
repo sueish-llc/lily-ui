@@ -23,7 +23,7 @@ import { useDismiss } from '../../composables/interactions';
  * ```
  */
 const props = withDefaults(
-  defineProps<{ items: CommandItem[]; placeholder?: string; emptyText?: string; hotkey?: boolean; label?: string }>(),
+  defineProps<{ items: CommandItem[]; placeholder?: string; emptyText?: string; hotkey?: boolean; ariaLabel?: string }>(),
   { placeholder: 'コマンドを検索…', emptyText: 'No results', hotkey: true },
 );
 const open = defineModel<boolean>('open', { default: false });
@@ -102,9 +102,9 @@ function onKeydown(e: KeyboardEvent): void {
       class="lily-command-palette__dialog"
       role="dialog"
       aria-modal="true"
-      :aria-label="label ?? 'Command palette'"
-      @pointerdown.stop
+      :aria-label="ariaLabel ?? 'Command palette'"
       v-bind="$attrs"
+      @pointerdown.stop
     >
       <input
         ref="inputRef"

@@ -29,7 +29,8 @@ const props = withDefaults(
     withSeconds?: boolean;
     disabled?: boolean;
     size?: 'sm' | 'md' | 'lg';
-    status?: 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'neutral';
+    /** Mark the fields as invalid. */
+    invalid?: boolean;
     name?: string;
     id?: string;
     hoursLabel?: string;
@@ -47,7 +48,8 @@ const props = withDefaults(
   },
 );
 
-const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+const { groupAttrs, controlId, invalid: fieldInvalid, required } = useFieldGroup();
+const isInvalid = computed(() => props.invalid || fieldInvalid.value);
 const model = defineModel<Temporal.Duration | null>({ default: null });
 
 const uid = useId();
@@ -89,7 +91,6 @@ const rootClass = computed(() =>
   cx(
     'lily-duration-input',
     props.size !== 'md' && `lily-duration-input--${props.size}`,
-    props.status && `lily-duration-input--${props.status}`,
     props.class,
   ),
 );
@@ -132,7 +133,7 @@ const hiddenValue = computed(() =>
           :disabled="disabled"
           :value="h !== null ? pad2(h) : ''"
           :aria-label="hoursLabel"
-          :aria-invalid="invalid"
+          :aria-invalid="isInvalid || undefined"
           :required="required"
           @input="onHour"
         />
@@ -173,7 +174,7 @@ const hiddenValue = computed(() =>
           :disabled="disabled"
           :value="m !== null ? pad2(m) : ''"
           :aria-label="minutesLabel"
-          :aria-invalid="invalid"
+          :aria-invalid="isInvalid || undefined"
           :required="required"
           @input="onMinute"
         />
@@ -214,7 +215,7 @@ const hiddenValue = computed(() =>
             :disabled="disabled"
             :value="s !== null ? pad2(s) : ''"
             :aria-label="secondsLabel"
-            :aria-invalid="invalid"
+            :aria-invalid="isInvalid || undefined"
             :required="required"
             @input="onSecond"
           />

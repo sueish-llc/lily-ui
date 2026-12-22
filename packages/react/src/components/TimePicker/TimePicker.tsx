@@ -24,6 +24,8 @@ export interface TimePickerProps extends Omit<
   hour12?: boolean;
   /** Disable the control. @default false */
   disabled?: boolean;
+  /** Control size. @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Accessible label for the hour select. @default 'Hour' */
   hourLabel?: string;
   /** Accessible label for the minute select. @default 'Minute' */
@@ -53,6 +55,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     minuteStep = 5,
     hour12 = false,
     disabled = false,
+    size = 'md',
     hourLabel = 'Hour',
     minuteLabel = 'Minute',
     meridiemLabel = 'AM/PM',
@@ -92,6 +95,8 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     setValue(Temporal.PlainTime.from({ hour: h24, minute: nextM ?? 0 }));
   };
 
+  const selectClass = cx('lily-select', size !== 'md' && `lily-select--${size}`);
+
   return (
     <div
       ref={ref}
@@ -102,7 +107,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     >
       <select
         id={controlId}
-        className="lily-select"
+        className={selectClass}
         aria-label={hourLabel}
         aria-invalid={invalid}
         required={required}
@@ -123,7 +128,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
         :
       </span>
       <select
-        className="lily-select"
+        className={selectClass}
         aria-label={minuteLabel}
         aria-invalid={invalid}
         required={required}
@@ -146,7 +151,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
       </select>
       {hour12 && (
         <select
-          className="lily-select"
+          className={selectClass}
           aria-label={meridiemLabel}
           disabled={disabled}
           value={meridiem}

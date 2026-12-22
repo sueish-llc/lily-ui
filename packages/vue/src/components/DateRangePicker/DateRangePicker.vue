@@ -29,11 +29,13 @@ withDefaults(
     locale?: Intl.LocalesArgument;
     weekStartsOn?: Weekday;
     disabled?: boolean;
+    /** Control size. */
+    size?: 'sm' | 'md' | 'lg';
     startLabel?: string;
     endLabel?: string;
     separator?: string;
   }>(),
-  { weekStartsOn: 1, disabled: false, startLabel: 'Start date', endLabel: 'End date', separator: '–' },
+  { weekStartsOn: 1, disabled: false, size: 'md', startLabel: 'Start date', endLabel: 'End date', separator: '–' },
 );
 
 const { groupAttrs, controlId, invalid, required } = useFieldGroup();
@@ -64,6 +66,7 @@ function setEnd(d: Temporal.PlainDate | null): void {
       :locale="locale"
       :week-starts-on="weekStartsOn"
       :disabled="disabled"
+      :size="size"
       :input-props="{ 'aria-label': startLabel }"
       @update:model-value="setStart"
     />
@@ -77,6 +80,7 @@ function setEnd(d: Temporal.PlainDate | null): void {
       :locale="locale"
       :week-starts-on="weekStartsOn"
       :disabled="disabled"
+      :size="size"
       :input-props="{ 'aria-label': endLabel }"
       @update:model-value="setEnd"
     />

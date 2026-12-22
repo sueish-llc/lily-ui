@@ -31,7 +31,7 @@ interface FieldRefs {
  * - `with-seconds` — boolean; show the seconds field.
  * - `disabled` — boolean.
  * - `size` — `'sm'` | `'md'` | `'lg'`.
- * - `status` — semantic status modifier.
+ * - `invalid` — marks the fields as invalid.
  * - `name` — forwarded to a hidden serialization input.
  * - `hours-label`, `minutes-label`, `seconds-label` — field labels.
  */
@@ -46,7 +46,7 @@ export class LilyDurationInput extends LilyElement {
   private _hidden: HTMLInputElement | null = null;
 
   static get observedAttributes(): string[] {
-    return ['value', 'with-seconds', 'disabled', 'size', 'status', 'name', 'hours-label', 'minutes-label', 'seconds-label'];
+    return ['value', 'with-seconds', 'disabled', 'size', 'invalid', 'name', 'hours-label', 'minutes-label', 'seconds-label'];
   }
 
   attributeChangedCallback(name?: string, oldValue?: string | null, newValue?: string | null): void {
@@ -135,7 +135,7 @@ export class LilyDurationInput extends LilyElement {
 
     const disabled = this.boolAttr('disabled');
     const size = this.attr('size', 'md');
-    const status = this.attr('status');
+    const invalid = this.boolAttr('invalid');
     const name = this.attr('name');
     const withSeconds = this._withSec();
 
@@ -150,7 +150,6 @@ export class LilyDurationInput extends LilyElement {
       class: [
         'lily-duration-input',
         size !== 'md' && `lily-duration-input--${size}`,
-        status && `lily-duration-input--${status}`,
       ],
     });
 
@@ -198,6 +197,7 @@ export class LilyDurationInput extends LilyElement {
           min: 0,
           max,
           'aria-label': labelText,
+          'aria-invalid': invalid ? 'true' : null,
           value: val !== null ? pad2(val) : '',
           ...(disabled ? { disabled: '' } : {}),
         },

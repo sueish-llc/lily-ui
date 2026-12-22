@@ -3,7 +3,7 @@
 </script>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue';
+import { computed, ref, useAttrs, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { SlotTrigger } from '../../utils/SlotTrigger';
 import { useDismiss } from '../../composables/interactions';
@@ -33,7 +33,11 @@ const props = defineProps<{
 /** Open state; bind with `v-model:open`. */
 const open = defineModel<boolean>('open', { default: false });
 
-const id = useId();
+// `class` and other attributes belong on the popup, not on the wrapper.
+defineOptions({ inheritAttrs: false });
+const attrs = useAttrs();
+const generatedId = useId();
+const id = computed(() => (attrs.id as string | undefined) ?? generatedId);
 const rootRef = ref<HTMLSpanElement | null>(null);
 const CLASS = 'lily-popover';
 
@@ -47,6 +51,7 @@ useDismiss(rootRef, open, () => (open.value = false));
   >
     <SlotTrigger :nodes="$slots.default?.()" :aria-expanded="open" aria-haspopup="dialog" @click="open = !open" />
     <div
+      v-bind="$attrs"
       :id="id"
       role="dialog"
       :aria-label="props.title || undefined"

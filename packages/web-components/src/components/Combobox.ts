@@ -16,7 +16,7 @@ export interface ComboboxOption {
  * anything else goes back to the selected option. `name` submits the value.
  *
  * Attributes: `options`, `value`, `placeholder`, `disabled`, `empty-text`,
- * `size`, `label`, `name`, `id`.
+ * `size`, `aria-label`, `name`, `id`.
  */
 export class LilyCombobox extends LilyElement {
   private baseId = uid('combobox');
@@ -31,7 +31,7 @@ export class LilyCombobox extends LilyElement {
   private dispose: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
-    return ['options', 'value', 'placeholder', 'disabled', 'empty-text', 'size', 'label', 'name', 'id'];
+    return ['options', 'value', 'placeholder', 'disabled', 'empty-text', 'size', 'aria-label', 'name', 'id'];
   }
 
   attributeChangedCallback(name?: string, oldValue?: string | null, newValue?: string | null): void {
@@ -83,7 +83,7 @@ export class LilyCombobox extends LilyElement {
         role: 'combobox',
         'aria-controls': listboxId,
         'aria-autocomplete': 'list',
-        'aria-label': this.attr('label') ?? null,
+        'aria-label': this.attr('aria-label') ?? null,
         autocomplete: 'off',
         placeholder: this.attr('placeholder') ?? null,
         disabled: this.boolAttr('disabled') ? '' : null,

@@ -6,7 +6,7 @@ import { Splitter } from './Splitter';
 describe('Splitter', () => {
   it('resizes via keyboard within bounds', async () => {
     const onChange = vi.fn();
-    render(<Splitter start="A" end="B" defaultSize={50} step={10} min={10} max={90} onChange={onChange} />);
+    render(<Splitter start="A" end="B" defaultValue={50} step={10} min={10} max={90} onChange={onChange} />);
     const handle = screen.getByRole('separator', { name: 'Resize panels' });
     handle.focus();
     await userEvent.keyboard('{ArrowRight}');
@@ -45,9 +45,9 @@ describe('Splitter pointer drag', () => {
   });
 
   /** Render a Splitter whose container is 100px wide (clientX maps to percent). */
-  function setup(onChange?: (size: number) => void) {
+  function setup(onChange?: (value: number) => void) {
     const { container, unmount } = render(
-      <Splitter start="A" end="B" defaultSize={50} min={10} max={90} onChange={onChange} />,
+      <Splitter start="A" end="B" defaultValue={50} min={10} max={90} onChange={onChange} />,
     );
     const root = container.firstElementChild as HTMLElement;
     vi.spyOn(root, 'getBoundingClientRect').mockReturnValue({

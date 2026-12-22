@@ -19,10 +19,10 @@ import { cx } from '../../utils/cx';
  *
  * @example
  * ```vue
- * <Menu label="操作" :items="[{ label: '編集', value: 'edit' }]" @select="run" />
+ * <Menu aria-label="操作" :items="[{ label: '編集', value: 'edit' }]" @select="run" />
  * ```
  */
-const props = defineProps<{ items: MenuItemDef[]; label?: string }>();
+const props = defineProps<{ items: MenuItemDef[]; ariaLabel?: string }>();
 const emit = defineEmits<{ select: [value: string | undefined, index: number] }>();
 
 const itemRefs = ref<HTMLButtonElement[]>([]);
@@ -60,7 +60,7 @@ function onKeydown(e: KeyboardEvent, index: number): void {
 </script>
 
 <template>
-  <div :class="cx('lily-menu')" role="menu" :aria-label="label">
+  <div :class="cx('lily-menu')" role="menu" :aria-label="ariaLabel">
     <template v-for="(item, i) in items" :key="i">
       <div v-if="item.divider" class="lily-menu__divider" role="separator" />
       <button

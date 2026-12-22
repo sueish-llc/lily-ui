@@ -20,7 +20,7 @@ import { useDismiss } from '../../composables/interactions';
  *
  * @example
  * ```vue
- * <Combobox v-model="country" :options="countries" label="国" />
+ * <Combobox v-model="country" :options="countries" aria-label="国" />
  * ```
  */
 const props = withDefaults(
@@ -31,7 +31,7 @@ const props = withDefaults(
     emptyText?: string;
     size?: 'sm' | 'md' | 'lg';
     filter?: (option: ComboboxOption, query: string) => boolean;
-    label?: string;
+    ariaLabel?: string;
     id?: string;
     /** Submits the selected value (not its label) with the form. */
     name?: string;
@@ -131,7 +131,7 @@ function onKeydown(e: KeyboardEvent): void {
       :aria-controls="listboxId"
       aria-autocomplete="list"
       :aria-activedescendant="open && matches[activeIdx] ? `${listboxId}-${activeIdx}` : undefined"
-      :aria-label="label"
+      :aria-label="ariaLabel"
       autocomplete="off"
       :placeholder="placeholder"
       :disabled="disabled"

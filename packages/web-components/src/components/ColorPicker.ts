@@ -9,7 +9,7 @@ export const DEFAULT_SWATCHES = ['#cd2e69', '#f05537', '#ee4d7a', '#e89c0c', '#2
  * color.
  *
  * Attributes: `value`, `swatches` (comma-joined hex), `custom` (`false` to
- * hide), `custom-label`, `label`.
+ * hide), `custom-label`, `aria-label`.
  */
 export class LilyColorPicker extends LilyElement {
   private value: string | null = null;
@@ -17,7 +17,7 @@ export class LilyColorPicker extends LilyElement {
   private inputId = uid('color');
 
   static get observedAttributes(): string[] {
-    return ['value', 'swatches', 'custom', 'custom-label', 'label'];
+    return ['value', 'swatches', 'custom', 'custom-label', 'aria-label'];
   }
 
   protected build(): BuildResult {
@@ -30,7 +30,7 @@ export class LilyColorPicker extends LilyElement {
     const showCustom = this.attr('custom') !== 'false';
 
     const root = h('div', { class: 'lily-color-picker' });
-    const group = h('div', { class: 'lily-color-picker__swatches', attrs: { role: 'group', 'aria-label': this.attr('label', 'Color')! } });
+    const group = h('div', { class: 'lily-color-picker__swatches', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Color')! } });
     for (const hex of palette) {
       const sw = h('button', {
         class: 'lily-color-picker__swatch',
