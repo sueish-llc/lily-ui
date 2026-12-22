@@ -20,7 +20,7 @@ BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton / Pe
 
 BloomSlider / Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker / DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset / FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker / NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating / SegmentedControl / Select / Switch / TagInput / Textarea / TimePicker / TimeZoneSelect / Transfer / TreeSelect
 
-日付・時刻系（Calendar、DatePicker、DateRangePicker、DateTimePicker、MonthPicker、TimePicker、DurationInput、TimeZoneSelect）は値の型に Temporal API を使います。詳しくは [CLAUDE.md](../CLAUDE.md) の Date & time の節を参照してください。
+日付・時刻系（Calendar、DatePicker、DateRangePicker、DateTimePicker、MonthPicker、TimePicker、DurationInput、TimeZoneSelect）は値の型に Temporal API を使います。詳しくは [AGENTS.md](../AGENTS.md) の Date & time の節を参照してください。
 
 ## ナビゲーション
 

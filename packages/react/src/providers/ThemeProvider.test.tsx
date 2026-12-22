@@ -5,7 +5,7 @@ import { ThemeProvider } from './ThemeProvider';
 afterEach(() => {
   cleanup();
   document.documentElement.removeAttribute('data-theme');
-  // CI's jsdom may lack localStorage entirely (see CLAUDE.md) — don't assume it.
+  // CI's jsdom may lack localStorage entirely (see AGENTS.md) — don't assume it.
   window.localStorage?.clear();
 });
 

@@ -1,6 +1,6 @@
 // Hand-authored catalog metadata that complements components.generated.ts:
 // natural-Japanese summaries, English summaries, and category labels. Both
-// languages are user-facing — keep ja natural (see CLAUDE.md) and en free of
+// languages are user-facing — keep ja natural (see AGENTS.md) and en free of
 // AI "slop" (no em-dash openers, no adverbs, active voice, plain statements).
 // ja opens with a 体言止め one-liner; later sentences stay ですます.
 

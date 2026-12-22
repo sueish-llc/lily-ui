@@ -31,9 +31,10 @@
     "src/styles.d.ts"
   ],
   "scripts": {
-    "build": "pnpm run build:main && pnpm run build:fonts",
+    "build": "pnpm run build:main && pnpm run build:fonts && pnpm run build:skill",
     "build:main": "sass src/styles/index.scss dist/lily-ui.css --style=compressed --no-source-map --load-path=node_modules",
     "build:fonts": "sass src/styles/fonts.scss dist/fonts.css --style=compressed --no-source-map",
+    "build:skill": "node -e \"fs.cpSync('../../skills', 'dist/skills', { recursive: true })\"",
     "dev": "sass --watch src/styles/index.scss dist/lily-ui.css",
     "typecheck": "echo \"@lily-ui/css has no TypeScript\" && exit 0",
     "test": "echo \"@lily-ui/css: styles validated via stylelint and Storybook a11y\" && exit 0"
