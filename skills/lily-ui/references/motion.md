@@ -11,7 +11,8 @@ settles. Ordinary feedback (dialogs, menus, toasts) already moves. Add the parts
 | Like or favorite                        | `BloomToggle`                                                |
 | Light and dark switch                   | `ThemeToggle`                                                |
 | Header of a landing page                | `FlowerField`, once per page                                 |
-| A few things to compare or browse       | `CardFan`                                                    |
+| A few things to compare or browse       | `CardFan`; the front card can be the choice                  |
+| A picture or card with more to read     | `ExpandCard`                                                 |
 | Drawing one of several cards, for fun   | `CardTable`                                                  |
 | A coupon or a surprise                  | `PetalCover`                                                 |
 | A total that changes with the input     | `RollingNumber`                                              |
@@ -19,6 +20,48 @@ settles. Ordinary feedback (dialogs, menus, toasts) already moves. Add the parts
 | A rating or amount where feel matters   | `BloomSlider`                                                |
 | 2–6 creation actions on a touch screen  | `PetalMenu`                                                  |
 | A rare big change, such as a result     | `petalTransition(update)`                                    |
+
+## How much, by kind of screen
+
+- **Landing page, shop, portfolio, event.** Motion is part of the impression, so several parts may
+  work together when each answers one thing the person does. The
+  [bouquet shop](../examples/bouquet-shop.tsx) goes: touch the flowers, turn the cards, change the
+  number, send the order.
+- **Sign-up, booking, member page.** One moment, at the end: petals when it is done.
+- **Admin and daily tools.** None, apart from `ThemeToggle`.
+
+Before adding a part, finish the sentence "when the person …, the … opens". If you can't, leave it
+out.
+
+## Use them
+
+Petals start from the thing that changed. If the button disappears with the form, start them from
+the result, and move focus there too:
+
+```tsx
+useEffect(() => {
+  if (!done || !resultRef.current) return;
+  resultRef.current.focus();
+  scatterPetals(resultRef.current);
+}, [done]);
+```
+
+`petalTransition` and `bloomTransition` change the page while it is covered, so React has to update
+at once:
+
+```tsx
+import { flushSync } from 'react-dom';
+
+petalTransition(() => flushSync(() => setOpened(true)));
+// A flower that opens from the pressed button:
+bloomTransition(() => flushSync(() => setView('detail')), event.currentTarget);
+```
+
+- `FlowerField` takes the page heading as its children and is the full width of the page. Its two
+  buttons have English names by default: set all four `…Label` props.
+- `CardFan` needs `label`, `previousLabel` and `nextLabel`.
+- `RollingNumber` is not announced when it changes. Wrap it in an `aria-live="polite"` element if
+  people need to hear the new number.
 
 ## Where it doesn't
 

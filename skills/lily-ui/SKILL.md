@@ -32,8 +32,8 @@ hold every prop, its default and an example. You rarely need the `.js` or `.scss
    [references/web-components.md](references/web-components.md).
 
 Complete React screens to start from: [a form](examples/booking-form.tsx) with an error summary, a
-confirmation and a result, and [a list](examples/order-list.tsx) with filters, row menus, deletion
-and toasts.
+confirmation and a result, [a list](examples/order-list.tsx) with filters, row menus, deletion and
+toasts, and [a shop page](examples/bouquet-shop.tsx) built around Lily's motion.
 
 ## Set up once
 
@@ -132,8 +132,10 @@ Defaults alone look plain. Decide what matters most on the screen and show it:
   with `aria-hidden="true"`;
 - say what happens in words: 「予約を確定する」, not 「OK」.
 
-Lily's own motion makes a page memorable. Use one such moment per screen, tied to something the
-person did, and none in tools people use all day. See [references/motion.md](references/motion.md).
+Lily's own motion, such as flowers that open where you touch, is what sets a page apart from one
+built without Lily UI. On a landing page or a shop, plan the page around it. In a form, keep it to
+one moment at the end, and leave it out of tools people use all day. Read
+[references/motion.md](references/motion.md) before you design the page.
 
 ## Check before you finish
 
