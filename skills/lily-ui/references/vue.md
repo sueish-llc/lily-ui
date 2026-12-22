@@ -9,6 +9,7 @@ The components, props and class names match React. The differences:
   of the same name.
 - Parts are separate exports: `CardBody`, `DropdownItem`, not `Card.Body`.
 - Callbacks are events: `onChange` is `@change` or `update:modelValue`, `onClose` is `@close`.
+- `<LocaleProvider locale="ja">` works as in React and goes around `ToastProvider`.
 - `ToastProvider` and `useToast()` work as in React. `useToast` needs the provider above it.
 - For server rendering, put the output of `themeScript()` in `<head>`.
 

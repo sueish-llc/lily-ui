@@ -1,4 +1,4 @@
-<!-- A form with checks and a confirmation. The entry imports '@lily-ui/css/styles'. -->
+<!-- A form with checks and a confirmation. The entry imports '@lily-ui/css/styles' and has <LocaleProvider locale="ja"> around it. -->
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref } from 'vue';
 import {
