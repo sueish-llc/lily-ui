@@ -73,6 +73,10 @@ export class LilyBloomSlider extends LilyElement {
     this.slider = null;
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-bloom-slider__input');
+  }
+
   protected build(): BuildResult {
     const current = this.input?.value;
     const input = h('input', { class: `${CLASS}__input`, attrs: { type: 'range' } });

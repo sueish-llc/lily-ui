@@ -74,6 +74,10 @@ export class LilyCodeBlock extends LilyElement {
     clearTimeout(this.copyTimer);
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-code-block__pre');
+  }
+
   protected build(): BuildResult {
     const language = this.attr('language');
     const showLineNumbers = this.boolAttr('show-line-numbers');

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useNamingAttrs } from '../../composables/field';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useLocale } from '../../composables/locale';
 import { attachBeforeAfter, type BeforeAfterController } from '../../utils/beforeAfter';
@@ -21,6 +22,9 @@ import { attachBeforeAfter, type BeforeAfterController } from '../../utils/befor
  * </BeforeAfter>
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 defineProps<{
   /** Text on the picture from before. */
   beforeLabel?: string;
@@ -50,7 +54,7 @@ function onInput(event: Event): void {
 </script>
 
 <template>
-  <div ref="root" :class="CLASS">
+  <div ref="root" :class="CLASS" v-bind="others">
     <div :class="`${CLASS}__before`">
       <slot name="before" />
       <span :class="`${CLASS}__label`">{{ beforeLabel ?? messages.before }}</span>
@@ -67,6 +71,7 @@ function onInput(event: Event): void {
       min="0"
       max="100"
       :value="model"
+      v-bind="naming"
       :aria-label="ariaLabel ?? messages.compareBeforeAfter"
       :aria-valuetext="`${beforeLabel ?? messages.before} ${model}%`"
       @input="onInput"

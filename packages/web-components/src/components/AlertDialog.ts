@@ -144,6 +144,7 @@ export class LilyAlertDialog extends LilyElement {
     }
     if (footer.hasChildNodes()) dialog.appendChild(footer);
 
+    this.applyNaming(dialog);
     backdrop.appendChild(dialog);
     setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);

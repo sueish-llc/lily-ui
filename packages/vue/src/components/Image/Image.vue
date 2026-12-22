@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useNamingAttrs } from '../../composables/field';
 import { cx } from '../../utils/cx';
 
 /**
@@ -11,6 +12,9 @@ import { cx } from '../../utils/cx';
  * <Image src="/p.jpg" alt="製品" :ratio="16 / 9" rounded />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     src: string;
@@ -32,10 +36,12 @@ const aspect = computed(() => (Array.isArray(props.ratio) ? props.ratio[0] / pro
   <div
     :class="cx('lily-image', rounded && 'lily-image--rounded', !loaded && !errored && 'lily-image--loading')"
     :style="{ aspectRatio: aspect }"
+    v-bind="others"
   >
     <div v-if="errored" class="lily-image__fallback">{{ fallback ?? alt }}</div>
     <img
       v-else
+      v-bind="naming"
       class="lily-image__img"
       :src="src"
       :alt="alt"

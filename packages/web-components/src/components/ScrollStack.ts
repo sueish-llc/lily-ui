@@ -41,6 +41,7 @@ export class LilyScrollStack extends LilyElement {
   /** The list is built once. */
   protected override update(): void {
     if (!this.list) this.replaceChildren(this.build().root);
+    this.applyNaming(this.list!);
   }
 
   protected build(): BuildResult {

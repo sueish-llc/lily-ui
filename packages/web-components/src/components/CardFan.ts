@@ -100,7 +100,10 @@ export class LilyCardFan extends LilyElement {
 
   /** Children are wrapped one by one, which the shared `update` cannot do. */
   protected override update(): void {
-    if (this.contents) this.replaceChildren(this.build().root);
+    if (!this.contents) return;
+    const { root } = this.build();
+    this.replaceChildren(root);
+    this.applyNaming(root);
   }
 
   protected build(): BuildResult {

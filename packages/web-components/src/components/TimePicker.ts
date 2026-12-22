@@ -12,6 +12,8 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
  * `size`, `hour-label`, `minute-label`, `meridiem-label`, `id`.
  */
 export class LilyTimePicker extends LilyElement {
+  protected override readonly isGroup = true;
+
   private value: Temporal.PlainTime | null = null;
   private initialized = false;
   // Whether the `value` attribute was (re)set since the last sync. Internal

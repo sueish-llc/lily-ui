@@ -10,6 +10,8 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * `disabled`, `size`, `start-label`, `end-label`, `separator`, `id`.
  */
 export class LilyDateRangePicker extends LilyElement {
+  protected override readonly isGroup = true;
+
   private start: string | null = null;
   private end: string | null = null;
   private initialized = false;

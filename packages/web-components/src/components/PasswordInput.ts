@@ -44,6 +44,10 @@ export class LilyPasswordInput extends LilyElement {
     super.attributeChangedCallback(name, oldValue, newValue);
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('input');
+  }
+
   protected build(): BuildResult {
     const size = this.attr('size', 'md');
     const disabled = this.boolAttr('disabled');

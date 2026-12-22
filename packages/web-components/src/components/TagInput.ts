@@ -1,4 +1,4 @@
-import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { LilyElement, h, type BuildResult, type NamingAttr } from '../base/LilyElement';
 import { fillMessage } from '../utils/messages';
 
 /**
@@ -51,6 +51,10 @@ export class LilyTagInput extends LilyElement {
     (this.querySelector('.lily-tag-input__field') as HTMLInputElement | null)?.focus();
   }
 
+  protected override namingTarget(root: HTMLElement, name: NamingAttr): HTMLElement | null {
+    return name === 'aria-describedby' ? root.querySelector<HTMLElement>('.lily-tag-input__field') : null;
+  }
+
   protected build(): BuildResult {
     if (!this.initialized) {
       const raw = this.attr('value');
@@ -73,7 +77,11 @@ export class LilyTagInput extends LilyElement {
 
     const root = h('div', {
       class: ['lily-tag-input', size !== 'md' && `lily-tag-input--${size}`, disabled && 'lily-tag-input--disabled'],
-      attrs: { role: 'group', 'aria-label': this.attr('aria-label') ?? null },
+      attrs: {
+        role: 'group',
+        'aria-label': this.attr('aria-label'),
+        'aria-labelledby': this.attr('aria-labelledby'),
+      },
     });
 
     this.tags.forEach((tag, i) => {
@@ -95,7 +103,8 @@ export class LilyTagInput extends LilyElement {
       class: 'lily-tag-input__field',
       attrs: {
         id: this.attr('id') ?? null,
-        'aria-label': this.attr('aria-label') ?? null,
+        'aria-label': this.attr('aria-label'),
+        'aria-labelledby': this.attr('aria-labelledby'),
         value: this.draft,
         placeholder: this.attr('placeholder') ?? null,
         disabled: disabled ? '' : null,

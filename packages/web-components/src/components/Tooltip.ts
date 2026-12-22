@@ -37,6 +37,10 @@ export class LilyTooltip extends LilyTriggerElement {
     this.syncOpen();
   }
 
+  protected override namingTarget(): HTMLElement | null {
+    return this.popup;
+  }
+
   protected build(): BuildResult {
     const root = h('span');
     root.addEventListener('mouseenter', () => this.setOpen(true));

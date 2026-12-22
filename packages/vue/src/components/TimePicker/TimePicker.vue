@@ -6,7 +6,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * TimePicker — pick a time from hour/minute (and optional AM/PM) native selects.
@@ -19,6 +19,9 @@ import { useFieldGroup } from '../../composables/field';
  * <TimePicker v-model="time" hour12 />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     minuteStep?: number;
@@ -35,7 +38,7 @@ const props = withDefaults(
 );
 const { messages } = useLocale();
 
-const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+const { groupAttrs, controlId, invalid, required } = useFieldGroup(true, () => naming.value);
 const selectClass = computed(() => cx('lily-select', props.size !== 'md' && `lily-select--${props.size}`));
 const model = defineModel<Temporal.PlainTime | null>({ default: null });
 
@@ -78,7 +81,7 @@ function onMeridiem(e: Event): void {
 </script>
 
 <template>
-  <div :id="id" :class="cx('lily-time-picker')" v-bind="groupAttrs">
+  <div :id="id" :class="cx('lily-time-picker')" v-bind="{ ...groupAttrs, ...others }">
     <select :id="controlId" :class="selectClass" :aria-label="hourLabel ?? messages.hour" :aria-invalid="invalid" :required="required" :disabled="disabled" :value="dispHour" @change="onHour">
       <option value="">--</option>
       <option v-for="hr in dispHours" :key="hr" :value="hr">{{ pad2(hr) }}</option>

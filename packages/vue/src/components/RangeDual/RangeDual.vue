@@ -2,7 +2,7 @@
 import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * RangeDual — a two-thumb range slider for selecting a span. Each thumb is a
@@ -14,6 +14,9 @@ import { useFieldGroup } from '../../composables/field';
  * <RangeDual v-model="price" :min="0" :max="1000" :step="10" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     min?: number;
@@ -28,7 +31,7 @@ const props = withDefaults(
 );
 const { messages } = useLocale();
 
-const { groupAttrs, controlId, invalid } = useFieldGroup();
+const { groupAttrs, controlId, invalid } = useFieldGroup(true, () => naming.value);
 const model = defineModel<[number, number]>();
 const lo = computed(() => model.value?.[0] ?? props.min);
 const hi = computed(() => model.value?.[1] ?? props.max);
@@ -49,7 +52,7 @@ function setHigh(e: Event): void {
 </script>
 
 <template>
-  <div :class="cx('lily-range-dual')" :style="style" v-bind="groupAttrs">
+  <div :class="cx('lily-range-dual')" :style="style" v-bind="{ ...groupAttrs, ...others }">
     <span class="lily-range-dual__track" aria-hidden="true" />
     <span class="lily-range-dual__fill" aria-hidden="true" />
     <input

@@ -143,10 +143,10 @@ export class LilyDrawer extends LilyElement {
       class: [CLASS, `${CLASS}--${variant}`, `${CLASS}--${this.placement}`],
       attrs: {
         'aria-labelledby': title ? this.titleId : null,
-        'aria-label': !title ? this.attr('aria-label') : null,
         'data-open': variant === 'persistent' ? String(this.boolAttr('open')) : null,
       },
     });
+    this.applyNaming(panel);
     const header = this.buildHeader(variant === 'persistent' && !!title);
     if (header) panel.appendChild(header);
     const body = h('div', { class: `${CLASS}__body` });
@@ -191,7 +191,6 @@ export class LilyDrawer extends LilyElement {
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': title ? this.titleId : null,
-        'aria-label': !title ? this.attr('aria-label') : null,
         'data-state': 'open',
       },
     });
@@ -202,6 +201,7 @@ export class LilyDrawer extends LilyElement {
     this.appendChildrenTo(body);
     panel.appendChild(body);
 
+    this.applyNaming(panel);
     backdrop.appendChild(panel);
     setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);

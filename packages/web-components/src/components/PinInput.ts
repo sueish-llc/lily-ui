@@ -10,6 +10,8 @@ import { fillMessage } from '../utils/messages';
  * Attributes: `value`, `length`, `type`, `mask`, `size`, `disabled`, `label`.
  */
 export class LilyPinInput extends LilyElement {
+  protected override readonly isGroup = true;
+
   private value = '';
   private initialized = false;
 

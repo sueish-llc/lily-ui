@@ -151,6 +151,10 @@ export class LilyDropdownItem extends LilyElement {
     return ['disabled'];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector('button');
+  }
+
   protected build(): BuildResult {
     const root = h('li', { attrs: { role: 'none' } });
     const button = h('button', {
@@ -174,6 +178,10 @@ export class LilyDropdownItem extends LilyElement {
 export class LilyDropdownDivider extends LilyElement {
   static get observedAttributes(): string[] {
     return [];
+  }
+
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector('hr');
   }
 
   protected build(): BuildResult {

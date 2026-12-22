@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
+import { useNamingAttrs } from '../../composables/field';
 import { cx } from '../../utils/cx';
 import CopyButton from '../CopyButton/CopyButton.vue';
 
@@ -15,6 +16,9 @@ import CopyButton from '../CopyButton/CopyButton.vue';
  * <CodeBlock language="tsx" show-line-numbers>{{ source }}</CodeBlock>
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     /** The code string to display. */
@@ -41,7 +45,7 @@ const lines = computed(() => (props.code ?? '').split('\n'));
 </script>
 
 <template>
-  <div :class="cx(CLASS)">
+  <div :class="cx(CLASS)" v-bind="others">
     <div v-if="hasHeader" :class="`${CLASS}__header`">
       <span v-if="language" :class="`${CLASS}__language`" aria-hidden="true">{{ language }}</span>
       <CopyButton
@@ -54,6 +58,6 @@ const lines = computed(() => (props.code ?? '').split('\n'));
       />
     </div>
     <!-- eslint-disable-next-line vue/html-indent -->
-    <pre :class="cx(`${CLASS}__pre`, showLineNumbers && `${CLASS}__pre--numbered`)" tabindex="0"><code :class="`${CLASS}__code`"><template v-if="showLineNumbers"><span v-for="(line, i) in lines" :key="i" :class="`${CLASS}__line`"><span :class="`${CLASS}__line-number`" aria-hidden="true">{{ i + 1 }}</span><span :class="`${CLASS}__line-content`">{{ line }}</span></span></template><template v-else>{{ code }}</template></code></pre>
+    <pre v-bind="naming" :class="cx(`${CLASS}__pre`, showLineNumbers && `${CLASS}__pre--numbered`)" tabindex="0"><code :class="`${CLASS}__code`"><template v-if="showLineNumbers"><span v-for="(line, i) in lines" :key="i" :class="`${CLASS}__line`"><span :class="`${CLASS}__line-number`" aria-hidden="true">{{ i + 1 }}</span><span :class="`${CLASS}__line-content`">{{ line }}</span></span></template><template v-else>{{ code }}</template></code></pre>
   </div>
 </template>

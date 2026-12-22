@@ -166,7 +166,7 @@ export class LilyFormField extends LilyElement {
     if (!isRadioGroup) this.wireAttr(group, 'role', 'group');
     // A label set on the control itself wins over the field's.
     const host = group.parentElement?.closest('lily-rating, lily-segmented-control, lily-cascader, lily-color-picker');
-    if (!host?.matches('[label], [aria-label]')) this.wireAttr(group, 'aria-labelledby', field.label.id);
+    if (!host?.matches('[label]') && !this.isNamed(group)) this.wireAttr(group, 'aria-labelledby', field.label.id);
     this.describe(group, field);
 
     if (isRadioGroup) {
@@ -192,6 +192,12 @@ export class LilyFormField extends LilyElement {
     }
   }
 
+  /** Whether the author named the control itself, which wins over the field. */
+  private isNamed(control: HTMLElement): boolean {
+    const host = control.parentElement?.closest('[data-lily-host]');
+    return host !== this && Boolean(host?.matches('[aria-label], [aria-labelledby]'));
+  }
+
   private wireButton(button: HTMLElement, field: FieldWiring): void {
     this.linkLabel(button, field);
     this.describe(button, field);
@@ -204,7 +210,9 @@ export class LilyFormField extends LilyElement {
     }
     const hint = button.querySelector('.lily-file-upload__hint');
     const parts = [field.label.id, text.id, hint?.id].filter(Boolean);
-    this.wireAttr(button, 'aria-labelledby', parts.join(' '));
+    // A name on a file upload is for the group around the button.
+    const isNamed = !button.matches('.lily-file-upload__dropzone') && this.isNamed(button);
+    if (!isNamed) this.wireAttr(button, 'aria-labelledby', parts.join(' '));
 
     const monthPicker = button.closest('.lily-month-picker');
     monthPicker?.classList.toggle('lily-month-picker--invalid', field.invalid);

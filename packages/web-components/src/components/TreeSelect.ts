@@ -1,4 +1,4 @@
-import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { LilyElement, h, uid, type BuildResult, type NamingAttr } from '../base/LilyElement';
 import { listenDismiss } from '../base/interactions';
 
 const CLASS = 'lily-tree-select';
@@ -118,12 +118,17 @@ export class LilyTreeSelect extends LilyElement {
     this.dismissCleanup = null;
   }
 
+  protected override namingTarget(root: HTMLElement, name: NamingAttr): HTMLElement | null {
+    return name === 'aria-describedby' ? root.querySelector<HTMLElement>('.lily-tree-select__trigger') : null;
+  }
+
   protected build(): BuildResult {
     const nodes = this.parseNodes();
     const disabled = this.boolAttr('disabled');
     const size = this.attr('size', 'md');
     const placeholder = this.attr('placeholder', '');
     const label = this.attr('aria-label');
+    const labelledBy = this.attr('aria-labelledby');
 
     if (this.treeFocusedId === null && nodes.length > 0) {
       this.treeFocusedId = nodes[0]!.id;
@@ -148,9 +153,9 @@ export class LilyTreeSelect extends LilyElement {
         'aria-expanded': this.isOpen ? 'true' : 'false',
         'aria-controls': this.popupId,
         // The label, then the selected value.
-        ...(label
-          ? { 'aria-label': label, 'aria-labelledby': `${this.triggerId} ${valueId}` }
-          : {}),
+        'aria-label': label,
+        'aria-labelledby':
+          label || labelledBy ? `${labelledBy ?? this.triggerId} ${valueId}` : null,
         ...(disabled ? { disabled: '' } : {}),
       },
     });
@@ -202,7 +207,8 @@ export class LilyTreeSelect extends LilyElement {
       attrs: {
         id: this.popupId,
         role: 'dialog',
-        ...(label ? { 'aria-label': label } : {}),
+        'aria-label': label,
+        'aria-labelledby': labelledBy,
         ...(this.isOpen ? {} : { hidden: '' }),
       },
     });

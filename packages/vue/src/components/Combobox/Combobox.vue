@@ -10,7 +10,7 @@ export interface ComboboxOption {
 import { useLocale } from '../../composables/locale';
 import { computed, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldControl } from '../../composables/field';
+import { useFieldControl, useNamingAttrs } from '../../composables/field';
 import { useDismiss } from '../../composables/interactions';
 
 /**
@@ -24,6 +24,9 @@ import { useDismiss } from '../../composables/interactions';
  * <Combobox v-model="country" :options="countries" aria-label="国" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     options: ComboboxOption[];
@@ -48,7 +51,10 @@ const { messages } = useLocale();
 const model = defineModel<string | null>({ default: null });
 const reactId = useId();
 const listboxId = `${reactId}-listbox`;
-const fieldAttrs = useFieldControl(() => ({ id: props.id }));
+const fieldAttrs = useFieldControl(() => ({
+  id: props.id,
+  'aria-describedby': naming.value['aria-describedby'],
+}));
 const inputId = computed(() => fieldAttrs.value.id ?? `${reactId}-input`);
 const selected = computed(() => props.options.find((o) => o.value === model.value) ?? null);
 const selectedLabel = computed(() => selected.value?.label ?? '');
@@ -123,7 +129,7 @@ function onKeydown(e: KeyboardEvent): void {
 </script>
 
 <template>
-  <div ref="rootRef" :class="cx('lily-combobox')">
+  <div ref="rootRef" :class="cx('lily-combobox')" v-bind="others">
     <input
       v-bind="fieldAttrs"
       :id="inputId"
@@ -134,6 +140,7 @@ function onKeydown(e: KeyboardEvent): void {
       aria-autocomplete="list"
       :aria-activedescendant="open && matches[activeIdx] ? `${listboxId}-${activeIdx}` : undefined"
       :aria-label="ariaLabel"
+      :aria-labelledby="naming['aria-labelledby']"
       autocomplete="off"
       :placeholder="placeholder"
       :disabled="disabled"

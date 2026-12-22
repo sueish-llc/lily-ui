@@ -3,7 +3,7 @@ import { useLocale } from '../../composables/locale';
 import { fillMessage } from '../../utils/messages';
 import { ref } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldControl } from '../../composables/field';
+import { useFieldControl, useNamingAttrs } from '../../composables/field';
 import Chip from '../Chip/Chip.vue';
 
 /**
@@ -15,6 +15,9 @@ import Chip from '../Chip/Chip.vue';
  * <TagInput v-model="emails" aria-label="宛先" placeholder="メールを入力" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     placeholder?: string;
@@ -31,7 +34,10 @@ const props = withDefaults(
 );
 const { messages } = useLocale();
 
-const fieldAttrs = useFieldControl(() => ({ id: props.id }));
+const fieldAttrs = useFieldControl(() => ({
+  id: props.id,
+  'aria-describedby': naming.value['aria-describedby'],
+}));
 
 const model = defineModel<string[]>({ default: () => [] });
 const draft = ref('');
@@ -65,6 +71,8 @@ function onKeydown(e: KeyboardEvent): void {
     :class="cx('lily-tag-input', size !== 'md' && `lily-tag-input--${size}`, disabled && 'lily-tag-input--disabled')"
     role="group"
     :aria-label="ariaLabel"
+    :aria-labelledby="naming['aria-labelledby']"
+    v-bind="others"
     @click="inputEl?.focus()"
   >
     <Chip
@@ -82,6 +90,7 @@ function onKeydown(e: KeyboardEvent): void {
       ref="inputEl"
       class="lily-tag-input__field"
       :aria-label="ariaLabel"
+      :aria-labelledby="naming['aria-labelledby']"
       :aria-describedby="fieldAttrs['aria-describedby']"
       :aria-invalid="fieldAttrs['aria-invalid']"
       :aria-required="fieldAttrs.required || undefined"

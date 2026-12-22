@@ -1,4 +1,4 @@
-import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { LilyElement, h, uid, type BuildResult, type NamingAttr } from '../base/LilyElement';
 import { listenDismiss } from '../base/interactions';
 import { getDateTimeFormat, toPlainYearMonth, toUTCDate, type PlainYearMonthInput } from '../utils/datetime';
 import { keepInView } from '../utils/keepInView';
@@ -220,6 +220,10 @@ export class LilyMonthPicker extends LilyElement {
     e.preventDefault();
   }
 
+  protected override namingTarget(root: HTMLElement, name: NamingAttr): HTMLElement | null {
+    return name === 'aria-describedby' ? root.querySelector<HTMLElement>('.lily-month-picker__trigger') : null;
+  }
+
   protected build(): BuildResult {
     this.syncFromValue();
 
@@ -231,6 +235,9 @@ export class LilyMonthPicker extends LilyElement {
     const popupId = `${baseId}-popup`;
     const titleId = `${baseId}-title`;
     const { open, locale } = this;
+
+    const label = this.attr('aria-label', toggleLabel)!;
+    const labelledBy = this.attr('aria-labelledby');
 
     const root = h('div', {
       class: [CLASS, `${CLASS}--${size}`, disabled && `${CLASS}--disabled`],
@@ -248,7 +255,8 @@ export class LilyMonthPicker extends LilyElement {
         'aria-haspopup': 'dialog',
         'aria-expanded': open ? 'true' : 'false',
         'aria-controls': open ? popupId : null,
-        'aria-label': this.selected ? `${toggleLabel}: ${triggerText}` : toggleLabel,
+        'aria-label': this.selected ? `${label}: ${triggerText}` : label,
+        'aria-labelledby': labelledBy ? `${labelledBy} ${baseId}` : null,
         disabled: disabled ? '' : null,
       },
     });

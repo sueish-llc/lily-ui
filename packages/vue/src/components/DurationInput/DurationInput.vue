@@ -12,7 +12,7 @@ function clampField(n: number, max: number): number {
 import { useLocale } from '../../composables/locale';
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * DurationInput — numeric fields (hours, minutes, optional seconds) backed by
@@ -25,6 +25,9 @@ import { useFieldGroup } from '../../composables/field';
  * <DurationInput v-model="dur" with-seconds disabled />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     withSeconds?: boolean;
@@ -50,7 +53,7 @@ const props = withDefaults(
 );
 const { messages } = useLocale();
 
-const { groupAttrs, controlId, invalid: fieldInvalid, required } = useFieldGroup();
+const { groupAttrs, controlId, invalid: fieldInvalid, required } = useFieldGroup(true, () => naming.value);
 const isInvalid = computed(() => props.invalid || fieldInvalid.value);
 const model = defineModel<Temporal.Duration | null>({ default: null });
 
@@ -109,7 +112,7 @@ const hiddenValue = computed(() =>
 </script>
 
 <template>
-  <div :id="id" :class="rootClass" v-bind="groupAttrs">
+  <div :id="id" :class="rootClass" v-bind="{ ...groupAttrs, ...others }">
     <input v-if="name" type="hidden" :name="name" :value="hiddenValue" />
 
     <!-- Hours -->

@@ -12,6 +12,10 @@ export class LilyImage extends LilyElement {
     return ['src', 'alt', 'fallback', 'ratio', 'rounded', 'loading'];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-image__img');
+  }
+
   protected build(): BuildResult {
     const alt = this.attr('alt', '')!;
     const ratio = this.attr('ratio');

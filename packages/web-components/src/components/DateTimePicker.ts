@@ -367,6 +367,10 @@ export class LilyDateTimePicker extends LilyElement {
 
   // --- render --------------------------------------------------------------
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-date-time-picker__input');
+  }
+
   protected build(): BuildResult {
     this.syncFromValue();
 

@@ -81,6 +81,10 @@ export class LilyTabs extends LilyElement {
     if (shouldFocus && this.active !== null) this.tabEls.get(this.active)?.focus();
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-nav');
+  }
+
   protected build(): BuildResult {
     const items = this.parseItems();
     const variant = this.attr('variant', 'tabs');
