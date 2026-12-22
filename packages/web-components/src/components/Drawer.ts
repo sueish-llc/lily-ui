@@ -62,7 +62,7 @@ export class LilyDrawer extends LilyElement {
       this.slotted = Array.from(this.childNodes);
       for (const node of this.slotted) node.parentNode?.removeChild(node);
     }
-    this.style.display = 'contents';
+    this.markHost();
     this.sync();
   }
 

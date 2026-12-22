@@ -13,7 +13,7 @@ export interface CheckboxProps {
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldControl } from '../../composables/field';
+import { useControlAttrs, useFieldControl } from '../../composables/field';
 
 /**
  * Checkbox — a single boolean control with an inline label. Supports `v-model`.
@@ -23,18 +23,24 @@ import { useFieldControl } from '../../composables/field';
  * <Checkbox label="Accept terms" v-model="ok" />
  * ```
  */
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(defineProps<CheckboxProps>(), {});
 
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 
 const autoId = useId();
 // With its own label the input keeps its own id, and the field label points to it.
-const fieldAttrs = useFieldControl(() => ({ id: props.id ?? (props.label ? autoId : undefined) }));
+const controlAttrs = useControlAttrs();
+const fieldAttrs = useFieldControl(() => ({
+  ...controlAttrs.value,
+  id: props.id ?? (props.label ? autoId : undefined),
+}));
 const inputId = computed(() => fieldAttrs.value.id ?? autoId);
 </script>
 
 <template>
-  <span :class="cx('lily-check')">
+  <span :class="[cx('lily-check'), $attrs.class]">
     <input
       v-bind="fieldAttrs"
       :id="inputId"

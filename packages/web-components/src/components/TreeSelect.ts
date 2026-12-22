@@ -66,6 +66,15 @@ export class LilyTreeSelect extends LilyElement {
     return ['nodes', 'value', 'placeholder', 'disabled', 'size', 'multiple', 'label'];
   }
 
+  attributeChangedCallback(
+    name?: string,
+    oldValue?: string | null,
+    newValue?: string | null,
+  ): void {
+    if (name === 'value') this.selected = newValue || null;
+    super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
   private parseNodes(): TreeNode[] {
     const raw = this.attr('nodes');
     if (!raw) return [];

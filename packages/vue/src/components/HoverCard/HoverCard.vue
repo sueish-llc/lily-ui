@@ -6,6 +6,7 @@ export type HoverCardPlacement = 'top' | 'bottom' | 'left' | 'right';
 <script setup lang="ts">
 import { ref, useId, onBeforeUnmount } from 'vue';
 import { cx } from '../../utils/cx';
+import { SlotTrigger } from '../../utils/SlotTrigger';
 import { useDismiss } from '../../composables/interactions';
 
 /**
@@ -80,7 +81,7 @@ onBeforeUnmount(clear);
     @focusin="show"
     @focusout="hide"
   >
-    <slot />
+    <SlotTrigger :nodes="$slots.default?.()" :aria-describedby="open ? id : undefined" />
     <div
       :id="id"
       role="tooltip"

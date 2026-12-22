@@ -34,6 +34,7 @@ export class LilyLink extends LilyElement {
 
     if (external) {
       const inner = h('span');
+      inner.style.display = 'contents'; // Only keeps the text before the note below.
       root.appendChild(inner);
       root.appendChild(h('span', { class: 'lily-visually-hidden', text: ' (opens in new tab)' }));
       return { root, slot: inner };

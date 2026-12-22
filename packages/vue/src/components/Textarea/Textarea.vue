@@ -34,5 +34,5 @@ const classes = computed(() => cx('lily-textarea'));
     v-bind="fieldAttrs"
     :value="modelValue"
     @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
-  ><slot /></textarea>
+  ></textarea>
 </template>

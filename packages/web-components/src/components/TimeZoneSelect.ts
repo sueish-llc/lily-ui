@@ -61,6 +61,8 @@ export class LilyTimeZoneSelect extends LilyElement {
 
     if (placeholder != null) {
       select.appendChild(h('option', { attrs: { value: '', disabled: '' }, text: placeholder }));
+    } else if (!value) {
+      select.appendChild(h('option', { attrs: { value: '', hidden: '' } }));
     }
     for (const tz of supportedTimeZones()) {
       select.appendChild(h('option', { attrs: { value: tz }, text: tz }));

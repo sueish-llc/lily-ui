@@ -60,7 +60,7 @@ export const BloomProgress = forwardRef<HTMLDivElement, BloomProgressProps>(func
           </g>
         ))}
       </svg>
-      {showValue && <span className={`${CLASS}__value`}>{Math.floor(ratio * 100)}%</span>}
+      {showValue && <span className={`${CLASS}__value`}>{`${Math.floor(ratio * 100)}%`}</span>}
     </div>
   );
 });

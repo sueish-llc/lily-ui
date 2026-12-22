@@ -4,7 +4,7 @@ export const DEFAULT_SWATCHES = ['#cd2e69', '#f05537', '#ee4d7a', '#e89c0c', '#2
 </script>
 
 <script setup lang="ts">
-import { useId } from 'vue';
+import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
 
@@ -17,14 +17,15 @@ import { useFieldGroup } from '../../composables/field';
  * <ColorPicker v-model="color" label="テーマ色" />
  * ```
  */
-withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; label?: string }>(), {
+const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; label?: string }>(), {
   swatches: () => DEFAULT_SWATCHES,
   custom: true,
   customLabel: 'Custom',
 });
 
 const { groupAttrs } = useFieldGroup(false);
-const model = defineModel<string>({ default: '#cd2e69' });
+const model = defineModel<string>();
+const current = computed(() => model.value ?? props.swatches[0] ?? '#000000');
 const customId = useId();
 </script>
 
@@ -38,7 +39,7 @@ const customId = useId();
         class="lily-color-picker__swatch"
         :style="{ backgroundColor: hex }"
         :aria-label="hex"
-        :aria-pressed="model.toLowerCase() === hex.toLowerCase()"
+        :aria-pressed="current.toLowerCase() === hex.toLowerCase()"
         @click="model = hex"
       />
     </div>
@@ -48,7 +49,7 @@ const customId = useId();
         :id="customId"
         type="color"
         class="lily-color-picker__input"
-        :value="model"
+        :value="current"
         @input="model = ($event.target as HTMLInputElement).value"
       />
     </span>

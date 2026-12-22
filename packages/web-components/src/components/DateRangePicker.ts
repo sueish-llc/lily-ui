@@ -38,8 +38,7 @@ export class LilyDateRangePicker extends LilyElement {
       if (locale) dp.setAttribute('locale', locale);
       if (weekStartsOn) dp.setAttribute('week-starts-on', weekStartsOn);
       if (disabled) dp.setAttribute('disabled', '');
-      dp.setAttribute('toggle-label', label);
-      dp.setAttribute('placeholder', label);
+      dp.setAttribute('aria-label', label);
       return dp;
     };
     const setBound = (el: HTMLElement, name: string, v: string | null | undefined) => {

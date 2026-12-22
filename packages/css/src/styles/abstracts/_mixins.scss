@@ -8,6 +8,16 @@
 // Mixins
 // =============================================================================
 
+/// Style the children of a wrapper, `$item` or any element, at `$position`
+/// (e.g. `:first-child`). A web component's element sits inside its host, which
+/// has no box of its own, so the child is then the element in the host.
+@mixin child($item: '*', $position: '') {
+  > #{$item}#{$position},
+  > :where([data-lily-host])#{$position} > #{$item} {
+    @content;
+  }
+}
+
 /// Emit a flat semantic map as CSS custom properties.
 @mixin emit-vars($map) {
   @each $name, $value in $map {

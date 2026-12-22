@@ -65,7 +65,7 @@ export class LilyOffcanvas extends LilyElement {
       // Detach authored children; the host stays empty until opened.
       for (const node of this.slotted) node.parentNode?.removeChild(node);
     }
-    this.style.display = 'contents';
+    this.markHost();
     this.sync();
   }
 
