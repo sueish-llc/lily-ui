@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/no-redundant-roles, jsx-a11y/no-interactive-element-to-noninteractive-role --
    Safari drops the table semantics when CSS changes `display`, so the table states its roles. */
 // A list with search, filter, row menus, deletion and toasts, inside an app frame.
-// Render it inside <ThemeProvider> and <ToastProvider>. The styles are in order-list.css.
+// Render it inside <ThemeProvider>, <LocaleProvider locale="ja"> and <ToastProvider>. The styles are in order-list.css.
 import { useEffect, useRef, useState } from 'react';
 import {
   AlertDialog,
@@ -91,14 +91,10 @@ export function OrderList() {
   return (
     // AppShell renders the skip link, <header> and <main>.
     <AppShell
-      sidebarLabel="メニュー"
-      openLabel="メニューを開く"
-      closeLabel="メニューを閉じる"
-      skipLabel="本文へ移動"
       header={
         <div className="order-header">
           <strong>ショップ管理</strong>
-          <ThemeToggle label="ダークテーマ" />
+          <ThemeToggle />
         </div>
       }
       sidebar={
@@ -212,7 +208,7 @@ export function OrderList() {
       )}
 
       {pages > 1 && (
-        <Pagination label="ページ" count={pages} page={current} onChange={setPage} />
+        <Pagination count={pages} page={current} onChange={setPage} />
       )}
 
       <AlertDialog

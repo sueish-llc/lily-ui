@@ -43,8 +43,11 @@ toasts, and [a shop page](examples/bouquet-shop.tsx) built around Lily's motion.
 - Load the typeface. Lily is drawn for LINE Seed JP but doesn't ship it, so without this step the
   page falls back to a font of the system. Install `@fontsource/line-seed-jp` and import its
   `400.css`, `700.css` and `800.css` in the app entry. Skip it only if the project has its own font.
-- Wrap it in `ToastProvider` if you use `useToast`.
-- Set `<html lang>` and a page title.
+- For a Japanese page, wrap it in `<LocaleProvider locale="ja">`. Every built-in text ("Close",
+  "Choose date", also those only screen readers get) and the format of dates and numbers follow.
+  Japanese and English are included. For another language pass the texts in `messages`.
+- Put `ToastProvider` inside `LocaleProvider` if you use `useToast`.
+- Set `<html lang>` and a page title. `LocaleProvider` doesn't set `lang`.
 - Date and time components need the Temporal API. Add `temporal-polyfill` and import
   `temporal-polyfill/global` first in the entry. Without it they throw in browsers that lack
   Temporal. Their values are `Temporal.PlainDate`, `Temporal.PlainTime` and so on, never strings.
@@ -79,9 +82,9 @@ and ARIA come from the component, not from the CSS.
 
 ## Mistakes that happen often
 
-- **English names in a page in another language.** Built-in texts are English by default ("Close",
-  "Open menu", "Choose date"). Set the `…Label`, `title` and `emptyText` props, which the type files
-  mark with an English `@default`.
+- **English names in a Japanese page.** This is a missing `LocaleProvider`. Don't translate every
+  `…Label` prop by hand. Set one only when the page can be more exact than the built-in text, such as
+  「次の花束」 for 「次のカード」.
 - **Two landmarks.** `AppShell` already renders the skip link, `<header>` and `<main>`. Don't add
   your own.
 - **A button in a button.** The `trigger` of `Dropdown` is the content of a button. Pass text, and
