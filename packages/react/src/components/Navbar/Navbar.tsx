@@ -1,16 +1,10 @@
 'use client';
 
-import {
-  forwardRef,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type HTMLAttributes,
-  type ReactNode,
-} from 'react';
+import { forwardRef, useEffect, useId, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { isPlainClick } from '../../utils/focusTarget';
+import { mergeRefs } from '../../utils/mergeRefs';
+import { focusNavToggle, watchNavMenu } from '../../utils/navMenu';
+import { useControllableState, useDismiss } from '../../hooks';
 import { useLocale } from '../../providers/LocaleProvider';
 
 export interface NavbarProps extends HTMLAttributes<HTMLElement> {
@@ -24,6 +18,12 @@ export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   label?: string;
   /** Label for the mobile toggle button. @default 'Toggle navigation' in the current language */
   toggleLabel?: string;
+  /** Controlled open state of the menu on small screens. */
+  open?: boolean;
+  /** Initial open state (uncontrolled). @default false */
+  defaultOpen?: boolean;
+  /** Called when the user opens or closes the menu. */
+  onOpenChange?: (open: boolean) => void;
 }
 
 const CLASS = 'lily-navbar';
@@ -32,8 +32,9 @@ const CLASS = 'lily-navbar';
  * Navbar — responsive top navigation. Collapses to a toggle on small screens.
  *
  * Renders a `<nav>` landmark; the toggle exposes `aria-expanded` +
- * `aria-controls` for the collapsible region. Following a link closes
- * it and moves focus to the toggle.
+ * `aria-controls` for the collapsible region. Following a link or pressing
+ * Escape closes it and moves focus to the toggle. It also closes on a press
+ * outside, and when Tab moves focus out of the navbar.
  *
  * @example
  * ```tsx
@@ -50,6 +51,9 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     children,
     label,
     toggleLabel,
+    open,
+    defaultOpen = false,
+    onOpenChange,
     className,
     ...rest
   },
@@ -57,26 +61,40 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 ) {
   const { messages } = useLocale();
   const id = useId();
-  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const collapseRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setOpen] = useControllableState<boolean>({
+    value: open,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
 
-  // The page may stay the same after a link (an anchor, a client-side router).
-  useEffect(() => {
-    const collapse = collapseRef.current;
-    if (!open || !collapse) return;
-    const onClick = (event: MouseEvent) => {
-      if (!isPlainClick(event) || !(event.target as Element).closest('a[href]')) return;
-      // The link is about to be hidden, which would drop focus.
-      toggleRef.current?.focus();
+  useDismiss(
+    navRef,
+    isOpen,
+    () => {
+      focusNavToggle({ nav: navRef.current!, toggle: toggleRef.current! });
       setOpen(false);
-    };
-    collapse.addEventListener('click', onClick);
-    return () => collapse.removeEventListener('click', onClick);
-  }, [open]);
+    },
+    { outsideClick: false },
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    return watchNavMenu(
+      { nav: navRef.current!, toggle: toggleRef.current!, menu: collapseRef.current! },
+      () => setOpen(false),
+    );
+  }, [isOpen, setOpen]);
 
   return (
-    <nav ref={ref} aria-label={label ?? messages.mainNavigation} className={cx(CLASS, className)} {...rest}>
+    <nav
+      ref={mergeRefs(ref, navRef)}
+      aria-label={label ?? messages.mainNavigation}
+      className={cx(CLASS, className)}
+      {...rest}
+    >
       {brand && (
         <a className={`${CLASS}__brand`} href={brandHref}>
           {brand}
@@ -86,14 +104,14 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         ref={toggleRef}
         type="button"
         className={`${CLASS}__toggle`}
-        aria-expanded={open}
+        aria-expanded={isOpen}
         aria-controls={id}
         aria-label={toggleLabel ?? messages.toggleNavigation}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(!isOpen)}
       >
         <span aria-hidden="true">&#9776;</span>
       </button>
-      <div ref={collapseRef} id={id} className={cx(`${CLASS}__collapse`, open && `${CLASS}__collapse--open`)}>
+      <div ref={collapseRef} id={id} className={cx(`${CLASS}__collapse`, isOpen && `${CLASS}__collapse--open`)}>
         {children}
       </div>
     </nav>

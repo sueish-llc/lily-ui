@@ -873,6 +873,17 @@ export const cases: ParityCase[] = [
       el('Navbar', { brand: 'Lily', brandHref: '#top', toggleLabel: '開閉' }, el('a', { href: '#docs' }, '文書'), el('a', { href: '#about' }, '概要')),
     ],
   },
+  {
+    name: 'Navbar/open',
+    view: [
+      el(
+        'Navbar',
+        { brand: 'Lily', toggleLabel: '開閉', open: true },
+        el('a', { href: '#docs' }, '文書'),
+        el('a', { href: '#about' }, '概要'),
+      ),
+    ],
+  },
   { name: 'SideNav', view: [el('SideNav', { items: NAV, label: 'メイン' })] },
   {
     name: 'Tabs',

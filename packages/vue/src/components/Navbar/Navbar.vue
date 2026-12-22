@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useLocale } from '../../composables/locale';
-import { ref, computed, useId } from 'vue';
+import { ref, computed, useId, watchEffect } from 'vue';
 import { cx } from '../../utils/cx';
-import { isPlainClick } from '../../utils/focusTarget';
+import { focusNavToggle, watchNavMenu } from '../../utils/navMenu';
+import { useDismiss } from '../../composables/interactions';
 
 const CLASS = 'lily-navbar';
 
@@ -10,9 +11,11 @@ const CLASS = 'lily-navbar';
  * Navbar — responsive top navigation. Collapses to a toggle on small screens.
  *
  * Renders a `<nav>` landmark; the toggle exposes `aria-expanded` +
- * `aria-controls` for the collapsible region. Following a link closes it and
- * moves focus to the toggle. Brand can be supplied via the `brand` prop (string)
- * or via the `#brand` slot.
+ * `aria-controls` for the collapsible region. Following a link or pressing
+ * Escape closes it and moves focus to the toggle. It also closes on a press
+ * outside, and when Tab moves focus out of the navbar. Bind open state with
+ * `v-model:open`. Brand can be supplied via the `brand` prop (string) or via the
+ * `#brand` slot.
  *
  * @example
  * ```vue
@@ -41,18 +44,30 @@ withDefaults(
 );
 const { messages } = useLocale();
 
-/** Internal open state for the collapsible region. */
-const open = ref(false);
+/** Open state of the menu on small screens; bind with `v-model:open`. */
+const open = defineModel<boolean>('open', { default: false });
+const navEl = ref<HTMLElement | null>(null);
+const collapseEl = ref<HTMLDivElement | null>(null);
 const toggleEl = ref<HTMLButtonElement | null>(null);
 
-/** The page may stay the same after a link (an anchor, a client-side router). */
-function onCollapseClick(event: MouseEvent): void {
-  if (!open.value || !isPlainClick(event)) return;
-  if (!(event.target as Element).closest('a[href]')) return;
-  // The link is about to be hidden, which would drop focus.
-  toggleEl.value?.focus();
-  open.value = false;
-}
+useDismiss(
+  navEl,
+  open,
+  () => {
+    focusNavToggle({ nav: navEl.value!, toggle: toggleEl.value! });
+    open.value = false;
+  },
+  { outsideClick: false },
+);
+
+watchEffect(
+  (onCleanup) => {
+    const [nav, toggle, menu] = [navEl.value, toggleEl.value, collapseEl.value];
+    if (!open.value || !nav || !toggle || !menu) return;
+    onCleanup(watchNavMenu({ nav, toggle, menu }, () => (open.value = false)));
+  },
+  { flush: 'post' },
+);
 
 /** Stable id linking the toggle to the collapsible region. */
 const collapseId = useId();
@@ -63,7 +78,7 @@ const collapseClass = computed(() =>
 </script>
 
 <template>
-  <nav :aria-label="label ?? messages.mainNavigation" :class="cx(CLASS)">
+  <nav ref="navEl" :aria-label="label ?? messages.mainNavigation" :class="cx(CLASS)">
     <a v-if="brand || $slots.brand" :class="`${CLASS}__brand`" :href="brandHref">
       <slot name="brand">{{ brand }}</slot>
     </a>
@@ -78,7 +93,7 @@ const collapseClass = computed(() =>
     >
       <span aria-hidden="true">&#9776;</span>
     </button>
-    <div :id="collapseId" :class="collapseClass" @click="onCollapseClick">
+    <div :id="collapseId" ref="collapseEl" :class="collapseClass">
       <slot />
     </div>
   </nav>
