@@ -19,8 +19,7 @@ $root: '.#{cfg.class-name(error-summary)}';
   // Focus arrives from script, often after a mouse click on submit, where
   // :focus-visible may not match.
   &:focus {
-    outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-    outline-offset: fn.var-ref('border-thick');
+    @include mx.focus-ring-style;
   }
 
   &__title {
@@ -34,9 +33,9 @@ $root: '.#{cfg.class-name(error-summary)}';
   }
 
   &__link {
-    // Inline padding keeps each link at least 24px tall (WCAG 2.5.8).
-    display: inline-block;
-    padding-block: fn.var-ref('space-1');
+    display: inline-flex;
+    align-items: center;
+    min-block-size: fn.var-ref('control-h-sm');
     font-weight: fn.var-ref('weight-medium');
     color: fn.var-ref('color-danger-text');
     text-underline-offset: 0.2em;

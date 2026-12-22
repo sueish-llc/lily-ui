@@ -16,7 +16,7 @@ $root: '.#{cfg.class-name(skip-link)}';
   z-index: fn.var-ref('z-toast');
   display: inline-flex;
   align-items: center;
-  min-height: fn.var-ref('control-h-lg');
+  min-height: fn.var-ref('control-h-md');
   padding: fn.var-ref('space-2') fn.var-ref('space-5');
   font-weight: fn.var-ref('weight-bold');
   color: fn.var-ref('color-on-primary');

@@ -36,10 +36,12 @@ $root: '.#{cfg.class-name(side-nav)}';
     display: flex;
     gap: fn.var-ref('space-3');
     align-items: center;
-    min-block-size: fn.var-ref('control-h-lg');
-    padding: fn.var-ref('space-2') fn.var-ref('space-3');
+    min-block-size: fn.var-ref('control-h-md');
+    padding-block: fn.var-ref('space-2');
+    padding-inline: fn.var-ref('space-2') fn.var-ref('space-3');
     color: fn.var-ref('color-fg-default');
     text-decoration: none;
+    border-inline-start: fn.var-ref('space-1') solid transparent;
     border-radius: fn.var-ref('radius-md');
 
     @include mx.focus-ring;
@@ -53,11 +55,7 @@ $root: '.#{cfg.class-name(side-nav)}';
     &[aria-current='page'] {
       font-weight: fn.var-ref('weight-bold');
       background-color: fn.var-ref('color-primary-subtle');
-      box-shadow: inset fn.var-ref('space-1') 0 0 fn.var-ref('color-primary');
-
-      &:dir(rtl) {
-        box-shadow: inset calc(-1 * #{fn.var-ref('space-1')}) 0 0 fn.var-ref('color-primary');
-      }
+      border-inline-start-color: fn.var-ref('color-primary');
     }
   }
 
