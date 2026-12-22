@@ -41,7 +41,10 @@ $root: '.#{cfg.class-name(tree)}';
   }
 
   &__node:focus-visible > &__label {
-    outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
+    // Thicker than the usual ring: an open branch is taller than its label row,
+    // and WCAG 2.4.13 sizes the ring by the whole item.
+    outline: calc(#{fn.var-ref('border-thick')} + #{fn.var-ref('border-thin')}) solid
+      fn.var-ref('color-focus-ring');
     outline-offset: calc(-1 * #{fn.var-ref('border-thin')});
   }
 

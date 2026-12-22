@@ -57,3 +57,22 @@ describe('lily-tree-select keyboard expand/collapse', () => {
     expect(document.activeElement).toBe(fresh);
   });
 });
+
+/** The accessible name that `aria-labelledby` gives, from `aria-label` or text. */
+function labelledName(el: Element): string {
+  return el
+    .getAttribute('aria-labelledby')!
+    .split(' ')
+    .map((id) => document.getElementById(id)!)
+    .map((part) => part.getAttribute('aria-label') ?? part.textContent)
+    .join(' ');
+}
+
+describe('lily-tree-select name', () => {
+  it('holds the label and the visible value (WCAG 2.5.3)', () => {
+    document.body.innerHTML =
+      '<lily-tree-select label="Category" placeholder="Pick one"></lily-tree-select>';
+    const trigger = document.querySelector('.lily-tree-select__trigger')!;
+    expect(labelledName(trigger)).toBe('Category Pick one');
+  });
+});

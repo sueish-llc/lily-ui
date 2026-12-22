@@ -47,6 +47,13 @@ const valueId = `${reactId}-value`;
 const field = useField();
 const fieldAttrs = useFieldControl(() => ({}));
 const labelledBy = computed(() => (props.ariaLabel ? undefined : field.value?.labelId));
+const triggerId = computed(() => fieldAttrs.value.id ?? `${reactId}-trigger`);
+// The label (its own `aria-label` or the field's), then the selected value.
+const triggerLabelledBy = computed(() =>
+  props.ariaLabel || labelledBy.value
+    ? `${labelledBy.value ?? triggerId.value} ${valueId}`
+    : undefined,
+);
 
 const isOpen = ref(false);
 const internalValue = ref<string | null>(props.modelValue ?? null);
@@ -95,7 +102,7 @@ useDismiss(rootEl, isOpen, (reason) => {
 <template>
   <div ref="rootEl" :class="cx('lily-tree-select')">
     <button
-      :id="fieldAttrs.id"
+      :id="triggerId"
       ref="triggerEl"
       type="button"
       :class="cx(
@@ -108,7 +115,7 @@ useDismiss(rootEl, isOpen, (reason) => {
       :aria-expanded="isOpen"
       :aria-controls="popupId"
       :aria-label="ariaLabel"
-      :aria-labelledby="labelledBy && `${labelledBy} ${valueId}`"
+      :aria-labelledby="triggerLabelledBy"
       :aria-describedby="fieldAttrs['aria-describedby']"
       :disabled="disabled"
       @keydown="onTriggerKeyDown"

@@ -8,6 +8,13 @@ describe('Result', () => {
     expect(screen.getByText('Done')).toBeTruthy();
   });
 
+  it('makes the title a heading that fits the page outline', () => {
+    const { rerender } = render(<Result status="success" title="Done" />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Done' })).toBeTruthy();
+    rerender(<Result status="success" title="Done" headingLevel={1} />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Done' })).toBeTruthy();
+  });
+
   it('renders the description when provided', () => {
     render(<Result status="info" title="Info" description="More details here." />);
     expect(screen.getByText('More details here.')).toBeTruthy();

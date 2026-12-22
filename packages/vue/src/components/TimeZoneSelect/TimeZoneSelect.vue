@@ -40,7 +40,7 @@ import { useFieldControl } from '../../composables/field';
  *
  * @example
  * ```vue
- * <TimeZoneSelect v-model="zone" />
+ * <TimeZoneSelect v-model="zone" aria-label="タイムゾーン" />
  * ```
  */
 const props = withDefaults(

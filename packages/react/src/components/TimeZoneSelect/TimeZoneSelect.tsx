@@ -56,7 +56,7 @@ export interface TimeZoneSelectProps
  *
  * @example
  * ```tsx
- * <TimeZoneSelect defaultValue="Asia/Tokyo" onChange={setZone} />
+ * <TimeZoneSelect aria-label="タイムゾーン" defaultValue="Asia/Tokyo" onChange={setZone} />
  * ```
  */
 export const TimeZoneSelect = forwardRef<HTMLSelectElement, TimeZoneSelectProps>(

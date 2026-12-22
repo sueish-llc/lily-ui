@@ -18,7 +18,8 @@ const nodes: TreeNode[] = [
 describe('TreeSelect', () => {
   it('renders the trigger button', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick one" />);
-    expect(screen.getByRole('button', { name: 'Category' })).not.toBeNull();
+    // The name holds the visible text too, so voice control finds it (WCAG 2.5.3).
+    expect(screen.getByRole('button', { name: 'Category Pick one' })).not.toBeNull();
   });
 
   it('shows placeholder when nothing is selected', () => {
@@ -34,14 +35,14 @@ describe('TreeSelect', () => {
 
   it('opens the panel on click', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick" />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     fireEvent.click(trigger);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('closes the panel after selecting in single mode', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick" />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     fireEvent.click(trigger);
     // Panel is open; pick Veggies
     const veggies = screen.getByText('Veggies');
@@ -51,21 +52,21 @@ describe('TreeSelect', () => {
 
   it('does not open when disabled', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick" disabled />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     fireEvent.click(trigger);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('opens on ArrowDown key', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick" />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('closes on Escape key from trigger', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" placeholder="Pick" />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     fireEvent.click(trigger);
     fireEvent.keyDown(trigger, { key: 'Escape' });
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -73,7 +74,7 @@ describe('TreeSelect', () => {
 
   it('applies size modifier', () => {
     render(<TreeSelect nodes={nodes} aria-label="Category" size="lg" />);
-    const trigger = screen.getByRole('button', { name: 'Category' });
+    const trigger = screen.getByRole('button', { name: /^Category/ });
     expect(trigger.classList.contains('lily-tree-select__trigger--lg')).toBe(true);
   });
 

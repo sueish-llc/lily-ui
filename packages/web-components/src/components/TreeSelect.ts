@@ -54,10 +54,12 @@ export class LilyTreeSelect extends LilyElement {
   private treeRefs = new Map<string, HTMLLIElement>();
   private dismissCleanup: (() => void) | null = null;
   private popupId: string;
+  private triggerId: string;
 
   constructor() {
     super();
     this.popupId = uid('lily-tree-select-popup');
+    this.triggerId = uid('lily-tree-select-trigger');
   }
 
   static get observedAttributes(): string[] {
@@ -127,20 +129,26 @@ export class LilyTreeSelect extends LilyElement {
       size !== 'md' && `${CLASS}__trigger--${size}`,
       disabled && `${CLASS}__trigger--disabled`,
     );
+    const valueId = `${this.triggerId}-value`;
     const trigger = h('button', {
       class: triggerClasses,
       attrs: {
+        id: this.triggerId,
         type: 'button',
         'aria-haspopup': 'tree',
         'aria-expanded': this.isOpen ? 'true' : 'false',
         'aria-controls': this.popupId,
-        ...(label ? { 'aria-label': label } : {}),
+        // The label, then the selected value.
+        ...(label
+          ? { 'aria-label': label, 'aria-labelledby': `${this.triggerId} ${valueId}` }
+          : {}),
         ...(disabled ? { disabled: '' } : {}),
       },
     });
 
     const valueSpan = h('span', {
       class: this.cx(`${CLASS}__value`, !displayLabel && `${CLASS}__value--placeholder`),
+      attrs: { id: valueId },
       text: displayLabel ?? placeholder ?? '',
     });
     trigger.appendChild(valueSpan);

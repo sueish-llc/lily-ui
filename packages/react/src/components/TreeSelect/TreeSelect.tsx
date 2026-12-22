@@ -157,8 +157,10 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
         aria-expanded={open}
         aria-controls={popupId}
         aria-label={rest['aria-label'] ?? fieldProps['aria-label']}
-        // The field label, then the selected value.
-        aria-labelledby={labelledBy && `${labelledBy} ${valueId}`}
+        // The label (its own `aria-label` or the field's), then the selected value.
+        aria-labelledby={
+          rest['aria-label'] || labelledBy ? `${labelledBy ?? triggerId} ${valueId}` : undefined
+        }
         aria-describedby={fieldProps['aria-describedby']}
         disabled={disabled}
         onKeyDown={onTriggerKeyDown}

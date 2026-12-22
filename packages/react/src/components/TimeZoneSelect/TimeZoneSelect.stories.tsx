@@ -18,6 +18,7 @@ const meta = {
       },
     },
   },
+  args: { 'aria-label': 'Time zone' },
   argTypes: {
     disabled: { control: 'boolean' },
   },
