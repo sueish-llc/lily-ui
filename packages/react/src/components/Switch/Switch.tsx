@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../FormField';
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   /** Inline label shown next to the switch. */
@@ -22,16 +25,18 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   ref,
 ) {
   const autoId = useId();
-  const inputId = id ?? autoId;
+  // With its own label the input keeps its own id, and the field label points to it.
+  const fieldProps = useFieldControl({ ...rest, id: id ?? (label ? autoId : undefined) });
+  const inputId = fieldProps.id ?? autoId;
   return (
     <span className={cx(CLASS, className)}>
       <input
         ref={ref}
         type="checkbox"
         role="switch"
-        id={inputId}
         className={`${CLASS}__input`}
-        {...rest}
+        {...fieldProps}
+        id={inputId}
       />
       {label && (
         <label className={`${CLASS}__label`} htmlFor={inputId}>

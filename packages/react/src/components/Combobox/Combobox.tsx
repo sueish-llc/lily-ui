@@ -1,4 +1,6 @@
-import { forwardRef, useId, useRef, useState, type AriaAttributes, type KeyboardEvent } from 'react';
+'use client';
+
+import { forwardRef, useEffect, useId, useRef, useState, type AriaAttributes, type KeyboardEvent } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState, useDismiss } from '../../hooks';
 import { useFieldControl } from '../FormField';
@@ -31,6 +33,7 @@ export interface ComboboxProps {
   /** Accessible label (when not wrapped in a FormField). */
   'aria-label'?: string;
   id?: string;
+  /** Submits the selected `value` (not its label) with the form. */
   name?: string;
   className?: string;
 }
@@ -40,6 +43,8 @@ const defaultFilter = (o: ComboboxOption, q: string) => o.label.toLowerCase().in
 /**
  * Combobox — a text field with a filtered listbox popup (WAI-ARIA combobox).
  * Type to filter; Down/Up move the active option, Enter selects, Escape closes.
+ * On blur, text that names an option selects it, empty text clears the value, and
+ * anything else goes back to the selected option.
  *
  * @example
  * ```tsx
@@ -62,33 +67,65 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const listboxId = `${reactId}-listbox`;
   const [value, setValue] = useControllableState<string | null>({ value: valueProp, defaultValue, onChange });
   const selected = options.find((o) => o.value === value) ?? null;
-  const [query, setQuery] = useState(selected?.label ?? '');
+  const selectedLabel = selected?.label ?? '';
+  const [query, setQuery] = useState(selectedLabel);
+  // Whether the text was edited since the last selection. Until then the list
+  // shows every option instead of only the selected one.
+  const [edited, setEdited] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useDismiss(rootRef, open, () => setOpen(false));
 
-  const matches = query === (selected?.label ?? '') && !open ? options : options.filter((o) => filter(o, query));
+  // Follow selections made from outside, and labels that load later.
+  useEffect(() => {
+    setQuery(selectedLabel);
+    setEdited(false);
+  }, [value, selectedLabel]);
+
+  const matches = edited ? options.filter((o) => filter(o, query)) : options;
+
+  const openList = () => {
+    if (open) return;
+    setActive(edited ? 0 : Math.max(0, options.findIndex((o) => o.value === value)));
+    setOpen(true);
+  };
 
   const choose = (opt: ComboboxOption) => {
     if (opt.disabled) return;
     setValue(opt.value);
     setQuery(opt.label);
+    setEdited(false);
     setOpen(false);
+  };
+
+  const commitText = () => {
+    setOpen(false);
+    if (!edited) return;
+    const text = query.trim().toLowerCase();
+    const match = options.find((o) => !o.disabled && o.label.toLowerCase() === text);
+    if (match) {
+      choose(match);
+      return;
+    }
+    if (text === '' && value !== null) setValue(null);
+    setQuery(text === '' ? '' : selectedLabel);
+    setEdited(false);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (!open) setOpen(true);
-      setActive((a) => Math.min(matches.length - 1, a + 1));
+      if (!open) openList();
+      else setActive((a) => Math.min(matches.length - 1, a + 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((a) => Math.max(0, a - 1));
-    } else if (e.key === 'Enter' && open && matches[active]) {
+    } else if (e.key === 'Enter' && open && (matches[active] || edited)) {
+      // Unmatched text is not a value, so it must not submit the form.
       e.preventDefault();
-      choose(matches[active]!);
+      if (matches[active]) choose(matches[active]!);
     }
   };
 
@@ -97,7 +134,6 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       <input
         ref={ref}
         id={inputId}
-        name={name}
         className={cx('lily-input', size !== 'md' && `lily-input--${size}`)}
         role="combobox"
         aria-expanded={open}
@@ -114,12 +150,15 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);
+          setEdited(true);
           setOpen(true);
           setActive(0);
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={openList}
+        onBlur={commitText}
         onKeyDown={onKeyDown}
       />
+      {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
       <ul className="lily-combobox__listbox" id={listboxId} role="listbox" hidden={!open}>
         {matches.length === 0 ? (
           <li className="lily-combobox__empty" role="presentation">

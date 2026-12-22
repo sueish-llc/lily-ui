@@ -1,3 +1,5 @@
+'use client';
+
 import {
   forwardRef,
   useId,
@@ -9,7 +11,7 @@ import {
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useControllableState, useDismiss } from '../../hooks';
-import { useFieldControl } from '../FormField';
+import { useField, useFieldControl } from '../FormField';
 import { Tree } from '../Tree/Tree';
 import type { TreeNode } from '../Tree/Tree';
 
@@ -101,6 +103,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
+  const field = useField();
   const fieldProps = useFieldControl<{
     id?: string;
     'aria-label'?: AriaAttributes['aria-label'];
@@ -110,6 +113,8 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
   }>({ id, 'aria-label': rest['aria-label'] });
 
   const triggerId = fieldProps.id ?? `${reactId}-trigger`;
+  const valueId = `${reactId}-value`;
+  const labelledBy = rest['aria-label'] ? undefined : field?.labelId;
 
   const [open, setOpen] = useState(false);
 
@@ -147,17 +152,19 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
         ref={mergeRefs(ref, triggerRef)}
         id={triggerId}
         type="button"
-        className={cx(`${CLASS}__trigger`, size !== 'md' && `${CLASS}__trigger--${size}`, disabled && `${CLASS}__trigger--disabled`)}
+        className={cx(`${CLASS}__trigger`, size !== 'md' && `${CLASS}__trigger--${size}`, fieldProps['aria-invalid'] && `${CLASS}__trigger--invalid`, disabled && `${CLASS}__trigger--disabled`)}
         aria-haspopup="tree"
         aria-expanded={open}
         aria-controls={popupId}
         aria-label={rest['aria-label'] ?? fieldProps['aria-label']}
+        // The field label, then the selected value.
+        aria-labelledby={labelledBy && `${labelledBy} ${valueId}`}
         aria-describedby={fieldProps['aria-describedby']}
         disabled={disabled}
         onKeyDown={onTriggerKeyDown}
         onClick={() => !disabled && setOpen(!open)}
       >
-        <span className={cx(`${CLASS}__value`, !displayLabel && `${CLASS}__value--placeholder`)}>
+        <span id={valueId} className={cx(`${CLASS}__value`, !displayLabel && `${CLASS}__value--placeholder`)}>
           {displayLabel ?? placeholder ?? ''}
         </span>
         <ChevronIcon />
@@ -167,6 +174,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(functio
         id={popupId}
         role="dialog"
         aria-label={rest['aria-label'] ?? fieldProps['aria-label']}
+        aria-labelledby={labelledBy}
         className={cx(`${CLASS}__panel`, 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')}
         hidden={!open}
       >

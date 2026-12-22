@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef, useId } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export interface SegmentedOption {
@@ -48,6 +51,7 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
   ref,
 ) {
   const autoName = useId();
+  const { groupProps, invalid, required } = useFieldGroup(false);
   const name = nameProp ?? autoName;
   const [value, setValue] = useControllableState({
     value: valueProp,
@@ -59,7 +63,10 @@ export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps
     <div
       ref={ref}
       className={cx('lily-segmented', size !== 'md' && `lily-segmented--${size}`, block && 'lily-segmented--block', className)}
+      {...groupProps}
       role="radiogroup"
+      aria-invalid={invalid}
+      aria-required={required}
       {...rest}
     >
       {options.map((opt) => (

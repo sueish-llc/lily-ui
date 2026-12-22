@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useId } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 /** A friendly default palette drawn from the 彩 worldview + neutrals. */
@@ -51,10 +54,11 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     onChange,
   });
   const customId = useId();
+  const { groupProps } = useFieldGroup(false);
 
   return (
     <div ref={ref} className={cx('lily-color-picker', className)}>
-      <div className="lily-color-picker__swatches" role="group" aria-label={rest['aria-label'] ?? 'Color'}>
+      <div className="lily-color-picker__swatches" role="group" aria-label={rest['aria-label'] ?? 'Color'} {...(rest['aria-label'] ? undefined : groupProps)}>
         {swatches.map((hex) => (
           <button
             key={hex}

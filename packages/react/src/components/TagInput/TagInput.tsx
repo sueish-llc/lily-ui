@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useState, type AriaAttributes, type KeyboardEvent } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
@@ -95,6 +97,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
         id={fieldProps.id}
         aria-describedby={fieldProps['aria-describedby']}
         aria-invalid={fieldProps['aria-invalid']}
+        aria-required={fieldProps.required || undefined}
       />
     </div>
   );

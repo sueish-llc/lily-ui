@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { prefersReducedMotion } from '../../motion/level';

@@ -6,6 +6,7 @@ export const DEFAULT_SWATCHES = ['#cd2e69', '#f05537', '#ee4d7a', '#e89c0c', '#2
 <script setup lang="ts">
 import { useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * ColorPicker — a palette of preset swatches plus an optional native custom
@@ -22,13 +23,14 @@ withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: 
   customLabel: 'Custom',
 });
 
+const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string>({ default: '#cd2e69' });
 const customId = useId();
 </script>
 
 <template>
   <div :class="cx('lily-color-picker')">
-    <div class="lily-color-picker__swatches" role="group" :aria-label="label ?? 'Color'">
+    <div class="lily-color-picker__swatches" role="group" :aria-label="label ?? 'Color'" v-bind="label ? {} : groupAttrs">
       <button
         v-for="hex in swatches"
         :key="hex"

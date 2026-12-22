@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 
 /**
  * NumberInput — a numeric field with stepper buttons. Bind with `v-model`
@@ -25,6 +26,8 @@ const props = withDefaults(
   }>(),
   { step: 1, size: 'md', disabled: false, decrementLabel: 'Decrease', incrementLabel: 'Increase' },
 );
+
+const fieldAttrs = useFieldControl(() => ({ id: props.id }));
 
 const model = defineModel<number | null>({ default: null });
 
@@ -57,7 +60,7 @@ function onInput(e: Event): void {
       <span aria-hidden="true">−</span>
     </button>
     <input
-      :id="id"
+      v-bind="fieldAttrs"
       type="number"
       class="lily-number-input__field"
       inputmode="decimal"

@@ -30,6 +30,7 @@ export function supportedTimeZones(): readonly string[] {
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 
 /**
  * TimeZoneSelect — choose an IANA time-zone id (e.g. `'Asia/Tokyo'`) from a
@@ -55,6 +56,8 @@ const props = withDefaults(
 
 const model = defineModel<string>({ default: '' });
 
+const fieldAttrs = useFieldControl(() => ({}));
+
 const options = computed(() => props.zones ?? supportedTimeZones());
 
 function onChange(e: Event) {
@@ -65,6 +68,7 @@ function onChange(e: Event) {
 <template>
   <span :class="cx('lily-time-zone-select')">
     <select
+      v-bind="fieldAttrs"
       class="lily-select"
       :disabled="disabled"
       :value="model"

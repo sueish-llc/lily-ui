@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useCallback,
   useEffect,
@@ -165,7 +167,8 @@ export interface ContextMenuItemProps
   children: ReactNode;
 }
 
-function ContextMenuItem({
+/** Same as `ContextMenu.Item`. Server Components must import it by this name. */
+export function ContextMenuItem({
   className,
   children,
   onSelect,
@@ -192,7 +195,8 @@ function ContextMenuItem({
   );
 }
 
-function ContextMenuDivider() {
+/** Same as `ContextMenu.Divider`. Server Components must import it by this name. */
+export function ContextMenuDivider() {
   return <div className={`${CLASS}__divider`} role="separator" />;
 }
 

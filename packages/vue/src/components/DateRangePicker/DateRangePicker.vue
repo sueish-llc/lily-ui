@@ -9,6 +9,7 @@ export type { Weekday };
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
+import { provideField, useFieldGroup } from '../../composables/field';
 import DatePicker from '../DatePicker/DatePicker.vue';
 import type { PlainDateInput } from '../../utils/datetime';
 
@@ -35,6 +36,10 @@ withDefaults(
   { weekStartsOn: 1, disabled: false, startLabel: 'Start date', endLabel: 'End date', separator: '–' },
 );
 
+const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+// The field labels the group; the two pickers must not claim its ids.
+provideField(computed(() => null));
+
 const model = defineModel<DateRange>({ default: () => [null, null] });
 const start = computed(() => model.value[0]);
 const end = computed(() => model.value[1]);
@@ -48,9 +53,12 @@ function setEnd(d: Temporal.PlainDate | null): void {
 </script>
 
 <template>
-  <div :class="cx('lily-date-range-picker')">
+  <div :class="cx('lily-date-range-picker')" v-bind="groupAttrs">
     <DatePicker
+      :id="controlId"
       :model-value="start"
+      :invalid="invalid"
+      :required="required"
       :max="end ?? max"
       :min="min"
       :locale="locale"
@@ -62,6 +70,8 @@ function setEnd(d: Temporal.PlainDate | null): void {
     <span class="lily-date-range-picker__sep" aria-hidden="true">{{ separator }}</span>
     <DatePicker
       :model-value="end"
+      :invalid="invalid"
+      :required="required"
       :min="start ?? min"
       :max="max"
       :locale="locale"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useField, useFieldControl } from '../../composables/field';
 import { useDismiss } from '../../composables/interactions';
 import Tree from '../Tree/Tree.vue';
 
@@ -40,6 +41,12 @@ const emit = defineEmits<{
 
 const reactId = useId();
 const popupId = `${reactId}-popup`;
+
+const valueId = `${reactId}-value`;
+
+const field = useField();
+const fieldAttrs = useFieldControl(() => ({}));
+const labelledBy = computed(() => (props.ariaLabel ? undefined : field.value?.labelId));
 
 const isOpen = ref(false);
 const internalValue = ref<string | null>(props.modelValue ?? null);
@@ -88,22 +95,26 @@ useDismiss(rootEl, isOpen, (reason) => {
 <template>
   <div ref="rootEl" :class="cx('lily-tree-select')">
     <button
+      :id="fieldAttrs.id"
       ref="triggerEl"
       type="button"
       :class="cx(
         'lily-tree-select__trigger',
         size !== 'md' && `lily-tree-select__trigger--${size}`,
+        field?.invalid && 'lily-tree-select__trigger--invalid',
         disabled && 'lily-tree-select__trigger--disabled',
       )"
       aria-haspopup="tree"
       :aria-expanded="isOpen"
       :aria-controls="popupId"
       :aria-label="ariaLabel"
+      :aria-labelledby="labelledBy && `${labelledBy} ${valueId}`"
+      :aria-describedby="fieldAttrs['aria-describedby']"
       :disabled="disabled"
       @keydown="onTriggerKeyDown"
       @click="handleTriggerClick"
     >
-      <span :class="cx('lily-tree-select__value', !displayLabel && 'lily-tree-select__value--placeholder')">
+      <span :id="valueId" :class="cx('lily-tree-select__value', !displayLabel && 'lily-tree-select__value--placeholder')">
         {{ displayLabel ?? placeholder ?? '' }}
       </span>
       <svg
@@ -122,6 +133,7 @@ useDismiss(rootEl, isOpen, (reason) => {
       :id="popupId"
       role="dialog"
       :aria-label="ariaLabel"
+      :aria-labelledby="labelledBy"
       :class="cx('lily-tree-select__panel', 'lily-animate', 'lily-animate--fade-in', 'lily-animate--snappy')"
       :hidden="!isOpen"
     >

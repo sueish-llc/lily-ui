@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useEffect,
   useId,
@@ -8,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../FormField';
 import {
   getDateTimeFormat,
   today,
@@ -132,7 +135,14 @@ export function DatePicker({
   className,
 }: DatePickerProps) {
   const reactId = useId();
-  const baseId = id ?? reactId;
+  const fieldProps = useFieldControl({
+    id,
+    required,
+    'aria-describedby': inputProps?.['aria-describedby'],
+    'aria-invalid': invalid || undefined,
+  });
+  const isInvalid = Boolean(fieldProps['aria-invalid']);
+  const baseId = fieldProps.id ?? reactId;
   const popupId = `${baseId}-popup`;
   const titleId = `${baseId}-title`;
 
@@ -297,7 +307,7 @@ export function DatePicker({
       ref={rootRef}
       className={cx(
         CLASS,
-        (invalid || parseError) && `${CLASS}--invalid`,
+        (isInvalid || parseError) && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
         className,
       )}
@@ -314,8 +324,9 @@ export function DatePicker({
           placeholder={placeholder}
           value={text}
           disabled={disabled}
-          required={required}
-          aria-invalid={invalid || parseError || undefined}
+          required={fieldProps.required}
+          aria-describedby={fieldProps['aria-describedby']}
+          aria-invalid={isInvalid || parseError || undefined}
           onChange={(e) => setText(e.target.value)}
           onBlur={(e) => {
             commitText();

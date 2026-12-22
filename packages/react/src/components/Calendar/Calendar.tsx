@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useState } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';

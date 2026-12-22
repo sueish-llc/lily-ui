@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef, useId } from 'react';
 import type { HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 const STAR = '★';
@@ -40,10 +43,11 @@ export interface RatingProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
  * ```
  */
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
-  { value: valueProp, defaultValue = 0, onChange, max = 5, name: nameProp, size = 'md', readOnly = false, disabled = false, label = 'Rating', starLabel = (n, m) => `${n} / ${m}`, className, ...rest },
+  { value: valueProp, defaultValue = 0, onChange, max = 5, name: nameProp, size = 'md', readOnly = false, disabled = false, label, starLabel = (n, m) => `${n} / ${m}`, className, ...rest },
   ref,
 ) {
   const autoName = useId();
+  const { groupProps, invalid, required } = useFieldGroup(false);
   const name = nameProp ?? autoName;
   const [value, setValue] = useControllableState({ value: valueProp, defaultValue, onChange });
   const classes = cx('lily-rating', size !== 'md' && `lily-rating--${size}`, className);
@@ -62,7 +66,15 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   }
 
   return (
-    <div ref={ref} className={classes} role="radiogroup" aria-label={label} {...rest}>
+    <div ref={ref} className={classes} {...groupProps}
+      role="radiogroup"
+      aria-label={label ?? 'Rating'}
+      // An explicit `label` wins over the field's.
+      aria-labelledby={label ? undefined : groupProps['aria-labelledby']}
+      aria-invalid={invalid}
+      aria-required={required}
+      {...rest}
+    >
       {stars.map((n) => (
         <label key={n} className="lily-rating__label">
           <input
@@ -72,6 +84,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
             value={n}
             checked={value === n}
             disabled={disabled}
+            required={required}
             aria-label={starLabel(n, max)}
             onChange={() => setValue(n)}
           />

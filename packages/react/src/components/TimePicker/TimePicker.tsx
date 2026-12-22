@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
@@ -48,6 +51,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     defaultValue,
     onChange,
   });
+  const { groupProps, controlId, invalid, required } = useFieldGroup();
   const h = value ? value.hour : null;
   const m = value ? value.minute : null;
 
@@ -70,10 +74,13 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
   };
 
   return (
-    <div ref={ref} className={cx('lily-time-picker', className)} id={id}>
+    <div ref={ref} className={cx('lily-time-picker', className)} id={id} {...groupProps}>
       <select
+        id={controlId}
         className="lily-select"
         aria-label={hourLabel}
+        aria-invalid={invalid}
+        required={required}
         disabled={disabled}
         value={dispHour}
         onChange={(e) => compose(e.target.value === '' ? null : Number(e.target.value), m, meridiem)}
@@ -91,6 +98,8 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
       <select
         className="lily-select"
         aria-label={minuteLabel}
+        aria-invalid={invalid}
+        required={required}
         disabled={disabled}
         value={m ?? ''}
         onChange={(e) => compose(hour12 ? (dispHour === '' ? null : Number(dispHour)) : h, e.target.value === '' ? null : Number(e.target.value), meridiem)}

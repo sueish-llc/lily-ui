@@ -9,8 +9,9 @@ export function formatBytes(bytes: number): string {
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useField, useFieldControl } from '../../composables/field';
 
 /**
  * FileUpload — a drag-and-drop dropzone with a selected-file list. The dropzone
@@ -46,7 +47,11 @@ const props = withDefaults(
 const model = defineModel<File[]>({ default: () => [] });
 const dragging = ref(false);
 const inputEl = ref<HTMLInputElement>();
-const hintId = computed(() => (props.hint && props.id ? `${props.id}-hint` : undefined));
+const reactId = useId();
+const textId = `${reactId}-text`;
+const hintId = computed(() => (props.hint ? `${props.id ?? reactId}-hint` : undefined));
+const field = useField();
+const fieldAttrs = useFieldControl(() => ({ 'aria-describedby': hintId.value }));
 
 function accept_(incoming: File[]): void {
   model.value = props.multiple ? [...model.value, ...incoming] : incoming.slice(0, 1);
@@ -68,16 +73,22 @@ function removeAt(i: number): void {
 <template>
   <div class="lily-file-upload">
     <button
+      :id="fieldAttrs.id"
       type="button"
-      :class="cx('lily-file-upload__dropzone', dragging && 'lily-file-upload__dropzone--dragging')"
+      :class="cx(
+        'lily-file-upload__dropzone',
+        dragging && 'lily-file-upload__dropzone--dragging',
+        field?.invalid && 'lily-file-upload__dropzone--invalid',
+      )"
+      :aria-labelledby="field ? `${field.labelId} ${textId}` : undefined"
       :disabled="disabled"
-      :aria-describedby="hintId"
+      :aria-describedby="fieldAttrs['aria-describedby']"
       @click="inputEl?.click()"
       @dragover.prevent="!disabled && (dragging = true)"
       @dragleave="dragging = false"
       @drop="onDrop"
     >
-      <span>{{ label }}</span>
+      <span :id="textId">{{ label }}</span>
       <span v-if="hint" :id="hintId" class="lily-file-upload__hint">{{ hint }}</span>
     </button>
     <input
@@ -89,6 +100,7 @@ function removeAt(i: number): void {
       :accept="accept"
       :multiple="multiple"
       :disabled="disabled"
+      :required="fieldAttrs.required && model.length === 0"
       :tabindex="-1"
       :aria-label="inputLabel"
       @change="onInput"

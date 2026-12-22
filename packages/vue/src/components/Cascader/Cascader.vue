@@ -10,6 +10,7 @@ export interface CascaderOption {
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * Cascader — hierarchical selection shown as side-by-side columns. Bind the
@@ -21,6 +22,7 @@ import { cx } from '../../utils/cx';
  * ```
  */
 const props = defineProps<{ options: CascaderOption[]; label?: string }>();
+const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string[]>({ default: () => [] });
 
 const columns = computed(() => {
@@ -42,7 +44,7 @@ function pick(depth: number, opt: CascaderOption): void {
 </script>
 
 <template>
-  <div :class="cx('lily-cascader')" role="group" :aria-label="label ?? 'Cascader'">
+  <div :class="cx('lily-cascader')" role="group" :aria-label="label ?? 'Cascader'" v-bind="label ? {} : groupAttrs">
     <div v-for="(col, depth) in columns" :key="depth" class="lily-cascader__column">
       <button
         v-for="opt in col"

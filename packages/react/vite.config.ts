@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -11,7 +12,12 @@ import react from '@vitejs/plugin-react';
  *   granularity — importing `Button` does not ship every other component.
  * - react / react-dom / @lily-ui/css are externalized (peer dependencies):
  *   the React package contains no styles itself.
+ * - Rollup drops `'use client'`, so it is put back on the modules that declare
+ *   it. Modules without it keep working as React Server Components.
  */
+const isClientModule = (id: string | null) =>
+  id !== null && /\/src\/.*\.tsx?$/.test(id) && readFileSync(id, 'utf8').startsWith("'use client'");
+
 export default defineConfig({
   plugins: [react()],
   build: {
@@ -27,6 +33,9 @@ export default defineConfig({
     },
     sourcemap: true,
     rollupOptions: {
+      onwarn(warning, warn) {
+        if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
+      },
       external: [
         'react',
         'react-dom',
@@ -36,6 +45,7 @@ export default defineConfig({
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',
+        banner: (chunk) => (isClientModule(chunk.facadeModuleId) ? "'use client';" : ''),
       },
     },
   },

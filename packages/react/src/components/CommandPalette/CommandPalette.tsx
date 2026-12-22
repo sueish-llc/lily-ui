@@ -1,3 +1,5 @@
+'use client';
+
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useDismiss } from '../../hooks';

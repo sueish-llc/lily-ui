@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useEffect, useRef, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';

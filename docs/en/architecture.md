@@ -65,3 +65,26 @@ See [tokens.md](tokens.md) for details. The TypeScript token surface
   correct with zero JS.
 - `ThemeProvider` only touches `window`/`document` inside effects.
 - `ThemeScript` applies the stored theme before hydration to avoid FOUC.
+
+### Using the Next.js App Router
+
+Components can be imported straight from Server Components. Those that run on the
+client declare `'use client'`, so you don't need to wrap them.
+
+Dot notation such as `Dropdown.Item` doesn't work in Server Components. Import
+`DropdownItem` and `DropdownDivider`, or `ContextMenuItem` and
+`ContextMenuDivider`, instead.
+
+Date and time components use the Temporal API. For browsers and Node.js versions
+without it, load a polyfill in a Client Component:
+
+```tsx
+// app/providers.tsx
+'use client';
+import 'temporal-polyfill/global';
+import { ThemeProvider } from '@lily-ui/react';
+
+export function Providers({ children }) {
+  return <ThemeProvider>{children}</ThemeProvider>;
+}
+```

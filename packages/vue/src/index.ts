@@ -82,6 +82,7 @@ export {
   provideField,
   useField,
   useFieldControl,
+  useFieldGroup,
   type FieldContext,
   type FieldControlProps,
 } from './composables/field';

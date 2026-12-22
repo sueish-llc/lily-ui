@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useEffect,
   useRef,
@@ -191,7 +193,8 @@ export interface DropdownItemProps extends ButtonHTMLAttributes<HTMLButtonElemen
   children: ReactNode;
 }
 
-function DropdownItem({ className, children, ...rest }: DropdownItemProps) {
+/** Same as `Dropdown.Item`. Server Components must import it by this name. */
+export function DropdownItem({ className, children, ...rest }: DropdownItemProps) {
   return (
     <li role="none">
       <button
@@ -207,7 +210,8 @@ function DropdownItem({ className, children, ...rest }: DropdownItemProps) {
   );
 }
 
-function DropdownDivider() {
+/** Same as `Dropdown.Divider`. Server Components must import it by this name. */
+export function DropdownDivider() {
   return (
     <li role="none">
       <hr className={`${CLASS}__divider`} />

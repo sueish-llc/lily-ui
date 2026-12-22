@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, type CSSProperties } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export type RangeDualValue = [number, number];
@@ -46,6 +49,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
     defaultValue: defaultValue ?? [min, max],
     onChange,
   });
+  const { groupProps, controlId, invalid } = useFieldGroup();
   const [lo, hi] = value;
   const pct = (v: number) => ((v - min) / (max - min)) * 100;
   const style = {
@@ -54,7 +58,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
   } as CSSProperties;
 
   return (
-    <div ref={ref} className={cx('lily-range-dual', className)} style={style}>
+    <div ref={ref} className={cx('lily-range-dual', className)} style={style} {...groupProps}>
       <span className="lily-range-dual__track" aria-hidden="true" />
       <span className="lily-range-dual__fill" aria-hidden="true" />
       <input
@@ -66,7 +70,8 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
         value={lo}
         disabled={disabled}
         aria-label={minLabel}
-        id={id}
+        aria-invalid={invalid}
+        id={id ?? controlId}
         onChange={(e) => setValue([Math.min(Number(e.target.value), hi), hi])}
       />
       <input
@@ -78,6 +83,7 @@ export const RangeDual = forwardRef<HTMLDivElement, RangeDualProps>(function Ran
         value={hi}
         disabled={disabled}
         aria-label={maxLabel}
+        aria-invalid={invalid}
         onChange={(e) => setValue([lo, Math.max(Number(e.target.value), lo)])}
       />
     </div>

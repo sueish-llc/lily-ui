@@ -56,6 +56,7 @@ export function formatDay(
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 import { today, toPlainDateTime, type PlainDateTimeInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
@@ -100,7 +101,12 @@ const props = withDefaults(
 const selected = defineModel<Temporal.PlainDateTime | null>({ default: null });
 
 const reactId = useId();
-const baseId = computed(() => props.id ?? reactId);
+const fieldAttrs = useFieldControl(() => ({
+  id: props.id,
+  'aria-invalid': props.status === 'danger' || undefined,
+}));
+const isInvalid = computed(() => Boolean(fieldAttrs.value['aria-invalid']));
+const baseId = computed(() => fieldAttrs.value.id ?? reactId);
 const popupId = computed(() => `${baseId.value}-popup`);
 const titleId = computed(() => `${baseId.value}-title`);
 
@@ -285,7 +291,7 @@ function dayClass(date: Temporal.PlainDate): string {
       cx(
         CLASS,
         `${CLASS}--${size}`,
-        status === 'danger' && `${CLASS}--invalid`,
+        isInvalid && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
       )
     "
@@ -301,7 +307,9 @@ function dayClass(date: Temporal.PlainDate): string {
         placeholder="YYYY-MM-DD HH:MM"
         :value="fieldText"
         :disabled="disabled"
-        :aria-invalid="status === 'danger' || undefined"
+        :aria-describedby="fieldAttrs['aria-describedby']"
+        :aria-invalid="isInvalid || undefined"
+        :aria-required="fieldAttrs.required || undefined"
         @click="open ? undefined : openPopup()"
         @keydown="onInputKeyDown"
       />

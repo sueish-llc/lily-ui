@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useEffect,
   useId,
@@ -5,8 +7,10 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type AriaAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../FormField';
 import { getDateTimeFormat, today, toPlainDateTime, toUtcDate, type PlainDateTimeInput } from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
 import type { SizeToken } from '../../tokens';
@@ -114,7 +118,14 @@ export function DateTimePicker({
   className,
 }: DateTimePickerProps) {
   const reactId = useId();
-  const baseId = id ?? reactId;
+  const fieldProps = useFieldControl<{
+    id?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: AriaAttributes['aria-invalid'];
+    required?: boolean;
+  }>({ id, 'aria-invalid': status === 'danger' || undefined });
+  const isInvalid = Boolean(fieldProps['aria-invalid']);
+  const baseId = fieldProps.id ?? reactId;
   const popupId = `${baseId}-popup`;
   const titleId = `${baseId}-title`;
 
@@ -278,7 +289,7 @@ export function DateTimePicker({
       className={cx(
         CLASS,
         `${CLASS}--${size}`,
-        status === 'danger' && `${CLASS}--invalid`,
+        isInvalid && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
         className,
       )}
@@ -294,7 +305,10 @@ export function DateTimePicker({
           placeholder="YYYY-MM-DD HH:MM"
           value={fieldText}
           disabled={disabled}
-          aria-invalid={status === 'danger' || undefined}
+          aria-describedby={fieldProps['aria-describedby']}
+          aria-invalid={isInvalid || undefined}
+          // `required` has no effect on read-only inputs.
+          aria-required={fieldProps.required || undefined}
           onClick={() => (open ? undefined : openPopup())}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown' || e.key === 'Enter') {

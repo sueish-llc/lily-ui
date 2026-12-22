@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * PinInput — a row of single-character fields for codes / OTP, with
@@ -24,6 +25,7 @@ const props = withDefaults(
   { length: 6, type: 'numeric', mask: false, size: 'md', disabled: false, label: 'Digit' },
 );
 
+const { groupAttrs, controlId, invalid, required } = useFieldGroup();
 const model = defineModel<string>({ default: '' });
 const emit = defineEmits<{ complete: [value: string] }>();
 
@@ -87,9 +89,10 @@ function onPaste(i: number, e: ClipboardEvent): void {
 </script>
 
 <template>
-  <div :class="classes">
+  <div :class="classes" v-bind="groupAttrs">
     <input
       v-for="(ch, i) in chars"
+      :id="i === 0 ? controlId : undefined"
       :key="i"
       :ref="(el) => setField(i, el)"
       class="lily-pin-input__field"
@@ -100,6 +103,8 @@ function onPaste(i: number, e: ClipboardEvent): void {
       :disabled="disabled"
       :value="ch"
       :aria-label="`${label} ${i + 1}`"
+      :aria-invalid="invalid"
+      :required="required"
       @input="onInput(i, $event)"
       @keydown="onKeydown(i, $event)"
       @paste="onPaste(i, $event)"

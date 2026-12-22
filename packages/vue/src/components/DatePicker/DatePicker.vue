@@ -65,6 +65,7 @@ export function formatPlain(
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch, type InputHTMLAttributes } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 import { today, toPlainDate, type PlainDateInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
@@ -130,6 +131,8 @@ const props = withDefaults(
     alignEnd: false,
     placeholder: 'YYYY-MM-DD',
     toggleLabel: 'Choose date',
+    // Not `false`, so an enclosing FormField can require the control.
+    required: undefined,
   },
 );
 
@@ -137,7 +140,14 @@ const props = withDefaults(
 const selected = defineModel<Temporal.PlainDate | null>({ default: null });
 
 const reactId = useId();
-const baseId = computed(() => props.id ?? reactId);
+const fieldAttrs = useFieldControl(() => ({
+  id: props.id,
+  required: props.required,
+  'aria-describedby': props.inputProps?.['aria-describedby'],
+  'aria-invalid': props.invalid || undefined,
+}));
+const isInvalid = computed(() => Boolean(fieldAttrs.value['aria-invalid']));
+const baseId = computed(() => fieldAttrs.value.id ?? reactId);
 const popupId = computed(() => `${baseId.value}-popup`);
 const titleId = computed(() => `${baseId.value}-title`);
 
@@ -341,7 +351,7 @@ function dayClass(date: Temporal.PlainDate): string {
     :class="
       cx(
         CLASS,
-        (invalid || parseError) && `${CLASS}--invalid`,
+        (isInvalid || parseError) && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
       )
     "
@@ -358,8 +368,9 @@ function dayClass(date: Temporal.PlainDate): string {
         :placeholder="placeholder"
         :value="text"
         :disabled="disabled"
-        :required="required"
-        :aria-invalid="invalid || parseError || undefined"
+        :required="fieldAttrs.required"
+        :aria-describedby="fieldAttrs['aria-describedby']"
+        :aria-invalid="isInvalid || parseError || undefined"
         @input="text = ($event.target as HTMLInputElement).value"
         @blur="commitText()"
         @keydown="onInputKeyDown"

@@ -118,5 +118,8 @@
 @use 'components/tree-select';
 @use 'components/watermark';
 
+// After every control it styles
+@use 'components/field-invalid';
+
 // Theming helpers
 @use 'components/theme-override';

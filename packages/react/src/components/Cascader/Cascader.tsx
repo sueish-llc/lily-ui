@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export interface CascaderOption {
@@ -39,6 +42,8 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
   const [path, setPath] = useControllableState<string[]>({ value: valueProp, defaultValue, onChange });
 
   // Build the visible columns by walking the selected path.
+  const { groupProps } = useFieldGroup(false);
+
   const columns: CascaderOption[][] = [options];
   let level = options;
   for (const id of path) {
@@ -50,7 +55,7 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
   }
 
   return (
-    <div ref={ref} className={cx('lily-cascader', className)} role="group" aria-label={rest['aria-label'] ?? 'Cascader'}>
+    <div ref={ref} className={cx('lily-cascader', className)} role="group" aria-label={rest['aria-label'] ?? 'Cascader'} {...(rest['aria-label'] ? undefined : groupProps)}>
       {columns.map((col, depth) => (
         <div key={depth} className="lily-cascader__column">
           {col.map((opt) => (

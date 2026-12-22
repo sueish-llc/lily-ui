@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { FieldContext, useFieldGroup } from '../FormField/FormField';
 import { useControllableState } from '../../hooks';
 import { DatePicker, type Weekday } from '../DatePicker';
 import type { PlainDateInput } from '../../utils/datetime';
@@ -48,11 +51,17 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
   ref,
 ) {
   const [range, setRange] = useControllableState<DateRange>({ value: valueProp, defaultValue, onChange });
+  const { groupProps, controlId, invalid, required } = useFieldGroup();
   const [start, end] = range;
 
   return (
-    <div ref={ref} className={cx('lily-date-range-picker', className)}>
+    <div ref={ref} className={cx('lily-date-range-picker', className)} {...groupProps}>
+      {/* The field labels the group; the two pickers must not claim its ids. */}
+      <FieldContext.Provider value={null}>
       <DatePicker
+        id={controlId}
+        invalid={invalid}
+        required={required}
         value={start}
         max={end ?? max}
         min={min}
@@ -66,6 +75,8 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
         {separator}
       </span>
       <DatePicker
+        invalid={invalid}
+        required={required}
         value={end}
         min={start ?? min}
         max={max}
@@ -75,6 +86,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
         inputProps={{ 'aria-label': endLabel }}
         onChange={(d) => setRange([start, d])}
       />
+      </FieldContext.Provider>
     </div>
   );
 });
