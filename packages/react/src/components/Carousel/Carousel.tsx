@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';

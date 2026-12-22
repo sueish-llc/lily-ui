@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 /**
  * RangeDual — a two-thumb range slider for selecting a span. Each thumb is a
@@ -25,6 +26,7 @@ const props = withDefaults(
   { min: 0, max: 100, step: 1, disabled: false, minLabel: 'Minimum', maxLabel: 'Maximum' },
 );
 
+const { groupAttrs, controlId, invalid } = useFieldGroup();
 const model = defineModel<[number, number]>();
 const lo = computed(() => model.value?.[0] ?? props.min);
 const hi = computed(() => model.value?.[1] ?? props.max);
@@ -45,11 +47,11 @@ function setHigh(e: Event): void {
 </script>
 
 <template>
-  <div :class="cx('lily-range-dual')" :style="style">
+  <div :class="cx('lily-range-dual')" :style="style" v-bind="groupAttrs">
     <span class="lily-range-dual__track" aria-hidden="true" />
     <span class="lily-range-dual__fill" aria-hidden="true" />
     <input
-      :id="id"
+      :id="id ?? controlId"
       class="lily-range-dual__input"
       type="range"
       :min="min"
@@ -58,6 +60,7 @@ function setHigh(e: Event): void {
       :value="lo"
       :disabled="disabled"
       :aria-label="minLabel"
+      :aria-invalid="invalid"
       @input="setLow"
     />
     <input
@@ -69,6 +72,7 @@ function setHigh(e: Event): void {
       :value="hi"
       :disabled="disabled"
       :aria-label="maxLabel"
+      :aria-invalid="invalid"
       @input="setHigh"
     />
   </div>

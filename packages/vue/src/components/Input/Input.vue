@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, useAttrs } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../../composables/field';
 
@@ -27,7 +27,8 @@ const props = withDefaults(
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
-const fieldAttrs = useFieldControl(() => ({}));
+const attrs = useAttrs();
+const fieldAttrs = useFieldControl(() => ({ id: attrs.id as string | undefined }));
 
 const classes = computed(() =>
   cx('lily-input', props.size !== 'md' && `lily-input--${props.size}`),

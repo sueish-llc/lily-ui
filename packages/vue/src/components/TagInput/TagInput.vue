@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 import Chip from '../Chip/Chip.vue';
 
 /**
@@ -24,6 +25,8 @@ const props = withDefaults(
   }>(),
   { unique: true, disabled: false, delimiters: () => [','], removeLabel: (t: string) => `Remove ${t}` },
 );
+
+const fieldAttrs = useFieldControl(() => ({ id: props.id }));
 
 const model = defineModel<string[]>({ default: () => [] });
 const draft = ref('');
@@ -70,9 +73,12 @@ function onKeydown(e: KeyboardEvent): void {
 </Chip
     >
     <input
-      :id="id"
+      :id="fieldAttrs.id"
       ref="inputEl"
       class="lily-tag-input__field"
+      :aria-describedby="fieldAttrs['aria-describedby']"
+      :aria-invalid="fieldAttrs['aria-invalid']"
+      :aria-required="fieldAttrs.required || undefined"
       :value="draft"
       :placeholder="placeholder"
       :disabled="disabled"

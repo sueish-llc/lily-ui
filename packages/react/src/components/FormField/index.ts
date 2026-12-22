@@ -1,2 +1,2 @@
-export { FormField, useField, useFieldControl } from './FormField';
+export { FormField, useField, useFieldControl, useFieldGroup } from './FormField';
 export type { FormFieldProps } from './FormField';

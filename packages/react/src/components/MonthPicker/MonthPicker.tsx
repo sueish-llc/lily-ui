@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useEffect,
   useId,
@@ -5,8 +7,10 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type AriaAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { useField, useFieldControl } from '../FormField';
 import { getDateTimeFormat, toPlainYearMonth, toUtcDate, type PlainYearMonthInput } from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
 import type { SizeToken } from '../../tokens';
@@ -88,7 +92,14 @@ export function MonthPicker({
   className,
 }: MonthPickerProps) {
   const reactId = useId();
-  const baseId = id ?? reactId;
+  const field = useField();
+  const fieldProps = useFieldControl<{
+    id?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: AriaAttributes['aria-invalid'];
+    required?: boolean;
+  }>({ id });
+  const baseId = fieldProps.id ?? reactId;
   const popupId = `${baseId}-popup`;
   const titleId = `${baseId}-title`;
 
@@ -224,6 +235,7 @@ export function MonthPicker({
       className={cx(
         CLASS,
         `${CLASS}--${size}`,
+        fieldProps['aria-invalid'] && `${CLASS}--invalid`,
         disabled && `${CLASS}--disabled`,
         className,
       )}
@@ -237,6 +249,9 @@ export function MonthPicker({
         aria-expanded={open}
         aria-controls={open ? popupId : undefined}
         aria-label={selected ? `${toggleLabel}: ${triggerText}` : toggleLabel}
+        // The field label, then the button's own name (which holds the value).
+        aria-labelledby={field ? `${field.labelId} ${baseId}` : undefined}
+        aria-describedby={fieldProps['aria-describedby']}
         disabled={disabled}
         onClick={() => (open ? closePopup(false) : openPopup())}
         onKeyDown={(e) => {

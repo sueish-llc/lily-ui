@@ -1,5 +1,8 @@
-import { forwardRef, useRef, useState, type ReactNode, type DragEvent } from 'react';
+'use client';
+
+import { forwardRef, useId, useRef, useState, type AriaAttributes, type ReactNode, type DragEvent } from 'react';
 import { cx } from '../../utils/cx';
+import { useField, useFieldControl } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 /** Human-readable byte size. */
@@ -52,7 +55,16 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
   const [files, setFiles] = useControllableState<File[]>({ value: valueProp, defaultValue, onChange });
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const hintId = hint && id ? `${id}-hint` : undefined;
+  const reactId = useId();
+  const hintId = hint ? `${id ?? reactId}-hint` : undefined;
+  const field = useField();
+  const fieldProps = useFieldControl<{
+    id?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: AriaAttributes['aria-invalid'];
+    required?: boolean;
+  }>({ 'aria-describedby': hintId });
+  const textId = `${reactId}-text`;
 
   const accept_ = (incoming: File[]) => {
     const next = multiple ? [...files, ...incoming] : incoming.slice(0, 1);
@@ -70,9 +82,11 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
     <div ref={ref} className={cx('lily-file-upload', className)}>
       <button
         type="button"
-        className={cx('lily-file-upload__dropzone', dragging && 'lily-file-upload__dropzone--dragging')}
+        className={cx('lily-file-upload__dropzone', dragging && 'lily-file-upload__dropzone--dragging', fieldProps['aria-invalid'] && 'lily-file-upload__dropzone--invalid')}
+        id={field ? fieldProps.id : undefined}
+        aria-labelledby={field ? `${field.labelId} ${textId}` : undefined}
         disabled={disabled}
-        aria-describedby={hintId}
+        aria-describedby={fieldProps['aria-describedby']}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
@@ -81,7 +95,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       >
-        <span>{label}</span>
+        <span id={textId}>{label}</span>
         {hint && (
           <span className="lily-file-upload__hint" id={hintId}>
             {hint}
@@ -97,6 +111,8 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         accept={accept}
         multiple={multiple}
         disabled={disabled}
+        // Dropped files never reach the native input, so check the list instead.
+        required={fieldProps.required && files.length === 0}
         tabIndex={-1}
         aria-label={inputLabel}
         onChange={(e) => accept_(Array.from(e.target.files ?? []))}

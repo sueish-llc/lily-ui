@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';

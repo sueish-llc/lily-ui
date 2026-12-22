@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../../composables/field';
 
 const STAR = '★';
 
@@ -29,11 +30,11 @@ const props = withDefaults(
     size: 'md',
     readOnly: false,
     disabled: false,
-    label: 'Rating',
     starLabel: (n: number, m: number) => `${n} / ${m}`,
   },
 );
 
+const { groupAttrs, invalid, required } = useFieldGroup(false);
 const model = defineModel<number>({ default: 0 });
 const autoName = useId();
 const name = computed(() => props.name ?? autoName);
@@ -51,7 +52,16 @@ const stars = computed(() => Array.from({ length: props.max }, (_, i) => i + 1))
       >{{ STAR }}</span
     >
   </span>
-  <div v-else :class="classes" role="radiogroup" :aria-label="label">
+  <div
+    v-else
+    v-bind="groupAttrs"
+    :class="classes"
+    role="radiogroup"
+    :aria-label="label ?? 'Rating'"
+    :aria-labelledby="label ? undefined : groupAttrs['aria-labelledby']"
+    :aria-invalid="invalid"
+    :aria-required="required"
+  >
     <label v-for="n in stars" :key="n" class="lily-rating__label">
       <input
         type="radio"
@@ -60,6 +70,7 @@ const stars = computed(() => Array.from({ length: props.max }, (_, i) => i + 1))
         :value="n"
         :checked="model === n"
         :disabled="disabled"
+        :required="required"
         :aria-label="starLabel(n, max)"
         @change="model = n"
       />

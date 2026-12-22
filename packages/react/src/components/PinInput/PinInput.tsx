@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useRef, type KeyboardEvent, type ClipboardEvent, type ChangeEvent } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 export interface PinInputProps {
@@ -41,6 +44,7 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
   ref,
 ) {
   const [value, setValue] = useControllableState({ value: valueProp, defaultValue, onChange });
+  const { groupProps, controlId, invalid, required } = useFieldGroup();
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const chars = Array.from({ length }, (_, i) => value[i] ?? '');
 
@@ -95,7 +99,7 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
   };
 
   return (
-    <div ref={ref} className={cx('lily-pin-input', size !== 'md' && `lily-pin-input--${size}`, className)}>
+    <div ref={ref} className={cx('lily-pin-input', size !== 'md' && `lily-pin-input--${size}`, className)} {...groupProps}>
       {chars.map((ch, i) => (
         <input
           key={i}
@@ -109,7 +113,10 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
           maxLength={1}
           disabled={disabled}
           value={ch}
+          id={i === 0 ? controlId : undefined}
           aria-label={`${label} ${i + 1}`}
+          aria-invalid={invalid}
+          required={required}
           onChange={handleChange(i)}
           onKeyDown={handleKeyDown(i)}
           onPaste={handlePaste(i)}

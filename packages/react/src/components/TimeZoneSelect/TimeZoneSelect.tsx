@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useMemo, type SelectHTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../FormField';
 import { useControllableState } from '../../hooks';
 
 const CLASS = 'lily-time-zone-select';
@@ -67,12 +70,13 @@ export const TimeZoneSelect = forwardRef<HTMLSelectElement, TimeZoneSelectProps>
       onChange: onChange as ((v: string | undefined) => void) | undefined,
     });
 
+    const fieldProps = useFieldControl(rest);
     const options = useMemo(() => zones ?? supportedTimeZones(), [zones]);
 
     return (
       <span className={cx(CLASS, className)}>
         <select
-          {...rest}
+          {...fieldProps}
           ref={ref}
           className="lily-select"
           disabled={disabled}

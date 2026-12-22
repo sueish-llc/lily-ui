@@ -32,7 +32,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/check-rsc.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "vitest run src/**/*.a11y.test.tsx",

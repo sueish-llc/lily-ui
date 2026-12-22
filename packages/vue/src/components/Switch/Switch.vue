@@ -13,6 +13,7 @@ export interface SwitchProps {
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { useFieldControl } from '../../composables/field';
 
 /**
  * Switch — a toggle styled as a sliding switch. It is a checkbox under the
@@ -28,12 +29,15 @@ const props = withDefaults(defineProps<SwitchProps>(), {});
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 
 const autoId = useId();
-const inputId = computed(() => props.id ?? autoId);
+// With its own label the input keeps its own id, and the field label points to it.
+const fieldAttrs = useFieldControl(() => ({ id: props.id ?? (props.label ? autoId : undefined) }));
+const inputId = computed(() => fieldAttrs.value.id ?? autoId);
 </script>
 
 <template>
   <span :class="cx('lily-switch')">
     <input
+      v-bind="fieldAttrs"
       :id="inputId"
       type="checkbox"
       role="switch"

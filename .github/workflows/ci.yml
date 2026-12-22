@@ -46,6 +46,10 @@ jobs:
       - name: Build design tokens (@lily-ui/css)
         run: pnpm --filter @lily-ui/css build
 
+      # Also checks that the package can be imported from React Server Components.
+      - name: Build @lily-ui/react
+        run: pnpm --filter @lily-ui/react build
+
   # ---------------------------------------------------------------------------
   # Informational: typecheck + tests of @lily-ui/react depend on native
   # Temporal (Node 26+). Kept non-blocking until Node 26 is GA on runners.

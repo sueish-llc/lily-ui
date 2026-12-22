@@ -1,8 +1,19 @@
-import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue';
+import {
+  computed,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  watch,
+  type ComputedRef,
+  type InjectionKey,
+} from 'vue';
 
 export interface FieldContext {
   /** id for the control. */
   controlId: string;
+  /** id of the label, for groups named via `aria-labelledby`. */
+  labelId: string;
   /** id of the help text, if present. */
   helpId?: string;
   /** id of the error text, if present. */
@@ -11,6 +22,11 @@ export interface FieldContext {
   invalid: boolean;
   /** Whether the field is required. */
   required: boolean;
+  /**
+   * Point the label at a control that has its own id, or at nothing (`null`) for
+   * groups without a labelable control. Returns a cleanup function.
+   */
+  registerControl: (id: string | null) => () => void;
 }
 
 const FIELD_KEY: InjectionKey<ComputedRef<FieldContext | null>> = Symbol('lily-field');
@@ -45,14 +61,14 @@ export interface FieldControlProps {
  */
 export function useFieldControl(
   props: () => FieldControlProps,
-): ComputedRef<Record<string, unknown>> {
+): ComputedRef<FieldControlProps> {
   const field = useField();
+  useRegisterControl(field, () => props().id);
   return computed(() => {
     const p = props();
     const f = field.value;
     if (!f) return { ...p };
-    const describedBy =
-      [p['aria-describedby'], f.helpId, f.errorId].filter(Boolean).join(' ') || undefined;
+    const describedBy = joinIds(p['aria-describedby'], f.helpId, f.errorId);
     return {
       ...p,
       id: p.id ?? f.controlId,
@@ -61,4 +77,55 @@ export function useFieldControl(
       required: p.required ?? f.required,
     };
   });
+}
+
+/**
+ * Wiring for controls made of several inputs (TimePicker, PinInput, …). The
+ * wrapper becomes a group named and described by the FormField, while `invalid`
+ * / `required` belong on the inputs, whose own labels stay intact.
+ *
+ * @param firstControl Whether the first input takes `controlId`, so clicking the
+ * label focuses it. Pass `false` when the label should not activate anything
+ * (e.g. radios, which it would select).
+ */
+export function useFieldGroup(firstControl = true) {
+  const field = useField();
+  useRegisterControl(field, () => (firstControl ? undefined : null));
+  return {
+    controlId: computed(() => field.value?.controlId),
+    groupAttrs: computed<Record<string, string | undefined>>(() =>
+      field.value
+        ? {
+            role: 'group',
+            'aria-labelledby': field.value.labelId,
+            'aria-describedby': joinIds(field.value.helpId, field.value.errorId),
+          }
+        : {},
+    ),
+    invalid: computed(() => field.value?.invalid || undefined),
+    required: computed(() => field.value?.required || undefined),
+  };
+}
+
+function useRegisterControl(
+  field: ComputedRef<FieldContext | null>,
+  id: () => string | null | undefined,
+): void {
+  let release: (() => void) | undefined;
+  onMounted(() => {
+    watch(
+      id,
+      (next) => {
+        release?.();
+        release = next === undefined ? undefined : field.value?.registerControl(next);
+      },
+      { immediate: true },
+    );
+  });
+  onBeforeUnmount(() => release?.());
+}
+
+/** Join the present ids into an `aria-*` id list. */
+function joinIds(...ids: (string | undefined)[]): string | undefined {
+  return ids.filter(Boolean).join(' ') || undefined;
 }

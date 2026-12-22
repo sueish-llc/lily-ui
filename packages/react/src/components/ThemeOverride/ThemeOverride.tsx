@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useEffect, useId } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';

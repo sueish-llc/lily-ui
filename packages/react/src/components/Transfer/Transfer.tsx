@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useState } from 'react';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 import { Button } from '../Button';
 
@@ -42,6 +45,7 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
 ) {
   const [target, setTarget] = useControllableState<string[]>({ value: valueProp, defaultValue, onChange });
   const [checked, setChecked] = useState<Set<string>>(new Set());
+  const { groupProps } = useFieldGroup(false);
   const targetSet = new Set(target);
 
   const sourceItems = items.filter((it) => !targetSet.has(it.value));
@@ -90,7 +94,7 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
   const hasTargetChecked = targetItems.some((it) => checked.has(it.value));
 
   return (
-    <div ref={ref} className={cx('lily-transfer', className)}>
+    <div ref={ref} className={cx('lily-transfer', className)} {...groupProps}>
       {renderList(titles[0], sourceItems)}
       <div className="lily-transfer__actions">
         <Button size="sm" variant="outline" aria-label={toTargetLabel} disabled={!hasSourceChecked} onClick={moveToTarget}>
