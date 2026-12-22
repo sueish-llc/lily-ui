@@ -100,8 +100,30 @@
   border-radius: var(--lily-radius-lg);
 }
 
+/* One color for each package, from the tokens that already clear 7:1. */
+@mixin framework-color($color, $on, $hover, $active) {
+  --lily-color-primary: var(--lily-color-#{$color});
+  --lily-color-primary-hover: var(--lily-color-#{$hover});
+  --lily-color-primary-active: var(--lily-color-#{$active});
+  --lily-color-on-primary: var(--lily-color-#{$on});
+}
+
+.home-framework--react {
+  @include framework-color(info, on-info, info-hover, info-hover);
+}
+
+.home-framework--vue {
+  @include framework-color(success, on-success, success-hover, success-hover);
+}
+
+.home-framework--web {
+  @include framework-color(accent-text, on-accent, accent-hover, accent-active);
+}
+
 .home-framework .fw-badge {
   justify-self: start;
+  color: var(--lily-color-on-primary);
+  background: var(--lily-color-primary);
   font-size: var(--lily-text-sm);
 }
 
@@ -303,6 +325,12 @@
   color: var(--lily-color-fg-default);
   background: var(--lily-color-bg-surface);
   border-radius: var(--lily-radius-lg);
+}
+
+.home-scatter__code {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .home-code code {

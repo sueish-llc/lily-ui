@@ -25,6 +25,8 @@ function Snippet({
       <h3>{title}</h3>
       <p>{text}</p>
       <pre
+        // A new element for each framework, as in Scatter.
+        key={code}
         className={wrap ? 'home-code home-code--wrap' : 'home-code'}
         // Keyboard users need focus to scroll it.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex

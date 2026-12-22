@@ -26,9 +26,8 @@ export default function Scatter({ copy }: { copy: HomeCopy['scatter'] }) {
       >
         {copy.button}
       </Button>
-      {/* Keyboard users need focus to scroll it. */}
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-      <pre className="home-code" tabIndex={0} role="group" aria-label={copy.button}>
+      {/* A new element for each number: an iPhone kept showing the old one. */}
+      <pre key={count} className="home-code home-scatter__code">
         <code>{`scatterPetals(button, { count: ${count} });`}</code>
       </pre>
       <p className="home-scatter__status" role="status">

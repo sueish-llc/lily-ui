@@ -5,7 +5,13 @@ import type { Locale } from './ui';
 
 export interface HomeCopy {
   booking: { title: string; remind: string; submit: string };
-  form: { email: string; news: string; save: string };
+  form: {
+    /** Why the three forms have different colors. */
+    colors: string;
+    email: string;
+    news: string;
+    save: string;
+  };
   a11y: {
     title: string;
     lead: string;
@@ -14,7 +20,7 @@ export interface HomeCopy {
     checks: string[];
     link: string;
   };
-  flowers: { title: string; body: string };
+  news: { title: string; body: string; link: string };
   field: { stopBreeze: string; startBreeze: string; open: string; close: string };
   fan: {
     title: string;
@@ -55,6 +61,8 @@ export interface HomeCopy {
 const ja: HomeCopy = {
   booking: { title: '予約日を選ぶ', remind: '前日にメールで知らせる', submit: 'この日で予約する' },
   form: {
+    colors:
+      '下の3つは、同じフォームをそれぞれのパッケージで動かしたものです。見分けやすいよう、テーマの色だけを変えています。',
     email: 'メールアドレス',
     news: 'お知らせを受け取る',
     save: '保存する',
@@ -106,14 +114,15 @@ const ja: HomeCopy = {
     ],
     checks: [
       'React 版の部品の表示例は、変更のたびにライトテーマで WCAG 2.2 の AAA まで自動検査しています。Vue 版と Web Components 版は、ほぼすべての部品で、見た目と Tab キーの移動順が React 版と同じかを調べています。',
-      'キーボードやフォームの操作の確認と見た目の比較は、Chromium、Firefox、WebKit で行っています。WCAG の検査は Chromium だけです。Safari 本体、スマートフォンでのタッチ操作、スクリーンリーダーの読み上げは、まだ確かめていません。',
+      'キーボードやフォームの操作と、画面の見た目は、Chromium、Firefox、WebKit で検査しています。スワイプやスクロールなどのタッチ操作は、iPhone のシミュレーターの Safari と、Android のエミュレーターの Chrome で確かめています。WCAG の検査は Chromium で行っています。スマートフォンの実機での動作、Mac の Safari での動作、スクリーンリーダーの読み上げは、まだ確かめていません。',
       'ページ全体を AAA にするには、見出しの構成や画像の代替テキストなど、使う側で決める部分の対応も必要です。',
     ],
     link: '対応の内容と検査の範囲',
   },
-  flowers: {
-    title: '花が動く部品',
-    body: '百合の背景は、触ると咲きます。OS で動きを減らす設定にしているときは、静止画になります。',
+  news: {
+    title: '0.2.0 の新しい部品',
+    body: '0.2.0 では、花が動く部品のほか、裏返せるカード、写真の前後比較、サイドバー付きの画面レイアウトなどを追加しました。ここでは、そのうちのいくつかを試せます。百合の背景は、触ると花が咲きます。OS で動きを減らす設定にしているときは、静止画になります。',
+    link: '0.2.0 の変更点（英語）',
   },
   field: {
     stopBreeze: '風を止める',
@@ -163,7 +172,8 @@ const ja: HomeCopy = {
     copyCode: 'コードをコピー',
     copyPrompt: '依頼文をコピー',
     copied: 'コピーしました',
-    skill: 'Lily UI の使い方をまとめたスキルもあります。次のコマンドで、お使いのエージェントに追加できます。',
+    skill:
+      'Lily UI の使い方をまとめたスキルもあります。次のコマンドで、お使いのエージェントに追加できます。',
     guide: 'Next.js や日付の部品を使う場合と、文言を日本語にする場合の手順',
   },
 };
@@ -171,6 +181,8 @@ const ja: HomeCopy = {
 const en: HomeCopy = {
   booking: { title: 'Choose a day', remind: 'Email me the day before', submit: 'Book this day' },
   form: {
+    colors:
+      'Below is the same form in each of the three. Only the theme colors differ, to tell them apart.',
     email: 'Email',
     news: 'Send me news',
     save: 'Save',
@@ -222,14 +234,15 @@ const en: HomeCopy = {
     ],
     checks: [
       'Every change runs an automatic audit of the React examples in the light theme, up to WCAG 2.2 AAA. The Vue and Web Components versions of nearly every component are compared with React for the look and the Tab order.',
-      'Keyboard and form use and the comparison of the look are tested in Chromium, Firefox and WebKit. The WCAG audit runs in Chromium only. Safari itself, touch on phones and screen readers have not been checked yet.',
+      'Keyboard and form use and the look are tested in Chromium, Firefox and WebKit. Touch, such as swiping and scrolling, is tested in Safari on the iPhone Simulator and in Chrome on the Android Emulator. The WCAG audit runs in Chromium. Real phones, Safari on a Mac and screen readers have not been checked yet.',
       'For a whole page to meet AAA, you also need to take care of what you decide yourself, such as headings and text alternatives.',
     ],
     link: 'What is covered and how it is checked',
   },
-  flowers: {
-    title: 'Components with flower motion',
-    body: 'The lilies in this background open when you touch them. With reduced motion set in the OS, it is a still picture.',
+  news: {
+    title: 'What’s new in 0.2.0',
+    body: '0.2.0 adds components with flower motion, and also cards that flip, before and after photos, a page layout with a sidebar and more. Here are some of them to try. The lilies in this background open when you touch them. With reduced motion set in the OS, it is a still picture.',
+    link: 'All changes in 0.2.0',
   },
   field: {
     stopBreeze: 'Stop the breeze',
@@ -288,7 +301,8 @@ const en: HomeCopy = {
     copyCode: 'Copy the code',
     copyPrompt: 'Copy the request',
     copied: 'Copied',
-    skill: 'There is also a skill that explains how to use Lily UI. This command adds it to your agent.',
+    skill:
+      'There is also a skill that explains how to use Lily UI. This command adds it to your agent.',
     guide: 'Steps for Next.js, date components and Japanese texts',
   },
 };

@@ -1,0 +1,12 @@
+---
+import { newComponents } from '../registry/new';
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  name: string;
+  locale: Locale;
+}
+const { name, locale } = Astro.props;
+---
+
+{newComponents.has(name) && <span class="lily-badge lily-badge--pill">{useTranslations(locale)('catalog.new')}</span>}

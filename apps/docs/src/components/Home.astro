@@ -9,6 +9,8 @@ import Field from '../islands/home/Field';
 import Fan from '../islands/home/Fan';
 import Scatter from '../islands/home/Scatter';
 import Start from '../islands/home/Start';
+import NewBadge from './NewBadge.astro';
+import { NEW_IN } from '../registry/new';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { localePath } from '../i18n/paths';
 import { categoryGroups, components, foundationComponents } from '../registry';
@@ -56,16 +58,17 @@ const lede = locale === 'ja'
   <section class="section">
     <h2 class="section__title">{t('home.frameworks.title')}</h2>
     <p class="section__body">{t('home.frameworks.body')}</p>
+    <p class="section__body">{copy.form.colors}</p>
     <div class="home-frameworks">
-      <div class="home-framework">
+      <div class="home-framework home-framework--react">
         <h3 class="fw-badge">React</h3>
         <div class="home-framework__form"><ReactForm client:visible copy={copy.form} /></div>
       </div>
-      <div class="home-framework">
+      <div class="home-framework home-framework--vue">
         <h3 class="fw-badge">Vue</h3>
         <div class="home-framework__form"><VueForm client:visible copy={copy.form} /></div>
       </div>
-      <div class="home-framework">
+      <div class="home-framework home-framework--web">
         <h3 class="fw-badge">Web Components</h3>
         <div class="home-framework__form"><ElementsForm copy={copy.form} /></div>
       </div>
@@ -107,8 +110,8 @@ const lede = locale === 'ja'
   </section>
 
   <section class="section">
-    <h2 class="section__title">{copy.flowers.title}</h2>
-    <p class="section__body">{copy.flowers.body}</p>
+    <h2 class="section__title">{copy.news.title}</h2>
+    <p class="section__body">{copy.news.body}</p>
     <Field client:visible copy={copy.field} />
     <div class="home-flowers">
       <div class="home-flower home-flower--fan">
@@ -122,6 +125,7 @@ const lede = locale === 'ja'
         <Scatter client:visible copy={copy.scatter} />
       </div>
     </div>
+    <a class="home-link" href={`${GITHUB}/releases/tag/%40lily-ui%2Freact%400.2.0`}>{copy.news.link}</a>
   </section>
 
   <section class="section" id="start">
@@ -138,6 +142,7 @@ const lede = locale === 'ja'
       {t('home.catalog.title')}
       <span class="translation-note"> · {components.length}</span>
     </h2>
+    <p class="section__body">{t('catalog.newNote').replace('{version}', NEW_IN)}</p>
     <div class="catalog__cat">
       <h3 class="catalog__cat-title">{t('nav.foundations')}</h3>
       <div class="catalog">
@@ -151,7 +156,7 @@ const lede = locale === 'ja'
         {
           foundationComponents.map((c) => (
             <a class="cat-card" href={localePath(locale, `components/${c.id}/`)}>
-              <span class="cat-card__name">{c.displayName}</span>
+              <span class="cat-card__name">{c.displayName} <NewBadge name={c.name} locale={locale} /></span>
             </a>
           ))
         }
@@ -165,7 +170,7 @@ const lede = locale === 'ja'
           <div class="catalog">
             {group.components.map((c) => (
               <a class="cat-card" href={localePath(locale, `components/${c.id}/`)}>
-                <span class="cat-card__name">{c.displayName}</span>
+                <span class="cat-card__name">{c.displayName} <NewBadge name={c.name} locale={locale} /></span>
               </a>
             ))}
           </div>
