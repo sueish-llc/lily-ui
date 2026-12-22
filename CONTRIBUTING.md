@@ -71,8 +71,8 @@ CI also runs these in a real browser. Install it once with
 `pnpm --filter @lily-ui/e2e exec playwright install chromium`:
 
 ```bash
-pnpm --filter @lily-ui/e2e e2e                   # keyboard behavior in all three packages
-pnpm build-storybook                             # needed by the audit
+pnpm build-storybook                             # needed by both commands below
+pnpm --filter @lily-ui/e2e e2e                   # keyboard behavior, and every story opens
 pnpm --filter @lily-ui/e2e run audit forms-input # WCAG audit of the stories matching the text
 ```
 

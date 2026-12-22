@@ -18,6 +18,23 @@ import '@lily-ui/css/scss';
 
 defineLilyElements();
 
+/**
+ * Every deploy replaces the hashed story files, so a Storybook that was already
+ * open can no longer load the stories it hasn't shown yet. Reload the preview to
+ * pick up the new files. If the same file is still missing after that, leave the
+ * error on screen instead of reloading forever.
+ */
+window.addEventListener('vite:preloadError', ({ payload }) => {
+  const key = 'lily-storybook-reload';
+  try {
+    if (sessionStorage.getItem(key) === payload.message) return;
+    sessionStorage.setItem(key, payload.message);
+  } catch {
+    return;
+  }
+  window.location.reload();
+});
+
 /** Bridges the Storybook toolbar theme control to <html data-theme>. */
 function ThemeSync({ theme }: { theme: 'light' | 'dark' }) {
   const { setMode } = useTheme();
@@ -56,7 +73,7 @@ const preview: Preview = {
         ],
       },
     },
-    backgrounds: { disabled: true },
+    backgrounds: { disable: true },
     // Brand the Autodocs pages with the 彩 theme matching the viewer's OS scheme.
     docs: { theme: pickLilyTheme() },
   },
