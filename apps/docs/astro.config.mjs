@@ -19,6 +19,9 @@ export default defineConfig({
   outDir,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Keep the whitespace between inline elements. The default ('jsx') drops it,
+  // which closes up the gaps around inline code and links in running text.
+  compressHTML: true,
   // React owns .tsx by default; scope Vue to .vue files so the two renderers
   // never fight over the same extension.
   integrations: [react(), vue({ jsx: false })],
@@ -28,7 +31,6 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false, redirectToDefaultLocale: false },
   },
   vite: {
-    css: { preprocessorOptions: { scss: { api: 'modern-compiler' } } },
     // The lily packages ship Temporal-typed components; provide the polyfill so
     // anything pulled in at build/SSR time on Node < 26 still resolves.
     optimizeDeps: { include: ['temporal-polyfill'] },
