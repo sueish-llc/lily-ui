@@ -6,6 +6,9 @@ export function currentCase() {
   const found = cases.find((item) => item.name === name);
   if (!found) throw new Error(`No parity case named ${name}`);
 
+  // For the tests on phones, which cannot import the cases.
+  Object.assign(window, { parityCases: cases.map((item) => item.name) });
+
   // The same "random" numbers with every package, for components that scatter
   // things. They start over after each scattering, as a component that gets its
   // size in two steps does it twice.

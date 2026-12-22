@@ -1,0 +1,171 @@
+/**
+ * Drives the browser of an iPhone Simulator or an Android Emulator through a
+ * running Appium server. Touches go through the system, like those of a finger,
+ * so the browser itself decides whether they scroll the page.
+ */
+const SERVER = process.env.APPIUM_URL ?? 'http://127.0.0.1:4723';
+const SITE = 'http://localhost:6100';
+
+export const platform = process.env.MOBILE;
+const CAPABILITIES = {
+  ios: {
+    platformName: 'iOS',
+    browserName: 'Safari',
+    'appium:automationName': 'XCUITest',
+    'appium:deviceName': process.env.DEVICE ?? 'iPhone 17',
+    ...(process.env.UDID && { 'appium:udid': process.env.UDID }),
+    ...(process.env.WDA && {
+      'appium:usePreinstalledWDA': true,
+      'appium:prebuiltWDAPath': process.env.WDA,
+    }),
+    'appium:simulatorStartupTimeout': 300_000,
+    'appium:wdaLaunchTimeout': 180_000,
+  },
+  android: {
+    platformName: 'Android',
+    browserName: 'Chrome',
+    'appium:automationName': 'UiAutomator2',
+    'appium:uiautomator2ServerInstallTimeout': 120_000,
+    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre'] },
+  },
+}[platform];
+if (!CAPABILITIES) throw new Error('MOBILE must be ios or android');
+
+async function request(method, path, body) {
+  const response = await fetch(SERVER + path, {
+    method,
+    headers: { 'content-type': 'application/json' },
+    body: body && JSON.stringify(body),
+  });
+  const { value } = await response.json();
+  if (!response.ok) throw new Error(`${method} ${path}: ${value?.message ?? response.status}`);
+  return value;
+}
+
+export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+export async function openDevice() {
+  const { sessionId, capabilities } = await request('POST', '/session', {
+    capabilities: { alwaysMatch: { ...CAPABILITIES, 'appium:newCommandTimeout': 300 } },
+  });
+  const call = (method, path, body) => request(method, `/session/${sessionId}${path}`, body);
+  const web = await call('GET', '/context');
+
+  /** Run a function in the page. */
+  const run = (fn, ...args) =>
+    call('POST', '/execute/sync', { script: `return (${fn}).apply(null, arguments)`, args });
+
+  /** Wait until `fn` returns something true in the page, and return it. */
+  async function until(what, fn, ...args) {
+    let value;
+    for (const end = Date.now() + 10_000; Date.now() < end; await sleep(200)) {
+      value = await run(fn, ...args);
+      if (value) return value;
+    }
+    throw new Error(`Waited 10 s: ${what}`);
+  }
+
+  async function native(use) {
+    await call('POST', '/context', { name: 'NATIVE_APP' });
+    try {
+      return await use();
+    } finally {
+      await call('POST', '/context', { name: web });
+    }
+  }
+
+  const finger = (points, ms) => {
+    const at = ({ x, y }, duration) => ({
+      type: 'pointerMove', origin: 'viewport', x: Math.round(x), y: Math.round(y), duration,
+    });
+    const [first, ...rest] = points;
+    return call('POST', '/actions', {
+      actions: [
+        {
+          type: 'pointer',
+          id: 'finger',
+          parameters: { pointerType: 'touch' },
+          actions: [
+            at(first, 0),
+            { type: 'pointerDown', button: 0 },
+            { type: 'pause', duration: 60 },
+            ...rest.map((point) => at(point, ms / rest.length)),
+            { type: 'pointerUp', button: 0 },
+          ],
+        },
+      ],
+    });
+  };
+
+  /** How to get from a place in the page to one on the screen. */
+  let toScreen;
+
+  /** Touch two places and ask the page where they were. */
+  async function calibrate() {
+    await run(() => {
+      const cover = document.createElement('div');
+      cover.id = 'calibrate';
+      cover.style.cssText = 'position:fixed;inset:0;z-index:2147483647;touch-action:none';
+      window.touched = [];
+      cover.addEventListener('pointerdown', (e) => window.touched.push([e.clientX, e.clientY]));
+      document.body.append(cover);
+    });
+    const spots = await native(async () => {
+      const { width, height } = await call('GET', '/window/rect');
+      const both = [
+        { x: width * 0.3, y: height * 0.35 },
+        { x: width * 0.7, y: height * 0.65 },
+      ].map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }));
+      for (const spot of both) {
+        await finger([spot], 0);
+        await sleep(400); // Two quick touches would be a double tap.
+      }
+      return both;
+    });
+    const [a, b] = await until('the page feels two touches', () =>
+      window.touched.length >= 2 && window.touched,
+    );
+    await run(() => document.getElementById('calibrate').remove());
+    const scale = (spots[1].x - spots[0].x) / (b[0] - a[0]);
+    toScreen = ({ x, y }) => ({
+      x: spots[0].x + (x - a[0]) * scale,
+      y: spots[0].y + (y - a[1]) * scale,
+    });
+  }
+
+  return {
+    capabilities,
+    run,
+    until,
+
+    /** Show an example of `parity/cases.ts` built with one of the packages. */
+    async show(name, { pack = 'react', touch = true } = {}) {
+      await call('POST', '/url', {
+        url: `${SITE}/parity-${pack}.html?case=${encodeURIComponent(name)}`,
+      });
+      await until(`${name} is shown`, () => document.querySelector('#root > *') !== null);
+      if (touch) await calibrate();
+    },
+
+    tap: (point) => native(() => finger([toScreen(point)], 0)),
+
+    /** Move a finger from `from` by (dx, dy) in `ms`. */
+    swipe: ({ x, y }, dx, dy, ms = 300) =>
+      native(() =>
+        finger([0, 0.25, 0.5, 0.75, 1].map((part) => toScreen({ x: x + dx * part, y: y + dy * part })), ms),
+      ),
+
+    /** The middle of an element, and its edges, as the page sees them. */
+    place: (selector) =>
+      until(`${selector} exists`, (wanted) => {
+        const element = document.querySelector(wanted);
+        if (!element) return null;
+        const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
+        return { x: left + width / 2, y: top + height / 2, left, top, right, bottom, width, height };
+      }, selector),
+
+    turn: (orientation) => call('POST', '/orientation', { orientation }),
+    picture: async () => Buffer.from(await native(() => call('GET', '/screenshot')), 'base64'),
+    close: () => call('DELETE', ''),
+  };
+}
