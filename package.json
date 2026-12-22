@@ -19,9 +19,10 @@
     "test": "pnpm -r --filter \"./packages/*\" test",
     "test:a11y": "pnpm --filter @lily-ui/react test:a11y",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint . && stylelint \"packages/**/*.scss\"",
+    "lint": "eslint . && stylelint \"packages/**/*.scss\" && pnpm gen:skill --check",
     "format": "prettier --write .",
     "new": "node scripts/new-component.mjs",
+    "gen:skill": "node scripts/gen-skill.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"

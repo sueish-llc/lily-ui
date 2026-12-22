@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Scaffold a new Lily UI component with the project's conventions baked in,
 // across all three runtime packages (framework parity is required — see
-// CLAUDE.md): React component + barrel + unit test + a11y test + Storybook
+// AGENTS.md): React component + barrel + unit test + a11y test + Storybook
 // story, a Vue SFC, a Web Components custom element (wired into the element
 // registry), plus a matching CSS partial wired into the stylesheet entry and
 // each package's barrel.

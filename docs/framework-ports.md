@@ -16,7 +16,7 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
 
 ## 共通ルール
 
-- クラス名は `CLAUDE.md` の BEM 風スキーム（`lily-x`、`lily-x--mod`、`lily-x__part`）に従い、
+- クラス名は `AGENTS.md` の BEM 風スキーム（`lily-x`、`lily-x--mod`、`lily-x__part`）に従い、
   React から一字一句そのまま写す。
 - スタイルはすべて `@lily-ui/css` にある。これらのパッケージが出力するのはクラス名だけ。
 - ARIA のロール・状態とキーボード操作は React と同一に保つ。
