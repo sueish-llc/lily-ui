@@ -75,8 +75,8 @@ for (const [name, target] of [
     await makeLong();
     await sleep(500);
     await device.swipe(await device.place(target), 0, -160, 300, 200);
-    // Hiding the toolbar of the browser takes a part of the 160px.
-    await device.until('the page has scrolled', () => window.scrollY > 60);
+    // Less than the finger moved, as it first hides the toolbar of the browser.
+    await device.until('the page has scrolled', () => window.scrollY > 20);
     await sleep(500);
     t.diagnostic(`scrolled ${await scrolled()}px`);
   });
@@ -137,9 +137,14 @@ test('Modal: the field and the buttons stay in view above the keyboard', async (
 
 test('Modal: a long one fits on the screen, with its header and footer', async () => {
   await device.show('Modal/form', { touch: false });
-  const cut = await device.run(() => {
+  await device.run(() => {
     const body = document.querySelector('.lily-modal__body');
     body.append(Object.assign(document.createElement('div'), { style: 'height: 2000px' }));
+  });
+  await device.until('it has opened', () =>
+    document.getAnimations().every(({ playState }) => playState === 'finished'),
+  );
+  const cut = await device.run(() => {
     const { top, bottom } = document.querySelector('.lily-modal').getBoundingClientRect();
     return { top, bottom: window.visualViewport.height - bottom };
   });

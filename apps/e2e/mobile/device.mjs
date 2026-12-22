@@ -119,7 +119,10 @@ export async function openDevice() {
   /** How to get from a place in the page to one on the screen. */
   let toScreen;
 
-  /** Touch two places and ask the page where they were. */
+  /**
+   * Touch two places and ask the page where they were. A third one tells whether the
+   * page moved meanwhile, as the toolbar of the browser comes and goes.
+   */
   async function calibrate() {
     await run(() => {
       const cover = document.createElement('div');
@@ -132,42 +135,45 @@ export async function openDevice() {
     let spots;
     let felt;
     // A phone that has just started may be too busy for the first touches.
-    for (let attempt = 0; !felt && attempt < 4; attempt += 1) {
+    for (let attempt = 0; !felt && attempt < 5; attempt += 1) {
       await run(() => {
         window.touched.length = 0;
       });
       spots = await native(async () => {
         const { width, height } = await call('GET', '/window/rect');
-        const both = [
+        const all = [
           { x: width * 0.3, y: height * 0.35 },
           { x: width * 0.7, y: height * 0.65 },
+          { x: width * 0.4, y: height * 0.45 },
         ].map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }));
-        for (const spot of both) {
+        for (const spot of all) {
           await finger([spot], 0);
           await sleep(400); // Two quick touches would be a double tap.
         }
-        return both;
+        return all;
       });
-      felt = await soon(3000, () => window.touched.length === 2 && window.touched);
+      felt = await soon(3000, () => window.touched.length === 3 && window.touched);
+      if (!felt) continue;
+      const [a, b, c] = felt;
+      const scale = (spots[1].x - spots[0].x) / (b[0] - a[0]);
+      toScreen = ({ x, y }) => ({
+        x: spots[0].x + (x - a[0]) * scale,
+        y: spots[0].y + (y - a[1]) * scale,
+      });
+      const { x, y } = toScreen({ x: c[0], y: c[1] });
+      if (Math.hypot(x - spots[2].x, y - spots[2].y) > 3 * scale) felt = null;
     }
     if (!felt) {
       // Something of the system may lie on top, such as a dialog.
       throw new Error(`The page does not feel touches. On the screen: ${await screen()}`);
     }
-    const [a, b] = felt;
     await run(() => document.getElementById('calibrate').remove());
-    const scale = (spots[1].x - spots[0].x) / (b[0] - a[0]);
-    toScreen = ({ x, y }) => ({
-      x: spots[0].x + (x - a[0]) * scale,
-      y: spots[0].y + (y - a[1]) * scale,
-    });
   }
 
   return {
     capabilities,
     run,
     until,
-    screen,
 
     /** Show an example of `parity/cases.ts` built with one of the packages. */
     async show(name, { pack = 'react', touch = true } = {}) {
