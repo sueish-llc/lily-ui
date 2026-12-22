@@ -1,0 +1,50 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// ErrorSummary — the list of form errors shown above a form.
+// =============================================================================
+
+$root: '.#{cfg.class-name(error-summary)}';
+
+#{$root} {
+  padding: fn.var-ref('space-4') fn.var-ref('space-5');
+  margin-bottom: fn.var-ref('space-6');
+  color: fn.var-ref('color-fg-default');
+  background-color: fn.var-ref('color-bg-surface');
+  border: fn.var-ref('border-thick') solid fn.var-ref('color-danger');
+  border-radius: fn.var-ref('radius-md');
+
+  // Focus arrives from script, often after a mouse click on submit, where
+  // :focus-visible may not match.
+  &:focus {
+    @include mx.focus-ring-style;
+  }
+
+  &__title {
+    font-size: fn.var-ref('text-lg');
+    font-weight: fn.var-ref('weight-bold');
+  }
+
+  &__list {
+    padding-inline-start: fn.var-ref('space-5');
+    margin-top: fn.var-ref('space-2');
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: fn.var-ref('control-h-sm');
+    font-weight: fn.var-ref('weight-medium');
+    color: fn.var-ref('color-danger-text');
+    text-underline-offset: 0.2em;
+    border-radius: fn.var-ref('radius-sm');
+
+    &:hover {
+      text-decoration-thickness: fn.var-ref('border-thick');
+    }
+
+    @include mx.focus-ring;
+  }
+}

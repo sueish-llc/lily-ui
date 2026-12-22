@@ -107,6 +107,17 @@ export const exampleNodes: Record<string, ExampleNode> = {
       ],
     },
   },
+  SideNav: {
+    c: 'SideNav',
+    p: {
+      label: 'メイン',
+      items: [
+        { label: 'ホーム', href: '#home', current: true },
+        { label: '注文', href: '#orders' },
+        { label: '設定', items: [{ label: 'メンバー', href: '#members' }] },
+      ],
+    },
+  },
   Breadcrumb: {
     c: 'Breadcrumb',
     p: { items: [{ label: 'ホーム', href: '#' }, { label: 'ライブラリ', href: '#' }, { label: 'データ表示' }] },
@@ -332,6 +343,11 @@ export const exampleNodes: Record<string, ExampleNode> = {
   Spinner: { c: 'Spinner' },
   Rating: { c: 'Rating', p: { label: '評価', defaultValue: 3 } },
   ColorPicker: { c: 'ColorPicker', p: { 'aria-label': 'テーマ色', defaultValue: '#d22879' } },
+  PasswordInput: {
+    c: 'FormField',
+    p: { label: 'パスワード' },
+    k: [{ c: 'PasswordInput', p: { name: 'password', toggleLabel: 'パスワードを表示' } }],
+  },
   PinInput: { c: 'FormField', p: { label: '認証コード' }, k: [{ c: 'PinInput', p: { length: 6 } }] },
   DatePicker: { c: 'FormField', p: { label: '日付' }, k: [{ c: 'DatePicker' }] },
   DateRangePicker: { c: 'DateRangePicker' },

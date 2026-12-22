@@ -37,7 +37,10 @@ the picture.
   the default state — **filled controls are AAA**. `warning` keeps its yellow with
   near-black text (8.7:1; its transient hover is ~6.3:1). `accent` (藤 fuji) stays
   vivid for emphasis/decoration — no component renders body text on it.
-- **Screen-reader utilities**: `.lily-visually-hidden`, `.lily-skip-link`.
+- **Screen-reader utilities**: `.lily-visually-hidden`.
+- **Bypass blocks (2.4.1)**: put `SkipLink` first on the page so keyboard users can jump past navigation.
+- **Error identification (3.3.1)**: show `ErrorSummary` above a form after a failed submit. It takes focus when errors first appear and links to each field. If errors remain after another submit, call `focus()` to return to the list.
+- **Accessible authentication (WCAG 2.2, 3.3.8)**: `PasswordInput` allows pasting and password managers, and can show the typed text.
 - **Correct roles/states** in components (e.g. `aria-busy` on loading buttons,
   `aria-disabled` for non-native disabled controls).
 - **Automated checks**: every component has a `*.a11y.test.tsx` (vitest-axe) and

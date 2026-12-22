@@ -47,6 +47,8 @@
 @use 'components/accordion';
 @use 'components/nav';
 @use 'components/navbar';
+@use 'components/app-shell';
+@use 'components/side-nav';
 @use 'components/footer';
 @use 'components/dropdown';
 @use 'components/modal';
@@ -105,6 +107,9 @@
 @use 'components/countdown';
 @use 'components/duration-input';
 @use 'components/visually-hidden';
+@use 'components/skip-link';
+@use 'components/error-summary';
+@use 'components/password-input';
 @use 'components/alert-dialog';
 @use 'components/toolbar';
 @use 'components/fieldset';

@@ -1,0 +1,67 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// SideNav — a vertical list of page links, optionally in groups.
+// =============================================================================
+
+$root: '.#{cfg.class-name(side-nav)}';
+
+#{$root} {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: fn.var-ref('space-1');
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__group {
+    margin-block-start: fn.var-ref('space-4');
+  }
+
+  &__heading {
+    display: flex;
+    gap: fn.var-ref('space-3');
+    align-items: center;
+    padding: fn.var-ref('space-1') fn.var-ref('space-3');
+    font-size: fn.var-ref('text-sm');
+    font-weight: fn.var-ref('weight-bold');
+    color: fn.var-ref('color-fg-muted');
+  }
+
+  &__link {
+    display: flex;
+    gap: fn.var-ref('space-3');
+    align-items: center;
+    min-block-size: fn.var-ref('control-h-md');
+    padding-block: fn.var-ref('space-2');
+    padding-inline: fn.var-ref('space-2') fn.var-ref('space-3');
+    color: fn.var-ref('color-fg-default');
+    text-decoration: none;
+    border-inline-start: fn.var-ref('space-1') solid transparent;
+    border-radius: fn.var-ref('radius-md');
+
+    @include mx.focus-ring;
+
+    &:hover {
+      text-decoration: underline;
+      background-color: fn.var-ref('color-bg-subtle');
+    }
+
+    // The bar and weight carry the state without relying on color.
+    &[aria-current='page'] {
+      font-weight: fn.var-ref('weight-bold');
+      background-color: fn.var-ref('color-primary-subtle');
+      border-inline-start-color: fn.var-ref('color-primary');
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: fn.var-ref('text-lg');
+  }
+}

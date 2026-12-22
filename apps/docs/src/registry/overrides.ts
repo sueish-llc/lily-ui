@@ -59,6 +59,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A status message. Color and an icon flag success, a warning, or an error.',
     },
   },
+  AppShell: {
+    summary: {
+      ja: 'サイドバー、ヘッダー、本文からなる画面全体の骨組み。狭い画面ではサイドバーが隠れ、ヘッダーのボタンから開けます。本文へ移動するリンクも付いています。1ページに1つだけ使ってください。',
+      en: 'The frame of an app screen: sidebar, header, and main content. On narrow screens the sidebar hides and a header button opens it. It includes a skip link. Use one per page.',
+    },
+  },
   Avatar: {
     summary: {
       ja: '利用者やモノを表す小さな丸い画像。写真がないときは頭文字で代用でき、オンライン中などを示す小さな点も付けられます。',
@@ -203,6 +209,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A placeholder for an empty list, no search results, or an error. It centers an icon, heading, text, and an action.',
     },
   },
+  ErrorSummary: {
+    summary: {
+      ja: '入力エラーをまとめてフォームの上に出す一覧。表示されるとフォーカスが移り、項目を選ぶと、修正が必要な入力欄へ移動します。',
+      en: 'A list of form errors shown above the form. It takes focus when it appears, and each item jumps to the field to fix.',
+    },
+  },
   FileUpload: {
     summary: {
       ja: 'ファイルをドラッグ＆ドロップで受け取り、選んだファイルの一覧も見せるアップロード欄。受け取り欄はキーボードからも開けます。',
@@ -317,6 +329,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'Page navigation. It marks the current page and disables the arrows on the first and last page. Screen readers announce the current page.',
     },
   },
+  PasswordInput: {
+    summary: {
+      ja: '入力した文字を表示して確かめられるパスワード欄。貼り付けやパスワードマネージャーも使えます。送信すると文字は再び隠れます。',
+      en: 'A password field whose text you can show while typing. Pasting and password managers work, and submitting hides the text again.',
+    },
+  },
   PinInput: {
     summary: {
       ja: 'コードやワンタイムパスワードを 1 文字ずつ入れる欄。入力すると自動で次の欄へ進みます。',
@@ -389,10 +407,22 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A native dropdown select. Use it when the options are fixed; for type-to-filter, use Combobox.',
     },
   },
+  SideNav: {
+    summary: {
+      ja: 'ページへのリンクを縦に並べるナビゲーション。見出しを付けてまとめることもできます。今いるページは、背景色に加えて太字と左端の線で示します。',
+      en: 'A vertical list of page links, with optional headed groups. Bold text and a bar at the edge mark the current page, along with a background color.',
+    },
+  },
   Skeleton: {
     summary: {
       ja: '読み込み中に、中身が入る場所をぼんやり示す仮表示。文字・丸・四角の形を、淡く光るアニメーションで描きます。',
       en: 'A placeholder that hints where content will load. It draws text, circle, and box shapes with a soft shimmer.',
+    },
+  },
+  SkipLink: {
+    summary: {
+      ja: 'ナビゲーションを飛ばして本文へ移動するリンク。普段は見えず、Tab キーでフォーカスすると画面の隅に出ます。ページの先頭に置いてください。',
+      en: 'A link that jumps past navigation to the main content. It stays hidden until you reach it with Tab. Put it first on the page.',
     },
   },
   Spinner: {

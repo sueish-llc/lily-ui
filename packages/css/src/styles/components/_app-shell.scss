@@ -1,0 +1,155 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// AppShell — sidebar, header and main content.
+//   • narrow (default): the sidebar is a hidden panel, opened as a dialog.
+//   • lg and up: the sidebar is a sticky column beside the content.
+// The header is not sticky, so it never covers a focused element (WCAG 2.4.11).
+// =============================================================================
+
+$root: '.#{cfg.class-name(app-shell)}';
+
+#{$root} {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background-color: fn.var-ref('color-bg-canvas');
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fn.var-ref('space-3');
+    align-items: center;
+    padding: fn.var-ref('space-3') fn.var-ref('space-4');
+    background-color: fn.var-ref('color-bg-surface');
+    border-block-end: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: fn.var-ref('control-h-md');
+    block-size: fn.var-ref('control-h-md');
+    padding: 0;
+    font-size: fn.var-ref('text-xl');
+    color: fn.var-ref('color-fg-default');
+    background: transparent;
+    border: 0;
+    border-radius: fn.var-ref('radius-md');
+
+    &:hover {
+      background-color: fn.var-ref('color-bg-subtle');
+    }
+
+    @include mx.focus-ring;
+  }
+
+  &__main {
+    padding: fn.var-ref('space-4');
+  }
+
+  &__sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: fn.var-ref('z-offcanvas');
+    display: flex;
+    flex-direction: column;
+    gap: fn.var-ref('space-2');
+
+    // A strip of the page stays visible beside the open panel.
+    inline-size: min(#{fn.var-ref('size-sm')}, calc(100vw - #{fn.var-ref('space-12')}));
+    padding: fn.var-ref('space-4');
+    overflow-y: auto;
+    visibility: hidden;
+    background-color: fn.var-ref('color-bg-surface');
+    border-inline-end: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    transition:
+      transform fn.var-ref('duration-base') fn.var-ref('ease-standard'),
+      visibility 0s fn.var-ref('duration-base');
+    transform: translateX(-100%);
+
+    &:dir(rtl) {
+      transform: translateX(100%);
+    }
+  }
+
+  &__close {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    inline-size: fn.var-ref('control-h-md');
+    block-size: fn.var-ref('control-h-md');
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: fn.var-ref('z-backdrop');
+    display: none;
+    background-color: rgb(0 0 0 / 50%);
+  }
+
+  &[data-open='true'] {
+    #{$root}__backdrop {
+      display: block;
+    }
+
+    // Visible at once: focus moves in as soon as the panel opens.
+    #{$root}__sidebar {
+      visibility: visible;
+      box-shadow: fn.var-ref('shadow-xl');
+      transition: transform fn.var-ref('duration-base') fn.var-ref('ease-standard');
+      transform: none;
+    }
+  }
+
+  @include mx.respect-reduced-motion {
+    #{$root}__sidebar {
+      transition: none;
+    }
+  }
+
+  @include mx.breakpoint-up(lg) {
+    grid-template-columns: fn.var-ref('size-sm') minmax(0, 1fr);
+
+    &__header,
+    &__main {
+      grid-column: 2;
+      padding-inline: fn.var-ref('space-6');
+    }
+
+    &__main {
+      grid-row: 2;
+      padding-block: fn.var-ref('space-6');
+    }
+
+    &__header--empty,
+    &__toggle,
+    &__close,
+    &__backdrop {
+      display: none;
+    }
+
+    &__sidebar {
+      position: sticky;
+      inset-block: 0 auto;
+      z-index: auto;
+      grid-row: 1 / span 2;
+      inline-size: auto;
+      block-size: 100vh;
+      block-size: 100dvh;
+      visibility: visible;
+      transition: none;
+      transform: none;
+
+      &:dir(rtl) {
+        transform: none;
+      }
+    }
+  }
+}
