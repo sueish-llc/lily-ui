@@ -430,6 +430,7 @@ export const cases: ParityCase[] = [
     view: [
       { columns: 2, bordered: true },
       { layout: 'vertical' },
+      { layout: 'vertical', columns: 2, bordered: true },
     ].map((props) =>
       el(
         'Descriptions',
