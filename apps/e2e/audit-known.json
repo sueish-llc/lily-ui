@@ -41,10 +41,22 @@
       "2.5.5": 1
     }
   },
+  "data-display-card-fan--default": {
+    "reason": "Intended: the cards are stacked, and the front card covers the text of the others.",
+    "allowed": {
+      "1.4.12": 1
+    }
+  },
   "data-display-descriptions--two-columns": {
     "reason": "To fix: long words overflow by 5px at 320px wide, depending on the installed fonts.",
     "allowed": {
       "1.4.10": 2
+    }
+  },
+  "data-display-rolling-number--default": {
+    "reason": "Not applicable: the digits reported as overlapping are clipped and never shown.",
+    "allowed": {
+      "1.4.12": 1
     }
   },
   "data-display-stat--default": {
