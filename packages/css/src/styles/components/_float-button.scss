@@ -176,9 +176,11 @@ $group: '.#{cfg.class-name(float-button-group)}';
   // The trigger rotates 45° when open (+ → ×) as a visual affordance.
   &__trigger {
     position: static;
-    width: fn.var-ref('control-h-lg');
-    height: fn.var-ref('control-h-lg');
-    font-size: fn.var-ref('text-xl');
+
+    // Same size as the default (md) child items.
+    width: fn.var-ref('control-h-md');
+    height: fn.var-ref('control-h-md');
+    font-size: fn.var-ref('text-lg');
     transition:
       background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),
       transform fn.var-ref('duration-base') fn.var-ref('ease-standard');
@@ -217,6 +219,7 @@ $group: '.#{cfg.class-name(float-button-group)}';
 
   &--open &__items {
     max-height: 400px;
+    overflow: visible; // otherwise the buttons' shadows and focus rings are cut off
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
