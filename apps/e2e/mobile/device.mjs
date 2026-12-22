@@ -26,7 +26,7 @@ const CAPABILITIES = {
     browserName: 'Chrome',
     'appium:automationName': 'UiAutomator2',
     'appium:uiautomator2ServerInstallTimeout': 120_000,
-    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre'] },
+    'goog:chromeOptions': { args: ['--no-first-run', '--disable-fre', '--disable-gpu'] },
   },
 }[platform];
 if (!CAPABILITIES) throw new Error('MOBILE must be ios or android');
@@ -57,12 +57,17 @@ export async function openDevice() {
 
   /** Wait until `fn` returns something true in the page, and return it. */
   async function until(what, fn, ...args) {
+    const value = await soon(10_000, fn, ...args);
+    if (!value) throw new Error(`Waited 10 s: ${what}`);
+    return value;
+  }
+
+  async function soon(ms, fn, ...args) {
     let value;
-    for (const end = Date.now() + 10_000; Date.now() < end; await sleep(200)) {
+    for (const end = Date.now() + ms; !value && Date.now() < end; await sleep(100)) {
       value = await run(fn, ...args);
-      if (value) return value;
     }
-    throw new Error(`Waited 10 s: ${what}`);
+    return value;
   }
 
   async function native(use) {
@@ -110,21 +115,29 @@ export async function openDevice() {
       cover.addEventListener('pointerdown', (e) => window.touched.push([e.clientX, e.clientY]));
       document.body.append(cover);
     });
-    const spots = await native(async () => {
-      const { width, height } = await call('GET', '/window/rect');
-      const both = [
-        { x: width * 0.3, y: height * 0.35 },
-        { x: width * 0.7, y: height * 0.65 },
-      ].map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }));
-      for (const spot of both) {
-        await finger([spot], 0);
-        await sleep(400); // Two quick touches would be a double tap.
-      }
-      return both;
-    });
-    const [a, b] = await until('the page feels two touches', () =>
-      window.touched.length >= 2 && window.touched,
-    );
+    let spots;
+    let felt;
+    // A phone that has just started may be too busy for the first touches.
+    for (let attempt = 0; !felt && attempt < 4; attempt += 1) {
+      await run(() => {
+        window.touched.length = 0;
+      });
+      spots = await native(async () => {
+        const { width, height } = await call('GET', '/window/rect');
+        const both = [
+          { x: width * 0.3, y: height * 0.35 },
+          { x: width * 0.7, y: height * 0.65 },
+        ].map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }));
+        for (const spot of both) {
+          await finger([spot], 0);
+          await sleep(400); // Two quick touches would be a double tap.
+        }
+        return both;
+      });
+      felt = await soon(3000, () => window.touched.length === 2 && window.touched);
+    }
+    if (!felt) throw new Error('The page does not feel touches');
+    const [a, b] = felt;
     await run(() => document.getElementById('calibrate').remove());
     const scale = (spots[1].x - spots[0].x) / (b[0] - a[0]);
     toScreen = ({ x, y }) => ({

@@ -119,6 +119,8 @@ jobs:
           profile: pixel_7
           cores: 4
           ram-size: 4096M
+          # Without Vulkan, which took the whole emulator down in the middle of the tests.
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
           disable-animations: false # It also turns on reduced motion in Chrome.
           script: apps/e2e/mobile/run.sh
 
