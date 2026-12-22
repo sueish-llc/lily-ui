@@ -1,6 +1,6 @@
 {
   "name": "@lily-ui/web-components",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Lily UI — accessible (WCAG 2.1 AAA), framework-agnostic Web Components (custom elements). Light-DOM markup styled by @lily-ui/css; usable in any framework or none.",
   "license": "MIT",
   "homepage": "https://github.com/sueish-llc/lily-ui#readme",
@@ -46,7 +46,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@lily-ui/css": "workspace:>=0.2.1 <1.0.0"
+    "@lily-ui/css": "workspace:>=0.2.2 <1.0.0"
   },
   "devDependencies": {
     "@lily-ui/css": "workspace:*",
