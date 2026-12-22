@@ -189,7 +189,7 @@ React / Vue / Web Components export `EFFECT_NAMES`, `effectClass()`, and the
 
 ## 5. Blooming motion
 
-Nine components share one motion, taken from a lily opening.
+Eleven components share one motion, taken from a lily opening.
 
 | Component | Motion |
 | --- | --- |
@@ -197,8 +197,10 @@ Nine components share one motion, taken from a lily opening.
 | `BloomProgress` | Petals open one by one as the work moves on. |
 | `BloomSlider` | The stem bends as the thumb moves, and a higher value opens the flower further. |
 | `CardFan` | Cards stacked like a folding fan turn with a sideways swipe. |
+| `CardTable` | Cards on a table can be picked up, thrown and mixed by hand. |
 | `ExpandCard` | The card you press grows from its place and shows the details. |
 | `FlowerField` | Flowers bend and open where you touch them. Use it behind a page heading. |
+| `PetalCover` | Sweep the petals away with a finger to see what is under them. |
 | `PetalMenu` | The button opens into a flower, and each petal is a menu entry. |
 | `RollingNumber` | Each digit rolls to its new value. |
 | `ThemeToggle` | The new theme opens as a flower from the button. |
@@ -206,9 +208,9 @@ Nine components share one motion, taken from a lily opening.
 ### Rules
 
 - An answer to an action starts at the thing the user touched or pressed.
-- It goes slightly past the end once, then settles. It never bounces repeatedly. The stems in `FlowerField` and `BloomSlider` and the flower shape of `ThemeToggle` are exceptions.
+- It goes slightly past the end once, then settles. It never bounces repeatedly. A card thrown in `CardTable` slides to a stop and bounces off the edge. The stems in `FlowerField` and `BloomSlider` and the flower shape of `ThemeToggle` are exceptions.
 - Neighbours, such as petals and digits, follow each other, `--lily-stagger` apart.
-- Only the breeze in `FlowerField` keeps moving without input, and a button stops it. Some of its flowers also open by themselves when the field appears.
+- Only the breeze in `FlowerField` keeps moving without input, and a button stops it. Some of its flowers also open by themselves when the field appears, and `CardTable` deals its cards once when it comes into view.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -218,7 +220,7 @@ Nine components share one motion, taken from a lily opening.
 
 ### With less motion
 
-Under reduced motion and `data-motion="none"` only the result is shown. `FlowerField` becomes a still picture. Under `minimal` the petals of `BloomToggle` and `PetalMenu` open together, the stem of `BloomSlider` stays straight, the breeze stops (flowers still answer a touch), `CardFan` fades briefly, and `RollingNumber`, `BloomProgress`, `ExpandCard` and the theme change are instant.
+Under reduced motion and `data-motion="none"` only the result is shown. `FlowerField` becomes a still picture. Under `minimal` the petals of `BloomToggle` and `PetalMenu` open together, the stem of `BloomSlider` stays straight, `CardTable` starts in rows and rearranges at once, `PetalCover` skips the last burst of petals, the breeze stops (flowers still answer a touch), `CardFan` fades briefly, and `RollingNumber`, `BloomProgress`, `ExpandCard` and the theme change are instant.
 
 ### Use it for other changes
 
@@ -244,6 +246,18 @@ scatterPetals(event.currentTarget); // change the number with { count: 40 }
 ```
 
 Screen readers don't announce the petals, and they don't appear under `minimal`, `none` or reduced motion. Always say the result in text too.
+
+### Change the page behind a storm of petals
+
+`petalTransition` covers the window with petals and changes the page while it is hidden. Keep it for a big moment, such as opening the result of a draw.
+
+```ts
+import { petalTransition } from '@lily-ui/react';
+
+petalTransition(() => showResult());
+```
+
+Under `minimal`, `none` or reduced motion the page changes at once. As with `bloomTransition`, wrap React state updates in `flushSync`.
 
 ---
 

@@ -313,3 +313,6 @@ export { default as BloomProgress } from './components/BloomProgress/BloomProgre
 export { default as ExpandCard } from './components/ExpandCard/ExpandCard.vue';
 export { scatterPetals } from './utils/scatterPetals';
 export type { ScatterPetalsOptions } from './utils/scatterPetals';
+export { default as CardTable } from './components/CardTable/CardTable.vue';
+export { default as PetalCover } from './components/PetalCover/PetalCover.vue';
+export { petalTransition } from './utils/petalTransition';

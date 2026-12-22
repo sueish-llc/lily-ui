@@ -170,7 +170,7 @@ React / Vue / Web Components から `EFFECT_NAMES`・`effectClass()`・`EffectNa
 
 ## 5. 花がひらく動き
 
-次の9つのコンポーネントの動きは、百合の花がひらく様子をもとにしています。
+次の11のコンポーネントの動きは、百合の花がひらく様子をもとにしています。
 
 | コンポーネント | 動き |
 | --- | --- |
@@ -178,8 +178,10 @@ React / Vue / Web Components から `EFFECT_NAMES`・`effectClass()`・`EffectNa
 | `BloomProgress` | 進み具合に合わせて、花びらが1枚ずつひらきます。 |
 | `BloomSlider` | つまみを動かすと茎がしなり、値が大きいほど花が大きくひらきます。 |
 | `CardFan` | 扇形に重ねたカードを、横に払ってめくります。 |
+| `CardTable` | 机に広げたカードを、つかんで投げたり混ぜたりできます。 |
 | `ExpandCard` | 押したカードがその場から広がり、詳細を表示します。 |
 | `FlowerField` | 触れた花が揺れて咲きます。ページの見出しの背景に使います。 |
+| `PetalCover` | 積もった花びらを指やカーソルで払うと、中身が現れます。 |
 | `PetalMenu` | 押すと花がひらき、花びらの1枚ずつがメニューの項目になります。 |
 | `RollingNumber` | 値が変わると、数字が桁ごとに回って切り替わります。 |
 | `ThemeToggle` | 押すと、ボタンから花の形が広がり、配色が切り替わります。 |
@@ -187,9 +189,9 @@ React / Vue / Web Components から `EFFECT_NAMES`・`effectClass()`・`EffectNa
 ### 決まりごと
 
 - 操作への反応は、触れた花や押したボタンなど、操作した要素から始めます。
-- 終点を一度だけ少し行きすぎてから止まります。何度も跳ねさせません。例外は、`FlowerField` や `BloomSlider` の茎の揺れと、`ThemeToggle` で広がる花の形です。
+- 終点を一度だけ少し行きすぎてから止まります。何度も跳ねさせません。例外は、`CardTable` で投げたカード、`FlowerField` や `BloomSlider` の茎の揺れ、`ThemeToggle` で広がる花の形です。投げたカードは机の上を滑り、端に当たるとはね返ります。
 - 花びらや数字の桁のように並んだものは、`--lily-stagger` ずつ遅らせて順に動かします。
-- 操作なしで動き続けるのは `FlowerField` の風だけで、ボタンで止められます。花の一部は、表示したときにも自然に咲きます。
+- 操作なしで動き続けるのは `FlowerField` の風だけで、ボタンで止められます。花の一部は、表示したときにも自然に咲きます。`CardTable` も、画面に入ったときに一度だけカードを配ります。
 
 | トークン | 値 | 用途 |
 | --- | --- | --- |
@@ -209,8 +211,10 @@ reduced-motion と `data-motion="none"` では、動かさずに結果だけを�
 | `BloomProgress` | 花びらがすぐにひらきます。 |
 | `BloomSlider` | 茎はしならず、花は値に合わせてすぐにひらきます。 |
 | `CardFan` | 短いフェードで入れ替わります。 |
+| `CardTable` | 最初から並べて表示します。ボタンを押すと、カードがすぐに移ります。つかんで投げることはできます。 |
 | `ExpandCard` | すぐに詳細を表示します。 |
 | `FlowerField` | 風が止まります。触れたときの反応は残ります。 |
+| `PetalCover` | 払った花びらは舞いますが、最後に周りへ散る花びらは出ません。 |
 | `PetalMenu` | 花びらが一度に短くひらきます。 |
 | `RollingNumber` | 数字がすぐに替わります。 |
 | `ThemeToggle` | 配色がすぐに切り替わります。 |
@@ -239,6 +243,18 @@ scatterPetals(event.currentTarget); // 枚数は { count: 40 } のように変�
 ```
 
 花びらは読み上げられず、`minimal`、`none`、reduced-motion では表示されません。結果は必ず文字でも伝えてください。
+
+### 花吹雪で画面を切り替える
+
+`petalTransition` は、花びらで画面を覆い、隠れている間に表示を切り替えます。抽選の結果を開くときなど、ここぞという場面に使ってください。
+
+```ts
+import { petalTransition } from '@lily-ui/react';
+
+petalTransition(() => showResult());
+```
+
+`minimal`、`none`、reduced-motion では、花びらを出さずにすぐ切り替えます。`bloomTransition` と同じく、React の state は `flushSync` で囲んで更新します。
 
 ---
 

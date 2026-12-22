@@ -30,7 +30,7 @@ BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav / SkipLink / Stepper
 
 ## データ表示
 
-Avatar・AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions / ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
+Avatar・AvatarGroup / Badge / Card / CardFan / CardTable / Chip / Countdown / Descriptions / ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## メディア
 
@@ -38,7 +38,7 @@ Carousel / FlowerField / Icon / Image / Watermark
 
 ## 開閉
 
-Accordion / Collapse / Presence
+Accordion / Collapse / PetalCover / Presence
 
 ## フィードバック
 
@@ -55,7 +55,7 @@ AlertDialog / CommandPalette / ContextMenu / Drawer / Dropdown / HoverCard / Mod
 - ユーティリティクラス（余白、レイアウト、flex、文字、色、a11y）
 - リセットとベーススタイル、LINE Seed タイポグラフィ（任意）
 - モーション層（[motion.md](motion.md)）
-- 花びらを散らす `scatterPetals` と、花の形で画面を切り替える `bloomTransition`
+- 花びらを散らす `scatterPetals`、花吹雪で画面を切り替える `petalTransition`、花の形で切り替える `bloomTransition`
 - 共有フック（useControllableState、フォーカストラップ、dismiss、スクロールロック）
 
 ## 今後の予定
