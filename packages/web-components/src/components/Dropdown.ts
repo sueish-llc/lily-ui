@@ -148,14 +148,19 @@ export class LilyDropdown extends LilyElement {
  */
 export class LilyDropdownItem extends LilyElement {
   static get observedAttributes(): string[] {
-    return [];
+    return ['disabled'];
   }
 
   protected build(): BuildResult {
     const root = h('li', { attrs: { role: 'none' } });
     const button = h('button', {
       class: `${CLASS}__item`,
-      attrs: { type: 'button', role: 'menuitem', tabindex: '-1' },
+      attrs: {
+        type: 'button',
+        role: 'menuitem',
+        tabindex: '-1',
+        disabled: this.boolAttr('disabled') ? '' : null,
+      },
     });
     root.appendChild(button);
     return { root, slot: button };

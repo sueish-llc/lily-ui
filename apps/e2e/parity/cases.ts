@@ -1178,6 +1178,7 @@ function dropdown() {
     { trigger: '操作' },
     el('DropdownItem', {}, '複製'),
     el('DropdownDivider'),
+    el('DropdownItem', { disabled: true }, '共有'),
     el('DropdownItem', {}, '削除'),
   );
 }
