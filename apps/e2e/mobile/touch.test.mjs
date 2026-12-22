@@ -95,6 +95,28 @@ test('FlipCard: turns with a swipe and with a tap', async () => {
   await device.until('the front is shown', pressed, 'false');
 });
 
+test('PROBE', { skip: platform !== 'android' }, async () => {
+  for (let k = 0; k < 16; k += 1) {
+    await device.show('FlipCard');
+    const card = await device.place('.lily-flip-card');
+    const swiped = k % 4 < 2;
+    if (swiped) await device.swipe(card, card.width * 0.4, 0);
+    await sleep(k < 8 ? 800 : 3000);
+    const [x, y] = k % 2 ? [60, 20] : [card.width / 2, card.height / 2];
+    await device.tap({ x: card.left + x, y: card.top + y });
+    await sleep(1500);
+    console.log(
+      'PROBE',
+      swiped,
+      k < 8 ? 800 : 3000,
+      x === 60 ? 'text' : 'gap',
+      await device.run(() =>
+        window.felt.map((line) => line.split(' ').slice(0, 4).join(' ')).join(' | '),
+      ),
+    );
+  }
+});
+
 test('BeforeAfter: the edge follows the finger', async () => {
   await device.show('BeforeAfter');
   const box = await device.place('.lily-before-after');
