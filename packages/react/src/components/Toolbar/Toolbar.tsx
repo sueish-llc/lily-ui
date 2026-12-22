@@ -1,17 +1,16 @@
 'use client';
 
-import { forwardRef, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { forwardRef, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
 
-export interface ToolbarProps {
+export interface ToolbarProps extends HTMLAttributes<HTMLDivElement> {
   /** Layout direction; maps to `aria-orientation`. @default 'horizontal' */
   orientation?: 'horizontal' | 'vertical';
   /** Accessible label for the toolbar (`aria-label`). */
   'aria-label': string;
   /** Toolbar items: buttons, toggles, or other controls. */
   children: ReactNode;
-  className?: string;
 }
 
 const CLASS = 'lily-toolbar';
@@ -67,9 +66,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar
         break;
       case isHorizontal ? 'ArrowLeft' : 'ArrowUp':
         nextIdx =
-          currentIdx === -1
-            ? items.length - 1
-            : (currentIdx - 1 + items.length) % items.length;
+          currentIdx === -1 ? items.length - 1 : (currentIdx - 1 + items.length) % items.length;
         break;
       // Accept both axes so toolbar items work when orientation is changed.
       case isHorizontal ? 'ArrowDown' : 'ArrowRight':
@@ -77,9 +74,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar
         break;
       case isHorizontal ? 'ArrowUp' : 'ArrowLeft':
         nextIdx =
-          currentIdx === -1
-            ? items.length - 1
-            : (currentIdx - 1 + items.length) % items.length;
+          currentIdx === -1 ? items.length - 1 : (currentIdx - 1 + items.length) % items.length;
         break;
       case 'Home':
         nextIdx = 0;
@@ -121,9 +116,15 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar
       aria-label={ariaLabel}
       aria-orientation={orientation}
       className={cx(CLASS, orientation === 'vertical' && `${CLASS}--vertical`, className)}
-      onKeyDown={onKeyDown}
-      onFocus={onFocus}
       {...rest}
+      onKeyDown={(e) => {
+        rest.onKeyDown?.(e);
+        if (!e.defaultPrevented) onKeyDown(e);
+      }}
+      onFocus={(e) => {
+        rest.onFocus?.(e);
+        onFocus();
+      }}
     >
       {children}
     </div>

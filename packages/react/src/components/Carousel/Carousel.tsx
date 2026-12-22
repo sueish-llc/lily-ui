@@ -1,10 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  type ReactNode,
+  type HTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
 
-export interface CarouselProps {
+export interface CarouselProps extends HTMLAttributes<HTMLDivElement> {
   /** Slides to display. */
   slides: ReactNode[];
   /** Controlled active slide index. */
@@ -21,7 +29,6 @@ export interface CarouselProps {
   indicators?: boolean;
   /** Accessible label for the carousel. @default 'Carousel' */
   label?: string;
-  className?: string;
 }
 
 const CLASS = 'lily-carousel';
@@ -38,17 +45,21 @@ const CLASS = 'lily-carousel';
  * <Carousel slides={[<img … />, <img … />]} interval={5000} />
  * ```
  */
-export function Carousel({
-  slides,
-  index,
-  defaultIndex = 0,
-  onIndexChange,
-  interval = 0,
-  controls = true,
-  indicators = true,
-  label = 'Carousel',
-  className,
-}: CarouselProps) {
+export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
+  {
+    slides,
+    index,
+    defaultIndex = 0,
+    onIndexChange,
+    interval = 0,
+    controls = true,
+    indicators = true,
+    label = 'Carousel',
+    className,
+    ...rest
+  },
+  ref,
+) {
   const id = useId();
   const count = slides.length;
   const [active, setActive] = useControllableState<number>({
@@ -58,10 +69,7 @@ export function Carousel({
   });
   const paused = useRef(false);
 
-  const go = useCallback(
-    (next: number) => setActive((next + count) % count),
-    [count, setActive],
-  );
+  const go = useCallback((next: number) => setActive((next + count) % count), [count, setActive]);
 
   // Auto-advance, referencing the latest active index without resetting the
   // timer on every slide change.
@@ -77,14 +85,28 @@ export function Carousel({
 
   return (
     <div
+      ref={ref}
       className={cx(CLASS, className)}
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      onMouseEnter={() => (paused.current = true)}
-      onMouseLeave={() => (paused.current = false)}
-      onFocusCapture={() => (paused.current = true)}
-      onBlurCapture={() => (paused.current = false)}
+      {...rest}
+      onMouseEnter={(e) => {
+        paused.current = true;
+        rest.onMouseEnter?.(e);
+      }}
+      onMouseLeave={(e) => {
+        paused.current = false;
+        rest.onMouseLeave?.(e);
+      }}
+      onFocusCapture={(e) => {
+        paused.current = true;
+        rest.onFocusCapture?.(e);
+      }}
+      onBlurCapture={(e) => {
+        paused.current = false;
+        rest.onBlurCapture?.(e);
+      }}
     >
       <div className={`${CLASS}__viewport`} style={{ transform: `translateX(-${active * 100}%)` }}>
         {slides.map((slide, i) => (
@@ -140,4 +162,4 @@ export function Carousel({
       )}
     </div>
   );
-}
+});

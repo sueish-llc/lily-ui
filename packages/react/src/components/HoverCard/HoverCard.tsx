@@ -1,12 +1,14 @@
 'use client';
 
 import {
+  forwardRef,
   cloneElement,
   useEffect,
   useId,
   useRef,
   type ReactElement,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState, useDismiss } from '../../hooks';
@@ -14,7 +16,10 @@ import { useControllableState, useDismiss } from '../../hooks';
 /** Where the card sits relative to its trigger. */
 export type HoverCardPlacement = 'top' | 'bottom' | 'left' | 'right';
 
-export interface HoverCardProps {
+export interface HoverCardProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'content' | 'children'
+> {
   /** Rich card content shown on hover/focus. */
   content: ReactNode;
   /**
@@ -41,7 +46,6 @@ export interface HoverCardProps {
   defaultOpen?: boolean;
   /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void;
-  className?: string;
 }
 
 const CLASS = 'lily-hover-card';
@@ -62,18 +66,23 @@ const CLASS = 'lily-hover-card';
  * </HoverCard>
  * ```
  */
-export function HoverCard({
-  content,
-  children,
-  placement = 'bottom',
-  openDelay = 200,
-  closeDelay = 150,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  className,
-}: HoverCardProps) {
-  const id = useId();
+export const HoverCard = forwardRef<HTMLDivElement, HoverCardProps>(function HoverCard(
+  {
+    content,
+    children,
+    placement = 'bottom',
+    openDelay = 200,
+    closeDelay = 150,
+    open,
+    defaultOpen = false,
+    onOpenChange,
+    className,
+    ...rest
+  },
+  ref,
+) {
+  const reactId = useId();
+  const id = rest.id ?? reactId;
   const rootRef = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isOpen, setOpen] = useControllableState<boolean>({
@@ -126,6 +135,8 @@ export function HoverCard({
     >
       {trigger}
       <div
+        {...rest}
+        ref={ref}
         role="tooltip"
         id={id}
         className={cx(
@@ -142,4 +153,4 @@ export function HoverCard({
       </div>
     </span>
   );
-}
+});

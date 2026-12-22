@@ -1,9 +1,20 @@
 'use client';
 
-import { forwardRef, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type ButtonHTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
 
-export interface CopyButtonProps {
+export interface CopyButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'value' | 'onCopy'
+> {
   /** The text written to the clipboard on click. */
   value: string;
   /** Visible label beside the icon. Omit for an icon-only button. */
@@ -16,20 +27,44 @@ export interface CopyButtonProps {
   size?: 'sm' | 'md';
   /** Called with the copied value after a successful copy. */
   onCopy?: (value: string) => void;
-  className?: string;
 }
 
 const CLASS = 'lily-copy-button';
 
 const CopyIcon = () => (
-  <svg className={`${CLASS}__icon`} viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true">
+  <svg
+    className={`${CLASS}__icon`}
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="none"
+    aria-hidden="true"
+  >
     <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" />
-    <path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    <path
+      d="M5 15V5a2 2 0 0 1 2-2h8"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
   </svg>
 );
 const CheckIcon = () => (
-  <svg className={`${CLASS}__icon`} viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true">
-    <path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg
+    className={`${CLASS}__icon`}
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M5 12.5l4.5 4.5L19 7"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -47,7 +82,17 @@ const CheckIcon = () => (
  * ```
  */
 export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(function CopyButton(
-  { value, label, copyLabel = 'Copy', copiedLabel = 'Copied', size = 'md', onCopy, className },
+  {
+    value,
+    label,
+    copyLabel = 'Copy',
+    copiedLabel = 'Copied',
+    size = 'md',
+    onCopy,
+    className,
+    onClick,
+    ...rest
+  },
   ref,
 ) {
   const [copied, setCopied] = useState(false);
@@ -73,12 +118,14 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       type="button"
       className={cx(CLASS, `${CLASS}--${size}`, copied && `${CLASS}--copied`, className)}
       aria-label={label ? undefined : copied ? copiedLabel : copyLabel}
-      onClick={handleClick}
+      {...rest}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) void handleClick();
+      }}
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
-      {label != null && (
-        <span className={`${CLASS}__label`}>{copied ? copiedLabel : label}</span>
-      )}
+      {label != null && <span className={`${CLASS}__label`}>{copied ? copiedLabel : label}</span>}
       <span className="lily-visually-hidden" role="status" aria-live="polite">
         {copied ? copiedLabel : ''}
       </span>

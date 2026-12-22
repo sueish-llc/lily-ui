@@ -20,7 +20,9 @@ learn them once and every component follows them.
 Every component:
 
 - is a named export plus a `…Props` type export (`import { Button } from '@lily-ui/react'`);
-- uses `forwardRef` and forwards unknown props (`...rest`) to its root element;
+- uses `forwardRef` and forwards unknown props (`...rest`) to its root element, the one that takes
+  `className` (the dialog itself for overlays). `aria-label`, `aria-labelledby` and
+  `aria-describedby` go to the element with the role when that is not the root;
 - renders class names only (styling is in `@lily-ui/css`).
 
 ### Shared props (same meaning everywhere)

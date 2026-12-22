@@ -1,7 +1,14 @@
-import { useId, type ReactElement, type ReactNode, cloneElement } from 'react';
+import {
+  forwardRef,
+  useId,
+  type ReactElement,
+  type ReactNode,
+  cloneElement,
+  type HTMLAttributes,
+} from 'react';
 import { cx } from '../../utils/cx';
 
-export interface FloatingLabelProps {
+export interface FloatingLabelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** The floating label text. */
   label: ReactNode;
   /**
@@ -9,7 +16,6 @@ export interface FloatingLabelProps {
    * for inputs, a `placeholder` (required for the CSS float trigger).
    */
   children: ReactElement<{ id?: string; placeholder?: string }>;
-  className?: string;
 }
 
 const CLASS = 'lily-floating';
@@ -25,7 +31,10 @@ const CLASS = 'lily-floating';
  * <FloatingLabel label="Email"><Input type="email" /></FloatingLabel>
  * ```
  */
-export function FloatingLabel({ label, children, className }: FloatingLabelProps) {
+export const FloatingLabel = forwardRef<HTMLDivElement, FloatingLabelProps>(function FloatingLabel(
+  { label, children, className, ...rest },
+  ref,
+) {
   const id = useId();
   const controlId = children.props.id ?? id;
   // Inputs need a placeholder so `:not(:placeholder-shown)` can drive the float.
@@ -35,9 +44,9 @@ export function FloatingLabel({ label, children, className }: FloatingLabelProps
   });
 
   return (
-    <div className={cx(CLASS, className)}>
+    <div ref={ref} className={cx(CLASS, className)} {...rest}>
       {control}
       <label htmlFor={controlId}>{label}</label>
     </div>
   );
-}
+});

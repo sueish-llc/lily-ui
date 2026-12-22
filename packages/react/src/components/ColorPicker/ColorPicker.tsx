@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, useId } from 'react';
+import { forwardRef, useId, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 
@@ -17,7 +18,10 @@ export const DEFAULT_SWATCHES = [
   '#14110e',
 ];
 
-export interface ColorPickerProps {
+export interface ColorPickerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled value (hex). */
   value?: string;
   /** Initial value when uncontrolled. @default DEFAULT_SWATCHES[0] */
@@ -30,9 +34,6 @@ export interface ColorPickerProps {
   custom?: boolean;
   /** Label for the custom-color control. @default 'Custom' */
   customLabel?: string;
-  /** Accessible label for the swatch group. @default 'Color' */
-  'aria-label'?: string;
-  className?: string;
 }
 
 /**
@@ -45,7 +46,16 @@ export interface ColorPickerProps {
  * ```
  */
 export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function ColorPicker(
-  { value: valueProp, defaultValue, onChange, swatches = DEFAULT_SWATCHES, custom = true, customLabel = 'Custom', className, ...rest },
+  {
+    value: valueProp,
+    defaultValue,
+    onChange,
+    swatches = DEFAULT_SWATCHES,
+    custom = true,
+    customLabel = 'Custom',
+    className,
+    ...rest
+  },
   ref,
 ) {
   const [value, setValue] = useControllableState({
@@ -54,11 +64,12 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     onChange,
   });
   const customId = useId();
-  const { groupProps } = useFieldGroup(false);
+  const [naming, others] = splitNaming(rest);
+  const { groupProps } = useFieldGroup(false, naming);
 
   return (
-    <div ref={ref} className={cx('lily-color-picker', className)}>
-      <div className="lily-color-picker__swatches" role="group" aria-label={rest['aria-label'] ?? 'Color'} {...(rest['aria-label'] ? undefined : groupProps)}>
+    <div ref={ref} className={cx('lily-color-picker', className)} {...others}>
+      <div className="lily-color-picker__swatches" role="group" aria-label="Color" {...groupProps}>
         {swatches.map((hex) => (
           <button
             key={hex}

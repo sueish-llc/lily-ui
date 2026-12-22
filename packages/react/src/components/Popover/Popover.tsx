@@ -1,16 +1,21 @@
 'use client';
 
 import {
+  forwardRef,
   cloneElement,
   useId,
   useRef,
   type ReactElement,
   type ReactNode,
+  type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState, useDismiss } from '../../hooks';
 
-export interface PopoverProps {
+export interface PopoverProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'title' | 'content' | 'children'
+> {
   /** Optional header shown above the body. */
   title?: ReactNode;
   /** Popover body content. */
@@ -30,7 +35,6 @@ export interface PopoverProps {
   defaultOpen?: boolean;
   /** Called when open state changes. */
   onOpenChange?: (open: boolean) => void;
-  className?: string;
 }
 
 const CLASS = 'lily-popover';
@@ -47,16 +51,12 @@ const CLASS = 'lily-popover';
  * </Popover>
  * ```
  */
-export function Popover({
-  title,
-  content,
-  children,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  className,
-}: PopoverProps) {
-  const id = useId();
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover(
+  { title, content, children, open, defaultOpen = false, onOpenChange, className, ...rest },
+  ref,
+) {
+  const reactId = useId();
+  const id = rest.id ?? reactId;
   const rootRef = useRef<HTMLSpanElement>(null);
   const [isOpen, setOpen] = useControllableState<boolean>({
     value: open,
@@ -79,10 +79,18 @@ export function Popover({
     <span ref={rootRef} style={{ position: 'relative', display: 'inline-flex' }}>
       {trigger}
       <div
+        ref={ref}
         role="dialog"
-        id={id}
         aria-label={typeof title === 'string' ? title : undefined}
-        className={cx(CLASS, 'lily-animate', 'lily-animate--zoom-in', 'lily-animate--snappy', className)}
+        {...rest}
+        id={id}
+        className={cx(
+          CLASS,
+          'lily-animate',
+          'lily-animate--zoom-in',
+          'lily-animate--snappy',
+          className,
+        )}
         hidden={!isOpen}
       >
         {title && <div className={`${CLASS}__header`}>{title}</div>}
@@ -90,4 +98,4 @@ export function Popover({
       </div>
     </span>
   );
-}
+});
