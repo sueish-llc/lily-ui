@@ -2,32 +2,26 @@
 
 # @lily-ui/react
 
-Lily UI の、アクセシブル（WCAG 2.1 AAA）で SSR と SSG にも対応した React コンポーネントライブラリです。マークアップ、振る舞い、ARIA の配線、型を提供します。見た目のスタイルは [`@lily-ui/css`](../css) が受け持ちます。
+Lily UI の React コンポーネントライブラリです。SSR と SSG に対応し、アクセシビリティは WCAG 2.1 の AAA を目標にしています。マークアップ、振る舞い、ARIA 属性の設定、型を提供します。見た目のスタイルは [`@lily-ui/css`](../css) が受け持ちます。
 
 ## インストール
 
+0.2.0 以降の手順です。Next.js での入れ方や、日付の部品に必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+
 ```bash
-pnpm add @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css
 ```
 
 ```tsx
-// アプリのエントリで一度だけ読み込みます。
 import '@lily-ui/css/styles';
+import { Button } from '@lily-ui/react';
 
-import { ThemeProvider, Button } from '@lily-ui/react';
-
-export function App() {
-  return (
-    <ThemeProvider defaultMode="system">
-      <Button status="primary" onClick={() => alert('こんにちは')}>
-        こんにちは
-      </Button>
-    </ThemeProvider>
-  );
+export default function App() {
+  return <Button>保存する</Button>;
 }
 ```
 
-ダークモードで画面のちらつきを防ぐには、ドキュメントの `<head>` に `<ThemeScript />` を描画してください。詳しくは[テーマのドキュメント](../../docs/theming.md)を参照してください。
+配色は OS の設定に合わせて切り替わります。アプリの中で切り替えるときは `ThemeProvider` を使います。ダークモードで画面のちらつきを防ぐには、ページの `<head>` に `<ThemeScript />` を置いてください。詳しくは[テーマのドキュメント](../../docs/theming.md)にあります。
 
 ## 型安全なトークン
 

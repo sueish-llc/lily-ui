@@ -1,0 +1,403 @@
+@charset "UTF-8";
+
+/* Landing page. Flat bands of color that reach the edges of the screen, very
+ * large type for the three things to try, and plain text for the rest. The bands
+ * use palette steps, as FlowerField does, so the flowers keep their colors. */
+
+.home {
+  --home-gutter: var(--doc-gutter);
+
+  overflow-x: clip;
+}
+
+.home h2,
+.home h3,
+.home p {
+  margin: 0;
+}
+
+.home-display {
+  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.home-title {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-3);
+}
+
+.home .btn {
+  min-height: var(--lily-control-h-lg);
+}
+
+/* ── Field of lilies ── */
+
+.home-hero.lily-flower-field {
+  min-height: calc(100svh - var(--header-h));
+  padding: clamp(2rem, 6vw, 5rem) var(--home-gutter) var(--lily-space-6);
+}
+
+.home-hero .lily-flower-field__content {
+  display: grid;
+  gap: var(--lily-space-5);
+  width: 100%;
+  max-width: calc(var(--doc-max) - 2 * var(--home-gutter));
+  margin-inline: auto;
+}
+
+.home-hero__title.home-display {
+  margin: 0;
+  font-size: clamp(3.5rem, 17vw, 7rem);
+  line-height: 1.05;
+
+  /* One line, across the whole field. */
+  @media (width >= 60rem) {
+    font-size: clamp(5.5rem, 9.2vw, 7.75rem);
+
+    /* The full-width comma already leaves room before the second phrase. */
+    &:lang(ja) span + span {
+      margin-inline-start: -0.45em;
+    }
+
+    &:lang(en) {
+      font-size: clamp(4rem, 7.4vw, 6rem);
+    }
+  }
+}
+
+.home-phrases span {
+  display: inline-block;
+}
+
+.home-hero__lede {
+  justify-self: start;
+  max-width: 24em;
+  padding: var(--lily-space-1) var(--lily-space-2);
+  margin-inline: calc(var(--lily-space-2) * -1);
+  font-size: var(--lily-text-lg);
+
+  /* The color of the sky, so a tall lily never runs through the words. */
+  background: light-dark(var(--lily-color-primary-200), var(--lily-color-primary-900));
+  border-radius: var(--lily-radius-md);
+}
+
+/* ── Bands ── */
+
+.home-band {
+  padding: clamp(4rem, 10vw, 8rem) var(--home-gutter);
+  color: var(--lily-color-fg-default);
+  background: var(--lily-color-bg-canvas);
+}
+
+.home-band__inner {
+  display: grid;
+  gap: var(--lily-space-6);
+  max-width: calc(var(--doc-max) - 2 * var(--home-gutter));
+  margin-inline: auto;
+}
+
+.home-band__inner > * {
+  min-width: 0;
+}
+
+.home-band__inner > p,
+.home-split__text > p {
+  max-width: 38em;
+}
+
+.home-band--fan {
+  background: light-dark(var(--lily-color-accent-200), var(--lily-color-accent-800));
+}
+
+/* Dark in both themes, because the falling petals are pale. */
+.home-band--scatter {
+  --lily-color-fg-default: var(--lily-color-neutral-0);
+  --lily-color-bg-surface: var(--lily-color-primary-800);
+  --lily-color-primary: var(--lily-color-primary-300);
+  --lily-color-primary-hover: var(--lily-color-primary-200);
+  --lily-color-primary-active: var(--lily-color-primary-100);
+  --lily-color-on-primary: var(--lily-color-neutral-950);
+  --lily-color-border-control: var(--lily-color-primary-300);
+  --lily-color-focus-ring: var(--lily-color-neutral-0);
+
+  background: var(--lily-color-primary-900);
+}
+
+.home-band--start,
+.home-band--all {
+  background: light-dark(var(--lily-color-primary-100), var(--lily-color-primary-900));
+}
+
+.home-split__text {
+  display: grid;
+  gap: var(--lily-space-5);
+}
+
+@media (width >= 60rem) {
+  .home-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--lily-space-16);
+    align-items: center;
+  }
+
+  .home-split--top {
+    align-items: start;
+  }
+}
+
+/* ── Cards ── */
+
+.home-lily {
+  display: block;
+  width: 100%;
+}
+
+.home-tile__body {
+  display: grid;
+  gap: var(--lily-space-2);
+  padding: var(--lily-space-5);
+}
+
+.home-tile h3 {
+  font-size: var(--lily-text-xl);
+}
+
+.home-tile__control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-2) var(--lily-space-4);
+  align-items: center;
+  min-height: 6.5rem;
+}
+
+.home-tile__number {
+  font-size: var(--lily-text-2xl);
+  font-weight: 700;
+}
+
+.home-tile__progress {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 100 / 80;
+  background: light-dark(var(--lily-color-success-100), var(--lily-color-success-700));
+}
+
+.home-tile--small .home-tile__body {
+  padding: var(--lily-space-3) var(--lily-space-4) var(--lily-space-4);
+}
+
+.home-tile--small h3 {
+  font-size: clamp(var(--lily-text-sm), 4vw, var(--lily-text-lg));
+}
+
+.home-fan {
+  --lily-card-fan-width: 22rem;
+
+  /* Use the whole screen on a phone, so five stars fit on a card. */
+  margin-inline: calc(var(--home-gutter) * -1);
+
+  @media (width >= 60rem) {
+    margin-inline: 0;
+  }
+}
+
+.home-fan .lily-rating {
+  margin-inline: calc(var(--lily-space-3) * -1);
+}
+
+.home-table {
+  display: grid;
+  gap: var(--lily-space-4);
+}
+
+/* One row with free space around it, so there is somewhere to throw a card. */
+@media (width >= 60rem) {
+  .home-table .lily-card-table {
+    --lily-card-table-width: 8.5rem;
+  }
+
+  .home-table .lily-card-table__list {
+    padding-block: var(--lily-space-20) var(--lily-space-24);
+  }
+}
+
+.home-table__result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--lily-space-4);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--lily-control-h-md);
+}
+
+/* The brand colors are too close to the bands. */
+.home a:not(.btn) {
+  color: inherit;
+}
+
+.home a:focus-visible {
+  outline-color: var(--lily-color-fg-default);
+}
+
+.home-table__result a,
+.home-band__inner > p > a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+/* ── Petals ── */
+
+.home-scatter {
+  display: grid;
+  gap: var(--lily-space-4);
+}
+
+.home-scatter > .lily-button {
+  justify-self: center;
+}
+
+.home-code {
+  padding: var(--lily-space-4);
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--lily-font-mono);
+  font-size: var(--lily-text-sm);
+  line-height: 1.7;
+  color: var(--lily-color-fg-default);
+  background: var(--lily-color-bg-surface);
+  border-radius: var(--lily-radius-lg);
+}
+
+.home-code code {
+  font: inherit;
+}
+
+.home-code--wrap {
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.home-scatter__status {
+  min-height: 1.7em;
+  text-align: center;
+}
+
+/* ── Why ── */
+
+.home-cover {
+  display: grid;
+  gap: var(--lily-space-4);
+}
+
+.home .home-cover__label {
+  margin-bottom: var(--lily-space-3);
+  font-weight: 700;
+}
+
+.home-cover__code {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--lily-font-mono);
+  font-size: var(--lily-text-lg);
+}
+
+.home-parts {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--lily-space-6) var(--lily-space-10);
+  margin: var(--lily-space-6) 0 0;
+}
+
+.home-parts dt {
+  margin-bottom: var(--lily-space-2);
+  font-size: var(--lily-text-lg);
+  font-weight: 700;
+}
+
+.home-parts dd {
+  margin: 0;
+}
+
+/* ── Start ── */
+
+.home-note {
+  padding-inline-start: var(--lily-space-4);
+  font-weight: 700;
+  border-inline-start: 4px solid var(--lily-color-primary);
+}
+
+.home-start,
+.home-start__ways,
+.home-start__way {
+  display: grid;
+  gap: var(--lily-space-4);
+}
+
+.home-start > .lily-segmented {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.home-start__ways {
+  gap: var(--lily-space-10);
+  margin-top: var(--lily-space-4);
+}
+
+.home-start__way {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.home-start__way h3,
+.home-checks h3 {
+  font-size: var(--lily-text-xl);
+}
+
+.home-start__way .lily-copy-button {
+  background: var(--lily-color-bg-surface);
+  justify-self: start;
+}
+
+/* ── Checks ── */
+
+.home-checks {
+  display: grid;
+  gap: var(--lily-space-8);
+}
+
+.home-checks ul {
+  display: grid;
+  gap: var(--lily-space-3);
+  padding-inline-start: 1.25em;
+  margin: var(--lily-space-3) 0 0;
+}
+
+@media (width >= 60rem) {
+  .home-parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-start__ways,
+  .home-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lily-space-12);
+  }
+}
+
+@media (width < 22.5rem) {
+  .home-fan .lily-rating {
+    margin-inline: calc(var(--lily-space-5) * -1);
+  }
+}

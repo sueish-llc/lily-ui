@@ -2,16 +2,14 @@
 
 # Lily UI
 
-> A token-driven, accessible design system — a framework-agnostic **CSS library**
-> plus matching component libraries for **React**, **Vue**, and
-> **Web Components**, in a pnpm monorepo.
+UI components for React, Vue and Web Components: lilies that bloom when you touch them, cards you can throw and shuffle, petals to scatter, and the everyday parts such as date pickers and tables.
 
-Lily UI provides both a low-level styling system (design tokens + utility
-classes, usable anywhere) and a high-level component set covering the full range
-of common UI components — the same set in React, Vue, and framework-agnostic
-custom elements — built around **accessibility (WCAG 2.1 AAA)**,
-**SSR/SSG safety**, **dark mode / custom themes**, and a Japanese-first type
-system (recommended face: LINE Seed, SIL Open Font License 1.1).
+[Try it on the site](https://sueish-llc.github.io/lily-ui/en/) · [Getting started](docs/en/getting-started.md) · [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
+
+- The three packages have the same components with the same class names and the same look. Nearly every component is compared across them in a real browser.
+- The accessibility target is WCAG 2.1 AAA. The tests only run in Chromium; Safari, Firefox and screen readers have not been checked yet. See [Accessibility](docs/en/accessibility.md).
+- Light and dark themes are included, and colors and spacing are CSS custom properties you can change.
+- Prop names and their values are uniform, which makes the components easy for AI agents to use.
 
 ## Packages
 
@@ -25,24 +23,24 @@ system (recommended face: LINE Seed, SIL Open Font License 1.1).
 | [`@lily-ui/docs`](apps/docs)           | Brand / documentation site (Astro), deployed to GitHub Pages.                          | 🚫 private |
 | [`@lily-ui/e2e`](apps/e2e)             | Real-browser tests and the accessibility audit.                                        | 🚫 private |
 
-## Quick start
+## Getting started
+
+For version 0.2.0 or later. Until 0.2.0 is on npm, these commands install 0.1.0, so please wait for the release. This is the React example; [Getting started](docs/en/getting-started.md) also covers Vue, Web Components and Next.js.
 
 ```bash
-pnpm add @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css
 ```
 
 ```tsx
 import '@lily-ui/css/styles';
-import { ThemeProvider, Button } from '@lily-ui/react';
+import { Button } from '@lily-ui/react';
 
-export function App() {
-  return (
-    <ThemeProvider defaultMode="system">
-      <Button status="primary">こんにちは</Button>
-    </ThemeProvider>
-  );
+export default function App() {
+  return <Button>Save</Button>;
 }
 ```
+
+To leave it to an AI agent, use [this request](docs/en/getting-started.md#leave-it-to-an-agent).
 
 ## Develop (monorepo)
 
@@ -56,10 +54,9 @@ pnpm lint             # eslint + stylelint
 
 Requires **pnpm** (`corepack enable`) and **Node 26+** — the project targets
 Node 26, whose runtime ships the [Temporal API](https://tc39.es/proposal-temporal/docs/)
-natively. Date helpers in `@lily-ui/react` are built on Temporal; runtimes
-without native support (older Node, most browsers) should load a polyfill such
-as [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill) at app
-startup (`import 'temporal-polyfill/global';`).
+natively. The date helpers are built on it. To use the
+date components in an app, see
+[Date and time components](docs/en/getting-started.md#date-and-time-components).
 
 ## Documentation
 
@@ -67,8 +64,9 @@ Docs are bilingual. Japanese is the source of truth (in `docs/`); English
 translations live in [`docs/en/`](docs/en/). Each page links to the other
 language at the top.
 
+- [Getting started](docs/en/getting-started.md)
 - [Design language — 彩 (Sai)](docs/design-language.md) — the worldview behind every token
-- [AI usage guide](CLAUDE.md) — conventions for humans & AI agents
+- [AI usage guide](docs/en/ai-usage.md)
 - [Architecture](docs/architecture.md)
 - [Theming & dark mode](docs/theming.md)
 - [Typography & LINE Seed setup](docs/typography.md)

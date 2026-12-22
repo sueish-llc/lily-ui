@@ -1,103 +1,118 @@
 ---
-import { useTranslations, type Locale } from '../i18n/ui';
+import '../styles/home.scss';
+import reactPackage from '@lily-ui/react/package.json';
+import type { Locale } from '../i18n/ui';
 import { localePath } from '../i18n/paths';
-import { categoryGroups, components, foundationComponents } from '../registry';
-import { foundations } from '../registry/foundations';
+import { fill, homeCopy } from '../i18n/home';
+import { components } from '../registry';
+import Hero from '../islands/home/Hero';
+import Fan from '../islands/home/Fan';
+import Table from '../islands/home/Table';
+import Scatter from '../islands/home/Scatter';
+import Cover from '../islands/home/Cover';
+import Start from '../islands/home/Start';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const t = useTranslations(locale);
-const groups = categoryGroups(locale);
-const GITHUB = 'https://github.com/sueish-llc/lily-ui';
-
-const principles = ['a11y', 'tokens', 'theming', 'ai'] as const;
-// Japanese sentences run together with a full stop; English needs a space.
-const lede = locale === 'ja'
-  ? `${t('site.tagline')}。${t('site.description')}`
-  : `${t('site.tagline')}. ${t('site.description')}`;
+const copy = homeCopy[locale];
+const REPO = 'https://github.com/sueish-llc/lily-ui/blob/main';
+const docs = locale === 'ja' ? 'docs' : 'docs/en';
+const componentsHref = localePath(locale, 'components/');
+// The steps are written for 0.2.0. The note goes away with the version bump.
+const pending = reactPackage.version.startsWith('0.1.');
 ---
 
-<section class="page">
-  <div class="hero">
-    <p class="hero__eyebrow reveal reveal-1">{t('home.hero.eyebrow')}</p>
-    <h1 class="hero__title reveal reveal-2">
-      <span class="accent">Lily UI</span>
-    </h1>
-    <p class="hero__lede reveal reveal-3">{lede}</p>
-    <div class="hero__cta reveal reveal-4">
-      <a class="btn btn--primary" href={localePath(locale, 'components/')}>
-        {t('home.hero.cta.components')}
-      </a>
-      <a class="btn btn--ghost" href={GITHUB} rel="noopener noreferrer" target="_blank">
-        {t('home.hero.cta.github')}
-      </a>
-    </div>
-  </div>
+<main id="main" class="home">
+  <Hero client:load copy={copy.hero} componentsHref={componentsHref} />
 
-  <section class="section">
-    <h2 class="section__title">{t('home.frameworks.title')}</h2>
-    <p class="section__body">{t('home.frameworks.body')}</p>
-    <div class="comp-frameworks">
-      <span class="fw-badge">React</span>
-      <span class="fw-badge">Vue</span>
-      <span class="fw-badge">Web Components</span>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section__title">{t('home.principles.title')}</h2>
-    <div class="feature-grid">
-      {
-        principles.map((key) => (
-          <article class="feature">
-            <h3>{t(`home.principles.${key}.title`)}</h3>
-            <p>{t(`home.principles.${key}.body`)}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section__title">
-      {t('home.catalog.title')}
-      <span class="translation-note"> · {components.length}</span>
-    </h2>
-    <div class="catalog__cat">
-      <h3 class="catalog__cat-title">{t('nav.foundations')}</h3>
-      <div class="catalog">
-        {
-          foundations.map((f) => (
-            <a class="cat-card" href={localePath(locale, `foundations/${f.id}/`)}>
-              <span class="cat-card__name">{f.title[locale]}</span>
-            </a>
-          ))
-        }
-        {
-          foundationComponents.map((c) => (
-            <a class="cat-card" href={localePath(locale, `components/${c.id}/`)}>
-              <span class="cat-card__name">{c.displayName}</span>
-            </a>
-          ))
-        }
+  <section class="home-band home-band--fan">
+    <div class="home-band__inner home-split">
+      <div class="home-split__text">
+        <h2 class="home-display">{copy.fan.title}</h2>
+        <p>{copy.fan.body}</p>
       </div>
+      <Fan client:load copy={copy.fan} locale={locale} />
     </div>
-
-    {
-      groups.map((group) => (
-        <div class="catalog__cat">
-          <h3 class="catalog__cat-title">{group.label}</h3>
-          <div class="catalog">
-            {group.components.map((c) => (
-              <a class="cat-card" href={localePath(locale, `components/${c.id}/`)}>
-                <span class="cat-card__name">{c.displayName}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))
-    }
   </section>
-</section>
+
+  <section class="home-band">
+    <div class="home-band__inner">
+      <h2 class="home-display">{copy.table.title}</h2>
+      <p>{copy.table.body}</p>
+      <Table client:load copy={copy.table} base={componentsHref} />
+    </div>
+  </section>
+
+  <section class="home-band home-band--scatter">
+    <div class="home-band__inner home-split">
+      <div class="home-split__text">
+        <h2 class="home-display">{copy.scatter.title}</h2>
+        <p>{copy.scatter.body}</p>
+      </div>
+      <Scatter client:load copy={copy.scatter} />
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="home-band__inner home-split home-split--top">
+      <div class="home-split__text">
+        <h2 class="home-title home-phrases">
+          <span>{copy.why.title[0]}</span> <span>{copy.why.title[1]}</span>
+        </h2>
+        {copy.why.body.map((text) => <p>{text}</p>)}
+      </div>
+      <Cover client:load copy={copy.why} />
+      <dl class="home-parts">
+        {
+          copy.why.parts.map(({ title, text }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="home-band home-band--start" id="start">
+    <div class="home-band__inner">
+      <h2 class="home-title">{copy.start.title}</h2>
+      {pending && <p class="home-note">{copy.start.pending}</p>}
+      <p>{copy.start.body}</p>
+      <Start client:load copy={copy.start} locale={locale} />
+      <p><a href={`${REPO}/${docs}/getting-started.md`}>{copy.start.guide}</a></p>
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="home-band__inner">
+      <h2 class="home-title">{copy.checks.title}</h2>
+      <p>{copy.checks.body}</p>
+      <div class="home-checks">
+        <div>
+          <h3>{copy.checks.done}</h3>
+          <ul>{copy.checks.doneItems.map((text) => <li>{text}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{copy.checks.open}</h3>
+          <ul>{copy.checks.openItems.map((text) => <li>{text}</li>)}</ul>
+        </div>
+      </div>
+      <p><a href={`${REPO}/${docs}/accessibility.md`}>{copy.checks.link}</a></p>
+    </div>
+  </section>
+
+  <section class="home-band home-band--all">
+    <div class="home-band__inner">
+      <h2 class="home-title">{copy.all.title}</h2>
+      <p>{fill(copy.all.body, { count: components.length })}</p>
+      <p class="home-links">
+        <a class="btn btn--primary" href={componentsHref}>{copy.all.link}</a>
+        <a class="btn btn--ghost" href={`${import.meta.env.BASE_URL}storybook/`}>{copy.all.storybook}</a>
+      </p>
+    </div>
+  </section>
+</main>

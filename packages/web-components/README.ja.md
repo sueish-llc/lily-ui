@@ -2,7 +2,7 @@
 
 # @lily-ui/web-components
 
-Lily UI の、アクセシブル（WCAG 2.1 AAA）でフレームワークに依存しない Web Components です。カスタム要素なので、どのフレームワークにも、フレームワークを使わないページにもそのまま置けます。コンポーネントの構成は [`@lily-ui/react`](../react) と一対一で対応していて、クラス名も DOM もアクセシビリティも同じです。
+フレームワークに依存しない、Lily UI の Web Components です。アクセシビリティは WCAG 2.1 の AAA を目標にしています。カスタム要素なので、どのフレームワークにも、フレームワークを使わないページにもそのまま置けます。コンポーネントの構成は [`@lily-ui/react`](../react) とほぼ一対一で対応していて、クラス名、DOM の構造、ARIA 属性、キーボード操作をそろえています。
 
 ## light DOM で描画する設計
 
@@ -10,8 +10,10 @@ Lily のスタイルはグローバルな [`@lily-ui/css`](../css) 層（素の�
 
 ## インストール
 
+0.2.0 以降の手順です。日付の部品に必要な準備は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md)にあります。
+
 ```bash
-pnpm add @lily-ui/web-components @lily-ui/css
+npm install @lily-ui/web-components @lily-ui/css
 ```
 
 ```ts
@@ -29,7 +31,7 @@ import '@lily-ui/web-components/define'; // すべての <lily-*> 要素を登�
 </lily-card>
 ```
 
-一部の要素だけ自分で登録したい場合は、`/define` の import をやめてレジストリを呼びます。
+登録するタイミングを自分で決めたい場合は、`/define` を読み込まず、`defineLilyElements()` を呼びます。
 
 ```ts
 import { defineLilyElements } from '@lily-ui/web-components';

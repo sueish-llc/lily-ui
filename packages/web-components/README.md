@@ -2,10 +2,10 @@
 
 # @lily-ui/web-components
 
-Accessible (WCAG 2.1 AAA), **framework-agnostic Web Components** for Lily UI —
+Accessible (built for WCAG 2.1 AAA), **framework-agnostic Web Components** for Lily UI —
 custom elements you can drop into any framework (or none). The component set
-mirrors [`@lily-ui/react`](../react) one-for-one — same class names, same DOM,
-same accessibility.
+mirrors [`@lily-ui/react`](../react) almost one-for-one, with the same class names,
+DOM structure, ARIA attributes and keyboard behavior.
 
 ## Light-DOM by design
 
@@ -18,8 +18,10 @@ output — fully themeable, with native semantics and event bubbling intact.
 
 ## Install
 
+For version 0.2.0 or later. [Getting started](https://github.com/sueish-llc/lily-ui/blob/main/docs/en/getting-started.md) also covers what the date components need.
+
 ```bash
-pnpm add @lily-ui/web-components @lily-ui/css
+npm install @lily-ui/web-components @lily-ui/css
 ```
 
 ```ts
@@ -37,8 +39,8 @@ import '@lily-ui/web-components/define'; // registers all <lily-*> elements
 </lily-card>
 ```
 
-Prefer to register a subset yourself? Skip the `/define` import and call the
-registry:
+To choose when the elements are registered, skip the `/define` import and call
+`defineLilyElements()`:
 
 ```ts
 import { defineLilyElements } from '@lily-ui/web-components';
