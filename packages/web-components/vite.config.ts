@@ -14,15 +14,18 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
-        index: resolve(__dirname, 'src/index.ts'),
-        define: resolve(__dirname, 'src/define.ts'),
-        tokens: resolve(__dirname, 'src/tokens/index.ts'),
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        define: resolve(import.meta.dirname, 'src/define.ts'),
+        tokens: resolve(import.meta.dirname, 'src/tokens/index.ts'),
       },
       formats: ['es', 'cjs'],
       fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
     },
     sourcemap: true,
-    rollupOptions: {
+    // Fixed on purpose: Vite raises its default with each major, which would
+    // quietly drop older browsers for the people using this package.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    rolldownOptions: {
       external: [/^@lily-ui\/css/],
       output: {
         preserveModules: true,
