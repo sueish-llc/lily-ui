@@ -3,8 +3,10 @@
 // -----------------------------------------------------------------------------
 // Consumers import this once: `import '@lily-ui/css/styles';`
 //
-// Order matters: tokens/theme first (define the variables), then reset, then
-// utilities and component styles that consume them.
+// Order matters: tokens/theme first (define the variables), then reset, motion
+// and effects, component styles, and last the utilities. A utility such as
+// `.lily-gap-8` has the same specificity as a component class, so it has to come
+// later to win.
 //
 // Note: fonts (fonts.scss -> dist/fonts.css) are intentionally NOT included
 // here. See that file and docs/typography.md for the opt-in font setup.
@@ -19,7 +21,6 @@
 @use 'themes/root';
 @use 'themes/density';
 @use 'reset';
-@use 'utilities/generate';
 @use 'utilities/animations';
 @use 'utilities/effects';
 
@@ -147,3 +148,6 @@
 @use 'components/before-after';
 @use 'components/bloom-reveal';
 @use 'components/scroll-stack';
+
+// Utilities, after everything they adjust
+@use 'utilities/generate';
