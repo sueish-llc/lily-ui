@@ -2,16 +2,15 @@
 
 # Lily UI
 
-> A token-driven, accessible design system — a framework-agnostic **CSS library**
-> plus matching component libraries for **React**, **Vue**, and
-> **Web Components**, in a pnpm monorepo.
+A WCAG 2.1 AAA design system that looks and behaves the same in React, Vue and Web Components. It supports SSR and SSG, dark mode and custom themes, and is typeset with Japanese in mind first.
 
-Lily UI provides both a low-level styling system (design tokens + utility
-classes, usable anywhere) and a high-level component set covering the full range
-of common UI components — the same set in React, Vue, and framework-agnostic
-custom elements — built around **accessibility (WCAG 2.1 AAA)**,
-**SSR/SSG safety**, **dark mode / custom themes**, and a Japanese-first type
-system (recommended face: LINE Seed, SIL Open Font License 1.1).
+[Try it on the site](https://sueish-llc.github.io/lily-ui/en/) · [Getting started](docs/en/getting-started.md) · [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
+
+- Contrast, keyboard use, visible focus and ARIA attributes are taken care of by the components. [Accessibility](docs/en/accessibility.md) lists what is checked and what is left to you.
+- Class names and the look are the same in React, Vue and Web Components. Nearly every component is compared in CI.
+- Colors and spacing are design tokens (CSS custom properties) you can change.
+- Prop names such as `size` and `status` are the same in every component.
+- There are components with flower motion too, such as a background of blooming lilies and scattering petals.
 
 ## Packages
 
@@ -25,24 +24,27 @@ system (recommended face: LINE Seed, SIL Open Font License 1.1).
 | [`@lily-ui/docs`](apps/docs)           | Brand / documentation site (Astro), deployed to GitHub Pages.                          | 🚫 private |
 | [`@lily-ui/e2e`](apps/e2e)             | Real-browser tests and the accessibility audit.                                        | 🚫 private |
 
-## Quick start
+## Getting started
+
+This is the React example; [Getting started](docs/en/getting-started.md) also covers Vue, Web Components and Next.js.
 
 ```bash
-pnpm add @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css @fontsource/line-seed-jp
 ```
 
 ```tsx
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
 import '@lily-ui/css/styles';
-import { ThemeProvider, Button } from '@lily-ui/react';
+import { Button } from '@lily-ui/react';
 
-export function App() {
-  return (
-    <ThemeProvider defaultMode="system">
-      <Button status="primary">こんにちは</Button>
-    </ThemeProvider>
-  );
+export default function App() {
+  return <Button>Save</Button>;
 }
 ```
+
+To leave it to an AI agent, use [this request](docs/en/getting-started.md#leave-it-to-an-agent).
 
 ## Develop (monorepo)
 
@@ -56,10 +58,9 @@ pnpm lint             # eslint + stylelint
 
 Requires **pnpm** (`corepack enable`) and **Node 26+** — the project targets
 Node 26, whose runtime ships the [Temporal API](https://tc39.es/proposal-temporal/docs/)
-natively. Date helpers in `@lily-ui/react` are built on Temporal; runtimes
-without native support (older Node, most browsers) should load a polyfill such
-as [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill) at app
-startup (`import 'temporal-polyfill/global';`).
+natively. The date helpers are built on it. To use the
+date components in an app, see
+[Date and time components](docs/en/getting-started.md#date-and-time-components).
 
 ## Documentation
 
@@ -67,8 +68,9 @@ Docs are bilingual. Japanese is the source of truth (in `docs/`); English
 translations live in [`docs/en/`](docs/en/). Each page links to the other
 language at the top.
 
+- [Getting started](docs/en/getting-started.md)
 - [Design language — 彩 (Sai)](docs/design-language.md) — the worldview behind every token
-- [AI usage guide](CLAUDE.md) — conventions for humans & AI agents
+- [AI usage guide](docs/en/ai-usage.md)
 - [Architecture](docs/architecture.md)
 - [Theming & dark mode](docs/theming.md)
 - [Language of built-in texts](docs/localization.md)

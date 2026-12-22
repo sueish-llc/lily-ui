@@ -47,7 +47,8 @@ const ja: Dict = {
   'fnd.copyHint': 'クリックでコピー',
   'fnd.sai.principles': '原則',
   'fnd.sai.soft': 'やわらかさは、大きめの角丸、広くぼかした影、控えめな動きで出します。',
-  'fnd.sai.warm': 'あたたかさは、笹百合（ささゆり）を主役の色に、藤（ふじ）の菫色を差し色にして添えます。',
+  'fnd.sai.warm':
+    'あたたかさは、笹百合（ささゆり）を主役の色に、藤（ふじ）の菫色を差し色にして添えます。',
   'fnd.sai.friendly': '親しみやすさは、色の役割を固定し、日本語をゆったり組むことで生まれます。',
   'fnd.sai.colors': '色の名前は和色で',
   'fnd.sai.colorsBody':
@@ -73,7 +74,7 @@ const ja: Dict = {
   'home.principles.title': '設計の指針',
   'home.principles.a11y.title': 'だれにとっても使いやすく',
   'home.principles.a11y.body':
-    '文字は背景との差をしっかり取って読みやすく、操作はキーボードだけでも完結します。いま操作している場所も常に見え、動きは控えめです。見やすさの国際基準 WCAG の最高ランク AAA に合わせています。',
+    '文字は背景との差をしっかり取って読みやすく、操作はキーボードだけでも完結します。いま操作している場所も常に見え、動きを減らす設定にも対応します。見やすさの国際基準 WCAG の最高ランク AAA に合わせています。',
   'home.principles.tokens.title': 'デザイントークン',
   'home.principles.tokens.body':
     '色・余白・角丸・影は、あらかじめ名前を付けた値（トークン）で指定します。数値やカラーコードを毎回直接書くことはありません。',
@@ -84,6 +85,8 @@ const ja: Dict = {
   'home.principles.ai.body':
     '部品の名前や設定項目、ファイルの並べ方をそろえてあるので、決まりに沿うだけで正しいコードを書けます。AI にコードを書かせるときも迷いません。',
   'home.catalog.title': 'コンポーネント一覧',
+  'catalog.new': '新着',
+  'catalog.newNote': '新着のバッジが付いているのは、{version} で追加した部品です。',
 
   'comp.summary': '概要',
   'comp.playground': 'プレイグラウンド',
@@ -95,7 +98,8 @@ const ja: Dict = {
   'comp.controls': 'その場で試す',
   'comp.copy': 'コピー',
   'comp.copied': 'コピーしました',
-  'comp.noPreview': 'このコンポーネントは、画面上で動かして試せる表示にまだ対応していません。下のコードをご覧ください。',
+  'comp.noPreview':
+    'このコンポーネントは、画面上で動かして試せる表示にまだ対応していません。下のコードをご覧ください。',
   'comp.install': 'インストール',
   'comp.import': '読み込み',
   'comp.category': 'カテゴリ',
@@ -108,11 +112,14 @@ const ja: Dict = {
   'prop.description': '説明',
   'prop.required': '必須',
 
-  'a11y.contrast': '文字と背景の明るさの差をしっかり取り、読みやすくしています。ライトでもダークでも、見やすさの国際基準 WCAG の最高ランク AAA（明るさの差が 7:1 以上）を満たします。',
+  'a11y.contrast':
+    '文字と背景の明るさの差をしっかり取り、読みやすくしています。ライトでもダークでも、見やすさの国際基準 WCAG の最高ランク AAA（明るさの差が 7:1 以上）を満たします。',
   'a11y.keyboard': 'マウスがなくても、キーボードだけですべての操作ができます。',
   'a11y.focus': 'いまどこを操作しているかを示す枠（フォーカスの囲み）が、常にはっきり見えます。',
-  'a11y.motion': '利用者が「画面の動きを減らす」設定にしているときは、過剰なアニメーションを止めます。',
-  'a11y.note': 'どのコンポーネントも、だれにとっても使いやすいように、見やすさの国際基準 WCAG の最高ランク AAA（WCAG 2.1 AAA）を満たすよう作っています。',
+  'a11y.motion':
+    '利用者が「画面の動きを減らす」設定にしているときは、過剰なアニメーションを止めます。',
+  'a11y.note':
+    'どのコンポーネントも、だれにとっても使いやすいように、見やすさの国際基準 WCAG の最高ランク AAA（WCAG 2.1 AAA）を満たすよう作っています。',
 
   'footer.builtWith': 'このサイト自体、Lily UI のトークンで作っています。',
   'footer.license': 'MIT License',
@@ -153,8 +160,10 @@ const en: Dict = {
   'fnd.motion.play': 'Click or hover to play',
   'fnd.copyHint': 'Click to copy',
   'fnd.sai.principles': 'Principles',
-  'fnd.sai.soft': 'Softness comes from larger corner radii, wide soft shadows, and restrained motion.',
-  'fnd.sai.warm': 'Warmth leads with the sasayuri lily and adds fuji-wisteria violet as the accent.',
+  'fnd.sai.soft':
+    'Softness comes from larger corner radii, wide soft shadows, and restrained motion.',
+  'fnd.sai.warm':
+    'Warmth leads with the sasayuri lily and adds fuji-wisteria violet as the accent.',
   'fnd.sai.friendly':
     'Approachability comes from fixed color roles and Japanese set with room to breathe.',
   'fnd.sai.colors': 'Named after traditional Japanese colors',
@@ -192,6 +201,8 @@ const en: Dict = {
   'home.principles.ai.body':
     'Uniform prop names, class names, and file layout let an agent infer correct code from convention.',
   'home.catalog.title': 'Component catalog',
+  'catalog.new': 'New',
+  'catalog.newNote': 'The New badge marks the components added in {version}.',
 
   'comp.summary': 'Overview',
   'comp.playground': 'Playground',

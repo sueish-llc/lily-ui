@@ -2,9 +2,15 @@
 
 # Lily UI
 
-> トークン駆動でアクセシブルなデザインシステムです。フレームワークに依存しない CSS ライブラリと、React・Vue・Web Components それぞれのコンポーネントライブラリを、pnpm モノレポで提供しています。
+React・Vue・Web Components のどれでも同じ見た目と操作感になる、WCAG 2.1 AAA 準拠のデザインシステムです。SSR と SSG、ダークモードとカスタムテーマに対応し、日本語の組版を先に考えて作っています。
 
-Lily UI は2つの層からできています。どこでも使える低レベルのスタイリング基盤（デザイントークンとユーティリティクラス）と、よくある UI コンポーネントをひととおりそろえた高レベルのコンポーネント群です。コンポーネントは React・Vue・カスタム要素の3つで同じものを提供します。アクセシビリティ（WCAG 2.1 AAA）、SSR と SSG での安全性、ダークモードとカスタムテーマ、そして日本語ファーストの組版を軸に作っています。推奨書体は LINE Seed（SIL Open Font License 1.1）です。
+[紹介ページ](https://sueish-llc.github.io/lily-ui/) ・ [利用方法](docs/getting-started.md) ・ [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
+
+- コントラスト、キーボード操作、フォーカスの表示、ARIA 属性などには、部品の側で対応しています。検査の範囲と、使う側で必要な対応は[アクセシビリティ](docs/accessibility.md)にあります。
+- React、Vue、Web Components のクラス名と見た目は同じです。ほぼすべての部品を CI で比べています。
+- 色や余白は、デザイントークン（CSS カスタムプロパティ）で変えられます。
+- `size` や `status` などの props の名前は、すべての部品で共通です。
+- 百合が咲く背景や花びらを散らす演出など、花が動く部品もあります。
 
 ## パッケージ
 
@@ -17,24 +23,27 @@ Lily UI は2つの層からできています。どこでも使える低レベ�
 | [`@lily-ui/storybook`](apps/storybook) | Storybook のドキュメントとプレビューサイト。                                                                     | 🚫 非公開 |
 | [`@lily-ui/docs`](apps/docs)           | ブランド兼ドキュメントサイト（Astro）。GitHub Pages で公開。                                                     | 🚫 非公開 |
 
-## クイックスタート
+## 利用方法
+
+React の例です。Vue、Web Components、Next.js の手順は[利用方法](docs/getting-started.md)にあります。
 
 ```bash
-pnpm add @lily-ui/react @lily-ui/css
+npm install @lily-ui/react @lily-ui/css @fontsource/line-seed-jp
 ```
 
 ```tsx
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
 import '@lily-ui/css/styles';
-import { ThemeProvider, Button } from '@lily-ui/react';
+import { Button } from '@lily-ui/react';
 
-export function App() {
-  return (
-    <ThemeProvider defaultMode="system">
-      <Button status="primary">こんにちは</Button>
-    </ThemeProvider>
-  );
+export default function App() {
+  return <Button>保存する</Button>;
 }
 ```
+
+AI エージェントに頼む場合の[依頼文の例](docs/getting-started.md#エージェントに頼む)もあります。
 
 ## 開発（モノレポ）
 
@@ -46,14 +55,15 @@ pnpm build            # 公開4パッケージ（css・react・vue・web-compone
 pnpm lint             # eslint と stylelint
 ```
 
-pnpm（`corepack enable`）と Node 26 以上が必要です。Node 26 を対象にしているのは、ランタイムが [Temporal API](https://tc39.es/proposal-temporal/docs/) をネイティブに備えているからです。`@lily-ui/react` の日付ヘルパーは Temporal を前提にしているので、ネイティブ対応がないランタイム（古い Node やほとんどのブラウザ）では、アプリ起動時に [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill) などのポリフィルを読み込んでください（`import 'temporal-polyfill/global';`）。
+pnpm（`corepack enable`）と Node 26 以上が必要です。Node 26 を対象にしているのは、ランタイムが [Temporal API](https://tc39.es/proposal-temporal/docs/) をネイティブに備えているからです。`@lily-ui/react` の日付ヘルパーは Temporal を前提にしています。利用する側で必要な準備は、[日付や時刻のコンポーネント](docs/getting-started.md#日付や時刻のコンポーネント)にあります。
 
 ## ドキュメント
 
 ドキュメントは日英の二言語です。日本語が正で、`docs/` 直下にあります。英語の訳は [`docs/en/`](docs/en/) にあります。各ページの先頭から、もう一方の言語へ行き来できます。
 
+- [利用方法](docs/getting-started.md)
 - [デザイン言語「彩（さい）」](docs/design-language.md)（すべてのトークンの土台となる世界観）
-- [AI 向けの使い方ガイド](CLAUDE.md)（人にも AI にも共通の規約）
+- [AI 利用ガイド](docs/ai-usage.md)
 - [アーキテクチャ](docs/architecture.md)
 - [テーマとダークモード](docs/theming.md)
 - [文言の言語](docs/localization.md)

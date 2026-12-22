@@ -4,7 +4,7 @@
 
 How to add Lily UI to a new project and show one button.
 
-This guide is for version 0.2.0 or later. Until 0.2.0 is on npm, the commands install 0.1.0. Some of its prop names are different and it has none of the blooming components, so please wait for the release. `npm ls @lily-ui/css` shows which version you have.
+This guide is for version 0.2.0 or later. Version 0.1.0 has some different prop names and none of the flower components. `npm ls @lily-ui/css` shows which version you have.
 
 Keep `@lily-ui/css` and the package for your framework on the same version.
 
@@ -105,6 +105,12 @@ The `<lily-*>` elements now work in your HTML:
 <lily-button>Save</lily-button>
 ```
 
+## Projects that already have screens
+
+The steps above are for a new project and replace its first screen. To keep yours, install the packages and add only the imports and components you need. Keep your own CSS, such as `index.css`, and load it after `@lily-ui/css/styles`. Colors and typefaces set in your own CSS win over Lily UI, so remove them where you want the two to match.
+
+In Web Components, don't set `textContent` or `innerHTML` on `<lily-button>`. That removes the button inside, and the keyboard no longer reaches it. To change the text, put a `<span>` inside and change its text.
+
 ## Typeface
 
 Lily UI is designed for LINE Seed JP, but the font files are not included. Install this package. Without it, the page uses a font already on the device.
@@ -113,7 +119,7 @@ Lily UI is designed for LINE Seed JP, but the font files are not included. Insta
 npm install @fontsource/line-seed-jp
 ```
 
-Add these three lines to the first file your app loads. In Next.js, that is `app/layout.tsx`.
+Add these three lines to the first file your app loads: `src/main.tsx` for React and `src/main.ts` for Vue and Web Components in the Vite templates, and `app/layout.tsx` in Next.js.
 
 ```ts
 import '@fontsource/line-seed-jp/400.css';
@@ -122,6 +128,10 @@ import '@fontsource/line-seed-jp/800.css';
 ```
 
 [Typography](typography.md) explains how to host the files yourself.
+
+## Language of the built-in texts
+
+Texts the components bring along, such as "Close" and "Next month", are in English unless you set a language. For a Japanese page, wrap the app in `LocaleProvider`. See [Localization](localization.md) for the three packages.
 
 ## Date and time components
 
@@ -160,6 +170,24 @@ export default function Page() {
 ## Light and dark
 
 By default the colors follow the light or dark setting of the visitor's system. Write `<html data-theme="light">` to stay light. [Theming & dark mode](theming.md) shows how to add a switch.
+
+## Leave it to an agent
+
+To have an AI agent add Lily UI, give it this text. If you don't use React, change the name of the runtime and the package (`@lily-ui/react`).
+
+```text
+Add Lily UI to this project (React).
+
+1. Read https://raw.githubusercontent.com/sueish-llc/lily-ui/main/docs/en/getting-started.md and follow the React steps to install @lily-ui/react and @lily-ui/css, version 0.2.0 or later, and load the typeface.
+2. Replace one button on an existing screen with the Lily UI Button.
+3. Check that the build passes and that the button works with the keyboard, then tell me which files you changed.
+```
+
+There is also a skill that explains how to use Lily UI. This command adds it to your agent. It is written for 0.2.0 or later. See the [AI usage guide](ai-usage.md).
+
+```bash
+npx skills add sueish-llc/lily-ui
+```
 
 ## What to read next
 

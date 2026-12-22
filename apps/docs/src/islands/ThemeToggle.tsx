@@ -94,7 +94,7 @@ export default function ThemeToggle({ labels }: ThemeToggleProps) {
       type="button"
       className="theme-toggle"
       onClick={cycle}
-      aria-label={`${labels.toggle} (${labelFor[mode]})`}
+      aria-label={`${labelFor[mode]} ${labels.toggle}`}
       title={`${labels.toggle}: ${labelFor[mode]}`}
     >
       <span className="theme-toggle__icon">{ICON[mode]}</span>

@@ -129,12 +129,36 @@ a {
   margin-inline-start: auto;
 }
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
   color: var(--lily-color-fg-muted);
   text-decoration: none;
   font-weight: 600;
 }
 .site-nav a:hover {
   color: var(--lily-color-fg-default);
+}
+
+/* Everything in the header and the footer is at least 44px. */
+.brand,
+.site-nav a,
+.docs-footer__legal a,
+.lang-switch__item,
+.theme-toggle,
+.header-nav-toggle {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+.lang-switch__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* The rounded frame would cut a ring drawn outside. */
+.lang-switch__item:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -5px;
+  border-radius: var(--lily-radius-pill, 999px);
 }
 
 /* GitHub / Storybook links with the brand mark to the left of the label. */
@@ -531,7 +555,7 @@ astro-island {
 
 .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
   gap: var(--lily-space-3, 0.75rem);
   margin-top: var(--lily-space-5, 1.25rem);
 }
@@ -560,6 +584,11 @@ astro-island {
   transform: translateY(-2px);
 }
 .cat-card__name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-1) var(--lily-space-2);
+  align-items: center;
+  justify-content: space-between;
   font-weight: 700;
   font-size: var(--lily-text-md, 1rem);
 }
@@ -621,7 +650,7 @@ astro-island {
   padding: 0.2rem 0.6rem;
   border-radius: var(--lily-radius-pill, 999px);
   background: var(--lily-color-accent-subtle);
-  color: var(--lily-color-accent-text);
+  color: var(--lily-color-fg-default);
 }
 
 .comp-section {
