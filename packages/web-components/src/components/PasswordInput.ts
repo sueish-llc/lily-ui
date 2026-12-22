@@ -66,14 +66,18 @@ export class LilyPasswordInput extends LilyElement {
     const toggle = h('button', {
       class: `${CLASS}__toggle`,
       attrs: { type: 'button', 'aria-label': this.attr('toggle-label', 'Show password'), disabled },
+      html: `<svg class="${CLASS}__icon" viewBox="0 0 24 24" aria-hidden="true">${EYE}</svg>`,
     });
+    const icon = toggle.firstElementChild!;
 
     // Updated in place: a re-render would drop focus and the caret position.
     const setVisible = (visible: boolean) => {
       this.visible = visible;
       input.type = visible ? 'text' : 'password';
       toggle.setAttribute('aria-pressed', String(visible));
-      toggle.innerHTML = `<svg class="${CLASS}__icon" viewBox="0 0 24 24" aria-hidden="true">${EYE}${visible ? SLASH : ''}</svg>`;
+      // The rest stays, as Tab goes on from the element that was clicked.
+      if (visible) icon.insertAdjacentHTML('beforeend', SLASH);
+      else icon.querySelector('[d="M4 4l16 16"]')?.remove();
 
       this.stopWatchingForm?.();
       this.stopWatchingForm = null;

@@ -26,7 +26,8 @@ $root: '.#{cfg.class-name(petal-cover)}';
 
     #{$root}:not([data-state='revealed']) & {
       cursor: grab;
-      user-select: none;
+
+      @include mx.user-select(none);
     }
   }
 

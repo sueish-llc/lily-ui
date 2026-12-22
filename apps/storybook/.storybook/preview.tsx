@@ -23,8 +23,18 @@ defineLilyElements();
  * open can no longer load the stories it hasn't shown yet. Reload the preview to
  * pick up the new files. If the same file is still missing after that, leave the
  * error on screen instead of reloading forever.
+ *
+ * Firefox and Safari also report the files they stop loading when the page is
+ * left. Reloading then would bring the reader back to the page they are leaving.
  */
-window.addEventListener('vite:preloadError', ({ payload }) => {
+let isLeaving = false;
+window.addEventListener('beforeunload', () => (isLeaving = true));
+window.addEventListener('vite:preloadError', (event) => {
+  const { payload } = event;
+  if (isLeaving) {
+    event.preventDefault();
+    return;
+  }
   const key = 'lily-storybook-reload';
   try {
     if (sessionStorage.getItem(key) === payload.message) return;

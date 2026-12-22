@@ -454,5 +454,5 @@ $_none: '[#{cfg.$motion-attribute}=\'none\']';
 #{$_none} .#{$_fx}::before,
 #{$_none} .#{$_fx}::after {
   animation: none !important;
-  transition-duration: 0.001ms !important;
+  transition-duration: 0s !important;
 }

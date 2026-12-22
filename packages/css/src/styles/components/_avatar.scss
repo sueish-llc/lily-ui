@@ -29,7 +29,9 @@ $root: '.#{cfg.class-name(avatar)}';
   line-height: 1;
   color: fn.var-ref('color-fg-default');
   text-transform: uppercase;
-  user-select: none;
+
+  @include mx.user-select(none);
+
   background-color: fn.var-ref('color-bg-subtle');
   border-radius: fn.var-ref('radius-circle');
 

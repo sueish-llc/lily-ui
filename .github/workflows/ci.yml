@@ -77,12 +77,17 @@ jobs:
         run: pnpm test
 
   # ---------------------------------------------------------------------------
-  # Real browser: keyboard behavior in all three packages, whether they look the
-  # same, and whether every page of the built Storybook opens without errors.
+  # Real browsers: keyboard and pointer behavior in all three packages, whether
+  # they look the same, and whether every page of the built Storybook opens
+  # without errors. WebKit is the engine of Safari, not Safari itself.
   # ---------------------------------------------------------------------------
   browser:
-    name: browser tests
+    name: browser tests (${{ matrix.browser }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,13 +104,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Chromium
-        run: pnpm --filter @lily-ui/e2e exec playwright install --with-deps --only-shell chromium
+      - name: Install the browser
+        run: pnpm --filter @lily-ui/e2e exec playwright install --with-deps --only-shell ${{ matrix.browser }}
 
       - name: Build packages and Storybook
         run: pnpm build && pnpm build-storybook
 
       - name: Behavior, parity of the packages, and every story opens (Playwright)
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: pnpm --filter @lily-ui/e2e e2e
 
   # ---------------------------------------------------------------------------

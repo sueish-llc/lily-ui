@@ -23,7 +23,9 @@ $group: '.#{cfg.class-name(float-button-group)}';
   font-weight: fn.var-ref('weight-bold');
   line-height: 1;
   cursor: pointer;
-  user-select: none;
+
+  @include mx.user-select(none);
+
   background-color: fn.var-ref('color-primary');
   color: fn.var-ref('color-on-primary');
   border: none;

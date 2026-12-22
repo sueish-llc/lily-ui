@@ -79,7 +79,8 @@ $root: '.#{cfg.class-name(code-block)}';
     // dark mode too (AAA 1.4.6).
     color: fn.var-ref('color-fg-muted');
     text-align: end;
-    user-select: none;
+
+    @include mx.user-select(none);
   }
 
   &__line-content {

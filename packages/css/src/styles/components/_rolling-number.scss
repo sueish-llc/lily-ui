@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // RollingNumber — digits that roll to their new value, one place after another.
@@ -19,7 +20,8 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
 
   &__view {
     display: inline-flex;
-    user-select: none;
+
+    @include mx.user-select(none);
   }
 
   &__symbol {

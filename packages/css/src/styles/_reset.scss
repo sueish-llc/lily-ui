@@ -118,7 +118,10 @@ dd {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+
+    // Exactly 0: any other value gives every element a transition. A new theme
+    // color would then pass down the page one level per frame in Safari.
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }

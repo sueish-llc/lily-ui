@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // DurationInput — hours/minutes/(seconds) numeric fields backed by
@@ -29,7 +30,8 @@ $root: '.#{cfg.class-name(duration-input)}';
   &__label {
     font-size: fn.var-ref('text-xs');
     color: fn.var-ref('color-fg-muted');
-    user-select: none;
+
+    @include mx.user-select(none);
   }
 
   &__sep {

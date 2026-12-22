@@ -40,7 +40,16 @@ function items(): HTMLElement[] {
   return Array.from(menuRef.value?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? []);
 }
 
+/** What had focus before the menu took it. */
+let opener: HTMLElement | null = null;
+
+function closeToOpener(): void {
+  open.value = false;
+  opener?.focus();
+}
+
 function openAt(px: number, py: number): void {
+  if (!open.value) opener = document.activeElement as HTMLElement | null;
   x.value = px;
   y.value = py;
   open.value = true;
@@ -80,7 +89,7 @@ function onMenuKeydown(e: KeyboardEvent): void {
     focusAt(list.length - 1);
   } else if (e.key === 'Tab') {
     e.preventDefault();
-    open.value = false;
+    closeToOpener();
   }
 }
 
@@ -89,7 +98,10 @@ watch(open, (v) => {
   if (v) nextTick(() => items()[0]?.focus());
 });
 
-useDismiss(rootRef, open, () => (open.value = false));
+useDismiss(rootRef, open, (reason) => {
+  if (reason === 'escape') closeToOpener();
+  else open.value = false;
+});
 </script>
 
 <template>
@@ -105,7 +117,7 @@ useDismiss(rootRef, open, () => (open.value = false));
       :hidden="!open"
       :style="{ position: 'fixed', left: `${x}px`, top: `${y}px` }"
       @keydown="onMenuKeydown"
-      @click="open = false"
+      @click="closeToOpener"
     >
       <slot name="menu" />
     </div>

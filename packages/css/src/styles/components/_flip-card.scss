@@ -39,7 +39,8 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
 
   &[data-dragging] {
     cursor: grabbing;
-    user-select: none;
+
+    @include mx.user-select(none);
   }
 
   &[data-dragging] &__card {

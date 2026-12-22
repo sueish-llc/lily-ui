@@ -27,6 +27,7 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
   const page = await browser.newPage({
     locale: 'ja-JP',
     timezoneId: 'Asia/Tokyo',
+    deviceScaleFactor: 1, // As in the config, which this page does not read.
     reducedMotion: 'reduce', // Pictures of a movement would never be the same twice.
   });
   page.setDefaultTimeout(10_000);
