@@ -34,7 +34,7 @@ import { ThemeProvider, Button } from '@lily-ui/vue';
 - Shared props match the design system (`status`, `size`, `variant`, `block`),
   and a user-supplied `class` is merged automatically.
 - Two-way state uses `v-model`: `<Input v-model="name" />`,
-  `<Modal v-model:open="open" />`, `<Tabs v-model="activeId" :items="…" />`.
+  `<Modal :open="open" @close="open = false" />`, `<Tabs v-model="activeId" :items="…" />`.
 - Rich content (`title`, `icon`, a Dropdown trigger, …) is provided via named
   slots; simple string props are also accepted where natural.
 - Overlays (`Modal`, `Offcanvas`, `ToastProvider`) portal with `<Teleport>` and
