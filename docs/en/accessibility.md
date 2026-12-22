@@ -17,6 +17,12 @@ the picture.
   `--lily-color-border-control`, at least 3:1 against page and surface
   backgrounds in both themes. Card borders and dividers use the softer
   `--lily-color-border-default`.
+- **Large targets** (2.5.5): at the default density, buttons, inputs, menu items
+  and other controls are at least 44px. The exceptions are links in text, the
+  Splitter bar (it looks thin but responds over a wider area), and the width of
+  calendar days and PinInput fields on screens narrower than 360px. The
+  `compact` density goes below 44px, so use it on screens operated mainly with a
+  mouse.
 - **Reduced motion** (2.3.3): animations honor `prefers-reduced-motion`.
 - **Color is not the only signal** (1.4.1): status is conveyed via text/icons,
   not color alone.

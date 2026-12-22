@@ -17,7 +17,10 @@ $root: '.#{cfg.class-name(nav)}';
   list-style: none;
 
   &__link {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-2') fn.var-ref('space-4');
     color: fn.var-ref('color-primary');
     text-decoration: none;

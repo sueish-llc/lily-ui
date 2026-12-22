@@ -127,6 +127,9 @@ $prefix: cfg.$prefix;
   }
 
   &__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: fn.var-ref('control-h-sm');
     cursor: pointer;
   }
 }
@@ -181,11 +184,19 @@ $prefix: cfg.$prefix;
       }
     }
   }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: fn.var-ref('control-h-sm');
+    cursor: pointer;
+  }
 }
 
 // --- Range ------------------------------------------------------------------
 .#{cfg.class-name(range)} {
   width: 100%;
+  height: fn.var-ref('control-h-sm');
   cursor: pointer;
   accent-color: fn.var-ref('color-primary');
 

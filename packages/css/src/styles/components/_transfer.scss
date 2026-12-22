@@ -47,6 +47,7 @@ $root: '.#{cfg.class-name(transfer)}';
     display: flex;
     gap: fn.var-ref('space-2');
     align-items: center;
+    min-block-size: fn.var-ref('control-h-sm');
     padding: fn.var-ref('space-1') fn.var-ref('space-2');
     border-radius: fn.var-ref('radius-sm');
     cursor: pointer;

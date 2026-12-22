@@ -111,12 +111,4 @@ $root: '.#{cfg.class-name(tree-select)}';
     // The embedded tree fills the panel width.
     min-inline-size: 100%;
   }
-
-  // Touch input: a larger trigger so opening the panel is comfortable
-  // (WCAG 2.5.5 Target Size, AAA). The tree rows inside get the same treatment.
-  @media (pointer: coarse) {
-    &__trigger {
-      min-block-size: fn.var-ref('control-h-lg'); // 48px (≥ 44px AAA target)
-    }
-  }
 }

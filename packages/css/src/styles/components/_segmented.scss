@@ -27,7 +27,8 @@ $root: '.#{cfg.class-name(segmented)}';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: calc(#{fn.var-ref('control-h-md')} - #{fn.var-ref('space-2')});
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-md');
     padding-block: fn.var-ref('space-1');
     padding-inline: fn.var-ref('space-3');
     font-size: fn.var-ref('text-sm');
@@ -63,12 +64,12 @@ $root: '.#{cfg.class-name(segmented)}';
   }
 
   &--sm &__option {
-    min-height: calc(#{fn.var-ref('control-h-sm')} - #{fn.var-ref('space-2')});
+    min-height: fn.var-ref('control-h-sm');
     font-size: fn.var-ref('text-xs');
   }
 
   &--lg &__option {
-    min-height: calc(#{fn.var-ref('control-h-lg')} - #{fn.var-ref('space-2')});
+    min-height: fn.var-ref('control-h-lg');
     font-size: fn.var-ref('text-md');
   }
 }

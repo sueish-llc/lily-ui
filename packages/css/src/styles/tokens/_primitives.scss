@@ -302,10 +302,13 @@ $breakpoint: (
 );
 
 // --- Component sizing (control heights, etc.) -------------------------------
+// 44px is the smallest target at the default density (WCAG 2.5.5, AAA), so `sm`
+// differs from `md` in text size and padding rather than height. Anything that
+// can be pressed uses `sm` as its minimum size.
 $control-height: (
-  sm: fn.rem(32px),
-  md: fn.rem(40px),
-  lg: fn.rem(48px),
+  sm: fn.rem(44px),
+  md: fn.rem(44px),
+  lg: fn.rem(52px),
 );
 
 // --- Sizes ------------------------------------------------------------------

@@ -45,8 +45,8 @@ $root: '.#{cfg.class-name(stepper)}';
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    inline-size: fn.var-ref('control-h-sm');
-    block-size: fn.var-ref('control-h-sm');
+    inline-size: fn.var-ref('space-8');
+    block-size: fn.var-ref('space-8');
     font-size: fn.var-ref('text-sm');
     font-weight: fn.var-ref('weight-bold');
     color: fn.var-ref('color-fg-muted');
@@ -103,7 +103,7 @@ $root: '.#{cfg.class-name(stepper)}';
       block-size: fn.var-ref('space-6');
       margin-block: fn.var-ref('space-1');
       margin-inline: 0;
-      margin-inline-start: calc(0.5 * #{fn.var-ref('control-h-sm')});
+      margin-inline-start: calc(0.5 * #{fn.var-ref('space-8')});
     }
   }
 }

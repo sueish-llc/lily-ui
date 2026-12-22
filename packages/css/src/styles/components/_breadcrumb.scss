@@ -33,6 +33,11 @@ $root: '.#{cfg.class-name(breadcrumb)}';
   }
 
   &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: fn.var-ref('control-h-sm');
+    min-height: fn.var-ref('control-h-sm');
     color: fn.var-ref('color-primary');
     text-decoration: none;
 

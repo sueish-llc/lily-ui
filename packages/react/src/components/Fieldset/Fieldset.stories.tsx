@@ -24,11 +24,11 @@ export const Default: Story = {
       >
         <label>
           {t('Email', 'メールアドレス')}
-          <input type="email" />
+          <input className="lily-input" type="email" />
         </label>
         <label>
           {t('Phone', '電話番号')}
-          <input type="tel" />
+          <input className="lily-input" type="tel" />
         </label>
       </Fieldset>
     );
@@ -42,11 +42,11 @@ export const Disabled: Story = {
       <Fieldset legend={t('Billing address', '請求先住所')} disabled>
         <label>
           {t('Street', '番地・建物名')}
-          <input type="text" />
+          <input className="lily-input" type="text" />
         </label>
         <label>
           {t('City', '市区町村')}
-          <input type="text" />
+          <input className="lily-input" type="text" />
         </label>
       </Fieldset>
     );

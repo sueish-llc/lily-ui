@@ -14,7 +14,6 @@ $root: '.#{cfg.class-name(tag-input)}';
   flex-wrap: wrap;
   gap: fn.var-ref('space-2');
   align-items: center;
-  min-height: fn.var-ref('control-h-md');
   padding: fn.var-ref('space-1') fn.var-ref('space-2');
   background-color: fn.var-ref('color-bg-surface');
   border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
@@ -29,7 +28,8 @@ $root: '.#{cfg.class-name(tag-input)}';
   &__field {
     flex: 1 1 fn.var-ref('size-xs');
     min-width: min(#{fn.var-ref('size-xs')}, 100%);
-    padding: fn.var-ref('space-1');
+    height: fn.var-ref('control-h-sm');
+    padding: 0 fn.var-ref('space-1');
     font-size: fn.var-ref('text-md');
     color: fn.var-ref('color-fg-default');
     background: transparent;

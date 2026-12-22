@@ -34,6 +34,7 @@ $root: '.#{cfg.class-name(splitter)}';
   }
 
   &__handle {
+    position: relative;
     flex: 0 0 auto;
     inline-size: fn.var-ref('space-2');
     cursor: col-resize;
@@ -45,6 +46,20 @@ $root: '.#{cfg.class-name(splitter)}';
       background-color: fn.var-ref('color-primary');
     }
 
+    // The bar stays slim; an invisible area around it takes the pointer. Touch
+    // gets the full 44px, while a mouse gets 24px so it does not cover the
+    // scrollbar and content of the panels.
+    &::after {
+      position: absolute;
+      inset: 0 calc(-1 * #{fn.var-ref('space-2')});
+      z-index: 1;
+      content: '';
+
+      @media (pointer: coarse) {
+        inset-inline: -18px;
+      }
+    }
+
     @include mx.focus-ring;
   }
 
@@ -52,5 +67,13 @@ $root: '.#{cfg.class-name(splitter)}';
     inline-size: auto;
     block-size: fn.var-ref('space-2');
     cursor: row-resize;
+
+    &::after {
+      inset: calc(-1 * #{fn.var-ref('space-2')}) 0;
+
+      @media (pointer: coarse) {
+        inset-block: -18px;
+      }
+    }
   }
 }

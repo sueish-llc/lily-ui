@@ -170,11 +170,15 @@ $group: '.#{cfg.class-name(float-button-group)}';
   // Override position on children — the group handles placement.
   #{$root} {
     position: static;
+    flex-shrink: 0;
   }
 
   // The trigger rotates 45° when open (+ → ×) as a visual affordance.
   &__trigger {
     position: static;
+    width: fn.var-ref('control-h-lg');
+    height: fn.var-ref('control-h-lg');
+    font-size: fn.var-ref('text-xl');
     transition:
       background-color fn.var-ref('duration-fast') fn.var-ref('ease-standard'),
       transform fn.var-ref('duration-base') fn.var-ref('ease-standard');
@@ -198,10 +202,12 @@ $group: '.#{cfg.class-name(float-button-group)}';
 
     // Collapsed state.
     max-height: 0;
+    visibility: hidden; // keeps the hidden items out of the tab order
     opacity: 0;
     pointer-events: none;
     transition:
       max-height fn.var-ref('duration-base') fn.var-ref('ease-standard'),
+      visibility fn.var-ref('duration-base') fn.var-ref('ease-standard'),
       opacity fn.var-ref('duration-fast') fn.var-ref('ease-standard');
 
     @include mx.respect-reduced-motion {
@@ -211,6 +217,7 @@ $group: '.#{cfg.class-name(float-button-group)}';
 
   &--open &__items {
     max-height: 400px;
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
   }
