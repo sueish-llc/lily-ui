@@ -58,18 +58,26 @@ $root: '.#{cfg.class-name(drawer)}';
     box-shadow: fn.var-ref('shadow-xl');
 
     &#{$root}--start {
+      padding-block: #{fn.safe-area(top)} #{fn.safe-area(bottom)};
+      padding-inline-start: #{fn.safe-area(inline)};
       inset-block: 0;
       inset-inline-start: 0;
     }
     &#{$root}--end {
+      padding-block: #{fn.safe-area(top)} #{fn.safe-area(bottom)};
+      padding-inline-end: #{fn.safe-area(inline)};
       inset-block: 0;
       inset-inline-end: 0;
     }
     &#{$root}--top {
+      padding-block-start: #{fn.safe-area(top)};
+      padding-inline: #{fn.safe-area(inline)};
       inset-inline: 0;
       inset-block-start: 0;
     }
     &#{$root}--bottom {
+      padding-block-end: #{fn.safe-area(bottom)};
+      padding-inline: #{fn.safe-area(inline)};
       inset-inline: 0;
       inset-block-end: 0;
     }

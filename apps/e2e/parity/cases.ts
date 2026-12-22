@@ -1020,6 +1020,17 @@ export const cases: ParityCase[] = [
       ),
     ],
   },
+  {
+    name: 'Modal/form',
+    view: [
+      el(
+        'Modal',
+        { open: true, title: '連絡先', onClose: noop, footer: button('保存') },
+        el('Input', { 'aria-label': '名前' }),
+        el('Input', { 'aria-label': '電話番号' }),
+      ),
+    ],
+  },
   ...['sm', 'lg'].map((size) => ({
     name: `Modal/${size}`,
     view: [el('Modal', { open: true, title: '確認', size, onClose: noop }, p('本文です'))],

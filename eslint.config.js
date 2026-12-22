@@ -35,6 +35,20 @@ export default tseslint.config(
     },
   },
   {
+    // Parts of these files run in the browser of the phone.
+    files: ['apps/e2e/mobile/*.mjs'],
+    languageOptions: {
+      globals: {
+        Buffer: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        getComputedStyle: 'readonly',
+        navigator: 'readonly',
+        window: 'readonly',
+      },
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     plugins: {
       react,

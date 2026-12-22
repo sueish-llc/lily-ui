@@ -56,23 +56,23 @@ $group: '.#{cfg.class-name(float-button-group)}';
   // --- Positions ---------------------------------------------------------------
 
   &--bottom-right {
-    inset-block-end: fn.var-ref('space-6');
-    inset-inline-end: fn.var-ref('space-6');
+    inset-block-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(bottom)});
+    inset-inline-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   &--bottom-left {
-    inset-block-end: fn.var-ref('space-6');
-    inset-inline-start: fn.var-ref('space-6');
+    inset-block-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(bottom)});
+    inset-inline-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   &--top-right {
-    inset-block-start: fn.var-ref('space-6');
-    inset-inline-end: fn.var-ref('space-6');
+    inset-block-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(top)});
+    inset-inline-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   &--top-left {
-    inset-block-start: fn.var-ref('space-6');
-    inset-inline-start: fn.var-ref('space-6');
+    inset-block-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(top)});
+    inset-inline-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   // --- Sizes -------------------------------------------------------------------
@@ -150,24 +150,24 @@ $group: '.#{cfg.class-name(float-button-group)}';
   // last element. It sits at the anchored edge, so it does not move when the
   // group opens, and a second press closes it.
   &--bottom-right {
-    inset-block-end: fn.var-ref('space-6');
-    inset-inline-end: fn.var-ref('space-6');
+    inset-block-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(bottom)});
+    inset-inline-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   &--bottom-left {
-    inset-block-end: fn.var-ref('space-6');
-    inset-inline-start: fn.var-ref('space-6');
+    inset-block-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(bottom)});
+    inset-inline-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   }
 
   &--top-right {
-    inset-block-start: fn.var-ref('space-6');
-    inset-inline-end: fn.var-ref('space-6');
+    inset-block-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(top)});
+    inset-inline-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
     flex-direction: column-reverse;
   }
 
   &--top-left {
-    inset-block-start: fn.var-ref('space-6');
-    inset-inline-start: fn.var-ref('space-6');
+    inset-block-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(top)});
+    inset-inline-start: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
     flex-direction: column-reverse;
   }
 

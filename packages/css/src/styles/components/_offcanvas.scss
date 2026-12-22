@@ -8,6 +8,9 @@
 
 $root: '.#{cfg.class-name(offcanvas)}';
 
+// 30vh is less than the header and a line of text on a phone held sideways.
+$least: min(12rem, 90vh);
+
 #{$root} {
   position: fixed;
   z-index: fn.var-ref('z-offcanvas');
@@ -21,30 +24,41 @@ $root: '.#{cfg.class-name(offcanvas)}';
     transition: none;
   }
 
-  // Placements. Side panels take a fixed size but never exceed the viewport
+  // Placements. The panel reaches the edge of the screen, its content stays clear of it.
+  // Side panels take a fixed size but never exceed the viewport
   // (capped at 100vw - a margin so a sliver of the backdrop stays tappable).
   &--start {
+    padding-block: #{fn.safe-area(top)} #{fn.safe-area(bottom)};
+    padding-inline-start: #{fn.safe-area(inline)};
     inset-block: 0;
     inset-inline-start: 0;
     width: min(#{fn.var-ref('size-sm')}, calc(100vw - #{fn.var-ref('space-12')}));
   }
 
   &--end {
+    padding-block: #{fn.safe-area(top)} #{fn.safe-area(bottom)};
+    padding-inline-end: #{fn.safe-area(inline)};
     inset-block: 0;
     inset-inline-end: 0;
     width: min(#{fn.var-ref('size-sm')}, calc(100vw - #{fn.var-ref('space-12')}));
   }
 
   &--top {
+    padding-block-start: #{fn.safe-area(top)};
+    padding-inline: #{fn.safe-area(inline)};
     inset-inline: 0;
     inset-block-start: 0;
     height: 30vh;
+    min-height: $least;
   }
 
   &--bottom {
+    padding-block-end: #{fn.safe-area(bottom)};
+    padding-inline: #{fn.safe-area(inline)};
     inset-inline: 0;
     inset-block-end: 0;
     height: 30vh;
+    min-height: $least;
   }
 
   &__header {

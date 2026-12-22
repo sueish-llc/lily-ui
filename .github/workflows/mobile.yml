@@ -1,0 +1,158 @@
+name: Mobile
+
+# Not required to merge: a Mac can take 10 minutes to get, and an emulator can go down.
+on:
+  pull_request:
+    paths:
+      - 'apps/e2e/mobile/**'
+      - '.github/workflows/mobile.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APPIUM: 4.1.0
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # The pages to test. Built once, as a phone keeps the runner busy enough.
+  # ---------------------------------------------------------------------------
+  pages:
+    name: pages for the phones
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm --filter @lily-ui/e2e build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
+          retention-days: 1
+
+  # ---------------------------------------------------------------------------
+  # Safari in the iPhone Simulator.
+  # ---------------------------------------------------------------------------
+  ios:
+    name: iPhone Simulator (Safari)
+    needs: pages
+    runs-on: macos-26 # The ones with Intel chips are too slow for the simulator.
+    # A Mac can take a while to get, so a new push waits for the running tests.
+    concurrency: mobile-ios-${{ github.ref }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
+
+      # It starts while Appium is installed.
+      - name: Start the simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name == "iPhone 17")] | last | .udid')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+
+      - name: Install Appium
+        env:
+          XCUITEST: 13.11.1
+          npm_config_omit: optional # For real phones only.
+        run: |
+          npm install --global "appium@$APPIUM"
+          appium driver install --source=npm "appium-xcuitest-driver@$XCUITEST"
+          appium driver run xcuitest download-wda -- --outdir="$RUNNER_TEMP/wda" --platform=ios --kind=sim
+          echo "WDA=$RUNNER_TEMP/wda/WebDriverAgentRunner-Runner.app" >> "$GITHUB_ENV"
+
+      - name: Test
+        env:
+          MOBILE: ios
+        run: |
+          xcrun simctl bootstatus "$UDID"
+          apps/e2e/mobile/run.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: mobile-ios
+          path: apps/e2e/test-results/mobile
+
+  # ---------------------------------------------------------------------------
+  # Chrome in the Android Emulator.
+  # ---------------------------------------------------------------------------
+  android:
+    name: Android Emulator (Chrome)
+    needs: pages
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mobile-android-${{ github.ref }}
+      cancel-in-progress: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: apps/e2e/dist
+
+      - name: Install Appium
+        env:
+          UIAUTOMATOR2: 10.8.8
+        run: |
+          npm install --global "appium@$APPIUM"
+          appium driver install --source=npm "appium-uiautomator2-driver@$UIAUTOMATOR2"
+
+      - name: Let the emulator use the hardware
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          MOBILE: android
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          cores: 4
+          ram-size: 4096M
+          # Others take the whole emulator down, such as SwiftShader when a Marquee is shown.
+          emulator-options: -no-window -gpu lavapipe -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          disable-animations: false # It also turns on reduced motion in Chrome.
+          script: apps/e2e/mobile/run.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: mobile-android
+          path: apps/e2e/test-results/mobile

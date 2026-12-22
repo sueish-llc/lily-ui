@@ -192,6 +192,17 @@ $_palette-roles: (
   border: 0;
 }
 
+/// Text size of a field. Safari on iOS zooms the page in when a field with text
+/// smaller than 16px gets focus, and does not zoom out again.
+@mixin field-text($token) {
+  font-size: fn.var-ref($token);
+
+  // Only Safari on iOS knows this property.
+  @supports (-webkit-touch-callout: none) {
+    font-size: max(16px, fn.var-ref($token));
+  }
+}
+
 /// Whether text can be selected. Safari only knows the prefixed property.
 @mixin user-select($value) {
   -webkit-user-select: $value;
