@@ -178,7 +178,11 @@ $root: '.#{cfg.class-name(date-time-picker)}';
 
   // Full-size day cells that narrow together when seven of them do not fit.
   &__grid {
-    width: calc(7 * #{fn.var-ref('control-h-sm')});
+    // Bound to the widest popup, as Safari ignores a max-width on tables.
+    width: min(
+      7 * #{fn.var-ref('control-h-sm')},
+      100vw - #{fn.var-ref('space-6')} - 2 * (#{fn.var-ref('space-3')} + #{fn.var-ref('border-thin')})
+    );
     max-width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
