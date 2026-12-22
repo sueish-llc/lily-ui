@@ -10,8 +10,12 @@
       "@lily-ui/react": ["../../packages/react/src/index.ts"],
       "@lily-ui/vue": ["../../packages/vue/src/index.ts"],
       "@lily-ui/web-components": ["../../packages/web-components/src/index.ts"],
-      "@lily-ui/web-components/define": ["../../packages/web-components/src/define.ts"]
+      "@lily-ui/web-components/define": ["../../packages/web-components/src/define.ts"],
+      // The skill's examples sit outside any package, so point them at this one's dependencies.
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "vue": ["./node_modules/vue"]
     }
   },
-  "include": ["*.ts", "fixtures", "parity", "tests"]
+  "include": ["*.ts", "fixtures", "parity", "tests", "../../skills"]
 }

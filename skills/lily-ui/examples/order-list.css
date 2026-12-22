@@ -1,0 +1,80 @@
+.order-header {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 var(--lily-space-4);
+  margin-block-start: var(--lily-space-4);
+}
+
+/* Lily's cells set `text-align: start`, so match their specificity. */
+.order-table :is(th, td).order-amount {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* One card per row where the columns don't fit. */
+@media (max-width: 640px) {
+  .order-table :is(tbody, caption) {
+    display: block;
+  }
+
+  /* Still read by screen readers. */
+  .order-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .order-table tbody tr {
+    display: grid;
+    grid-template:
+      'customer status' auto
+      'id       amount' auto
+      '.        actions' auto / 1fr auto;
+    gap: var(--lily-space-2);
+    align-items: center;
+    padding: var(--lily-space-4) 0;
+    border-block-end: 1px solid var(--lily-color-border-default);
+  }
+
+  .order-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .order-table tbody th {
+    grid-area: id;
+  }
+
+  .order-table .order-customer {
+    grid-area: customer;
+    font-weight: var(--lily-weight-bold);
+  }
+
+  .order-table .order-status {
+    grid-area: status;
+    text-align: end;
+  }
+
+  .order-table tbody .order-amount {
+    grid-area: amount;
+  }
+
+  /* At the end edge, so that the menu opens into the screen. */
+  .order-table .order-actions {
+    grid-area: actions;
+    text-align: end;
+  }
+
+  .order-table .order-actions [role='menu'] {
+    text-align: start;
+  }
+}
