@@ -1,10 +1,54 @@
-# Keep the SHA-pinned GitHub Actions up to date via grouped weekly PRs.
+# Dependency updates, tuned for a single maintainer: routine updates arrive once
+# a month as one PR per ecosystem. Security updates ignore the schedule and are
+# opened as soon as an alert has a fix (they need "Dependabot security updates"
+# turned on in the repository settings).
 version: 2
 updates:
+  # pnpm workspace: every package.json plus the root pnpm-lock.yaml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Leave package.json alone while the declared range already allows the new
+    # version, so the published manifests (peerDependencies included) stay put.
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+    # Major upgrades are planned by hand. This only silences routine version
+    # updates; a security fix that needs a major version still gets a PR.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  # SHA-pinned GitHub Actions. Majors get their own PR because they can change
+  # inputs that the release and deploy workflows rely on.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
     groups:
       actions:
+        applies-to: version-updates
         patterns: ['*']
+        update-types: [minor, patch]
+      actions-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
