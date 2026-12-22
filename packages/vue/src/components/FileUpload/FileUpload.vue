@@ -13,7 +13,7 @@ import { fillMessage } from '../../utils/messages';
 import { useLocale } from '../../composables/locale';
 import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
-import { useField, useFieldControl } from '../../composables/field';
+import { useField, useFieldControl, useNamingAttrs } from '../../composables/field';
 
 /**
  * FileUpload — a drag-and-drop dropzone with a selected-file list. The dropzone
@@ -25,6 +25,9 @@ import { useField, useFieldControl } from '../../composables/field';
  * <FileUpload v-model="files" multiple accept="image/*" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     accept?: string;
@@ -55,6 +58,7 @@ const textId = `${reactId}-text`;
 const hintId = computed(() => (props.hint ? `${props.id ?? reactId}-hint` : undefined));
 const field = useField();
 const fieldAttrs = useFieldControl(() => ({}));
+const isNamed = computed(() => naming.value['aria-label'] || naming.value['aria-labelledby']);
 
 function accept_(incoming: File[]): void {
   model.value = props.multiple ? [...model.value, ...incoming] : incoming.slice(0, 1);
@@ -74,7 +78,7 @@ function removeAt(i: number): void {
 </script>
 
 <template>
-  <div class="lily-file-upload">
+  <div class="lily-file-upload" :role="isNamed ? 'group' : undefined" v-bind="{ ...naming, ...others }">
     <button
       :id="fieldAttrs.id"
       type="button"

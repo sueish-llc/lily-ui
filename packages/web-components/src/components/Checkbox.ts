@@ -19,6 +19,10 @@ export class LilyCheckbox extends LilyElement {
     return ['label', 'id', ...CHECKBOX_ATTRS];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-check__input');
+  }
+
   protected build(): BuildResult {
     const label = this.attr('label');
     const inputId = this.attr('id') || uid('lily-check');

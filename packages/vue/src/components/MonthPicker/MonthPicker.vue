@@ -28,9 +28,12 @@ import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { keepInView } from '../../utils/keepInView';
-import { useField, useFieldControl } from '../../composables/field';
+import { useField, useFieldControl, useNamingAttrs } from '../../composables/field';
 import { toPlainYearMonth, type PlainYearMonthInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 
 const CLASS = 'lily-month-picker';
 
@@ -67,11 +70,19 @@ const selected = defineModel<Temporal.PlainYearMonth | null>({ default: null });
 
 const reactId = useId();
 const field = useField();
-const fieldAttrs = useFieldControl(() => ({ id: props.id }));
+const fieldAttrs = useFieldControl(() => ({
+  id: props.id,
+  'aria-describedby': naming.value['aria-describedby'],
+}));
 const baseId = computed(() => fieldAttrs.value.id ?? reactId);
 // The field label, then the button's own name (which holds the value).
-const labelledBy = computed(() =>
-  field.value ? `${field.value.labelId} ${baseId.value}` : undefined,
+const labelledBy = computed(() => {
+  const { 'aria-label': own, 'aria-labelledby': ownId } = naming.value;
+  const id = ownId ?? (own ? undefined : field.value?.labelId);
+  return id && `${id} ${baseId.value}`;
+});
+const label = computed(
+  () => naming.value['aria-label'] ?? props.toggleLabel ?? messages.value.chooseMonth,
 );
 const popupId = computed(() => `${baseId.value}-popup`);
 const titleId = computed(() => `${baseId.value}-title`);
@@ -214,6 +225,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
   <div
     ref="rootRef"
     :class="cx(CLASS, `${CLASS}--${size}`, field?.invalid && `${CLASS}--invalid`, disabled && `${CLASS}--disabled`)"
+    v-bind="others"
   >
     <button
       :id="baseId"
@@ -223,7 +235,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
       aria-haspopup="dialog"
       :aria-expanded="open"
       :aria-controls="open ? popupId : undefined"
-      :aria-label="selected ? `${(toggleLabel ?? messages.chooseMonth)}: ${triggerText}` : (toggleLabel ?? messages.chooseMonth)"
+      :aria-label="selected ? `${label}: ${triggerText}` : label"
       :aria-labelledby="labelledBy"
       :aria-describedby="fieldAttrs['aria-describedby']"
       :disabled="disabled"

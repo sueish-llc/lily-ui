@@ -102,6 +102,16 @@ export const cases: ParityCase[] = [
     ],
   },
   {
+    name: 'Button/named',
+    view: [
+      button('★', { 'aria-label': 'お気に入り' }),
+      el('CloseButton', { 'aria-label': 'お知らせを閉じる' }),
+      el('DatePicker', { 'aria-label': '来店日' }),
+      el('MonthPicker', { 'aria-label': '対象の月' }),
+      el('TimePicker', { 'aria-label': '来店時刻' }),
+    ],
+  },
+  {
     name: 'ButtonGroup',
     view: ['horizontal', 'vertical'].map((orientation) =>
       el(

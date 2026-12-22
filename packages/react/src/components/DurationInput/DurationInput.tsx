@@ -2,6 +2,7 @@
 
 import { forwardRef, useId, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 import { useLocale } from '../../providers/LocaleProvider';
@@ -98,7 +99,8 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
   const s = dur ? dur.seconds : null;
 
   const uid = useId();
-  const { groupProps, controlId, invalid: fieldInvalid, required } = useFieldGroup();
+  const [naming, others] = splitNaming(rest);
+  const { groupProps, controlId, invalid: fieldInvalid, required } = useFieldGroup(true, naming);
   const invalid = invalidProp || fieldInvalid;
   const hourId = controlId ?? `${uid}-h`;
   const minId = `${uid}-m`;
@@ -125,7 +127,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       : '';
 
   return (
-    <div ref={ref} id={id} className={rootClasses} {...groupProps} {...rest}>
+    <div ref={ref} id={id} className={rootClasses} {...groupProps} {...others}>
       {name && <input type="hidden" name={name} value={hiddenValue} />}
 
       {/* Hours */}

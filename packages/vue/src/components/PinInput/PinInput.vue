@@ -3,7 +3,7 @@ import { useLocale } from '../../composables/locale';
 import { fillMessage } from '../../utils/messages';
 import { computed, ref } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * PinInput — a row of single-character fields for codes / OTP, with
@@ -15,6 +15,9 @@ import { useFieldGroup } from '../../composables/field';
  * <PinInput v-model="code" :length="6" label="認証コード" @complete="verify" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     length?: number;
@@ -28,7 +31,7 @@ const props = withDefaults(
 );
 const { messages } = useLocale();
 
-const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+const { groupAttrs, controlId, invalid, required } = useFieldGroup(true, () => naming.value);
 const model = defineModel<string>({ default: '' });
 const emit = defineEmits<{ complete: [value: string] }>();
 
@@ -92,7 +95,7 @@ function onPaste(i: number, e: ClipboardEvent): void {
 </script>
 
 <template>
-  <div :class="classes" v-bind="groupAttrs">
+  <div :class="classes" v-bind="{ ...groupAttrs, ...others }">
     <input
       v-for="(ch, i) in chars"
       :id="i === 0 ? controlId : undefined"

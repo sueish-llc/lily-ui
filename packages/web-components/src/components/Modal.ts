@@ -112,7 +112,6 @@ export class LilyModal extends LilyElement {
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': title ? this.titleId : null,
-        'aria-label': !title ? this.attr('aria-label') : null,
         'data-state': 'open',
       },
     });
@@ -140,6 +139,7 @@ export class LilyModal extends LilyElement {
     }
     if (footer.hasChildNodes()) dialog.appendChild(footer);
 
+    this.applyNaming(dialog);
     backdrop.appendChild(dialog);
     setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);

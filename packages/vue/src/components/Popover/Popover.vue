@@ -54,7 +54,7 @@ useDismiss(rootRef, open, () => (open.value = false));
       v-bind="$attrs"
       :id="id"
       role="dialog"
-      :aria-label="props.title || undefined"
+      :aria-label="($attrs['aria-label'] as string | undefined) ?? (props.title || undefined)"
       :class="cx(CLASS, 'lily-animate', 'lily-animate--zoom-in', 'lily-animate--snappy')"
       :hidden="!open"
     >

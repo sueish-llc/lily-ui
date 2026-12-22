@@ -55,6 +55,10 @@ export class LilyPopover extends LilyTriggerElement {
       : null;
   }
 
+  protected override namingTarget(): HTMLElement | null {
+    return this.popup;
+  }
+
   protected build(): BuildResult {
     const title = this.attr('title');
 

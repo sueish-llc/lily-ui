@@ -12,6 +12,9 @@ import {
   FormField,
   Input,
   Modal,
+  Navbar,
+  Stack,
+  Text,
 } from '@lily-ui/vue';
 import { COUNTRIES } from './options';
 
@@ -63,6 +66,14 @@ const App = defineComponent(() => {
         h(Checkbox, { label: '同意する' }),
       ),
     ]),
+
+    h(Navbar, { brand: 'Lily', toggleLabel: 'メニュー' }, () => [
+      h('a', { href: '#prices' }, '料金'),
+      h('button', { type: 'button' }, '検索'),
+    ]),
+    h(Stack, { gap: '8', 'data-testid': 'stack' }, () =>
+      h(Text, { class: 'lily-mt-4' }, () => '料金表'),
+    ),
   ];
 });
 

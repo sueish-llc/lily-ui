@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
 import { cx } from '../../utils/cx';
-import { useField, useFieldControl } from '../../composables/field';
+import { useField, useFieldControl, useNamingAttrs } from '../../composables/field';
 import { useDismiss } from '../../composables/interactions';
 import Tree from '../Tree/Tree.vue';
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 
 export interface TreeNode {
   id: string;
@@ -45,8 +48,12 @@ const popupId = `${reactId}-popup`;
 const valueId = `${reactId}-value`;
 
 const field = useField();
-const fieldAttrs = useFieldControl(() => ({}));
-const labelledBy = computed(() => (props.ariaLabel ? undefined : field.value?.labelId));
+const fieldAttrs = useFieldControl(() => ({
+  'aria-describedby': naming.value['aria-describedby'],
+}));
+const labelledBy = computed(
+  () => naming.value['aria-labelledby'] ?? (props.ariaLabel ? undefined : field.value?.labelId),
+);
 const triggerId = computed(() => fieldAttrs.value.id ?? `${reactId}-trigger`);
 // The label (its own `aria-label` or the field's), then the selected value.
 const triggerLabelledBy = computed(() =>
@@ -100,7 +107,7 @@ useDismiss(rootEl, isOpen, (reason) => {
 </script>
 
 <template>
-  <div ref="rootEl" :class="cx('lily-tree-select')">
+  <div ref="rootEl" :class="cx('lily-tree-select')" v-bind="others">
     <button
       :id="triggerId"
       ref="triggerEl"

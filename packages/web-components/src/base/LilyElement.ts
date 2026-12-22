@@ -32,6 +32,8 @@ export interface BuildResult {
  *   shared CSS, with native semantics and event bubbling preserved.
  */
 export abstract class LilyElement extends HTMLElement {
+  /** What {@link applyNaming} set last, to take it back when the host drops it. */
+  private naming = new Map<string, { target: HTMLElement; value: string }>();
   /** The host's original authored child nodes (captured once, then re-homed). */
   private _slotted: Node[] | null = null;
   /** True while {@link update} puts focus back, i.e. the user didn't move it. */
@@ -84,10 +86,48 @@ export abstract class LilyElement extends HTMLElement {
       for (const node of this._slotted) target.appendChild(node);
     }
     this.replaceChildren(root);
+    this.applyNaming(root);
     if (path) {
       this.isRestoringFocus = true;
       restoreFocus(focused as HTMLElement, path, this);
       this.isRestoringFocus = false;
+    }
+  }
+
+  /** Set for controls made of several inputs, which are a group once named. */
+  protected readonly isGroup: boolean = false;
+
+  /**
+   * The element that takes a naming attribute of the host: the one with the
+   * role. Override it where that is not the root. `null` means that `build()`
+   * handles the attribute.
+   */
+  protected namingTarget(root: HTMLElement, _name: NamingAttr): HTMLElement | null {
+    return root;
+  }
+
+  /**
+   * Pass on the attributes that name and describe the component. The host has no
+   * role, so they have no effect there. Call it from an `update()` that doesn't
+   * run the one of the base class.
+   */
+  protected applyNaming(root: HTMLElement): void {
+    // A name has no effect without a role.
+    const isNamed = this.hasAttribute('aria-label') || this.hasAttribute('aria-labelledby');
+    if (this.isGroup && isNamed) root.setAttribute('role', 'group');
+    for (const name of NAMING_ATTRS) {
+      const target = this.namingTarget(root, name);
+      const value = this.getAttribute(name);
+      const last = this.naming.get(name);
+      if (target && value !== null) {
+        target.setAttribute(name, value);
+        this.naming.set(name, { target, value });
+      } else if (last) {
+        if (last.target === target && target.getAttribute(name) === last.value) {
+          target.removeAttribute(name);
+        }
+        this.naming.delete(name);
+      }
     }
   }
 
@@ -165,6 +205,10 @@ export abstract class LilyElement extends HTMLElement {
     }
   }
 }
+
+/** Attributes that name and describe a component. Every element takes them. */
+export const NAMING_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby'] as const;
+export type NamingAttr = (typeof NAMING_ATTRS)[number];
 
 /**
  * Common native attributes a Lily form control forwards from its host to the
@@ -244,9 +288,19 @@ export function uid(prefix = 'lily'): string {
   return `${prefix}-${(_uidCounter++).toString(36)}`;
 }
 
-/** Register a custom element once (no-op if the tag is already defined). */
+/**
+ * Register a custom element once (no-op if the tag is already defined). Lily
+ * elements also observe the naming attributes, so no component has to list them.
+ */
 export function define(name: string, ctor: CustomElementConstructor): void {
   if (typeof customElements !== 'undefined' && !customElements.get(name)) {
+    if (ctor.prototype instanceof LilyElement) {
+      const { observedAttributes = [] } = ctor as { observedAttributes?: string[] };
+      Object.defineProperty(ctor, 'observedAttributes', {
+        configurable: true,
+        value: [...new Set([...observedAttributes, ...NAMING_ATTRS])],
+      });
+    }
     customElements.define(name, ctor);
   }
 }

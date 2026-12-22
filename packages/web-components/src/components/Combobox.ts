@@ -56,6 +56,10 @@ export class LilyCombobox extends LilyElement {
     }
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('[role="combobox"]');
+  }
+
   protected build(): BuildResult {
     const options = this.parse();
     const size = this.attr('size', 'md');

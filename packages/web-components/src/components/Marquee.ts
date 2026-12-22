@@ -53,9 +53,7 @@ export class LilyMarquee extends LilyElement {
   protected override update(): void {
     if (!this.root) this.replaceChildren(this.build().root);
     const paused = this.boolAttr('paused');
-    const name = this.attr('aria-label');
-    if (name === undefined) this.root!.removeAttribute('aria-label');
-    else this.root!.setAttribute('aria-label', name);
+    this.applyNaming(this.root!);
     this.button!.textContent = paused
       ? this.attr('play-label', this.messages.startMarquee)!
       : this.attr('pause-label', this.messages.stopMarquee)!;

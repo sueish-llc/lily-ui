@@ -47,6 +47,9 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
 - id は `import { useId } from 'vue'` で作る。
 - フォーム部品は `../../composables/field` の `useFieldControl` を使い、返ってきた属性を
   `v-bind` で結びつける。
+- `aria-label` / `aria-labelledby` / `aria-describedby` は、ロールを持つ要素に付ける。それがルートで
+  なければ、`../../composables/field` の `useNamingAttrs` でこの3つを残りの属性と分け、その要素の
+  セレクターを `src/test/naming.test.ts` の `TARGETS` に加える。
 - オーバーレイは、ポータルに出す内容を `<Teleport to="body">` で包む。
   `../../composables/interactions` の `useFocusTrap` / `useDismiss` / `useScrollLock` を使う。
 - `src/index.ts` は編集しない。エクスポートは一括で組み立てている。
@@ -63,6 +66,9 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
   `lily-card-header`、`lily-form-field`。
 - `static get observedAttributes(): string[]` と `protected build(): BuildResult` を実装する。
   `h()` と `this.attr/boolAttr/numAttr/cx` を使う。
+- `aria-label` / `aria-labelledby` / `aria-describedby` は、ベースクラスがルートに渡す。ロールを持つ
+  要素が別にあるときは `namingTarget()` を上書きし、その要素のセレクターを
+  `src/test/naming.test.ts` の `TARGETS` に加える。
 - ベースクラスは light DOM に描画する。ホストは `display: contents` で、`build` は
   `{ root, slot? }` を返す。`root` が `lily-*` クラスを持ち、`slot`（既定は `root`）が利用者の
   書いた子要素を受け取る。子要素を自分で append してはいけない。

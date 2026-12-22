@@ -9,6 +9,8 @@ import { LilyElement, h, type BuildResult } from '../base/LilyElement';
  * `disabled`, `min-label`, `max-label`, `id`.
  */
 export class LilyRangeDual extends LilyElement {
+  protected override readonly isGroup = true;
+
   private lo: number | null = null;
   private hi: number | null = null;
 

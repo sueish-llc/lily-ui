@@ -36,6 +36,8 @@ interface FieldRefs {
  * - `hours-label`, `minutes-label`, `seconds-label` — field labels.
  */
 export class LilyDurationInput extends LilyElement {
+  protected override readonly isGroup = true;
+
   private _dur: Temporal.Duration | null = null;
   private _initialized = false;
   // Live references into the built DOM. Value changes (typing, steppers, a

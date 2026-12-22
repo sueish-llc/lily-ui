@@ -69,6 +69,44 @@ export function useControlAttrs(): ComputedRef<FieldControlProps & Record<string
   });
 }
 
+/** Attributes that name and describe a component. */
+export interface NamingAttrs {
+  ['aria-label']?: string;
+  ['aria-labelledby']?: string;
+  ['aria-describedby']?: string;
+}
+
+/**
+ * Split off the attributes that name and describe a component. They belong on
+ * the element with the role (an input, a tablist), which is not always the root
+ * that takes the other attributes. Use it together with `inheritAttrs: false`.
+ */
+export function useNamingAttrs(): {
+  naming: ComputedRef<NamingAttrs>;
+  others: ComputedRef<Record<string, unknown>>;
+} {
+  const attrs = useAttrs();
+  const split = computed(() => {
+    // Reading an attribute makes Vue run this again when one changes.
+    const {
+      'aria-label': label,
+      'aria-labelledby': labelledBy,
+      'aria-describedby': describedBy,
+      ...others
+    } = attrs;
+    const naming = {
+      'aria-label': label,
+      'aria-labelledby': labelledBy,
+      'aria-describedby': describedBy,
+    } as NamingAttrs;
+    return { naming, others };
+  });
+  return {
+    naming: computed(() => split.value.naming),
+    others: computed(() => split.value.others),
+  };
+}
+
 /**
  * Resolve the attributes a form control should bind to be correctly associated
  * with its FormField (id + aria-describedby + aria-invalid + required). Props
@@ -102,21 +140,26 @@ export function useFieldControl(
  * @param firstControl Whether the first input takes `controlId`, so clicking the
  * label focuses it. Pass `false` when the label should not activate anything
  * (e.g. radios, which it would select).
+ * @param own The component's own naming attributes, which win over the field's label.
  */
-export function useFieldGroup(firstControl = true) {
+export function useFieldGroup(firstControl = true, own: () => NamingAttrs = () => ({})) {
   const field = useField();
   useRegisterControl(field, () => (firstControl ? undefined : null));
   return {
     controlId: computed(() => field.value?.controlId),
-    groupAttrs: computed<Record<string, string | undefined>>(() =>
-      field.value
-        ? {
-            role: 'group',
-            'aria-labelledby': field.value.labelId,
-            'aria-describedby': joinIds(field.value.helpId, field.value.errorId),
-          }
-        : {},
-    ),
+    groupAttrs: computed<Record<string, string | undefined>>(() => {
+      const naming = own();
+      const label = naming['aria-label'];
+      const labelledBy = naming['aria-labelledby'] ?? (label ? undefined : field.value?.labelId);
+      const describedBy = naming['aria-describedby'];
+      return {
+        // A name has no effect without a role.
+        ...((label || labelledBy) && { role: 'group' }),
+        ...(label && { 'aria-label': label }),
+        ...(labelledBy && { 'aria-labelledby': labelledBy }),
+        'aria-describedby': joinIds(describedBy, field.value?.helpId, field.value?.errorId),
+      };
+    }),
     invalid: computed(() => field.value?.invalid || undefined),
     required: computed(() => field.value?.required || undefined),
   };

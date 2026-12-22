@@ -125,7 +125,6 @@ export class LilyOffcanvas extends LilyElement {
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': title ? this.titleId : null,
-        'aria-label': !title ? this.attr('aria-label') : null,
         'data-state': 'open',
       },
     });
@@ -150,6 +149,7 @@ export class LilyOffcanvas extends LilyElement {
     }
     panel.appendChild(body);
 
+    this.applyNaming(panel);
     backdrop.appendChild(panel);
     setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);

@@ -2,6 +2,7 @@
 import { useLocale } from '../../composables/locale';
 import { ref, computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
+import { isPlainClick } from '../../utils/focusTarget';
 
 const CLASS = 'lily-navbar';
 
@@ -9,8 +10,9 @@ const CLASS = 'lily-navbar';
  * Navbar — responsive top navigation. Collapses to a toggle on small screens.
  *
  * Renders a `<nav>` landmark; the toggle exposes `aria-expanded` +
- * `aria-controls` for the collapsible region. Brand can be supplied via the
- * `brand` prop (string) or via the `#brand` slot.
+ * `aria-controls` for the collapsible region. Following a link closes it and
+ * moves focus to the toggle. Brand can be supplied via the `brand` prop (string)
+ * or via the `#brand` slot.
  *
  * @example
  * ```vue
@@ -41,6 +43,16 @@ const { messages } = useLocale();
 
 /** Internal open state for the collapsible region. */
 const open = ref(false);
+const toggleEl = ref<HTMLButtonElement | null>(null);
+
+/** The page may stay the same after a link (an anchor, a client-side router). */
+function onCollapseClick(event: MouseEvent): void {
+  if (!open.value || !isPlainClick(event)) return;
+  if (!(event.target as Element).closest('a[href]')) return;
+  // The link is about to be hidden, which would drop focus.
+  toggleEl.value?.focus();
+  open.value = false;
+}
 
 /** Stable id linking the toggle to the collapsible region. */
 const collapseId = useId();
@@ -56,6 +68,7 @@ const collapseClass = computed(() =>
       <slot name="brand">{{ brand }}</slot>
     </a>
     <button
+      ref="toggleEl"
       type="button"
       :class="`${CLASS}__toggle`"
       :aria-expanded="open"
@@ -65,7 +78,7 @@ const collapseClass = computed(() =>
     >
       <span aria-hidden="true">&#9776;</span>
     </button>
-    <div :id="collapseId" :class="collapseClass">
+    <div :id="collapseId" :class="collapseClass" @click="onCollapseClick">
       <slot />
     </div>
   </nav>
