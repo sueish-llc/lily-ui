@@ -1,4 +1,4 @@
-import { addons } from '@storybook/manager-api';
+import { addons } from 'storybook/manager-api';
 import { lilyThemeDark, lilyThemeLight, prefersDark } from './theme';
 
 // Match the manager chrome (sidebar, toolbar, addon panel) to the viewer's OS

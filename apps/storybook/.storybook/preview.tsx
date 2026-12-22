@@ -44,28 +44,6 @@ function MotionSync({ motion }: { motion: string }) {
 const preview: Preview = {
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-    // Order the sidebar by what a component is, matching the docs catalog, with
-    // the Introduction cover first and anything uncategorised last.
-    options: {
-      storySort: {
-        order: [
-          'Introduction',
-          'Foundations',
-          'Layout',
-          'Typography',
-          'Actions',
-          'Data Display',
-          'Media',
-          'Forms',
-          'Navigation',
-          'Disclosure',
-          'Feedback',
-          'Overlay',
-          'Cross-framework',
-          '*',
-        ],
-      },
-    },
     // Enforce WCAG 2.1 AAA in the a11y panel: enable axe's enhanced (7:1)
     // contrast rule, which is off by default (it only checks AA / 4.5:1).
     a11y: {
@@ -78,16 +56,21 @@ const preview: Preview = {
         ],
       },
     },
-    backgrounds: { disable: true },
+    backgrounds: { disabled: true },
     // Brand the Autodocs pages with the 彩 theme matching the viewer's OS scheme.
     docs: { theme: pickLilyTheme() },
+  },
+  initialGlobals: {
+    // Open in the viewer's OS scheme so a dark-mode user isn't blinded; they
+    // can still switch from the toolbar.
+    theme: prefersDark() ? 'dark' : 'light',
+    framework: 'react',
+    locale: DEFAULT_STORY_LOCALE,
+    motion: 'full',
   },
   globalTypes: {
     theme: {
       description: 'Color theme',
-      // Open in the viewer's OS scheme so a dark-mode user isn't blinded; they
-      // can still switch from the toolbar.
-      defaultValue: prefersDark() ? 'dark' : 'light',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
@@ -100,7 +83,6 @@ const preview: Preview = {
     },
     framework: {
       description: 'Implementation (cross-framework stories)',
-      defaultValue: 'react',
       toolbar: {
         title: 'Framework',
         icon: 'beaker',
@@ -110,7 +92,6 @@ const preview: Preview = {
     },
     locale: {
       description: 'Demo language',
-      defaultValue: DEFAULT_STORY_LOCALE,
       toolbar: {
         title: 'Language',
         icon: 'globe',
@@ -120,7 +101,6 @@ const preview: Preview = {
     },
     motion: {
       description: '動きの強さ',
-      defaultValue: 'full',
       toolbar: {
         title: 'Motion',
         icon: 'lightning',
