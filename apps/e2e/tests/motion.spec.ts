@@ -186,3 +186,13 @@ test('PetalMenu: the petals open where they can be pressed', async ({ page }) =>
   await page.getByRole('menuitem', { name: '写真' }).or(page.getByRole('button', { name: '写真' })).click();
   await expect(page.getByRole('button', { name: '作成' })).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('FloatButtonGroup: a second press in the same place closes it', async ({ page }) => {
+  await show(page, 'FloatButton/group');
+  const trigger = page.getByRole('button', { name: '操作' });
+  const { x, y, width, height } = (await trigger.boundingBox())!;
+  for (const open of ['true', 'false']) {
+    await page.mouse.click(x + width / 2, y + height / 2);
+    await expect(trigger).toHaveAttribute('aria-expanded', open);
+  }
+});

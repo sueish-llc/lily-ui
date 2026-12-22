@@ -146,27 +146,29 @@ $group: '.#{cfg.class-name(float-button-group)}';
   gap: fn.var-ref('space-3');
   align-items: center;
 
-  // The group's own position classes anchor the whole stack.
+  // The group's own position classes anchor the whole stack. The trigger is the
+  // last element. It sits at the anchored edge, so it does not move when the
+  // group opens, and a second press closes it.
   &--bottom-right {
     inset-block-end: fn.var-ref('space-6');
     inset-inline-end: fn.var-ref('space-6');
-    flex-direction: column-reverse;
   }
 
   &--bottom-left {
     inset-block-end: fn.var-ref('space-6');
     inset-inline-start: fn.var-ref('space-6');
-    flex-direction: column-reverse;
   }
 
   &--top-right {
     inset-block-start: fn.var-ref('space-6');
     inset-inline-end: fn.var-ref('space-6');
+    flex-direction: column-reverse;
   }
 
   &--top-left {
     inset-block-start: fn.var-ref('space-6');
     inset-inline-start: fn.var-ref('space-6');
+    flex-direction: column-reverse;
   }
 
   // Override position on children — the group handles placement.

@@ -82,12 +82,19 @@ jobs:
   # without errors. WebKit is the engine of Safari, not Safari itself.
   # ---------------------------------------------------------------------------
   browser:
-    name: browser tests (${{ matrix.browser }})
+    name: browser tests (${{ matrix.browser }}, ${{ matrix.shard }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        # Split up so that no browser takes longer than the audit below.
+        include:
+          - { browser: chromium, shard: 1/1 }
+          - { browser: firefox, shard: 1/3 }
+          - { browser: firefox, shard: 2/3 }
+          - { browser: firefox, shard: 3/3 }
+          - { browser: webkit, shard: 1/2 }
+          - { browser: webkit, shard: 2/2 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -113,7 +120,7 @@ jobs:
       - name: Behavior, parity of the packages, and every story opens (Playwright)
         env:
           BROWSER: ${{ matrix.browser }}
-        run: pnpm --filter @lily-ui/e2e e2e
+        run: pnpm --filter @lily-ui/e2e e2e --shard=${{ matrix.shard }}
 
   # ---------------------------------------------------------------------------
   # Real browser: WCAG 2.2 AAA audit of every component story. Split up because
