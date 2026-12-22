@@ -11,9 +11,11 @@ pnpm add @lily-ui/css
 ```
 
 ```ts
-// アプリのエントリで一度だけ読み込みます。
+// アプリで最初に読み込まれるファイルに、一度だけ書きます。
 import '@lily-ui/css/styles';
 ```
+
+標準の書体の LINE Seed JP は含まれていません。読み込み方は[始め方](https://github.com/sueish-llc/lily-ui/blob/main/docs/getting-started.md#フォント)にあります。
 
 ## 使えるもの
 

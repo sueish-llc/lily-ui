@@ -148,4 +148,9 @@ describe('lily-combobox value handling', () => {
     body.querySelector('lily-combobox')!.setAttribute('value', 'us');
     expect(body.querySelector<HTMLInputElement>('[role="combobox"]')!.value).toBe('米国');
   });
+
+  it('passes the type of lily-input on to its input', async () => {
+    const body = await field('<lily-input type="email"></lily-input>');
+    expect(body.querySelector('input')!.type).toBe('email');
+  });
 });

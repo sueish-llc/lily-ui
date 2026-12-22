@@ -2,7 +2,7 @@
 
 # @lily-ui/vue
 
-Accessible (WCAG 2.1 AAA), SSR/SSG-ready **Vue 3 component library** for Lily UI.
+Accessible (built for WCAG 2.1 AAA), SSR/SSG-ready **Vue 3 component library** for Lily UI.
 It provides markup, behavior, ARIA wiring, and types; the visual styling comes
 from [`@lily-ui/css`](../css). The component set mirrors
 [`@lily-ui/react`](../react) one-for-one — same class names, same DOM, same
@@ -10,21 +10,20 @@ accessibility.
 
 ## Install
 
+For version 0.2.0 or later. [Getting started](https://github.com/sueish-llc/lily-ui/blob/main/docs/en/getting-started.md) also covers the typeface and what the date components need.
+
 ```bash
-pnpm add @lily-ui/vue @lily-ui/css vue
+npm install @lily-ui/vue @lily-ui/css
 ```
 
 ```vue
 <script setup lang="ts">
-// App entry (import the CSS once):
 import '@lily-ui/css/styles';
-import { ThemeProvider, Button } from '@lily-ui/vue';
+import { Button } from '@lily-ui/vue';
 </script>
 
 <template>
-  <ThemeProvider default-mode="system">
-    <Button status="primary" @click="$emit('hello')">こんにちは</Button>
-  </ThemeProvider>
+  <Button>Save</Button>
 </template>
 ```
 

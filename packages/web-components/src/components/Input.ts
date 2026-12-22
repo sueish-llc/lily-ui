@@ -1,5 +1,7 @@
 import { LilyElement, h, FORM_CONTROL_ATTRS, type BuildResult } from '../base/LilyElement';
 
+const INPUT_ATTRS = ['type', ...FORM_CONTROL_ATTRS] as const;
+
 /** Control size. */
 export type InputSize = 'sm' | 'md' | 'lg';
 
@@ -24,7 +26,7 @@ export type InputSize = 'sm' | 'md' | 'lg';
  */
 export class LilyInput extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['size', ...FORM_CONTROL_ATTRS];
+    return ['size', ...INPUT_ATTRS];
   }
 
   protected build(): BuildResult {
@@ -37,7 +39,7 @@ export class LilyInput extends LilyElement {
       ],
     });
 
-    this.forwardAttrs(inner, FORM_CONTROL_ATTRS);
+    this.forwardAttrs(inner, INPUT_ATTRS);
 
     // native input/change events bubble out of the host automatically.
     return { root: inner, slot: null };
