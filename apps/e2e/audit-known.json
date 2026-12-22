@@ -42,7 +42,7 @@
     }
   },
   "data-display-descriptions--two-columns": {
-    "reason": "To fix: long words overflow by 5px at 320px wide.",
+    "reason": "To fix: long words overflow by 5px at 320px wide, depending on the installed fonts.",
     "allowed": {
       "1.4.10": 2
     }

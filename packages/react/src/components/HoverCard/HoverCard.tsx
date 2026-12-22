@@ -105,14 +105,6 @@ export function HoverCard({
 
   const trigger = cloneElement(children, {
     'aria-describedby': isOpen ? id : undefined,
-    onMouseEnter: (e: React.MouseEvent) => {
-      schedule(true, openDelay);
-      children.props.onMouseEnter?.(e);
-    },
-    onMouseLeave: (e: React.MouseEvent) => {
-      schedule(false, closeDelay);
-      children.props.onMouseLeave?.(e);
-    },
     onFocus: (e: React.FocusEvent) => {
       clear();
       setOpen(true);
