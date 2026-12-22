@@ -22,7 +22,9 @@ $root: '.#{cfg.class-name(button)}';
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  user-select: none;
+
+  @include mx.user-select(none);
+
   border: fn.var-ref('border-thin') solid transparent;
   border-radius: fn.var-ref('radius-md');
   transition:

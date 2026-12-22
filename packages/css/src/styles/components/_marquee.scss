@@ -30,7 +30,9 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
     list-style: none;
     touch-action: pan-y;
     cursor: grab;
-    user-select: none;
+
+    @include mx.user-select(none);
+
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -64,7 +66,9 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
     padding-block: fn.var-ref('space-3');
     justify-content: center;
     cursor: auto;
-    user-select: auto;
+
+    @include mx.user-select(auto);
+
     mask-image: none;
   }
 

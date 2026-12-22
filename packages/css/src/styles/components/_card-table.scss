@@ -39,7 +39,9 @@ $root: '.#{cfg.class-name(card-table)}';
     overflow: hidden;
     color: fn.var-ref('color-fg-default');
     cursor: grab;
-    user-select: none;
+
+    @include mx.user-select(none);
+
     background-color: fn.var-ref('color-bg-surface');
     border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
     border-radius: fn.var-ref('radius-xl');

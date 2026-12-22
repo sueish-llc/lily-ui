@@ -45,7 +45,17 @@ const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function Co
   });
   const [pos, setPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  useDismiss(rootRef, isOpen, () => setOpen(false));
+  /** What had focus before the menu took it. */
+  const openerRef = useRef<HTMLElement | null>(null);
+  const closeToOpener = () => {
+    setOpen(false);
+    openerRef.current?.focus();
+  };
+
+  useDismiss(rootRef, isOpen, (reason) => {
+    if (reason === 'escape') closeToOpener();
+    else setOpen(false);
+  });
 
   const items = useCallback(
     () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? []),
@@ -53,6 +63,7 @@ const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function Co
   );
 
   const openAt = (x: number, y: number) => {
+    if (!isOpen) openerRef.current = document.activeElement as HTMLElement | null;
     setPos({ x, y });
     setOpen(true);
   };
@@ -100,7 +111,7 @@ const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function Co
     } else if (e.key === 'Tab') {
       // Menus are not part of the page tab sequence.
       e.preventDefault();
-      setOpen(false);
+      closeToOpener();
     }
   };
 
@@ -127,7 +138,7 @@ const ContextMenuRoot = forwardRef<HTMLDivElement, ContextMenuProps>(function Co
         hidden={!isOpen}
         style={{ position: 'fixed', left: pos.x, top: pos.y }}
         onKeyDown={onMenuKeyDown}
-        onClick={() => setOpen(false)}
+        onClick={closeToOpener}
       >
         {menu}
       </div>

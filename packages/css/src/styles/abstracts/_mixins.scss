@@ -192,6 +192,12 @@ $_palette-roles: (
   border: 0;
 }
 
+/// Whether text can be selected. Safari only knows the prefixed property.
+@mixin user-select($value) {
+  -webkit-user-select: $value;
+  user-select: $value;
+}
+
 /// Respect users who request reduced motion (WCAG 2.3.3).
 @mixin respect-reduced-motion {
   @media (prefers-reduced-motion: reduce) {

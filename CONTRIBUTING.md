@@ -67,14 +67,18 @@ pnpm typecheck
 pnpm test
 ```
 
-CI also runs these in a real browser. Install it once with
-`pnpm --filter @lily-ui/e2e exec playwright install chromium`:
+CI also runs these in real browsers: the first one in Chromium, Firefox and WebKit
+(the engine of Safari), the audit in Chromium. Install them once with
+`pnpm --filter @lily-ui/e2e exec playwright install chromium firefox webkit`:
 
 ```bash
 pnpm build-storybook                             # needed by both commands below
 pnpm --filter @lily-ui/e2e e2e                   # behavior and look of all packages, every story opens
 pnpm --filter @lily-ui/e2e run audit forms-input # WCAG audit of the stories matching the text
 ```
+
+The tests use Chromium unless you name another browser:
+`BROWSER=webkit pnpm --filter @lily-ui/e2e e2e`.
 
 If the audit reports a failure that is intended, add it to
 `apps/e2e/audit-known.json` with the reason.

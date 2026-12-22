@@ -90,6 +90,8 @@ export class LilyCombobox extends LilyElement {
         value: this.query,
       },
     }) as HTMLInputElement;
+    // Or Safari selects the text when a script gives it focus.
+    input.setSelectionRange(this.query.length, this.query.length);
     const name = this.attr('name');
     const hidden = name
       ? h('input', { attrs: { type: 'hidden', name, disabled: this.boolAttr('disabled') ? '' : null } })

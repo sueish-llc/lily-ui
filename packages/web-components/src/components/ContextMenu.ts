@@ -28,6 +28,8 @@ const ITEM_SELECTOR = `.${CLASS}__item:not([aria-disabled="true"])`;
  */
 export class LilyContextMenu extends LilyElement {
   private trigger: HTMLElement | null = null;
+  /** What had focus before the menu took it. */
+  private opener: HTMLElement | null = null;
   private x = 0;
   private y = 0;
   private dismissCleanup: (() => void) | null = null;
@@ -41,7 +43,15 @@ export class LilyContextMenu extends LilyElement {
     else this.removeAttribute('open');
   }
 
+  private closeToOpener(): void {
+    this.setOpen(false);
+    // The text of `label` is a new element each time.
+    const label = this.trigger?.querySelector<HTMLElement>('[tabindex]');
+    (this.opener?.isConnected ? this.opener : label)?.focus();
+  }
+
   private openAt(x: number, y: number): void {
+    if (!this.boolAttr('open')) this.opener = document.activeElement as HTMLElement | null;
     this.x = x;
     this.y = y;
     this.setOpen(true);
@@ -107,17 +117,20 @@ export class LilyContextMenu extends LilyElement {
         focusAt(list.length - 1);
       } else if (ke.key === 'Tab') {
         ke.preventDefault();
-        this.setOpen(false);
+        this.closeToOpener();
       }
     });
-    menu.addEventListener('click', () => this.setOpen(false));
+    menu.addEventListener('click', () => this.closeToOpener());
     root.appendChild(menu);
 
     // Manage the dismiss listener (Escape / outside click) in step with open.
     this.dismissCleanup?.();
     this.dismissCleanup = null;
     if (isOpen) {
-      this.dismissCleanup = listenDismiss(root, () => this.setOpen(false));
+      this.dismissCleanup = listenDismiss(root, (reason) => {
+        if (reason === 'escape') this.closeToOpener();
+        else this.setOpen(false);
+      });
       // Move focus to the first item so roving focus + Arrow keys work.
       requestAnimationFrame(() => items()[0]?.focus());
     }

@@ -104,15 +104,23 @@ pnpm build && pnpm --filter @lily-ui/e2e e2e --project=parity
 狭い画面のほか、フォーカスが当たった状態でも撮ります。画像に違いがあれば、差分が
 `apps/e2e/test-results` に残ります。
 
+CI では Chromium、Firefox、WebKit（Safari の描画エンジン）のそれぞれで同じ検査をします。画像は、
+同じブラウザで撮った React 版と比べます。手元では、指定しなければ Chromium で動きます。ほかの
+ブラウザで試すときは、`BROWSER=webkit` のように指定してください。
+
 部品を足したら、`apps/e2e/parity/cases.ts` に例も書いてください。例のない部品があると検査は
 失敗します。無効、エラー、開いた状態など、見た目が変わる状態は例を分けてください。書き方が
 フレームワークで違う props は、`react` / `vue` / `web-components` に分けて書けます。
 
 次のことは、この検査ではわかりません。
 
-- Chromium 以外のブラウザでの見た目
+- Mac や iPhone の Safari だけで起きる違い（検査で使う WebKit は、Safari そのものではありません）
+- ブラウザ同士の見た目の違い
 - アニメーション中の見た目（動きを減らす設定で撮っています）
 - 例に書いていない props の組み合わせ
+
+カードをめくる、花びらを払うなど、動きのある部品の操作は `apps/e2e/tests/motion.spec.ts` で
+別に検査しています。
 
 ## 例外: Scrollspy
 

@@ -59,7 +59,9 @@ $none: '[#{cfg.$motion-attribute}=\'none\']';
 
     &[data-position='0'] {
       cursor: grab;
-      user-select: none;
+
+      @include mx.user-select(none);
+
       transform: translateX(var(--lily-card-fan-x, 0)) rotate(var(--lily-card-fan-turn, 0deg));
     }
 

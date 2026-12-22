@@ -80,4 +80,24 @@ describe('ContextMenu', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.getByRole('menu', { hidden: true })).toHaveAttribute('hidden');
   });
+
+  it('gives focus back when it closes', () => {
+    render(
+      <ContextMenu menu={<ContextMenu.Item>Cut</ContextMenu.Item>}>
+        <div tabIndex={0}>Area</div>
+      </ContextMenu>,
+    );
+    const area = screen.getByText('Area');
+    for (const close of [
+      () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' }),
+      () => fireEvent.keyDown(document.activeElement!, { key: 'Tab' }),
+      () => fireEvent.click(screen.getByRole('menuitem')),
+    ]) {
+      area.focus();
+      fireEvent.keyDown(area, { key: 'F10', shiftKey: true });
+      expect(screen.getByRole('menuitem')).toHaveFocus();
+      close();
+      expect(area).toHaveFocus();
+    }
+  });
 });
