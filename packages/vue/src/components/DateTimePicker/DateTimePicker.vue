@@ -57,11 +57,16 @@ export function formatDay(
 import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
+import { keepInView } from '../../utils/keepInView';
 import { useFieldControl } from '../../composables/field';
 import { today, toPlainDateTime, type PlainDateTimeInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
 const CLASS = 'lily-date-time-picker';
+
+const placePopup = (popup: unknown) => {
+  if (popup instanceof HTMLElement) keepInView(popup);
+};
 
 /**
  * DateTimePicker — an accessible, Temporal-powered picker that combines a month
@@ -337,6 +342,7 @@ function dayClass(date: Temporal.PlainDate): string {
     <div
       v-if="open"
       :id="popupId"
+      :ref="placePopup"
       role="dialog"
       aria-modal="false"
       :aria-labelledby="titleId"

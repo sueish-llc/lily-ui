@@ -120,6 +120,7 @@ $root: '.#{cfg.class-name(date-time-picker)}';
     z-index: fn.var-ref('z-popover');
     width: max-content;
     max-width: calc(100vw - #{fn.var-ref('space-6')});
+    translate: var(--lily-popup-shift, 0);
     padding: fn.var-ref('space-3');
     background-color: fn.var-ref('color-bg-surface');
     border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');

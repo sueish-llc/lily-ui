@@ -66,11 +66,16 @@ export function formatPlain(
 import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch, type InputHTMLAttributes } from 'vue';
 import { cx } from '../../utils/cx';
+import { keepInView } from '../../utils/keepInView';
 import { useFieldControl } from '../../composables/field';
 import { today, toPlainDate, type PlainDateInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
 
 const CLASS = 'lily-datepicker';
+
+const placePopup = (popup: unknown) => {
+  if (popup instanceof HTMLElement) keepInView(popup);
+};
 
 /**
  * An accessible, Temporal-powered date picker: a text field (ISO `YYYY-MM-DD`)
@@ -402,6 +407,7 @@ function dayClass(date: Temporal.PlainDate): string {
     <div
       v-if="open"
       :id="popupId"
+      :ref="placePopup"
       role="dialog"
       aria-modal="false"
       :aria-labelledby="titleId"

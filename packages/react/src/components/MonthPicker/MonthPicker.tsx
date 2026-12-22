@@ -12,6 +12,7 @@ import {
   type HTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { keepInView } from '../../utils/keepInView';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { splitNaming } from '../../utils/splitNaming';
 import { useField, useFieldControl } from '../FormField';
@@ -26,6 +27,10 @@ import type { SizeToken } from '../../tokens';
 import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-month-picker';
+
+const placePopup = (popup: HTMLElement | null) => {
+  if (popup) keepInView(popup);
+};
 
 export interface MonthPickerProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -294,6 +299,7 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
 
       {open && (
         <div
+          ref={placePopup}
           id={popupId}
           role="dialog"
           aria-modal="false"
