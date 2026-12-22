@@ -17,7 +17,7 @@ keyboard behavior exactly. Only the authoring idioms differ.
 
 ## Shared rules
 
-- Class names follow the BEM-ish scheme from `CLAUDE.md`
+- Class names follow the BEM-ish scheme from `AGENTS.md`
   (`lily-x`, `lily-x--mod`, `lily-x__part`) — copy them verbatim from React.
 - Styling lives entirely in `@lily-ui/css`; these packages emit class names only.
 - Keep all ARIA roles/states and keyboard interactions identical to React.
