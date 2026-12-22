@@ -39,7 +39,6 @@ export interface HomeCopy {
   start: {
     title: string;
     body: string;
-    pending: string;
     framework: string;
     self: string;
     selfText: string;
@@ -156,8 +155,6 @@ const ja: HomeCopy = {
   start: {
     title: '始め方',
     body: 'フレームワークを選んでください。',
-    pending:
-      'この手順は、公開前の 0.2.0 に合わせて書いています。いま npm から入るのは 0.1.0 で、花が動く部品はまだ入っていません。',
     framework: 'フレームワーク',
     self: '手動でインストールする',
     selfText: 'パッケージとフォントを入れて、CSS を読み込みます。',
@@ -167,7 +164,7 @@ const ja: HomeCopy = {
     copyPrompt: '依頼文をコピー',
     copied: 'コピーしました',
     skill: 'Lily UI の使い方をまとめたスキルもあります。次のコマンドで、お使いのエージェントに追加できます。',
-    guide: 'Next.js の場合や、日付の部品を使う場合の手順',
+    guide: 'Next.js や日付の部品を使う場合と、文言を日本語にする場合の手順',
   },
 };
 
@@ -283,8 +280,6 @@ const en: HomeCopy = {
   start: {
     title: 'Get started',
     body: 'Choose a framework.',
-    pending:
-      'These steps are for 0.2.0, which is not published yet. Version 0.1.0 on npm does not have the flower components.',
     framework: 'Framework',
     self: 'Install it by hand',
     selfText: 'Install the packages and the typeface, then load the CSS.',
@@ -294,7 +289,7 @@ const en: HomeCopy = {
     copyPrompt: 'Copy the request',
     copied: 'Copied',
     skill: 'There is also a skill that explains how to use Lily UI. This command adds it to your agent.',
-    guide: 'Steps for Next.js and for date components',
+    guide: 'Steps for Next.js, date components and Japanese texts',
   },
 };
 

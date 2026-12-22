@@ -1,6 +1,5 @@
 ---
 import '../styles/home.scss';
-import reactPackage from '@lily-ui/react/package.json';
 import { homeCopy } from '../i18n/home';
 import Booking from '../islands/home/Booking';
 import ReactForm from '../islands/home/ReactForm';
@@ -25,8 +24,6 @@ const GITHUB = 'https://github.com/sueish-llc/lily-ui';
 
 const copy = homeCopy[locale];
 const docs = `${GITHUB}/blob/main/${locale === 'ja' ? 'docs' : 'docs/en'}`;
-// The steps are written for 0.2.0. The note goes away with the version bump.
-const pending = reactPackage.version.startsWith('0.1.');
 
 // Accessibility has a section of its own.
 const principles = ['tokens', 'theming', 'ai'] as const;
@@ -129,7 +126,6 @@ const lede = locale === 'ja'
 
   <section class="section" id="start">
     <h2 class="section__title">{copy.start.title}</h2>
-    {pending && <p class="home-note">{copy.start.pending}</p>}
     <p class="section__body">{copy.start.body}</p>
     <Start client:visible copy={copy.start} locale={locale} />
     <p class="section__body">{copy.start.skill}</p>

@@ -62,12 +62,12 @@ export function agentPrompt(runtime: Runtime, locale: Locale): string {
   return locale === 'ja'
     ? `このプロジェクト（${name}）に Lily UI を導入してください。
 
-1. ${RAW}/docs/getting-started.md を読み、${name} の手順で ${PACKAGE[runtime]} と @lily-ui/css の 0.2.0 以降を入れ、フォントも読み込む。0.2.0 がまだ npm になければ、入れずに知らせる。
+1. ${RAW}/docs/getting-started.md を読み、${name} の手順で ${PACKAGE[runtime]} と @lily-ui/css の 0.2.0 以降を入れ、フォントも読み込む。
 2. いまの画面のボタンを1つ、Lily UI の Button に置き換える。
 3. ビルドが通ることと、ボタンをキーボードで押せることを確かめ、変更したファイルを報告する。`
     : `Add Lily UI to this project (${name}).
 
-1. Read ${RAW}/docs/en/getting-started.md and follow the ${name} steps to install ${PACKAGE[runtime]} and @lily-ui/css, version 0.2.0 or later, and load the typeface. If 0.2.0 is not on npm yet, stop and tell me.
+1. Read ${RAW}/docs/en/getting-started.md and follow the ${name} steps to install ${PACKAGE[runtime]} and @lily-ui/css, version 0.2.0 or later, and load the typeface.
 2. Replace one button on an existing screen with the Lily UI Button.
 3. Check that the build passes and that the button works with the keyboard, then tell me which files you changed.`;
 }

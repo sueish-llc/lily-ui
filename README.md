@@ -26,7 +26,7 @@ A WCAG 2.1 AAA design system that looks and behaves the same in React, Vue and W
 
 ## Getting started
 
-For version 0.2.0 or later. Until 0.2.0 is on npm, these commands install 0.1.0, so please wait for the release. This is the React example; [Getting started](docs/en/getting-started.md) also covers Vue, Web Components and Next.js.
+This is the React example; [Getting started](docs/en/getting-started.md) also covers Vue, Web Components and Next.js.
 
 ```bash
 npm install @lily-ui/react @lily-ui/css @fontsource/line-seed-jp

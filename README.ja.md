@@ -25,8 +25,6 @@ React・Vue・Web Components のどれでも同じ見た目と操作感になる
 
 ## 始め方
 
-0.2.0 向けの手順です。0.2.0 を公開するまでは、次のコマンドで 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花が動く部品もありません。
-
 React の例です。Vue、Web Components、Next.js の手順は[始め方](docs/getting-started.md)にあります。
 
 ```bash
