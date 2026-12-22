@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { formatRelative, toInstant, type InstantInput } from '../../utils/datetime';
@@ -34,6 +35,7 @@ const props = withDefaults(
   }>(),
   { numeric: 'auto', live: false, updateInterval: 30_000 },
 );
+const { locale: dateLocale } = useLocale(() => props.locale);
 
 const tick = ref(0);
 let intervalId: ReturnType<typeof setInterval> | null = null;
@@ -62,7 +64,7 @@ const text = computed(() => {
   // Referencing tick.value makes this reactive to live updates.
   void tick.value;
   const now = props.base !== undefined ? (props.base as InstantInput) : Temporal.Now.instant();
-  return formatRelative(props.value as InstantInput, now, props.locale, props.numeric);
+  return formatRelative(props.value as InstantInput, now, dateLocale.value, props.numeric);
 });
 
 const iso = computed((): string => {

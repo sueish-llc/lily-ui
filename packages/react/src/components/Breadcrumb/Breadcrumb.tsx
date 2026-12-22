@@ -1,4 +1,7 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface BreadcrumbItem {
   /** Visible label. */
@@ -12,7 +15,7 @@ export interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
   items: BreadcrumbItem[];
   /** Divider glyph between crumbs. @default '/' */
   divider?: string;
-  /** Accessible label for the nav landmark. @default 'Breadcrumb' */
+  /** Accessible label for the nav landmark. @default 'Breadcrumb' in the current language */
   label?: string;
 }
 
@@ -30,11 +33,12 @@ const CLASS = 'lily-breadcrumb';
  * ```
  */
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
-  { items, divider = '/', label = 'Breadcrumb', className, style, ...rest },
+  { items, divider = '/', label, className, style, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   return (
-    <nav ref={ref} aria-label={label} className={className} {...rest}>
+    <nav ref={ref} aria-label={label ?? messages.breadcrumb} className={className} {...rest}>
       <ol
         className={CLASS}
         style={{ ['--lily-breadcrumb-divider' as string]: `'${divider}'`, ...style }}

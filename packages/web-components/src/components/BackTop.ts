@@ -28,7 +28,7 @@ export class LilyBackTop extends LilyElement {
   protected build(): BuildResult {
     const btn = h('button', {
       class: 'lily-back-top',
-      attrs: { type: 'button', 'aria-label': this.attr('label', 'Back to top')! },
+      attrs: { type: 'button', 'aria-label': this.attr('label', this.messages.backToTop)! },
     }) as HTMLButtonElement;
     btn.hidden = window.scrollY <= this.numAttr('visibility-height', 400);
     btn.addEventListener('click', () => {
@@ -41,9 +41,8 @@ export class LilyBackTop extends LilyElement {
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
 
-    const hasChildren = this.children.length > 0 || (this.textContent ?? '').trim() !== '';
-    if (!hasChildren) btn.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '↑' }));
+    if (!this.hasContent) btn.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '↑' }));
     this.btn = btn;
-    return { root: btn, slot: hasChildren ? btn : h('span') };
+    return { root: btn, slot: this.hasContent ? btn : h('span') };
   }
 }

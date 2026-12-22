@@ -3,6 +3,7 @@
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, onBeforeUnmount, onMounted } from 'vue';
 import type { ToastEntry } from '../../composables/toast';
 import CloseButton from '../CloseButton/CloseButton.vue';
@@ -18,6 +19,7 @@ const CLASS = 'lily-toast';
 const assertive = computed(
   () => props.entry.status === 'danger' || props.entry.status === 'warning',
 );
+const { messages } = useLocale();
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -39,6 +41,6 @@ onBeforeUnmount(() => {
     :aria-live="assertive ? 'assertive' : 'polite'"
   >
     <div :class="`${CLASS}__body`">{{ entry.message }}</div>
-    <CloseButton label="Dismiss notification" @click="emit('dismiss')" />
+    <CloseButton :label="messages.dismissNotification" @click="emit('dismiss')" />
   </div>
 </template>

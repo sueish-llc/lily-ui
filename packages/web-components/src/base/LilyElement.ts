@@ -1,4 +1,6 @@
 import { cx, type ClassValue } from '../utils/cx';
+import { localeFor, type Messages } from '../utils/messages';
+import { localeSettingsOf } from './locale';
 
 /**
  * Result of a custom element's {@link LilyElement.build} step.
@@ -104,6 +106,25 @@ export abstract class LilyElement extends HTMLElement {
   /** Force a re-render from subclasses (e.g. after internal state changes). */
   protected rerender(): void {
     if (this._slotted !== null) this.update();
+  }
+
+  /** Called when the language set around the element changes. */
+  localeChanged(): void {
+    this.rerender();
+  }
+
+  /** Texts in the current language, see `<lily-locale-provider>`. */
+  protected get messages(): Messages {
+    return this.localeSettings.messages;
+  }
+
+  /** The `locale` attribute, or the locale set around the element. */
+  protected get locale(): string | undefined {
+    return this.localeSettings.locale;
+  }
+
+  private get localeSettings() {
+    return localeFor(localeSettingsOf(this), this.attr('locale') || undefined);
   }
 
   // --- typed attribute helpers ---------------------------------------------

@@ -1,4 +1,5 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { LOCALE_PROVIDER, setLocaleOrigin } from '../base/locale';
 
 export type ToastStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info';
 export type ToastPlacement = 'top-end' | 'bottom-end' | 'bottom-center';
@@ -53,7 +54,7 @@ export class LilyToastRegion extends LilyElement {
     const placement = this.attr('placement', 'bottom-end');
     const region = h('div', {
       class: [REGION, `${REGION}--${placement}`],
-      attrs: { role: 'region', 'aria-label': 'Notifications' },
+      attrs: { role: 'region', 'aria-label': this.messages.notifications },
     });
     // Preserve already-mounted toast nodes across re-renders (e.g. placement
     // changes) so live timers keep their DOM.
@@ -61,6 +62,13 @@ export class LilyToastRegion extends LilyElement {
     this.region = region;
     // Data-driven: no authored children are slotted.
     return { root: region, slot: null };
+  }
+
+  override localeChanged(): void {
+    super.localeChanged();
+    for (const { node } of this.records.values()) {
+      node.querySelector('.lily-close')?.setAttribute('aria-label', this.messages.dismissNotification);
+    }
   }
 
   /** Show a toast; returns its id. */
@@ -81,7 +89,7 @@ export class LilyToastRegion extends LilyElement {
     node.appendChild(h('div', { class: `${CLASS}__body`, text: options.message }));
     const close = h('button', {
       class: 'lily-close',
-      attrs: { type: 'button', 'aria-label': 'Dismiss notification' },
+      attrs: { type: 'button', 'aria-label': this.messages.dismissNotification },
     });
     close.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));
     close.addEventListener('click', () => this.dismiss(id));
@@ -127,6 +135,9 @@ function ensureRegion(placement: ToastPlacement = 'bottom-end'): LilyToastRegion
   }
   const region = document.createElement(REGION) as LilyToastRegion;
   region.setAttribute('placement', placement);
+  // Shown from anywhere, so it takes the language of the page's outermost provider.
+  const provider = document.querySelector(LOCALE_PROVIDER);
+  if (provider) setLocaleOrigin(region, provider);
   document.body.appendChild(region);
   singleton = region;
   return region;

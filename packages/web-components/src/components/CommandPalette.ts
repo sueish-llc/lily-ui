@@ -80,7 +80,7 @@ export class LilyCommandPalette extends LilyElement {
 
     const items = this.parse();
     const listId = `${this.baseId}-list`;
-    const emptyText = this.attr('empty-text', 'No results')!;
+    const emptyText = this.attr('empty-text', this.messages.noResults)!;
 
     const filtered = () => {
       const q = this.query.toLowerCase();
@@ -96,7 +96,7 @@ export class LilyCommandPalette extends LilyElement {
 
     const dialog = h('div', {
       class: 'lily-command-palette__dialog',
-      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': this.attr('aria-label', 'Command palette')! },
+      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': this.attr('aria-label', this.messages.commandPalette)! },
     });
     dialog.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -107,7 +107,7 @@ export class LilyCommandPalette extends LilyElement {
         'aria-expanded': 'true',
         'aria-controls': listId,
         'aria-autocomplete': 'list',
-        placeholder: this.attr('placeholder', 'コマンドを検索…')!,
+        placeholder: this.attr('placeholder', this.messages.searchCommands)!,
         value: this.query,
       },
     }) as HTMLInputElement;

@@ -109,19 +109,19 @@ export class LilyTimePicker extends LilyElement {
     };
 
     const hourSel = mkSelect(
-      this.attr('hour-label', 'Hour')!,
+      this.attr('hour-label', this.messages.hour)!,
       [{ value: '', text: '--' }, ...dispHours.map((hr) => ({ value: String(hr), text: pad2(hr) }))],
       dispHour === '' ? '' : String(dispHour),
     );
     const minuteSel = mkSelect(
-      this.attr('minute-label', 'Minute')!,
+      this.attr('minute-label', this.messages.minute)!,
       [{ value: '', text: '--' }, ...minutes.map((mn) => ({ value: String(mn), text: pad2(mn) }))],
       mVal == null ? '' : String(mVal),
     );
     const meridiemSel = hour12
-      ? mkSelect(this.attr('meridiem-label', 'AM/PM')!, [
-          { value: 'AM', text: 'AM' },
-          { value: 'PM', text: 'PM' },
+      ? mkSelect(this.attr('meridiem-label', this.messages.meridiem)!, [
+          { value: 'AM', text: this.messages.am },
+          { value: 'PM', text: this.messages.pm },
         ], meridiem0 || 'AM')
       : null;
 

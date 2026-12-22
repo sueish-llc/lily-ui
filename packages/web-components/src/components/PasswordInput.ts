@@ -65,7 +65,7 @@ export class LilyPasswordInput extends LilyElement {
 
     const toggle = h('button', {
       class: `${CLASS}__toggle`,
-      attrs: { type: 'button', 'aria-label': this.attr('toggle-label', 'Show password'), disabled },
+      attrs: { type: 'button', 'aria-label': this.attr('toggle-label', this.messages.showPassword), disabled },
       html: `<svg class="${CLASS}__icon" viewBox="0 0 24 24" aria-hidden="true">${EYE}</svg>`,
     });
     const icon = toggle.firstElementChild!;

@@ -4,12 +4,13 @@ import { forwardRef, useEffect, useRef, useState, type InputHTMLAttributes } fro
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useFieldControl } from '../FormField';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface PasswordInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Accessible label for the show/hide toggle. @default 'Show password' */
+  /** Accessible label for the show/hide toggle. @default 'Show password' in the current language */
   toggleLabel?: string;
 }
 
@@ -32,7 +33,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   function PasswordInput(
     {
       size = 'md',
-      toggleLabel = 'Show password',
+      toggleLabel,
       autoComplete = 'current-password',
       className,
       disabled,
@@ -40,6 +41,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     },
     ref,
   ) {
+  const { messages } = useLocale();
     const [visible, setVisible] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const fieldProps = useFieldControl(rest);
@@ -68,7 +70,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
         <button
           type="button"
           className={`${CLASS}__toggle`}
-          aria-label={toggleLabel}
+          aria-label={toggleLabel ?? messages.showPassword}
           aria-pressed={visible}
           disabled={disabled}
           onClick={() => setVisible((v) => !v)}

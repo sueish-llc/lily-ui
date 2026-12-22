@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { createFlowerField, type FlowerFieldController } from '../../utils/flowerField';
 
@@ -28,12 +29,13 @@ withDefaults(
     closeLabel?: string;
   }>(),
   {
-    stopBreezeLabel: 'Stop the breeze',
-    startBreezeLabel: 'Start the breeze',
-    openLabel: 'Open the flowers',
-    closeLabel: 'Close the flowers',
+    stopBreezeLabel: undefined,
+    startBreezeLabel: undefined,
+    openLabel: undefined,
+    closeLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 const breeze = defineModel<boolean>('breeze', { default: true });
 
@@ -63,14 +65,14 @@ function toggleOpen(): void {
     <div :class="`${CLASS}__content`"><slot /></div>
     <div :class="`${CLASS}__controls`">
       <button type="button" :class="`${CLASS}__button`" @click="toggleOpen">
-        {{ open ? closeLabel : openLabel }}
+        {{ open ? (closeLabel ?? messages.closeFlowers) : (openLabel ?? messages.openFlowers) }}
       </button>
       <button
         type="button"
         :class="`${CLASS}__button ${CLASS}__button--breeze`"
         @click="breeze = !breeze"
       >
-        {{ breeze ? stopBreezeLabel : startBreezeLabel }}
+        {{ breeze ? (stopBreezeLabel ?? messages.stopBreeze) : (startBreezeLabel ?? messages.startBreeze) }}
       </button>
     </div>
   </div>

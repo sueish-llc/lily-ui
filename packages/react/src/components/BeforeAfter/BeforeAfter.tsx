@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { attachBeforeAfter, type BeforeAfterController } from '../../utils/beforeAfter';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState } from '../../hooks';
@@ -15,9 +16,9 @@ export interface BeforeAfterProps
   before: ReactNode;
   /** What is there now, in the same size. */
   after: ReactNode;
-  /** Text on the picture from before. @default 'Before' */
+  /** Text on the picture from before. @default 'Before' in the current language */
   beforeLabel?: string;
-  /** Text on the picture from after. @default 'After' */
+  /** Text on the picture from after. @default 'After' in the current language */
   afterLabel?: string;
   /** How much of the first picture is shown, in percent (controlled). */
   value?: number;
@@ -48,8 +49,8 @@ export const BeforeAfter = forwardRef<HTMLDivElement, BeforeAfterProps>(function
   {
     before,
     after,
-    beforeLabel = 'Before',
-    afterLabel = 'After',
+    beforeLabel: beforeLabelProp,
+    afterLabel: afterLabelProp,
     value: valueProp,
     defaultValue = 50,
     onChange,
@@ -58,6 +59,9 @@ export const BeforeAfter = forwardRef<HTMLDivElement, BeforeAfterProps>(function
   },
   ref,
 ) {
+  const { messages } = useLocale();
+  const beforeLabel = beforeLabelProp ?? messages.before;
+  const afterLabel = afterLabelProp ?? messages.after;
   const [naming, rest] = splitNaming(props);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -95,7 +99,7 @@ export const BeforeAfter = forwardRef<HTMLDivElement, BeforeAfterProps>(function
         {...naming}
         aria-label={
           naming['aria-label'] ??
-          (naming['aria-labelledby'] ? undefined : 'Compare before and after')
+          (naming['aria-labelledby'] ? undefined : messages.compareBeforeAfter)
         }
         aria-valuetext={`${beforeLabel} ${value}%`}
         onChange={(event) => setValue(Number(event.target.value))}

@@ -4,6 +4,7 @@ import { forwardRef, type InputHTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
 import { useFieldControl } from '../FormField';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface NumberInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'> {
@@ -21,9 +22,9 @@ export interface NumberInputProps
   step?: number;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Accessible label for the decrement button. @default 'Decrease' */
+  /** Accessible label for the decrement button. @default 'Decrease' in the current language */
   decrementLabel?: string;
-  /** Accessible label for the increment button. @default 'Increase' */
+  /** Accessible label for the increment button. @default 'Increase' in the current language */
   incrementLabel?: string;
 }
 
@@ -44,9 +45,10 @@ function clamp(n: number, min?: number, max?: number): number {
  * ```
  */
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
-  { value: valueProp, defaultValue = null, onChange, min, max, step = 1, size = 'md', decrementLabel = 'Decrease', incrementLabel = 'Increase', className, disabled, ...rest },
+  { value: valueProp, defaultValue = null, onChange, min, max, step = 1, size = 'md', decrementLabel, incrementLabel, className, disabled, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const [value, setValue] = useControllableState<number | null>({
     value: valueProp,
     defaultValue,
@@ -63,7 +65,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
       <button
         type="button"
         className="lily-number-input__btn"
-        aria-label={decrementLabel}
+        aria-label={decrementLabel ?? messages.decrease}
         disabled={disabled || atMin}
         onClick={() => setValue(clamp(base - step, min, max))}
       >
@@ -88,7 +90,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
       <button
         type="button"
         className="lily-number-input__btn"
-        aria-label={incrementLabel}
+        aria-label={incrementLabel ?? messages.increase}
         disabled={disabled || atMax}
         onClick={() => setValue(clamp(base + step, min, max))}
       >

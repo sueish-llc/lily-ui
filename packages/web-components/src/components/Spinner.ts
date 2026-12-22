@@ -25,7 +25,7 @@ export class LilySpinner extends LilyElement {
       ],
       attrs: { role: 'status' },
     });
-    root.appendChild(h('span', { class: 'lily-visually-hidden', text: this.attr('label', 'Loading') }));
+    root.appendChild(h('span', { class: 'lily-visually-hidden', text: this.attr('label', this.messages.loading) }));
     return { root, slot: null };
   }
 }

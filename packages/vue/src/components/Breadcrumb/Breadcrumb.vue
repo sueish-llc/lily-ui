@@ -9,6 +9,7 @@ export interface BreadcrumbItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 
 /**
@@ -31,14 +32,15 @@ const props = withDefaults(
     /** Accessible label for the nav landmark. */
     label?: string;
   }>(),
-  { divider: '/', label: 'Breadcrumb' },
+  { divider: '/', label: undefined },
 );
+const { messages } = useLocale();
 
 const listStyle = computed(() => ({ '--lily-breadcrumb-divider': `'${props.divider}'` }));
 </script>
 
 <template>
-  <nav :aria-label="label">
+  <nav :aria-label="label ?? messages.breadcrumb">
     <ol class="lily-breadcrumb" :style="listStyle">
       <li
         v-for="(item, i) in items"

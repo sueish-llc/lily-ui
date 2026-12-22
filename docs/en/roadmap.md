@@ -34,7 +34,7 @@ TimeZoneSelect / Transfer / TreeSelect
 The date & time components (Calendar, DatePicker, DateRangePicker,
 DateTimePicker, MonthPicker, TimePicker, DurationInput, TimeZoneSelect) use the
 Temporal API for their value types. See the Date & time section of
-[CLAUDE.md](../../CLAUDE.md) for details.
+[AGENTS.md](../../AGENTS.md) for details.
 
 ## Navigation
 

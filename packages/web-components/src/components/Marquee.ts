@@ -57,8 +57,8 @@ export class LilyMarquee extends LilyElement {
     if (name === undefined) this.root!.removeAttribute('aria-label');
     else this.root!.setAttribute('aria-label', name);
     this.button!.textContent = paused
-      ? this.attr('play-label', 'Start')!
-      : this.attr('pause-label', 'Stop')!;
+      ? this.attr('play-label', this.messages.startMarquee)!
+      : this.attr('pause-label', this.messages.stopMarquee)!;
     this.band?.setPaused(paused);
     this.band?.setSpeed(this.numAttr('speed', 40));
   }

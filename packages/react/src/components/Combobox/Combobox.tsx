@@ -14,6 +14,7 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState, useDismiss } from '../../hooks';
 import { useFieldControl } from '../FormField';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface ComboboxOption {
   value: string;
@@ -37,7 +38,7 @@ export interface ComboboxProps extends Omit<
   placeholder?: string;
   /** Disable the control. @default false */
   disabled?: boolean;
-  /** Text shown when no options match. @default 'No matches' */
+  /** Text shown when no options match. @default 'No matches' in the current language */
   emptyText?: string;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
@@ -70,7 +71,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     onChange,
     placeholder,
     disabled = false,
-    emptyText = 'No matches',
+    emptyText,
     size = 'md',
     filter = defaultFilter,
     id,
@@ -80,6 +81,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const reactId = useId();
   const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl<{
@@ -204,7 +206,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       <ul className="lily-combobox__listbox" id={listboxId} role="listbox" hidden={!open}>
         {matches.length === 0 ? (
           <li className="lily-combobox__empty" role="presentation">
-            {emptyText}
+            {emptyText ?? messages.noMatches}
           </li>
         ) : (
           matches.map((opt, i) => (

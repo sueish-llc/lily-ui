@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface SideNavItem {
   /** Visible label. */
@@ -25,7 +28,7 @@ export interface SideNavLinkProps {
 export interface SideNavProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   /** Links, or groups of links, in display order. */
   items: SideNavItem[];
-  /** Accessible label for the nav landmark. @default 'Main' */
+  /** Accessible label for the nav landmark. @default 'Main' in the current language */
   label?: string;
   /** Render links with a router's component instead of `<a>`. */
   renderLink?: (props: SideNavLinkProps, item: SideNavItem) => ReactNode;
@@ -51,9 +54,10 @@ const CLASS = 'lily-side-nav';
  * ```
  */
 export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(
-  { items, label = 'Main', renderLink, className, ...rest },
+  { items, label, renderLink, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const baseId = useId();
 
   const renderItem = (item: SideNavItem, key: string) => {
@@ -97,7 +101,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(
   };
 
   return (
-    <nav ref={ref} aria-label={label} className={cx(CLASS, className)} {...rest}>
+    <nav ref={ref} aria-label={label ?? messages.mainNavigation} className={cx(CLASS, className)} {...rest}>
       <ul className={`${CLASS}__list`}>{items.map((item, i) => renderItem(item, String(i)))}</ul>
     </nav>
   );

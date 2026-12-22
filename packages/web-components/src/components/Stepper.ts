@@ -33,8 +33,8 @@ export class LilyStepper extends LilyElement {
     const steps = this.parse();
     const active = this.numAttr('active', 0);
     const vertical = this.attr('orientation') === 'vertical';
-    const completeLabel = this.attr('complete-label', 'completed')!;
-    const errorLabel = this.attr('error-label', 'error')!;
+    const completeLabel = this.attr('complete-label', this.messages.stepCompleted)!;
+    const errorLabel = this.attr('error-label', this.messages.stepError)!;
     const statusOf = (i: number, s?: StepStatus): StepStatus =>
       s ?? (i < active ? 'complete' : i === active ? 'current' : 'upcoming');
 

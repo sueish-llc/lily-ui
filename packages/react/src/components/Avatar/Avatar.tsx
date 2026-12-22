@@ -1,6 +1,10 @@
+'use client';
+
 import { forwardRef } from 'react';
 import type { HTMLAttributes, ImgHTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
+import type { Messages } from '../../utils/messages';
 
 /** Avatar size, mapped to the control-height tokens. */
 export type AvatarSize = 'sm' | 'md' | 'lg';
@@ -16,6 +20,14 @@ function initialsOf(name?: string): string {
   const last = parts.length > 1 ? parts[parts.length - 1]!.charAt(0) : '';
   return (first + last).toUpperCase();
 }
+
+/** What a status is called when there is no label for it. */
+const STATUS_LABELS: Partial<Record<string, keyof Messages>> = {
+  success: 'statusSuccess',
+  warning: 'statusWarning',
+  danger: 'statusError',
+  info: 'statusInfo',
+};
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   /** Image URL. When set, shows the photo; otherwise initials/children render. */
@@ -54,13 +66,16 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   { src, name, alt, size = 'md', square = false, status, statusLabel, imgProps, className, children, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const classes = cx(
     'lily-avatar',
     size !== 'md' && `lily-avatar--${size}`,
     square && 'lily-avatar--square',
     className,
   );
-  const labelParts = [name ?? alt, status ? (statusLabel ?? status) : null].filter(Boolean) as string[];
+  const statusKey = status && STATUS_LABELS[status];
+  const statusText = statusLabel ?? (statusKey ? messages[statusKey] : status);
+  const labelParts = [name ?? alt, statusText].filter(Boolean) as string[];
   const label = labelParts.length > 0 ? labelParts.join(', ') : undefined;
 
   return (

@@ -17,7 +17,7 @@ describe('Calendar', () => {
   it('navigates months', async () => {
     render(<Calendar defaultValue={toPlainDate('2026-05-15')} locale="en-US" />);
     expect(screen.getByText(/May 2026/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: '次の月' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next month' }));
     expect(screen.getByText(/June 2026/)).toBeInTheDocument();
   });
 

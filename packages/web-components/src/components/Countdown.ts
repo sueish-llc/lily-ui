@@ -113,10 +113,10 @@ export class LilyCountdown extends LilyElement {
       return s;
     };
 
-    if (showDays) root.appendChild(seg(days, 'd'));
-    root.appendChild(seg(hours, 'h'));
-    root.appendChild(seg(minutes, 'm'));
-    root.appendChild(seg(seconds, 's'));
+    if (showDays) root.appendChild(seg(days, this.messages.daysUnit));
+    root.appendChild(seg(hours, this.messages.hoursUnit));
+    root.appendChild(seg(minutes, this.messages.minutesUnit));
+    root.appendChild(seg(seconds, this.messages.secondsUnit));
 
     return { root, slot: null };
   }

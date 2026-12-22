@@ -12,6 +12,8 @@ import { splitNaming } from '../../utils/splitNaming';
 import { useControllableState } from '../../hooks';
 import { useFieldControl } from '../FormField';
 import { Chip } from '../Chip';
+import { useLocale } from '../../providers/LocaleProvider';
+import { fillMessage } from '../../utils/messages';
 
 export interface TagInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -57,13 +59,14 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
     delimiters = [','],
     unique = true,
     disabled = false, size = 'md',
-    removeLabel = (t) => `Remove ${t}`,
+    removeLabel,
     id,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [tags, setTags] = useControllableState<string[]>({
     value: valueProp,
     defaultValue,
@@ -118,7 +121,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
         <Chip
           key={`${tag}-${i}`}
           onRemove={disabled ? undefined : () => removeAt(i)}
-          removeLabel={removeLabel(tag)}
+          removeLabel={removeLabel?.(tag) ?? fillMessage(messages.removeItem, { name: tag })}
         >
           {tag}
         </Chip>
@@ -132,6 +135,8 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(function TagIn
         onKeyDown={onKeyDown}
         onBlur={() => addTag(draft)}
         id={fieldProps.id}
+        aria-label={fieldProps['aria-label']}
+        aria-labelledby={naming['aria-labelledby']}
         aria-describedby={fieldProps['aria-describedby']}
         aria-invalid={fieldProps['aria-invalid']}
         aria-required={fieldProps.required || undefined}

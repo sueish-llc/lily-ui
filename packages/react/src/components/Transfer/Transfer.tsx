@@ -6,6 +6,7 @@ import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
 import { Button } from '../Button';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface TransferItem {
   value: string;
@@ -25,11 +26,11 @@ export interface TransferProps extends Omit<
   defaultValue?: string[];
   /** Called with the updated target values. */
   onChange?: (target: string[]) => void;
-  /** `[source, target]` list titles. @default ['Available', 'Selected'] */
+  /** `[source, target]` list titles. @default ['Available', 'Selected'] in the current language */
   titles?: [string, string];
-  /** Label for the move-to-target button. @default 'Add selected' */
+  /** Label for the move-to-target button. @default 'Add selected' in the current language */
   toTargetLabel?: string;
-  /** Label for the move-to-source button. @default 'Remove selected' */
+  /** Label for the move-to-source button. @default 'Remove selected' in the current language */
   toSourceLabel?: string;
 }
 
@@ -48,14 +49,15 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
     value: valueProp,
     defaultValue = [],
     onChange,
-    titles = ['Available', 'Selected'],
-    toTargetLabel = 'Add selected',
-    toSourceLabel = 'Remove selected',
+    titles,
+    toTargetLabel,
+    toSourceLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [target, setTarget] = useControllableState<string[]>({
     value: valueProp,
     defaultValue,
@@ -117,12 +119,12 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
 
   return (
     <div ref={ref} className={cx('lily-transfer', className)} {...groupProps} {...others}>
-      {renderList(titles[0], sourceItems)}
+      {renderList(titles?.[0] ?? messages.availableItems, sourceItems)}
       <div className="lily-transfer__actions">
         <Button
           size="sm"
           variant="outline"
-          aria-label={toTargetLabel}
+          aria-label={toTargetLabel ?? messages.addSelected}
           disabled={!hasSourceChecked}
           onClick={moveToTarget}
         >
@@ -131,14 +133,14 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
         <Button
           size="sm"
           variant="outline"
-          aria-label={toSourceLabel}
+          aria-label={toSourceLabel ?? messages.removeSelected}
           disabled={!hasTargetChecked}
           onClick={moveToSource}
         >
           <span aria-hidden="true">‹</span>
         </Button>
       </div>
-      {renderList(titles[1], targetItems)}
+      {renderList(titles?.[1] ?? messages.selectedItems, targetItems)}
     </div>
   );
 });

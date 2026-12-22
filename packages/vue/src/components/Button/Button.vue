@@ -8,6 +8,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -54,9 +55,10 @@ const props = withDefaults(
     size: 'md',
     block: false,
     loading: false,
-    loadingLabel: 'Loading',
+    loadingLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 const tag = computed(() => props.as ?? 'button');
 const isNativeButton = computed(() => tag.value === 'button');
@@ -90,6 +92,6 @@ const nativeProps = computed(() =>
     <span v-if="!loading && $slots.start" aria-hidden="true"><slot name="start" /></span>
     <slot />
     <span v-if="!loading && $slots.end" aria-hidden="true"><slot name="end" /></span>
-    <span v-if="loading" class="lily-visually-hidden">{{ loadingLabel }}</span>
+    <span v-if="loading" class="lily-visually-hidden">{{ loadingLabel ?? messages.loading }}</span>
   </component>
 </template>

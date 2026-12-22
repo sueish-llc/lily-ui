@@ -25,6 +25,7 @@ import {
 import type { PropControl } from '../registry/components.generated';
 
 export interface PlaygroundProps {
+  locale: string;
   name: string;
   tag: string;
   controls: PropControl[];
@@ -169,6 +170,7 @@ function Control({
 const FRAMEWORKS: Framework[] = ['react', 'vue', 'wc'];
 
 export default function Playground({
+  locale,
   name,
   tag,
   controls,
@@ -205,22 +207,24 @@ export default function Playground({
           className={`pg-preview${isExample ? ' pg-preview--example' : ''}`}
           aria-label={labels.preview}
         >
-          {custom ? (
-            <PreviewBoundary resetKey={name} fallback={fallback}>
-              {custom.render()}
-            </PreviewBoundary>
-          ) : spec ? (
-            <PreviewBoundary resetKey={name} fallback={fallback}>
-              {renderNode(spec)}
-            </PreviewBoundary>
-          ) : (
-            <LivePreview
-              name={name}
-              values={values}
-              childrenText={childrenText}
-              fallback={fallback}
-            />
-          )}
+          <Lily.LocaleProvider locale={locale}>
+            {custom ? (
+              <PreviewBoundary resetKey={name} fallback={fallback}>
+                {custom.render()}
+              </PreviewBoundary>
+            ) : spec ? (
+              <PreviewBoundary resetKey={name} fallback={fallback}>
+                {renderNode(spec)}
+              </PreviewBoundary>
+            ) : (
+              <LivePreview
+                name={name}
+                values={values}
+                childrenText={childrenText}
+                fallback={fallback}
+              />
+            )}
+          </Lily.LocaleProvider>
         </div>
         {showControls && (
           <fieldset className="pg-controls">

@@ -2,7 +2,7 @@
  * the library's temporary (overlay) Drawer. Renders nothing on wide screens,
  * where the permanent sidebar (SidebarNav) is shown instead. */
 import * as React from 'react';
-import { Drawer } from '@lily-ui/react';
+import { Drawer, LocaleProvider } from '@lily-ui/react';
 import { NavList } from './NavList';
 import type { NavGroup } from '../lib/nav';
 
@@ -54,6 +54,7 @@ function StorybookMark() {
 }
 
 export interface HeaderNavProps {
+  locale: string;
   groups: NavGroup[];
   /** Top-level links that are hidden from the header bar on phones. */
   primaryLinks?: HeaderNavPrimaryLink[];
@@ -73,7 +74,7 @@ function useIsDesktop(): boolean {
   return desktop;
 }
 
-export default function HeaderNav({ groups, primaryLinks, labels }: HeaderNavProps) {
+export default function HeaderNav({ locale, groups, primaryLinks, labels }: HeaderNavProps) {
   const isDesktop = useIsDesktop();
   const [open, setOpen] = React.useState(false);
 
@@ -85,7 +86,7 @@ export default function HeaderNav({ groups, primaryLinks, labels }: HeaderNavPro
   if (isDesktop) return null;
 
   return (
-    <>
+    <LocaleProvider locale={locale}>
       <button
         type="button"
         className="header-nav-toggle"
@@ -138,6 +139,6 @@ export default function HeaderNav({ groups, primaryLinks, labels }: HeaderNavPro
           />
         </Drawer>
       </div>
-    </>
+    </LocaleProvider>
   );
 }

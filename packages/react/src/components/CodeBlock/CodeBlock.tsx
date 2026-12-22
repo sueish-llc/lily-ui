@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { CopyButton } from '../CopyButton/CopyButton';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLPreElement>, 'children'> {
   /** The code string to display. Takes priority over children. */
@@ -11,9 +14,9 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLPreElement>, 'ch
   showLineNumbers?: boolean;
   /** Show a copy button in the header bar. @default true */
   copyable?: boolean;
-  /** Accessible label for the copy button. @default 'Copy' */
+  /** Accessible label for the copy button. @default 'Copy' in the current language */
   copyLabel?: string;
-  /** Label shown after a successful copy. @default 'Copied' */
+  /** Label shown after a successful copy. @default 'Copied' in the current language */
   copiedLabel?: string;
   /** Fallback when `code` is not provided. */
   children?: ReactNode;
@@ -40,14 +43,15 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(function Cod
     language,
     showLineNumbers = false,
     copyable = true,
-    copyLabel = 'Copy',
-    copiedLabel = 'Copied',
+    copyLabel,
+    copiedLabel,
     className,
     children,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const content = code ?? (typeof children === 'string' ? children : '');
   const lines = content.split('\n');
 
@@ -66,8 +70,8 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(function Cod
             <CopyButton
               value={content}
               size="sm"
-              copyLabel={copyLabel}
-              copiedLabel={copiedLabel}
+              copyLabel={copyLabel ?? messages.copy}
+              copiedLabel={copiedLabel ?? messages.copied}
               className={`${CLASS}__copy`}
             />
           )}

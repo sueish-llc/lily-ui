@@ -56,6 +56,7 @@ pnpm（`corepack enable`）と Node 26 以上が必要です。Node 26 を対象
 - [AI 向けの使い方ガイド](CLAUDE.md)（人にも AI にも共通の規約）
 - [アーキテクチャ](docs/architecture.md)
 - [テーマとダークモード](docs/theming.md)
+- [文言の言語](docs/localization.md)
 - [タイポグラフィと LINE Seed のセットアップ](docs/typography.md)
 - [アクセシビリティ](docs/accessibility.md)
 - [デザイントークン](docs/tokens.md)

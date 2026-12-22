@@ -17,11 +17,13 @@ keyboard behavior exactly. Only the authoring idioms differ.
 
 ## Shared rules
 
-- Class names follow the BEM-ish scheme from `CLAUDE.md`
+- Class names follow the BEM-ish scheme from `AGENTS.md`
   (`lily-x`, `lily-x--mod`, `lily-x__part`) — copy them verbatim from React.
 - Styling lives entirely in `@lily-ui/css`; these packages emit class names only.
 - Keep all ARIA roles/states and keyboard interactions identical to React.
 - `cx()` (same implementation in every package) builds class strings.
+- Don't write texts such as "Close" in a component. Add them in Japanese and English to
+  `src/utils/messages.ts`; see [Language of built-in texts](localization.md).
 
 ## Vue conventions (`packages/vue/src/components/<Name>/<Name>.vue`)
 

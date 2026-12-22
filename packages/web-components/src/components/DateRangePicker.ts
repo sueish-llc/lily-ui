@@ -26,7 +26,7 @@ export class LilyDateRangePicker extends LilyElement {
     }
     const min = this.attr('min');
     const max = this.attr('max');
-    const locale = this.attr('locale');
+    const locale = this.locale;
     const weekStartsOn = this.attr('week-starts-on');
     const disabled = this.boolAttr('disabled');
     const size = this.attr('size');
@@ -48,8 +48,8 @@ export class LilyDateRangePicker extends LilyElement {
       else el.removeAttribute(name);
     };
 
-    const startEl = mk(this.start, this.attr('start-label', 'Start date')!);
-    const endEl = mk(this.end, this.attr('end-label', 'End date')!);
+    const startEl = mk(this.start, this.attr('start-label', this.messages.startDate)!);
+    const endEl = mk(this.end, this.attr('end-label', this.messages.endDate)!);
     setBound(startEl, 'min', min);
     setBound(startEl, 'max', this.end ?? max);
     setBound(endEl, 'min', this.start ?? min);

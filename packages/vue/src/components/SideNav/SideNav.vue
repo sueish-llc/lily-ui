@@ -16,6 +16,7 @@ export interface SideNavItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { useId } from 'vue';
 import SideNavList from './SideNavList.vue';
 
@@ -42,8 +43,9 @@ withDefaults(
     /** Accessible label for the nav landmark. */
     label?: string;
   }>(),
-  { label: 'Main' },
+  { label: undefined },
 );
+const { messages } = useLocale();
 defineSlots<{
   link?: (props: { item: SideNavItem; linkProps: Record<string, unknown> }) => unknown;
 }>();
@@ -52,7 +54,7 @@ const baseId = useId();
 </script>
 
 <template>
-  <nav :aria-label="label" class="lily-side-nav">
+  <nav :aria-label="label ?? messages.mainNavigation" class="lily-side-nav">
     <SideNavList :items="items" :base-id="baseId">
       <template v-if="$slots.link" #link="slotProps"><slot name="link" v-bind="slotProps" /></template>
     </SideNavList>

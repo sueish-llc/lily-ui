@@ -1,5 +1,9 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
+import type { Messages } from '../../utils/messages';
 
 export type ResultStatus = 'success' | 'error' | 'info' | 'warning' | '404' | '403' | '500';
 
@@ -14,16 +18,16 @@ const DEFAULT_ICONS: Record<ResultStatus, string> = {
   '500': '☇',
 };
 
-/** Default screen-reader labels for each status. */
-const STATUS_LABELS: Record<ResultStatus, string> = {
-  success: 'success',
-  error: 'error',
-  warning: 'warning',
-  info: 'info',
-  '404': 'not found',
-  '403': 'forbidden',
-  '500': 'server error',
-};
+/** The screen-reader text for each status. */
+const STATUS_LABELS = {
+  success: 'statusSuccess',
+  error: 'statusError',
+  warning: 'statusWarning',
+  info: 'statusInfo',
+  '404': 'statusNotFound',
+  '403': 'statusForbidden',
+  '500': 'statusServerError',
+} as const satisfies Record<ResultStatus, keyof Messages>;
 
 export interface ResultProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Semantic status. Controls the icon and (via CSS) the icon color. */
@@ -56,7 +60,8 @@ export const Result = forwardRef<HTMLDivElement, ResultProps>(function Result(
   ref,
 ) {
   const defaultIcon = DEFAULT_ICONS[status];
-  const statusLabel = STATUS_LABELS[status];
+  const { messages } = useLocale();
+  const statusLabel = messages[STATUS_LABELS[status]];
   const Heading = `h${headingLevel}` as const;
 
   return (

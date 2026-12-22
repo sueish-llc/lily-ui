@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
+import { fillMessage } from '../../utils/messages';
 import { ref } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../../composables/field';
@@ -25,8 +27,9 @@ const props = withDefaults(
     removeLabel?: (tag: string) => string;
     id?: string;
   }>(),
-  { unique: true, disabled: false, size: 'md', delimiters: () => [','], removeLabel: (t: string) => `Remove ${t}` },
+  { unique: true, disabled: false, size: 'md', delimiters: () => [','], removeLabel: undefined },
 );
+const { messages } = useLocale();
 
 const fieldAttrs = useFieldControl(() => ({ id: props.id }));
 
@@ -68,7 +71,7 @@ function onKeydown(e: KeyboardEvent): void {
       v-for="(tag, i) in model"
       :key="`${tag}-${i}`"
       :removable="!disabled"
-      :remove-label="removeLabel(tag)"
+      :remove-label="removeLabel?.(tag) ?? fillMessage(messages.removeItem, { name: tag })"
       @remove="removeAt(i)"
       >
 {{ tag }}
@@ -78,6 +81,7 @@ function onKeydown(e: KeyboardEvent): void {
       :id="fieldAttrs.id"
       ref="inputEl"
       class="lily-tag-input__field"
+      :aria-label="ariaLabel"
       :aria-describedby="fieldAttrs['aria-describedby']"
       :aria-invalid="fieldAttrs['aria-invalid']"
       :aria-required="fieldAttrs.required || undefined"

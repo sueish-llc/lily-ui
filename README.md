@@ -71,6 +71,7 @@ language at the top.
 - [AI usage guide](CLAUDE.md) — conventions for humans & AI agents
 - [Architecture](docs/architecture.md)
 - [Theming & dark mode](docs/theming.md)
+- [Language of built-in texts](docs/localization.md)
 - [Typography & LINE Seed setup](docs/typography.md)
 - [Accessibility](docs/accessibility.md)
 - [Design tokens](docs/tokens.md)

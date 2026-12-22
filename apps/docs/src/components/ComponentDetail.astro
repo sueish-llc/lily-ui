@@ -54,6 +54,7 @@ const hasProps = component.props.length > 0;
       <h2 id="pg-h">{t('comp.playground')}</h2>
       <Playground
         client:only="react"
+        locale={locale}
         name={component.name}
         tag={component.tag}
         controls={component.controls}

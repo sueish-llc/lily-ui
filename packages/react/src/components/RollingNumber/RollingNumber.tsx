@@ -1,7 +1,10 @@
+'use client';
+
 import { forwardRef } from 'react';
 import type { HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { rollingNumber } from '../../utils/rollingNumber';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-rolling-number';
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -31,9 +34,10 @@ export interface RollingNumberProps extends Omit<HTMLAttributes<HTMLSpanElement>
  * ```
  */
 export const RollingNumber = forwardRef<HTMLSpanElement, RollingNumberProps>(function RollingNumber(
-  { value, locale, format, className, ...rest },
+  { value, locale: ownLocale, format, className, ...rest },
   ref,
 ) {
+  const { locale } = useLocale(ownLocale);
   const { text, parts } = rollingNumber(value, locale, format);
 
   return (

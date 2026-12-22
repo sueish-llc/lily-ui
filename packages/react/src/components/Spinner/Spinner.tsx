@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type SpinnerVariant = 'border' | 'grow';
 export type SpinnerSize = 'sm' | 'md' | 'lg';
@@ -9,7 +12,7 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: SpinnerVariant;
   /** Size. @default 'md' */
   size?: SpinnerSize;
-  /** Accessible status label. @default 'Loading' */
+  /** Accessible status label. @default 'Loading' in the current language */
   label?: string;
 }
 
@@ -27,9 +30,10 @@ const CLASS = 'lily-spinner';
  * ```
  */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { variant = 'border', size = 'md', label = 'Loading', className, ...rest },
+  { variant = 'border', size = 'md', label, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   return (
     <span
       ref={ref}
@@ -37,7 +41,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       className={cx(CLASS, `${CLASS}--${variant}`, `${CLASS}--${size}`, className)}
       {...rest}
     >
-      <span className="lily-visually-hidden">{label}</span>
+      <span className="lily-visually-hidden">{label ?? messages.loading}</span>
     </span>
   );
 });

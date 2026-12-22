@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { ref, computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -32,10 +33,11 @@ withDefaults(
   }>(),
   {
     brandHref: '#',
-    label: 'Main',
-    toggleLabel: 'Toggle navigation',
+    label: undefined,
+    toggleLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 /** Internal open state for the collapsible region. */
 const open = ref(false);
@@ -49,7 +51,7 @@ const collapseClass = computed(() =>
 </script>
 
 <template>
-  <nav :aria-label="label" :class="cx(CLASS)">
+  <nav :aria-label="label ?? messages.mainNavigation" :class="cx(CLASS)">
     <a v-if="brand || $slots.brand" :class="`${CLASS}__brand`" :href="brandHref">
       <slot name="brand">{{ brand }}</slot>
     </a>
@@ -58,7 +60,7 @@ const collapseClass = computed(() =>
       :class="`${CLASS}__toggle`"
       :aria-expanded="open"
       :aria-controls="collapseId"
-      :aria-label="toggleLabel"
+      :aria-label="toggleLabel ?? messages.toggleNavigation"
       @click="open = !open"
     >
       <span aria-hidden="true">&#9776;</span>

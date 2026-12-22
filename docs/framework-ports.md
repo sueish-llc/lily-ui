@@ -16,11 +16,13 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
 
 ## 共通ルール
 
-- クラス名は `CLAUDE.md` の BEM 風スキーム（`lily-x`、`lily-x--mod`、`lily-x__part`）に従い、
+- クラス名は `AGENTS.md` の BEM 風スキーム（`lily-x`、`lily-x--mod`、`lily-x__part`）に従い、
   React から一字一句そのまま写す。
 - スタイルはすべて `@lily-ui/css` にある。これらのパッケージが出力するのはクラス名だけ。
 - ARIA のロール・状態とキーボード操作は React と同一に保つ。
 - クラス文字列の組み立てには `cx()` を使う（実装は全パッケージで共通）。
+- 「閉じる」のような文言は部品に直接書かず、`src/utils/messages.ts` に日本語と英語で足す。書き方は
+  [文言の言語](localization.md) を参照。
 
 ## Vue の書き方（`packages/vue/src/components/<Name>/<Name>.vue`）
 

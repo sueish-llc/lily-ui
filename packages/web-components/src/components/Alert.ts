@@ -46,7 +46,7 @@ export class LilyAlert extends LilyElement {
     if (this.boolAttr('dismissible')) {
       const close = h('button', {
         class: 'lily-close',
-        attrs: { type: 'button', 'aria-label': this.attr('close-label', 'Close')! },
+        attrs: { type: 'button', 'aria-label': this.attr('close-label', this.messages.close)! },
       });
       close.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));
       close.addEventListener('click', () =>

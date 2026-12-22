@@ -5,6 +5,7 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
@@ -26,11 +27,11 @@ export interface TimePickerProps extends Omit<
   disabled?: boolean;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Accessible label for the hour select. @default 'Hour' */
+  /** Accessible label for the hour select. @default 'Hour' in the current language */
   hourLabel?: string;
-  /** Accessible label for the minute select. @default 'Minute' */
+  /** Accessible label for the minute select. @default 'Minute' in the current language */
   minuteLabel?: string;
-  /** Accessible label for the AM/PM select. @default 'AM/PM' */
+  /** Accessible label for the AM/PM select. @default 'AM/PM' in the current language */
   meridiemLabel?: string;
   id?: string;
 }
@@ -56,15 +57,16 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     hour12 = false,
     disabled = false,
     size = 'md',
-    hourLabel = 'Hour',
-    minuteLabel = 'Minute',
-    meridiemLabel = 'AM/PM',
+    hourLabel,
+    minuteLabel,
+    meridiemLabel,
     id,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [value, setValue] = useControllableState<Temporal.PlainTime | null>({
     value: valueProp,
     defaultValue,
@@ -108,7 +110,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
       <select
         id={controlId}
         className={selectClass}
-        aria-label={hourLabel}
+        aria-label={hourLabel ?? messages.hour}
         aria-invalid={invalid}
         required={required}
         disabled={disabled}
@@ -129,7 +131,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
       </span>
       <select
         className={selectClass}
-        aria-label={minuteLabel}
+        aria-label={minuteLabel ?? messages.minute}
         aria-invalid={invalid}
         required={required}
         disabled={disabled}
@@ -152,13 +154,13 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
       {hour12 && (
         <select
           className={selectClass}
-          aria-label={meridiemLabel}
+          aria-label={meridiemLabel ?? messages.meridiem}
           disabled={disabled}
           value={meridiem}
           onChange={(e) => compose(dispHour === '' ? 12 : Number(dispHour), m, e.target.value)}
         >
-          <option value="AM">AM</option>
-          <option value="PM">PM</option>
+          <option value="AM">{messages.am}</option>
+          <option value="PM">{messages.pm}</option>
         </select>
       )}
     </div>

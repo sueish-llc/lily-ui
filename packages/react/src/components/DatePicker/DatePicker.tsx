@@ -23,6 +23,7 @@ import {
   type PlainDateInput,
 } from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-datepicker';
 
@@ -59,7 +60,7 @@ export interface DatePickerProps extends Omit<
   alignEnd?: boolean;
   /** Placeholder for the text field. @default 'YYYY-MM-DD' */
   placeholder?: string;
-  /** Accessible label for the calendar toggle button. @default 'Choose date' */
+  /** Accessible label for the calendar toggle button. @default 'Choose date' in the current language */
   toggleLabel?: string;
   /** `id` for the text input (an auto-generated id is used otherwise). */
   id?: string;
@@ -130,14 +131,14 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
     min,
     max,
     isDateDisabled,
-    locale,
+    locale: ownLocale,
     weekStartsOn = 1,
     disabled = false,
     size = 'md',
     invalid = false,
     alignEnd = false,
     placeholder = 'YYYY-MM-DD',
-    toggleLabel = 'Choose date',
+    toggleLabel,
     id,
     name,
     required,
@@ -147,6 +148,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
   },
   ref,
 ) {
+  const { locale, messages } = useLocale(ownLocale);
   const reactId = useId();
   const [naming, others] = splitNaming(rest);
   const fieldProps = useFieldControl({
@@ -362,7 +364,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
           ref={toggleRef}
           type="button"
           className={`${CLASS}__toggle`}
-          aria-label={toggleLabel}
+          aria-label={toggleLabel ?? messages.chooseDate}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popupId : undefined}
@@ -385,7 +387,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
             <button
               type="button"
               className={`${CLASS}__nav`}
-              aria-label="Previous month"
+              aria-label={messages.previousMonth}
               disabled={prevDisabled}
               onClick={() => setFocusedDate(clampToBounds(focusedDate.subtract({ months: 1 })))}
             >
@@ -397,7 +399,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
             <button
               type="button"
               className={`${CLASS}__nav`}
-              aria-label="Next month"
+              aria-label={messages.nextMonth}
               disabled={nextDisabled}
               onClick={() => setFocusedDate(clampToBounds(focusedDate.add({ months: 1 })))}
             >

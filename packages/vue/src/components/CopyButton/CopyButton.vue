@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { ref, onBeforeUnmount } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -24,8 +25,9 @@ const props = withDefaults(
     /** Control size. */
     size?: 'sm' | 'md';
   }>(),
-  { copyLabel: 'Copy', copiedLabel: 'Copied', size: 'md' },
+  { copyLabel: undefined, copiedLabel: undefined, size: 'md' },
 );
+const { messages } = useLocale();
 
 const emit = defineEmits<{ copy: [value: string] }>();
 const copied = ref(false);
@@ -49,7 +51,7 @@ const onClick = async () => {
   <button
     type="button"
     :class="cx('lily-copy-button', `lily-copy-button--${size}`, copied && 'lily-copy-button--copied')"
-    :aria-label="label == null ? (copied ? copiedLabel : copyLabel) : undefined"
+    :aria-label="label == null ? (copied ? (copiedLabel ?? messages.copied) : (copyLabel ?? messages.copy)) : undefined"
     @click="onClick"
   >
     <svg
@@ -81,7 +83,7 @@ const onClick = async () => {
         stroke-linejoin="round"
       />
     </svg>
-    <span v-if="label != null" class="lily-copy-button__label">{{ copied ? copiedLabel : label }}</span>
-    <span class="lily-visually-hidden" role="status" aria-live="polite">{{ copied ? copiedLabel : '' }}</span>
+    <span v-if="label != null" class="lily-copy-button__label">{{ copied ? (copiedLabel ?? messages.copied) : label }}</span>
+    <span class="lily-visually-hidden" role="status" aria-live="polite">{{ copied ? (copiedLabel ?? messages.copied) : '' }}</span>
   </button>
 </template>

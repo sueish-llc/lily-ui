@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 import { attachFlipCard, type FlipCardController } from '../../utils/flipCard';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useControllableState } from '../../hooks';
@@ -17,7 +18,7 @@ export interface FlipCardProps extends HTMLAttributes<HTMLDivElement> {
   defaultFlipped?: boolean;
   /** Called when the card is turned over. */
   onFlippedChange?: (flipped: boolean) => void;
-  /** Accessible name of the button that turns the card. @default 'Flip the card' */
+  /** Accessible name of the button that turns the card. @default 'Flip the card' in the current language */
   flipLabel?: string;
   /** What is on the front. */
   children?: ReactNode;
@@ -45,13 +46,14 @@ export const FlipCard = forwardRef<HTMLDivElement, FlipCardProps>(function FlipC
     flipped: flippedProp,
     defaultFlipped = false,
     onFlippedChange,
-    flipLabel = 'Flip the card',
+    flipLabel,
     className,
     children,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const controller = useRef<FlipCardController | null>(null);
@@ -92,7 +94,7 @@ export const FlipCard = forwardRef<HTMLDivElement, FlipCardProps>(function FlipC
       <button
         type="button"
         className={`${CLASS}__button`}
-        aria-label={flipLabel}
+        aria-label={flipLabel ?? messages.flipCard}
         aria-pressed={flipped}
         onClick={flip}
       >

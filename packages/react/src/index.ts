@@ -24,6 +24,8 @@ export {
   useMotionLevel,
   type MotionProviderProps,
 } from './providers/MotionProvider';
+export { LocaleProvider, useLocale, type LocaleProviderProps } from './providers/LocaleProvider';
+export type { Messages } from './utils/messages';
 export * from './components/ThemeOverride';
 
 // Motion

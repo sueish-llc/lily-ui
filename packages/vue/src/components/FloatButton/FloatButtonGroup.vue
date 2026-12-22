@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { ref, computed } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -26,9 +27,10 @@ const props = withDefaults(
   }>(),
   {
     position: 'bottom-right',
-    triggerLabel: 'Toggle actions',
+    triggerLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 const open = ref(false);
 const toggle = () => { open.value = !open.value; };
@@ -73,7 +75,7 @@ const classes = computed(() =>
       class="lily-float-button lily-float-button--circle lily-float-button-group__trigger"
       :aria-expanded="open"
       aria-haspopup="true"
-      :aria-label="triggerLabel"
+      :aria-label="triggerLabel ?? messages.toggleActions"
       @click="toggle"
     >
       <slot name="trigger">+</slot>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -33,6 +34,7 @@ const props = withDefaults(
     starLabel: (n: number, m: number) => `${n} / ${m}`,
   },
 );
+const { messages } = useLocale();
 
 const { groupAttrs, invalid, required } = useFieldGroup(false);
 const model = defineModel<number>({ default: 0 });
@@ -57,7 +59,7 @@ const stars = computed(() => Array.from({ length: props.max }, (_, i) => i + 1))
     v-bind="groupAttrs"
     :class="classes"
     role="radiogroup"
-    :aria-label="label ?? 'Rating'"
+    :aria-label="label ?? messages.rating"
     :aria-labelledby="label ? undefined : groupAttrs['aria-labelledby']"
     :aria-invalid="invalid"
     :aria-required="required"

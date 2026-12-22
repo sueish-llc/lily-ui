@@ -2,6 +2,7 @@
 
 import { Children, forwardRef, useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 import { createMarquee, type MarqueeController } from '../../utils/marquee';
 import { useControllableState } from '../../hooks';
 
@@ -16,9 +17,9 @@ export interface MarqueeProps extends HTMLAttributes<HTMLDivElement> {
   defaultPaused?: boolean;
   /** Called when the band is stopped or started with the button. */
   onPausedChange?: (paused: boolean) => void;
-  /** Text of the button that stops the band. @default 'Stop' */
+  /** Text of the button that stops the band. @default 'Stop' in the current language */
   pauseLabel?: string;
-  /** Text of the button that starts the band. @default 'Start' */
+  /** Text of the button that starts the band. @default 'Start' in the current language */
   playLabel?: string;
   /** Each child is one item. */
   children?: ReactNode;
@@ -45,14 +46,15 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee
     paused: pausedProp,
     defaultPaused = false,
     onPausedChange,
-    pauseLabel = 'Stop',
-    playLabel = 'Start',
+    pauseLabel,
+    playLabel,
     className,
     children,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const listRef = useRef<HTMLUListElement>(null);
   const band = useRef<MarqueeController | null>(null);
   const [paused, setPaused] = useControllableState({
@@ -81,7 +83,7 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee
         ))}
       </ul>
       <button type="button" className={`${CLASS}__button`} onClick={() => setPaused(!paused)}>
-        {paused ? playLabel : pauseLabel}
+        {paused ? (playLabel ?? messages.startMarquee) : (pauseLabel ?? messages.stopMarquee)}
       </button>
     </div>
   );

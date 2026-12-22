@@ -5,6 +5,7 @@ import type { HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const STAR = '★';
 
@@ -25,7 +26,7 @@ export interface RatingProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
   readOnly?: boolean;
   /** Disable interaction. @default false */
   disabled?: boolean;
-  /** Group label, e.g. "Rating". @default 'Rating' */
+  /** Group label, e.g. "Rating". @default 'Rating' in the current language */
   label?: string;
   /** Builds each star's accessible name. @default `${n} / ${max}` */
   starLabel?: (n: number, max: number) => string;
@@ -46,6 +47,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   { value: valueProp, defaultValue = 0, onChange, max = 5, name: nameProp, size = 'md', readOnly = false, disabled = false, label, starLabel = (n, m) => `${n} / ${m}`, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const autoName = useId();
   const { groupProps, invalid, required } = useFieldGroup(false);
   const name = nameProp ?? autoName;
@@ -68,7 +70,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   return (
     <div ref={ref} className={classes} {...groupProps}
       role="radiogroup"
-      aria-label={label ?? 'Rating'}
+      aria-label={label ?? messages.rating}
       // An explicit `label` wins over the field's.
       aria-labelledby={label ? undefined : groupProps['aria-labelledby']}
       aria-invalid={invalid}

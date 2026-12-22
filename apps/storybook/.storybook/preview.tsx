@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 // DatePicker work everywhere Storybook is viewed (it also supplies the global
 // `Temporal` types used by the stories' TypeScript).
 import 'temporal-polyfill/global';
-import { ThemeProvider, useTheme } from '@lily-ui/react';
+import { LocaleProvider, ThemeProvider, useTheme } from '@lily-ui/react';
 // Register the Lily custom elements so the Web Components variant of the
 // cross-framework stories works (see ../src/multiframework.tsx).
 import { defineLilyElements } from '@lily-ui/web-components';
@@ -154,7 +154,9 @@ const preview: Preview = {
             minHeight: '100vh',
           }}
         >
-          <Story />
+          <LocaleProvider locale={context.globals.locale}>
+            <Story />
+          </LocaleProvider>
         </div>
       </ThemeProvider>
     ),

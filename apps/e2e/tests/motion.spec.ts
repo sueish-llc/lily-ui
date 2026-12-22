@@ -44,7 +44,7 @@ test('CardFan: a card can be thrown, and an arrow key brings it back', async ({ 
   await expect(front).toContainText('軽い');
   await drag(page, front, -160);
   await expect(front).toContainText('標準');
-  await page.getByRole('button', { name: 'Next card' }).focus();
+  await page.getByRole('button', { name: '次のカード' }).focus();
   await page.keyboard.press('ArrowLeft');
   await expect(front).toContainText('軽い');
 });
@@ -61,9 +61,9 @@ test('CardTable: a card can be moved, and lining up puts it back', async ({ page
   await settled(card);
   expect(Math.abs((await card.boundingBox())!.x - before.x)).toBeGreaterThan(100);
 
-  await page.getByRole('button', { name: 'Shuffle' }).click();
+  await page.getByRole('button', { name: 'カードを切る' }).click();
   await settled(card);
-  await page.getByRole('button', { name: 'Line up' }).click();
+  await page.getByRole('button', { name: 'カードを並べる' }).click();
   await expect(list).toHaveAttribute('data-state', 'tidy');
   await settled(card);
   const boxes = await cards.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top));
@@ -73,7 +73,7 @@ test('CardTable: a card can be moved, and lining up puts it back', async ({ page
 test('FlipCard: turns on a click, a swipe and the button', async ({ page }) => {
   await show(page, 'FlipCard');
   const card = page.locator('.lily-flip-card');
-  const button = page.getByRole('button', { name: 'Flip the card' });
+  const button = page.getByRole('button', { name: 'カードを裏返す' });
   /** The side that can be seen is the one under the pointer. */
   const seen = () =>
     card.evaluate((el) => {
@@ -100,7 +100,7 @@ test('Marquee: moves, follows a drag and stops', async ({ page }) => {
   const start = await place();
   await expect.poll(place).not.toBe(start);
   await drag(page, page.locator('.lily-marquee__list'), 120);
-  await page.locator('.lily-marquee').getByRole('button', { name: /stop|pause/i }).click();
+  await page.locator('.lily-marquee').getByRole('button', { name: '止める' }).click();
   await settled(item);
 });
 

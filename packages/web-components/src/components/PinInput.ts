@@ -1,4 +1,5 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { fillMessage } from '../utils/messages';
 
 /**
  * `<lily-pin-input>` — a row of single-character fields for codes / OTP, with
@@ -26,7 +27,7 @@ export class LilyPinInput extends LilyElement {
     const mask = this.boolAttr('mask');
     const size = this.attr('size', 'md');
     const disabled = this.boolAttr('disabled');
-    const label = this.attr('label', 'Digit')!;
+    const label = this.attr('label');
 
     const inputs: HTMLInputElement[] = [];
     const isAllowed = (ch: string) => (type === 'numeric' ? /^[0-9]$/.test(ch) : ch.length === 1);
@@ -60,7 +61,7 @@ export class LilyPinInput extends LilyElement {
           maxlength: 1,
           disabled: disabled ? '' : null,
           value: this.value[i] ?? '',
-          'aria-label': `${label} ${i + 1}`,
+          'aria-label': label ? `${label} ${i + 1}` : fillMessage(this.messages.pinDigit, { index: i + 1 }),
         },
       });
       input.addEventListener('input', () => {

@@ -7,12 +7,20 @@ import { childrenFor, isComponent, isNode, propsFor, type Child } from '../parit
 
 const kebab = (name: string) => name.replace(/(?!^)[A-Z]/g, '-$&').toLowerCase();
 
+function japanese(): HTMLElement {
+  const provider = document.createElement('lily-locale-provider');
+  provider.setAttribute('locale', 'ja');
+  return provider;
+}
+
 /** Toasts are shown by a call, not by an attribute. */
 function toasts(props: Record<string, unknown>): Node {
   const region = new LilyToastRegion();
   region.setAttribute('placement', props.placement as string);
   queueMicrotask(() => (props.toasts as ToastOptions[]).forEach((options) => region.add(options)));
-  document.body.append(region); // Where toast() puts it.
+  const provider = japanese();
+  provider.append(region);
+  document.body.append(provider); // Where toast() puts it.
   return document.createTextNode('');
 }
 
@@ -43,9 +51,11 @@ function build(child: Child): Node {
   return element;
 }
 
+const provider = japanese();
+document.getElementById('root')!.append(provider);
 for (const node of currentCase().view) {
   const block = document.createElement('div');
   block.style.marginBlock = '12px';
   block.append(build(node));
-  document.getElementById('root')!.append(block);
+  provider.append(block);
 }

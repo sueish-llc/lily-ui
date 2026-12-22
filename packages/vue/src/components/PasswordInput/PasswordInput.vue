@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { ref, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useControlAttrs, useFieldControl } from '../../composables/field';
@@ -31,11 +32,12 @@ const props = withDefaults(
   }>(),
   {
     size: 'md',
-    toggleLabel: 'Show password',
+    toggleLabel: undefined,
     autocomplete: 'current-password',
     disabled: false,
   },
 );
+const { messages } = useLocale();
 
 const model = defineModel<string>();
 const inputAttrs = useControlAttrs();
@@ -76,7 +78,7 @@ defineExpose({ focus: () => input.value?.focus() });
     <button
       type="button"
       :class="`${CLASS}__toggle`"
-      :aria-label="toggleLabel"
+      :aria-label="toggleLabel ?? messages.showPassword"
       :aria-pressed="visible"
       :disabled="disabled"
       @click="visible = !visible"

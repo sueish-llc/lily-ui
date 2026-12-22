@@ -3,6 +3,8 @@
 </script>
 
 <script setup lang="ts">
+import { fillMessage } from '../../utils/messages';
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 
 /** Build the visible page list with `'…'` gaps — ported exactly from React. */
@@ -47,9 +49,10 @@ const props = withDefaults(
   {
     siblingWindow: 7,
     showArrows: true,
-    label: 'Pagination',
+    label: undefined,
   },
 );
+const { messages } = useLocale();
 
 /** Current page (1-based); bind with `v-model:page`. */
 const page = defineModel<number>('page', { required: true });
@@ -66,13 +69,13 @@ function activate(p: number): void {
 </script>
 
 <template>
-  <nav :aria-label="label">
+  <nav :aria-label="label ?? messages.pagination">
     <ul :class="CLASS">
       <li v-if="showArrows" :class="`${CLASS}__item`">
         <button
           type="button"
           :class="`${CLASS}__link`"
-          aria-label="Previous page"
+          :aria-label="messages.previousPage"
           :aria-disabled="atStart || undefined"
           :disabled="atStart"
           @click="!atStart && activate(page - 1)"
@@ -93,7 +96,7 @@ function activate(p: number): void {
           <button
             type="button"
             :class="`${CLASS}__link`"
-            :aria-label="`Page ${p}`"
+            :aria-label="fillMessage(messages.page, { page: p })"
             @click="activate(p)"
           >
             {{ p }}
@@ -105,7 +108,7 @@ function activate(p: number): void {
         <button
           type="button"
           :class="`${CLASS}__link`"
-          aria-label="Next page"
+          :aria-label="messages.nextPage"
           :aria-disabled="atEnd || undefined"
           :disabled="atEnd"
           @click="!atEnd && activate(page + 1)"

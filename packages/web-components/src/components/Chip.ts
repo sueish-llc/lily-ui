@@ -48,7 +48,7 @@ export class LilyChip extends LilyElement {
     if (removable) {
       const remove = h('button', {
         class: 'lily-chip__remove',
-        attrs: { type: 'button', 'aria-label': this.attr('remove-label', 'Remove')! },
+        attrs: { type: 'button', 'aria-label': this.attr('remove-label', this.messages.remove)! },
       });
       remove.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '×' }));
       remove.addEventListener('click', (e) => {

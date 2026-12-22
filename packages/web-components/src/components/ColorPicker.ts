@@ -30,7 +30,7 @@ export class LilyColorPicker extends LilyElement {
     const showCustom = this.attr('custom') !== 'false';
 
     const root = h('div', { class: 'lily-color-picker' });
-    const group = h('div', { class: 'lily-color-picker__swatches', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Color')! } });
+    const group = h('div', { class: 'lily-color-picker__swatches', attrs: { role: 'group', 'aria-label': this.attr('aria-label', this.messages.color)! } });
     for (const hex of palette) {
       const sw = h('button', {
         class: 'lily-color-picker__swatch',
@@ -48,7 +48,7 @@ export class LilyColorPicker extends LilyElement {
 
     if (showCustom) {
       const custom = h('span', { class: 'lily-color-picker__custom' });
-      custom.appendChild(h('label', { attrs: { for: this.inputId }, text: this.attr('custom-label', 'Custom')! }));
+      custom.appendChild(h('label', { attrs: { for: this.inputId }, text: this.attr('custom-label', this.messages.customColor)! }));
       const input = h('input', {
         class: 'lily-color-picker__input',
         attrs: { id: this.inputId, type: 'color', value: this.value ?? '#000000' },

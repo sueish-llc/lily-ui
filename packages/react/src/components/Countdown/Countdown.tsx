@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
 import { remainingDuration, type InstantInput } from '../../utils/datetime';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type CountdownFormat = 'dhms' | 'hms';
 
@@ -76,6 +77,7 @@ export const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Cou
   { to, onComplete, format = 'dhms', live = true, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const [segments, setSegments] = useState(() => calcSegments(to, format));
   const completedRef = useRef(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -121,20 +123,20 @@ export const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Cou
       {showDays && (
         <span className="lily-countdown__segment">
           <span className="lily-countdown__value">{pad2(days)}</span>
-          <span className="lily-countdown__label">d</span>
+          <span className="lily-countdown__label">{messages.daysUnit}</span>
         </span>
       )}
       <span className="lily-countdown__segment">
         <span className="lily-countdown__value">{pad2(hours)}</span>
-        <span className="lily-countdown__label">h</span>
+        <span className="lily-countdown__label">{messages.hoursUnit}</span>
       </span>
       <span className="lily-countdown__segment">
         <span className="lily-countdown__value">{pad2(minutes)}</span>
-        <span className="lily-countdown__label">m</span>
+        <span className="lily-countdown__label">{messages.minutesUnit}</span>
       </span>
       <span className="lily-countdown__segment">
         <span className="lily-countdown__value">{pad2(seconds)}</span>
-        <span className="lily-countdown__label">s</span>
+        <span className="lily-countdown__label">{messages.secondsUnit}</span>
       </span>
     </div>
   );

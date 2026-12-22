@@ -50,7 +50,7 @@ runtime packages — never land one package alone.
   focus, and a passing `*.a11y.test.tsx`. The target is WCAG 2.1 **AAA**
   (see [docs/accessibility.md](docs/accessibility.md)).
 - **Dates and times use the Temporal API** — never `Date` or hand-parsed
-  strings (see the Date & time section in [CLAUDE.md](CLAUDE.md)).
+  strings (see the Date & time section in [AGENTS.md](AGENTS.md)).
 - **Type everything**; document every public prop with JSDoc (this powers
   autodocs and AI-assisted usage).
 - Prefer `ref` forwarding and the polymorphic `as` prop where it makes sense.

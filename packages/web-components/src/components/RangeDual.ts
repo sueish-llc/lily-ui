@@ -38,11 +38,11 @@ export class LilyRangeDual extends LilyElement {
 
     const low = h('input', {
       class: 'lily-range-dual__input',
-      attrs: { type: 'range', id: this.attr('id') ?? null, min, max, step, value: this.lo, disabled: disabled ? '' : null, 'aria-label': this.attr('min-label', 'Minimum')! },
+      attrs: { type: 'range', id: this.attr('id') ?? null, min, max, step, value: this.lo, disabled: disabled ? '' : null, 'aria-label': this.attr('min-label', this.messages.minimum)! },
     }) as HTMLInputElement;
     const high = h('input', {
       class: 'lily-range-dual__input',
-      attrs: { type: 'range', min, max, step, value: this.hi, disabled: disabled ? '' : null, 'aria-label': this.attr('max-label', 'Maximum')! },
+      attrs: { type: 'range', min, max, step, value: this.hi, disabled: disabled ? '' : null, 'aria-label': this.attr('max-label', this.messages.maximum)! },
     }) as HTMLInputElement;
 
     const emit = () => this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: [this.lo, this.hi] }));

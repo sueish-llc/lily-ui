@@ -13,6 +13,8 @@ import {
 import { cx } from '../../utils/cx';
 import { useField, useFieldControl } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
+import { fillMessage } from '../../utils/messages';
 
 /** Human-readable byte size. */
 export function formatBytes(bytes: number): string {
@@ -38,13 +40,13 @@ export interface FileUploadProps extends Omit<
   multiple?: boolean;
   /** Disable the control. @default false */
   disabled?: boolean;
-  /** Main dropzone label. @default 'ファイルをドラッグ、またはクリックして選択' */
+  /** Main dropzone label. @default 'Drag files here, or click to choose' in the current language */
   label?: ReactNode;
   /** Secondary hint under the label. */
   hint?: ReactNode;
   /** Builds the remove button label. @default `Remove ${name}` */
   removeLabel?: (name: string) => string;
-  /** Accessible name for the underlying file input. @default 'ファイルを選択' */
+  /** Accessible name for the underlying file input. @default 'Choose files' in the current language */
   inputLabel?: string;
   id?: string;
   name?: string;
@@ -67,10 +69,10 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
     accept,
     multiple = false,
     disabled = false,
-    label = 'ファイルをドラッグ、またはクリックして選択',
+    label,
     hint,
-    removeLabel = (n) => `Remove ${n}`,
-    inputLabel = 'ファイルを選択',
+    removeLabel,
+    inputLabel,
     id,
     name,
     className,
@@ -78,6 +80,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [files, setFiles] = useControllableState<File[]>({
     value: valueProp,
     defaultValue,
@@ -134,7 +137,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       >
-        <span id={textId}>{label}</span>
+        <span id={textId}>{label ?? messages.dropFiles}</span>
         {hint && (
           <span className="lily-file-upload__hint" id={hintId}>
             {hint}
@@ -153,7 +156,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         // Dropped files never reach the native input, so check the list instead.
         required={fieldProps.required && files.length === 0}
         tabIndex={-1}
-        aria-label={inputLabel}
+        aria-label={inputLabel ?? messages.chooseFiles}
         onChange={(e) => accept_(Array.from(e.target.files ?? []))}
       />
       {files.length > 0 && (
@@ -165,7 +168,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
               <button
                 type="button"
                 className="lily-chip__remove"
-                aria-label={removeLabel(file.name)}
+                aria-label={removeLabel?.(file.name) ?? fillMessage(messages.removeItem, { name: file.name })}
                 onClick={() => setFiles(files.filter((_, idx) => idx !== i))}
               >
                 <span aria-hidden="true">×</span>

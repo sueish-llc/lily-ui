@@ -21,7 +21,7 @@ export class LilySkipLink extends LilyElement {
   protected build(): BuildResult {
     const href = this.attr('href', '#main')!;
     const root = h('a', { class: 'lily-skip-link', attrs: { href } });
-    if (!this.hasContent) root.textContent = 'Skip to main content';
+    if (!this.hasContent) root.textContent = this.messages.skipToContent;
 
     root.addEventListener('click', (event) => {
       if (event.defaultPrevented || !isPlainClick(event)) return;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -23,8 +24,9 @@ const props = withDefaults(
     maxLabel?: string;
     id?: string;
   }>(),
-  { min: 0, max: 100, step: 1, disabled: false, minLabel: 'Minimum', maxLabel: 'Maximum' },
+  { min: 0, max: 100, step: 1, disabled: false, minLabel: undefined, maxLabel: undefined },
 );
+const { messages } = useLocale();
 
 const { groupAttrs, controlId, invalid } = useFieldGroup();
 const model = defineModel<[number, number]>();
@@ -59,7 +61,7 @@ function setHigh(e: Event): void {
       :step="step"
       :value="lo"
       :disabled="disabled"
-      :aria-label="minLabel"
+      :aria-label="minLabel ?? messages.minimum"
       :aria-invalid="invalid"
       @input="setLow"
     />
@@ -71,7 +73,7 @@ function setHigh(e: Event): void {
       :step="step"
       :value="hi"
       :disabled="disabled"
-      :aria-label="maxLabel"
+      :aria-label="maxLabel ?? messages.maximum"
       :aria-invalid="invalid"
       @input="setHigh"
     />

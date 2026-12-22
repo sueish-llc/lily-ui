@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useRef, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** Start (first) pane content. */
@@ -23,7 +24,7 @@ export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   max?: number;
   /** Keyboard step (percent). @default 5 */
   step?: number;
-  /** Accessible label for the resize handle. @default 'Resize panels' */
+  /** Accessible label for the resize handle. @default 'Resize panels' in the current language */
   handleLabel?: string;
 }
 
@@ -37,9 +38,10 @@ export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
  * ```
  */
 export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Splitter(
-  { start, end, orientation = 'horizontal', value: valueProp, defaultValue = 50, onChange, min = 10, max = 90, step = 5, handleLabel = 'Resize panels', className, style, ...rest },
+  { start, end, orientation = 'horizontal', value: valueProp, defaultValue = 50, onChange, min = 10, max = 90, step = 5, handleLabel, className, style, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const [size, setSize] = useControllableState({ value: valueProp, defaultValue, onChange });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const vertical = orientation === 'vertical';
@@ -139,7 +141,7 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Split
         role="separator"
         tabIndex={0}
         aria-orientation={vertical ? 'horizontal' : 'vertical'}
-        aria-label={handleLabel}
+        aria-label={handleLabel ?? messages.resizePanels}
         aria-valuenow={Math.round(size)}
         aria-valuemin={min}
         aria-valuemax={max}

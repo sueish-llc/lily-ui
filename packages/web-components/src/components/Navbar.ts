@@ -29,8 +29,8 @@ export class LilyNavbar extends LilyElement {
     const CLASS = 'lily-navbar';
     const brand = this.attr('brand');
     const brandHref = this.attr('brand-href', '#')!;
-    const label = this.attr('label', 'Main')!;
-    const toggleLabel = this.attr('toggle-label', 'Toggle navigation')!;
+    const label = this.attr('label', this.messages.mainNavigation)!;
+    const toggleLabel = this.attr('toggle-label', this.messages.toggleNavigation)!;
 
     const nav = h('nav', {
       class: CLASS,

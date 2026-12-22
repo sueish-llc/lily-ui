@@ -8,6 +8,7 @@ export interface ErrorSummaryItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, ref, useId, watch } from 'vue';
 import { focusField, isPlainClick } from '../../utils/focusTarget';
 
@@ -34,8 +35,9 @@ const props = withDefaults(
     /** Move focus here when errors appear, so they are announced. */
     focusOnShow?: boolean;
   }>(),
-  { title: 'There is a problem', headingLevel: 2, focusOnShow: true },
+  { title: undefined, headingLevel: 2, focusOnShow: true },
 );
+const { messages } = useLocale();
 
 const CLASS = 'lily-error-summary';
 const titleId = `${useId()}-title`;
@@ -64,7 +66,7 @@ defineExpose({ focus: () => root.value?.focus() });
     :class="CLASS"
   >
     <component :is="`h${headingLevel}`" :id="titleId" :class="`${CLASS}__title`">
-      <slot name="title">{{ title }}</slot>
+      <slot name="title">{{ title ?? messages.errorSummary }}</slot>
     </component>
     <ul :class="`${CLASS}__list`">
       <li v-for="(error, index) in errors" :key="index">
