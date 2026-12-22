@@ -17,11 +17,24 @@ const LOOKS = [
 ] as const;
 const MAX_TAB_STOPS = 12;
 
-/** Lets the frameworks and the browser finish what they started. */
+/**
+ * Lets the frameworks and the browser finish what they started. WebKit tells
+ * components that they are on the screen some frames later, so wait to be told, too.
+ */
 const settle = (page: Page) =>
-  page.evaluate(
-    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-  );
+  page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame);
+    await frame();
+    await new Promise<void>((done) => {
+      const observer = new IntersectionObserver(() => {
+        observer.disconnect();
+        done();
+      });
+      observer.observe(document.body);
+    });
+    await frame();
+    await frame();
+  });
 
 async function record(browser: Browser, name: string, { name: id, act }: ParityCase) {
   const page = await browser.newPage({

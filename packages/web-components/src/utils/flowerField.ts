@@ -314,6 +314,8 @@ export function createFlowerField(
   const plant = () => {
     const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height || (box.width === width && box.height === height)) return;
+    // The size also changes when the styles arrive after the script.
+    colors = readColors(canvas);
     const replant = box.width !== width;
     const grow = box.height / (height || box.height);
     width = box.width;
