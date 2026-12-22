@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Badge>;
 
 export const Statuses: Story = {
   render: () => (
-    <div className="lily-flex lily-gap-2 lily-items-center">
+    <div className="lily-flex lily-flex-wrap lily-gap-2 lily-items-center">
       {(['primary', 'danger', 'success', 'warning', 'info', 'neutral'] as const).map((s) => (
         <Badge key={s} status={s}>
           {s}

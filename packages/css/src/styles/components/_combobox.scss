@@ -70,6 +70,7 @@ $root: '.#{cfg.class-name(combobox)}';
   flex-wrap: wrap;
   gap: fn.var-ref('space-2');
   align-items: center;
+  max-width: 100%;
 
   &__sep {
     color: fn.var-ref('color-fg-muted');

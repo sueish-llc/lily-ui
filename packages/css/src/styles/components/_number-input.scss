@@ -13,16 +13,17 @@ $root: '.#{cfg.class-name(number-input)}';
 #{$root} {
   display: inline-flex;
   align-items: stretch;
+  max-width: 100%;
   height: fn.var-ref('control-h-md');
   overflow: hidden;
   background-color: fn.var-ref('color-bg-surface');
-  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
   border-radius: fn.var-ref('radius-md');
 
   &:focus-within {
     border-color: fn.var-ref('color-border-focus');
     outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-    outline-offset: calc(-1 * #{fn.var-ref('border-thin')});
+    outline-offset: 0;
   }
 
   &--sm {
@@ -34,6 +35,7 @@ $root: '.#{cfg.class-name(number-input)}';
   }
 
   &__field {
+    min-width: 0;
     width: fn.var-ref('size-xs');
     max-width: 100%;
     padding-inline: fn.var-ref('space-3');

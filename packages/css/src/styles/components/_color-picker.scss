@@ -25,7 +25,7 @@ $root: '.#{cfg.class-name(color-picker)}';
     block-size: fn.var-ref('space-6');
     padding: 0;
     cursor: pointer;
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-sm');
 
     @include mx.focus-ring;
@@ -33,6 +33,11 @@ $root: '.#{cfg.class-name(color-picker)}';
     &[aria-pressed='true'] {
       box-shadow: 0 0 0 fn.var-ref('border-thick') fn.var-ref('color-bg-surface'),
         0 0 0 calc(2 * #{fn.var-ref('border-thick')}) fn.var-ref('color-primary');
+
+      // Move the focus ring outside the selection ring so both stay visible.
+      &:focus-visible {
+        outline-offset: calc(3 * #{fn.var-ref('border-thick')});
+      }
     }
   }
 
@@ -50,7 +55,7 @@ $root: '.#{cfg.class-name(color-picker)}';
     padding: 0;
     cursor: pointer;
     background: none;
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
     border-radius: fn.var-ref('radius-sm');
 
     @include mx.focus-ring;

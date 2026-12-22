@@ -11,13 +11,18 @@ $root: '.#{cfg.class-name(stepper)}';
 
 #{$root} {
   display: flex;
+
+  // Steps continue on the next line when they do not fit.
+  flex-wrap: wrap;
+  row-gap: fn.var-ref('space-2');
   align-items: center;
   padding: 0;
   margin: 0;
   list-style: none;
 
   &--vertical {
-    flex-direction: column;
+    flex-flow: column nowrap;
+    row-gap: 0;
     align-items: stretch;
   }
 
@@ -25,6 +30,7 @@ $root: '.#{cfg.class-name(stepper)}';
     display: inline-flex;
     flex: 0 0 auto;
     gap: fn.var-ref('space-2');
+    max-inline-size: 100%;
     align-items: center;
     color: fn.var-ref('color-fg-muted');
 
@@ -65,6 +71,13 @@ $root: '.#{cfg.class-name(stepper)}';
       background-color: fn.var-ref('color-danger');
       border-color: fn.var-ref('color-danger');
     }
+  }
+
+  // The description sits under its label rather than running into it.
+  &__content {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: fn.var-ref('leading-snug');
   }
 
   &__label {

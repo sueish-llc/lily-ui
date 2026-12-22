@@ -17,18 +17,18 @@ $root: '.#{cfg.class-name(tag-input)}';
   min-height: fn.var-ref('control-h-md');
   padding: fn.var-ref('space-1') fn.var-ref('space-2');
   background-color: fn.var-ref('color-bg-surface');
-  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
   border-radius: fn.var-ref('radius-md');
 
   &:focus-within {
     border-color: fn.var-ref('color-border-focus');
     outline: fn.var-ref('border-thick') solid fn.var-ref('color-focus-ring');
-    outline-offset: calc(-1 * #{fn.var-ref('border-thin')});
+    outline-offset: 0;
   }
 
   &__field {
     flex: 1 1 fn.var-ref('size-xs');
-    min-width: fn.var-ref('size-xs');
+    min-width: min(#{fn.var-ref('size-xs')}, 100%);
     padding: fn.var-ref('space-1');
     font-size: fn.var-ref('text-md');
     color: fn.var-ref('color-fg-default');

@@ -71,6 +71,7 @@ export function App() {
 | Text                           | `--lily-color-fg-default` / `-muted` / `-subtle`                 |
 | Colored text / links (AAA 7:1) | `--lily-color-{primary,accent,danger,warning,success,info}-text` |
 | Surfaces                       | `--lily-color-bg-canvas` / `-surface` / `-subtle`                |
+| Outline of inputs (3:1)        | `--lily-color-border-control`                                    |
 | Status                         | `--lily-color-{danger,warning,success,info}`                     |
 | Spacing (4px grid)             | `--lily-space-{0..24}`                                           |
 | Radius                         | `--lily-radius-{sm,md,lg,xl,2xl,pill}`                           |

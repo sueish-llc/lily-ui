@@ -58,7 +58,6 @@ $root: '.#{cfg.class-name(carousel)}';
     bottom: fn.var-ref('space-3');
     left: 50%;
     display: flex;
-    gap: fn.var-ref('space-2');
     padding: 0;
     margin: 0;
     list-style: none;
@@ -66,21 +65,35 @@ $root: '.#{cfg.class-name(carousel)}';
   }
 
   &__indicator {
-    width: fn.var-ref('space-2');
-    height: fn.var-ref('space-2');
+    // A 24px target (WCAG 2.5.8) around a small dot.
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fn.var-ref('space-6');
+    height: fn.var-ref('space-6');
     padding: 0;
     cursor: pointer;
-    background-color: fn.var-ref('color-bg-surface');
-    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-strong');
+    background: transparent;
+    border: 0;
     border-radius: fn.var-ref('radius-circle');
-    opacity: 0.6;
+
+    // The light dot with a dark outline stays visible on any slide.
+    &::before {
+      width: fn.var-ref('space-2');
+      height: fn.var-ref('space-2');
+      content: '';
+      background-color: fn.var-ref('color-bg-surface');
+      border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+      border-radius: fn.var-ref('radius-pill');
+    }
 
     @include mx.focus-ring;
 
-    &[aria-current='true'] {
+    // The current slide is wider as well as colored, so hue is not the only cue.
+    &[aria-current='true']::before {
+      width: fn.var-ref('space-5');
       background-color: fn.var-ref('color-primary');
-      border-color: fn.var-ref('color-primary');
-      opacity: 1;
+      border-color: fn.var-ref('color-bg-surface');
     }
   }
 }

@@ -10,7 +10,13 @@ the picture.
 ## What the library guarantees
 
 - **Visible keyboard focus** (2.4.7): a consistent `:focus-visible` ring on all
-  interactive components, never removed without a replacement.
+  interactive components, never removed without a replacement. A thin edge inside
+  and outside the ring (white in light, near-black in dark) keeps it visible on
+  photos and colored fills.
+- **Visible input outlines** (1.4.11): inputs and pickers are outlined with
+  `--lily-color-border-control`, at least 3:1 against page and surface
+  backgrounds in both themes. Card borders and dividers use the softer
+  `--lily-color-border-default`.
 - **Reduced motion** (2.3.3): animations honor `prefers-reduced-motion`.
 - **Color is not the only signal** (1.4.1): status is conveyed via text/icons,
   not color alone.

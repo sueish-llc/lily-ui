@@ -46,7 +46,7 @@ export const Placements: Story = {
     const t = makeT(globals.locale as StoryLocale);
     const body = t('Supplementary detail.', '補足の説明。');
     return (
-      <div className="lily-flex lily-gap-6" style={{ padding: 'var(--lily-space-16)' }}>
+      <div className="lily-flex lily-flex-wrap lily-gap-6" style={{ padding: 'var(--lily-space-16)' }}>
         {(['top', 'bottom', 'left', 'right'] as const).map((p) => (
           <HoverCard key={p} placement={p} content={<p style={{ margin: 0 }}>{body}</p>}>
             <button type="button">{p}</button>

@@ -22,7 +22,7 @@ export const Row: Story = {
   render: (_args, { globals }) => {
     const t = makeT(globals.locale as StoryLocale);
     return (
-      <div className="lily-flex lily-gap-6">
+      <div className="lily-flex lily-flex-wrap lily-gap-6">
         <Stat label={t('Revenue', '売上')} value="¥1.2M" delta="+12%" trend="up" help={t('vs. last month', '前月比')} />
         <Stat label={t('Churn', '解約率')} value="2.4%" delta="-0.3pt" trend="down" help={t('vs. last month', '前月比')} />
         <Stat label={t('Active', 'アクティブ')} value="8,420" />

@@ -24,6 +24,7 @@ export type ColorTokenName =
   | 'fg-inverse'
   | 'border-default'
   | 'border-strong'
+  | 'border-control'
   | 'border-focus'
   | 'primary'
   | 'primary-hover'
