@@ -73,6 +73,7 @@ export class LilyBeforeAfter extends LilyElement {
     this.labels[0]!.textContent = this.attr('before-label', this.messages.before)!;
     this.labels[1]!.textContent = this.attr('after-label', this.messages.after)!;
     this.input!.setAttribute('aria-label', this.attr('aria-label', this.messages.compareBeforeAfter)!);
+    this.applyNaming(this.root!);
     this.sync();
   }
 
@@ -80,6 +81,10 @@ export class LilyBeforeAfter extends LilyElement {
     const text = `${this.attr('before-label', this.messages.before)} ${this.input!.value}%`;
     this.input!.setAttribute('aria-valuetext', text);
     this.controller?.sync();
+  }
+
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-before-after__input');
   }
 
   protected build(): BuildResult {

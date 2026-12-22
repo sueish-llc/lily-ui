@@ -11,7 +11,7 @@ export interface CascaderOption {
 import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * Cascader — hierarchical selection shown as side-by-side columns. Bind the
@@ -22,8 +22,11 @@ import { useFieldGroup } from '../../composables/field';
  * <Cascader v-model="path" :options="regions" aria-label="地域" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = defineProps<{ options: CascaderOption[]; ariaLabel?: string }>();
-const { groupAttrs } = useFieldGroup(false);
+const { groupAttrs } = useFieldGroup(false, () => ({ ...naming.value, 'aria-label': props.ariaLabel }));
 const model = defineModel<string[]>({ default: () => [] });
 
 const columns = computed(() => {
@@ -46,7 +49,7 @@ function pick(depth: number, opt: CascaderOption): void {
 </script>
 
 <template>
-  <div :class="cx('lily-cascader')" role="group" :aria-label="ariaLabel ?? messages.cascader" v-bind="ariaLabel ? {} : groupAttrs">
+  <div :class="cx('lily-cascader')" role="group" :aria-label="ariaLabel ?? messages.cascader" v-bind="{ ...groupAttrs, ...others }">
     <div v-for="(col, depth) in columns" :key="depth" class="lily-cascader__column">
       <button
         v-for="opt in col"

@@ -51,6 +51,7 @@ export class LilyCardTable extends LilyElement {
   protected override update(): void {
     if (!this.root) this.replaceChildren(this.build().root);
     this.root!.setAttribute('aria-label', this.attr('label', this.messages.cards)!);
+    this.applyNaming(this.root!);
     this.buttons[0]!.textContent = this.attr('shuffle-label', this.messages.shuffleCards)!;
     this.buttons[1]!.textContent = this.attr('tidy-label', this.messages.tidyCards)!;
   }

@@ -47,6 +47,9 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
 - id は `import { useId } from 'vue'` で作る。
 - フォーム部品は `../../composables/field` の `useFieldControl` を使い、返ってきた属性を
   `v-bind` で結びつける。
+- `aria-label` / `aria-labelledby` / `aria-describedby` は、ロールを持つ要素に付ける。それがルートで
+  なければ、`../../composables/field` の `useNamingAttrs` でこの3つを残りの属性と分け、その要素の
+  セレクターを `src/test/naming.test.ts` の `TARGETS` に加える。
 - オーバーレイは、ポータルに出す内容を `<Teleport to="body">` で包む。
   `../../composables/interactions` の `useFocusTrap` / `useDismiss` / `useScrollLock` を使う。
 - `src/index.ts` は編集しない。エクスポートは一括で組み立てている。
@@ -63,6 +66,9 @@ Lily UI のコンポーネント層は3つのランタイム向けに提供し�
   `lily-card-header`、`lily-form-field`。
 - `static get observedAttributes(): string[]` と `protected build(): BuildResult` を実装する。
   `h()` と `this.attr/boolAttr/numAttr/cx` を使う。
+- `aria-label` / `aria-labelledby` / `aria-describedby` は、ベースクラスがルートに渡す。ロールを持つ
+  要素が別にあるときは `namingTarget()` を上書きし、その要素のセレクターを
+  `src/test/naming.test.ts` の `TARGETS` に加える。
 - ベースクラスは light DOM に描画する。ホストは `display: contents` で、`build` は
   `{ root, slot? }` を返す。`root` が `lily-*` クラスを持ち、`slot`（既定は `root`）が利用者の
   書いた子要素を受け取る。子要素を自分で append してはいけない。
@@ -114,13 +120,32 @@ CI では Chromium、Firefox、WebKit（Safari の描画エンジン）のそれ
 
 次のことは、この検査ではわかりません。
 
-- Mac や iPhone の Safari だけで起きる違い（検査で使う WebKit は、Safari そのものではありません）
+- Mac の Safari だけで起きる違い（検査で使う WebKit は、Safari そのものではありません）
 - ブラウザ同士の見た目の違い
 - アニメーション中の見た目（動きを減らす設定で撮っています）
 - 例に書いていない props の組み合わせ
 
 カードをめくる、花びらを払うなど、動きのある部品の操作は `apps/e2e/tests/motion.spec.ts` で
 別に検査しています。
+
+## スマートフォンでの検査
+
+iPhone のシミュレーターの Safari と、Android のエミュレーターの Chrome でも検査しています。
+検査は `apps/e2e/mobile/touch.test.mjs` にあり、画面に触れる操作は OS を通して送ります。確かめて
+いるのは次のことです。
+
+- 指で払う、引く操作と、部品の上から始めた縦スクロールの両方が効く
+- 画面上のキーボードを出しても、入力欄が隠れない
+- 長いダイアログが画面に収まる
+- どの例も画面の幅からはみ出さず、入力欄に触れても iPhone の画面が拡大しない
+- iPhone を横に向けたとき、画面の切り欠きやホームバーに部品が重ならない
+
+準備に時間がかかるため、プルリクエストでは必須にしていません。変更が main に入ったときと、
+`apps/e2e/mobile` を変えたプルリクエストで動きます。ほかのブランチで試すときは、GitHub の
+Actions の画面で Mobile を選び、手動で実行してください。
+
+実機での指の感触や動きの滑らかさ、VoiceOver と TalkBack の読み上げは、この検査ではわかりません。
+シミュレーターとエミュレーターで試しているのは、iPhone と Android の1機種ずつです。
 
 ## 例外: Scrollspy
 

@@ -63,6 +63,10 @@ export class LilyCommandPalette extends LilyElement {
     }
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-command-palette__dialog');
+  }
+
   protected build(): BuildResult {
     this.dismissCleanup?.();
     this.dismissCleanup = null;

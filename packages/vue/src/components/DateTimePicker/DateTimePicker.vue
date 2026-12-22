@@ -58,9 +58,12 @@ import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { keepInView } from '../../utils/keepInView';
-import { useFieldControl } from '../../composables/field';
+import { useFieldControl, useNamingAttrs } from '../../composables/field';
 import { today, toPlainDateTime, type PlainDateTimeInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 
 const CLASS = 'lily-date-time-picker';
 
@@ -111,6 +114,7 @@ const selected = defineModel<Temporal.PlainDateTime | null>({ default: null });
 const reactId = useId();
 const fieldAttrs = useFieldControl(() => ({
   id: props.id,
+  'aria-describedby': naming.value['aria-describedby'],
   'aria-invalid': props.invalid || undefined,
 }));
 const isInvalid = computed(() => Boolean(fieldAttrs.value['aria-invalid']));
@@ -303,6 +307,7 @@ function dayClass(date: Temporal.PlainDate): string {
         disabled && `${CLASS}--disabled`,
       )
     "
+    v-bind="others"
   >
     <div :class="`${CLASS}__field`">
       <input
@@ -315,6 +320,8 @@ function dayClass(date: Temporal.PlainDate): string {
         placeholder="YYYY-MM-DD HH:MM"
         :value="fieldText"
         :disabled="disabled"
+        :aria-label="naming['aria-label']"
+        :aria-labelledby="naming['aria-labelledby']"
         :aria-describedby="fieldAttrs['aria-describedby']"
         :aria-invalid="isInvalid || undefined"
         :aria-required="fieldAttrs.required || undefined"

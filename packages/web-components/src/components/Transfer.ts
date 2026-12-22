@@ -15,6 +15,8 @@ export interface TransferItem {
  * `to-target-label`, `to-source-label`.
  */
 export class LilyTransfer extends LilyElement {
+  protected override readonly isGroup = true;
+
   private target: string[] = [];
   private checked = new Set<string>();
   private initialized = false;

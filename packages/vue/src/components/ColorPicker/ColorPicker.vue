@@ -7,7 +7,7 @@ export const DEFAULT_SWATCHES = ['#cd2e69', '#f05537', '#ee4d7a', '#e89c0c', '#2
 import { useLocale } from '../../composables/locale';
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
-import { useFieldGroup } from '../../composables/field';
+import { useFieldGroup, useNamingAttrs } from '../../composables/field';
 
 /**
  * ColorPicker — a palette of preset swatches plus an optional native custom
@@ -18,6 +18,9 @@ import { useFieldGroup } from '../../composables/field';
  * <ColorPicker v-model="color" aria-label="テーマ色" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; ariaLabel?: string }>(), {
   swatches: () => DEFAULT_SWATCHES,
   custom: true,
@@ -25,15 +28,15 @@ const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; 
 });
 const { messages } = useLocale();
 
-const { groupAttrs } = useFieldGroup(false);
+const { groupAttrs } = useFieldGroup(false, () => ({ ...naming.value, 'aria-label': props.ariaLabel }));
 const model = defineModel<string>();
 const current = computed(() => model.value ?? props.swatches[0] ?? '#000000');
 const customId = useId();
 </script>
 
 <template>
-  <div :class="cx('lily-color-picker')">
-    <div class="lily-color-picker__swatches" role="group" :aria-label="ariaLabel ?? messages.color" v-bind="ariaLabel ? {} : groupAttrs">
+  <div :class="cx('lily-color-picker')" v-bind="others">
+    <div class="lily-color-picker__swatches" role="group" :aria-label="ariaLabel ?? messages.color" v-bind="groupAttrs">
       <button
         v-for="hex in swatches"
         :key="hex"

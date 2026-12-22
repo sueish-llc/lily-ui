@@ -83,6 +83,17 @@ The tests use Chromium unless you name another browser:
 If the audit reports a failure that is intended, add it to
 `apps/e2e/audit-known.json` with the reason.
 
+The `Mobile` workflow tests touch, the on-screen keyboard and narrow screens in Safari
+on the iPhone Simulator and in Chrome on the Android Emulator. It runs on `main` and on
+pull requests that change `apps/e2e/mobile`. To try another branch, start it from the
+Actions tab. To run it on your computer, start a simulator or an emulator, install
+[Appium](https://appium.io) with its `xcuitest` or `uiautomator2` driver, and then:
+
+```bash
+pnpm build && pnpm --filter @lily-ui/e2e build
+MOBILE=android pnpm --filter @lily-ui/e2e run mobile # or MOBILE=ios
+```
+
 ## Releasing
 
 We use [Changesets](https://github.com/changesets/changesets):

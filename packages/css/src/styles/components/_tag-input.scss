@@ -1,5 +1,6 @@
 @use '../abstracts/config' as cfg;
 @use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
 
 // =============================================================================
 // TagInput — a field that collects multiple tokens (emails, keywords). Tokens
@@ -44,7 +45,7 @@ $root: '.#{cfg.class-name(tag-input)}';
     padding-block: 0;
 
     #{$root}__field {
-      font-size: fn.var-ref('text-sm');
+      @include mx.field-text('text-sm');
     }
   }
 

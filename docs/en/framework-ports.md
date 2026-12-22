@@ -49,6 +49,10 @@ keyboard behavior exactly. Only the authoring idioms differ.
 - ids: `import { useId } from 'vue'`.
 - Field controls: `useFieldControl` from `../../composables/field`; bind the
   returned attrs with `v-bind`.
+- `aria-label` / `aria-labelledby` / `aria-describedby` go on the element with the
+  role. When that is not the root, split them off with `useNamingAttrs` from
+  `../../composables/field` and add its selector to `TARGETS` in
+  `src/test/naming.test.ts`.
 - Overlays: wrap portalled content in `<Teleport to="body">`; use
   `useFocusTrap` / `useDismiss` / `useScrollLock` from
   `../../composables/interactions`.
@@ -66,6 +70,9 @@ and `ThemeProvider.vue` for the established patterns.
   `lily-button`, `lily-card-header`, `lily-form-field`.
 - Implement `static get observedAttributes(): string[]` and
   `protected build(): BuildResult`. Use `h()` and `this.attr/boolAttr/numAttr/cx`.
+- The base passes `aria-label` / `aria-labelledby` / `aria-describedby` to the
+  root. When another element has the role, override `namingTarget()` and add its
+  selector to `TARGETS` in `src/test/naming.test.ts`.
 - The base renders in the **light DOM**: the host is `display: contents`; `build`
   returns `{ root, slot? }` where `root` carries the `lily-*` class and `slot`
   (default `root`) receives the authored children. Do **not** append the authored

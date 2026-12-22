@@ -10,7 +10,7 @@ export type { Weekday };
 import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
-import { provideField, useFieldGroup } from '../../composables/field';
+import { provideField, useFieldGroup, useNamingAttrs } from '../../composables/field';
 import DatePicker from '../DatePicker/DatePicker.vue';
 import type { PlainDateInput } from '../../utils/datetime';
 
@@ -23,6 +23,9 @@ import type { PlainDateInput } from '../../utils/datetime';
  * <DateRangePicker v-model="range" start-label="開始日" end-label="終了日" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 withDefaults(
   defineProps<{
     min?: PlainDateInput;
@@ -40,7 +43,7 @@ withDefaults(
 );
 const { messages } = useLocale();
 
-const { groupAttrs, controlId, invalid, required } = useFieldGroup();
+const { groupAttrs, controlId, invalid, required } = useFieldGroup(true, () => naming.value);
 // The field labels the group; the two pickers must not claim its ids.
 provideField(computed(() => null));
 
@@ -57,7 +60,7 @@ function setEnd(d: Temporal.PlainDate | null): void {
 </script>
 
 <template>
-  <div :class="cx('lily-date-range-picker')" v-bind="groupAttrs">
+  <div :class="cx('lily-date-range-picker')" v-bind="{ ...groupAttrs, ...others }">
     <DatePicker
       :id="controlId"
       :model-value="start"

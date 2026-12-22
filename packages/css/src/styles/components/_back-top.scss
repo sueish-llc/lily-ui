@@ -11,8 +11,8 @@ $root: '.#{cfg.class-name(back-top)}';
 
 #{$root} {
   position: fixed;
-  inset-block-end: fn.var-ref('space-6');
-  inset-inline-end: fn.var-ref('space-6');
+  inset-block-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(bottom)});
+  inset-inline-end: calc(#{fn.var-ref('space-6')} + #{fn.safe-area(inline)});
   z-index: fn.var-ref('z-sticky');
   display: inline-flex;
   align-items: center;

@@ -71,6 +71,10 @@ export class LilyHoverCard extends LilyTriggerElement {
       : null;
   }
 
+  protected override namingTarget(): HTMLElement | null {
+    return this.popup;
+  }
+
   protected build(): BuildResult {
     const root = h('span');
     root.addEventListener('mouseenter', () => this.schedule(true, this.numAttr('open-delay', 200)));

@@ -28,6 +28,11 @@ $root: '.#{cfg.class-name(modal)}';
   width: 100%;
   max-width: fn.var-ref('size-md');
   max-height: calc(100vh - #{fn.var-ref('space-12')});
+
+  // Without the toolbars and the cutout of a phone.
+  max-height: calc(
+    100dvh - #{fn.var-ref('space-12')} - 2 * max(#{fn.safe-area(top)}, #{fn.safe-area(bottom)})
+  );
   overflow: hidden;
   background-color: fn.var-ref('color-bg-surface');
   border-radius: fn.var-ref('radius-lg');

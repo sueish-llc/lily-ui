@@ -79,6 +79,7 @@ export class LilySplitter extends LilyElement {
   private applyState(): void {
     const { rootEl, handleEl } = this;
     if (!rootEl || !handleEl) return;
+    this.applyNaming(rootEl);
     rootEl.style.setProperty('--lily-splitter-size', `${this.value}%`);
     handleEl.setAttribute('aria-orientation', this.vertical ? 'horizontal' : 'vertical');
     handleEl.setAttribute('aria-label', this.attr('handle-label', this.messages.resizePanels)!);

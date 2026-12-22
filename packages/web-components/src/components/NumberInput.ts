@@ -31,6 +31,10 @@ export class LilyNumberInput extends LilyElement {
     return n;
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-number-input__field');
+  }
+
   protected build(): BuildResult {
     if (!this.initialized) {
       this.value = this.optNum('value') ?? null;

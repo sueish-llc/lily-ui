@@ -1,8 +1,10 @@
+import { isPlainClick } from '../utils/focusTarget';
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 
 /**
  * `<lily-navbar>` — responsive top navigation. Collapses to a toggle on small
- * screens. The default children become the collapsible nav content.
+ * screens. The default children become the collapsible nav content. Following a
+ * link in it closes it and moves focus to the toggle.
  *
  * Attributes: `brand`, `brand-href`, `label`, `toggle-label`.
  *
@@ -55,10 +57,6 @@ export class LilyNavbar extends LilyElement {
       },
     });
     toggle.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&#9776;' }));
-    toggle.addEventListener('click', () => {
-      this._open = !this._open;
-      this.rerender();
-    });
     nav.appendChild(toggle);
 
     // Collapsible region — default children go here.
@@ -70,6 +68,22 @@ export class LilyNavbar extends LilyElement {
       attrs: { id: this._collapseId },
     });
     nav.appendChild(collapse);
+
+    // Rendering again would move the links while one is being followed.
+    const setOpen = (open: boolean) => {
+      this._open = open;
+      toggle.setAttribute('aria-expanded', String(open));
+      collapse.classList.toggle(`${CLASS}__collapse--open`, open);
+    };
+    toggle.addEventListener('click', () => setOpen(!this._open));
+    // The page may stay the same after a link (an anchor, a client-side router).
+    collapse.addEventListener('click', (event) => {
+      if (!this._open || !isPlainClick(event)) return;
+      if (!(event.target as Element).closest('a[href]')) return;
+      // The link is about to be hidden, which would drop focus.
+      toggle.focus();
+      setOpen(false);
+    });
 
     return { root: nav, slot: collapse };
   }

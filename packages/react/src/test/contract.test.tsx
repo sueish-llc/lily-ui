@@ -58,6 +58,34 @@ const REQUIRED: Record<string, Record<string, unknown>> = {
   TreeSelect: { nodes },
 };
 
+/** Where the role is on another element than the root. */
+const NAMED: Record<string, string> = {
+  BeforeAfter: '.lily-before-after__input',
+  BloomSlider: '.lily-bloom-slider__input',
+  Checkbox: '.lily-check__input',
+  CodeBlock: '.lily-code-block__pre',
+  ColorPicker: '.lily-color-picker__swatches',
+  Combobox: '[role="combobox"]',
+  CommandPalette: '.lily-command-palette__dialog',
+  DatePicker: '.lily-datepicker__input',
+  DateTimePicker: '.lily-date-time-picker__input',
+  DropdownDivider: '.lily-dropdown__divider',
+  DropdownItem: '.lily-dropdown__item',
+  HoverCard: '.lily-hover-card',
+  Image: '.lily-image__img',
+  MonthPicker: '.lily-month-picker__trigger',
+  NumberInput: '.lily-number-input__field',
+  PasswordInput: 'input',
+  Popover: '.lily-popover',
+  Radio: '.lily-check__input',
+  Switch: '.lily-switch__input',
+  Tabs: '[role="tablist"]',
+  TagInput: '.lily-tag-input__field',
+  TimeZoneSelect: 'select',
+  Tooltip: '.lily-tooltip',
+  TreeSelect: '.lily-tree-select__trigger',
+};
+
 const components = Object.entries(Lily).filter(
   ([name, value]) =>
     /^[A-Z][a-z]/.test(name) &&
@@ -87,6 +115,35 @@ describe('component contract', () => {
 });
 
 describe('names given with aria-label', () => {
+  it.each(components)('%s passes them to the element with the role', (name, Component) => {
+    render(
+      <Lily.ThemeProvider>
+        {createElement(Component, {
+          ...REQUIRED[name],
+          className: 'own-class',
+          'aria-label': 'Own',
+          'aria-labelledby': 'own-label',
+          'aria-describedby': 'own-text',
+        })}
+      </Lily.ThemeProvider>,
+    );
+    const target = document.querySelector(NAMED[name] ?? '.own-class')!;
+    // The name of the calendar is for its grid, next to the month buttons.
+    const named = name === 'Calendar' ? target.querySelector('[role="group"]')! : target;
+    expect(named.getAttribute('aria-label')).toBe('Own');
+    expect(target.getAttribute('aria-labelledby')?.split(' ')).toContain('own-label');
+    expect(target.getAttribute('aria-describedby')?.split(' ')).toContain('own-text');
+  });
+
+  it.each(['TimePicker', 'PinInput', 'RangeDual', 'DateRangePicker', 'DurationInput', 'Transfer', 'FileUpload'])(
+    '%s becomes a group',
+    (name) => {
+      const Component = Lily[name as 'TimePicker'] as ComponentType<Record<string, unknown>>;
+      render(<Component {...REQUIRED[name]} aria-label="Own" />);
+      expect(screen.getByRole('group', { name: 'Own' })).toBeInTheDocument();
+    },
+  );
+
   it('names dialogs that have no title', () => {
     render(
       <>

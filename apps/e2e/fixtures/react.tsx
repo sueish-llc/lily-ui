@@ -13,6 +13,9 @@ import {
   FormField,
   Input,
   Modal,
+  Navbar,
+  Stack,
+  Text,
 } from '@lily-ui/react';
 import { COUNTRIES } from './options';
 
@@ -56,6 +59,14 @@ function App() {
           <Checkbox label="同意する" />
         </FormField>
       </form>
+
+      <Navbar brand="Lily" toggleLabel="メニュー">
+        <a href="#prices">料金</a>
+        <button type="button">検索</button>
+      </Navbar>
+      <Stack gap="8" data-testid="stack">
+        <Text className="lily-mt-4">料金表</Text>
+      </Stack>
     </>
   );
 }

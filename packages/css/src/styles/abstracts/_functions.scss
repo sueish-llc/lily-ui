@@ -31,3 +31,16 @@
 
   @return var(#{cfg.css-var-name($name)});
 }
+
+/// Width of the edge that the cutout, the rounded corners or the home indicator
+/// of a phone cover. 0 unless the page uses `viewport-fit=cover`.
+/// `inline` is the wider of the two sides, so it works in both text directions.
+// stylelint-disable length-zero-no-unit -- `calc()` needs the unit
+@function safe-area($side) {
+  @if $side == inline {
+    @return max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+
+  @return env(safe-area-inset-#{$side}, 0px);
+}
+// stylelint-enable length-zero-no-unit

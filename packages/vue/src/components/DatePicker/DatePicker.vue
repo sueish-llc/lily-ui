@@ -67,9 +67,12 @@ import { useLocale } from '../../composables/locale';
 import { computed, nextTick, ref, useId, watch, type InputHTMLAttributes } from 'vue';
 import { cx } from '../../utils/cx';
 import { keepInView } from '../../utils/keepInView';
-import { useFieldControl } from '../../composables/field';
+import { useFieldControl, useNamingAttrs } from '../../composables/field';
 import { today, toPlainDate, type PlainDateInput } from '../../utils/datetime';
 import { useDismiss } from '../../composables/interactions';
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 
 const CLASS = 'lily-datepicker';
 
@@ -153,7 +156,7 @@ const reactId = useId();
 const fieldAttrs = useFieldControl(() => ({
   id: props.id,
   required: props.required,
-  'aria-describedby': props.inputProps?.['aria-describedby'],
+  'aria-describedby': props.inputProps?.['aria-describedby'] ?? naming.value['aria-describedby'],
   'aria-invalid': props.invalid || undefined,
 }));
 const isInvalid = computed(() => Boolean(fieldAttrs.value['aria-invalid']));
@@ -366,10 +369,11 @@ function dayClass(date: Temporal.PlainDate): string {
         disabled && `${CLASS}--disabled`,
       )
     "
+    v-bind="others"
   >
     <div :class="`${CLASS}__field`">
       <input
-        v-bind="inputProps"
+        v-bind="{ ...naming, ...inputProps }"
         :id="baseId"
         :name="name"
         type="text"

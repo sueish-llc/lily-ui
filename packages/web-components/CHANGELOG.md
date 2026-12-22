@@ -1,5 +1,23 @@
 # @lily-ui/web-components
 
+## 0.2.1
+
+### Patch Changes
+
+- 56af533: Pass `aria-label`, `aria-labelledby` and `aria-describedby` to the element with the role.
+  - Web Components: most elements ignored them, so an icon-only `<lily-button aria-label="Search">` had no name. All elements now take the three attributes.
+  - Vue: DatePicker, DateTimePicker, MonthPicker, Tabs, Image and CodeBlock put them on a wrapper without a role. They now go to the input, button, tab list, image or code. The same goes for `aria-labelledby` and `aria-describedby` on Combobox, TagInput, ColorPicker, TreeSelect and BeforeAfter.
+  - Vue and Web Components: TimePicker, PinInput, RangeDual, DateRangePicker, DurationInput, Transfer and FileUpload become a group when they have a name. In React this was missing in DurationInput only.
+  - Web Components: MonthPicker and FormField keep the name given to the control itself.
+
+- 56af533: Navbar: close the menu on small screens when a link in it is followed, as AppShell does, and move focus to the toggle.
+- d434296: Fix problems on phones.
+  - Safari on iOS no longer zooms in when a small Input, Select, Combobox, TagInput or date field gets focus.
+  - Modal and AlertDialog fit between the toolbars of the browser.
+  - FloatButton, BackTop, Toast, Drawer and Offcanvas stay clear of the cutout and the home indicator on pages with `viewport-fit=cover`.
+  - More Toasts than fit on the screen scroll, with the newest in view.
+  - Offcanvas at the top or bottom is at least 12rem high, so its content shows on a phone held sideways.
+
 ## 0.2.0
 
 ### Minor Changes

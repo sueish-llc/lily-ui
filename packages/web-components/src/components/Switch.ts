@@ -22,6 +22,10 @@ export class LilySwitch extends LilyElement {
     return ['label', 'id', ...SWITCH_ATTRS];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-switch__input');
+  }
+
   protected build(): BuildResult {
     const label = this.attr('label');
     const inputId = this.attr('id') || uid('lily-switch');

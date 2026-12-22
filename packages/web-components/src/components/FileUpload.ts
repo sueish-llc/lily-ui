@@ -17,6 +17,8 @@ function formatBytes(bytes: number): string {
  * `id`, `name`, `remove-label`.
  */
 export class LilyFileUpload extends LilyElement {
+  protected override readonly isGroup = true;
+
   private files: File[] = [];
   private input: HTMLInputElement | null = null;
   private fallbackId = uid('lily-file-upload');

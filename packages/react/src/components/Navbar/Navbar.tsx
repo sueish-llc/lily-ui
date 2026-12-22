@@ -1,7 +1,16 @@
 'use client';
 
-import { forwardRef, useId, useState, type ReactNode, type HTMLAttributes } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../utils/cx';
+import { isPlainClick } from '../../utils/focusTarget';
 import { useLocale } from '../../providers/LocaleProvider';
 
 export interface NavbarProps extends HTMLAttributes<HTMLElement> {
@@ -23,7 +32,8 @@ const CLASS = 'lily-navbar';
  * Navbar — responsive top navigation. Collapses to a toggle on small screens.
  *
  * Renders a `<nav>` landmark; the toggle exposes `aria-expanded` +
- * `aria-controls` for the collapsible region.
+ * `aria-controls` for the collapsible region. Following a link closes
+ * it and moves focus to the toggle.
  *
  * @example
  * ```tsx
@@ -48,6 +58,22 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
   const { messages } = useLocale();
   const id = useId();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const collapseRef = useRef<HTMLDivElement>(null);
+
+  // The page may stay the same after a link (an anchor, a client-side router).
+  useEffect(() => {
+    const collapse = collapseRef.current;
+    if (!open || !collapse) return;
+    const onClick = (event: MouseEvent) => {
+      if (!isPlainClick(event) || !(event.target as Element).closest('a[href]')) return;
+      // The link is about to be hidden, which would drop focus.
+      toggleRef.current?.focus();
+      setOpen(false);
+    };
+    collapse.addEventListener('click', onClick);
+    return () => collapse.removeEventListener('click', onClick);
+  }, [open]);
 
   return (
     <nav ref={ref} aria-label={label ?? messages.mainNavigation} className={cx(CLASS, className)} {...rest}>
@@ -57,6 +83,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         </a>
       )}
       <button
+        ref={toggleRef}
         type="button"
         className={`${CLASS}__toggle`}
         aria-expanded={open}
@@ -66,7 +93,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       >
         <span aria-hidden="true">&#9776;</span>
       </button>
-      <div id={id} className={cx(`${CLASS}__collapse`, open && `${CLASS}__collapse--open`)}>
+      <div ref={collapseRef} id={id} className={cx(`${CLASS}__collapse`, open && `${CLASS}__collapse--open`)}>
         {children}
       </div>
     </nav>

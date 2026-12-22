@@ -16,6 +16,7 @@ export type TabsVariant = 'tabs' | 'pills';
 
 <script setup lang="ts">
 import { computed, useId } from 'vue';
+import { useNamingAttrs } from '../../composables/field';
 import { cx } from '../../utils/cx';
 
 /**
@@ -30,6 +31,9 @@ import { cx } from '../../utils/cx';
  * <Tabs label="Settings" :items="[{ id: 'a', label: 'A', content: '…' }]" />
  * ```
  */
+
+defineOptions({ inheritAttrs: false });
+const { naming, others } = useNamingAttrs();
 const props = withDefaults(
   defineProps<{
     /** Tabs to render. */
@@ -91,8 +95,8 @@ function onKeyDown(e: KeyboardEvent, currentId: string): void {
 </script>
 
 <template>
-  <div>
-    <div role="tablist" :aria-label="label" :class="cx(CLASS, `${CLASS}--${variant}`)">
+  <div v-bind="others">
+    <div role="tablist" v-bind="naming" :aria-label="naming['aria-label'] ?? label" :class="cx(CLASS, `${CLASS}--${variant}`)">
       <button
         v-for="tab in items"
         :id="`${baseId}-${tab.id}-tab`"

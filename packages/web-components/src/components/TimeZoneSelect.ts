@@ -47,6 +47,10 @@ export class LilyTimeZoneSelect extends LilyElement {
     return ['value', 'placeholder', 'disabled', 'size', 'aria-label'];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('select');
+  }
+
   protected build(): BuildResult {
     const disabled = this.boolAttr('disabled');
     const placeholder = this.attr('placeholder');

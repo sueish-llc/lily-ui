@@ -1,4 +1,4 @@
-import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { LilyElement, h, type BuildResult, type NamingAttr } from '../base/LilyElement';
 import { getDateTimeFormat, today, toUTCDate } from '../utils/datetime';
 
 /** Parse an ISO `YYYY-MM-DD` attribute, returning `null` when invalid. */
@@ -39,6 +39,10 @@ export class LilyCalendar extends LilyElement {
     // a host reverts an ignored `change` (string comparison alone misses it).
     if (name === 'value') this.valueAttrDirty = true;
     super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
+  protected override namingTarget(root: HTMLElement, name: NamingAttr): HTMLElement | null {
+    return name === 'aria-label' ? null : root;
   }
 
   protected build(): BuildResult {

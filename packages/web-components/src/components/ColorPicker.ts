@@ -20,6 +20,10 @@ export class LilyColorPicker extends LilyElement {
     return ['value', 'swatches', 'custom', 'custom-label', 'aria-label'];
   }
 
+  protected override namingTarget(root: HTMLElement): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.lily-color-picker__swatches');
+  }
+
   protected build(): BuildResult {
     const swatches = (this.attr('swatches') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
     const palette = swatches.length > 0 ? swatches : DEFAULT_SWATCHES;
