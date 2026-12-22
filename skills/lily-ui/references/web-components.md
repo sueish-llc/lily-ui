@@ -11,7 +11,9 @@
 - Listen for `input`, `change` and `close` on the element. Toggle overlays with the `open` attribute,
   and remove it when `close` fires.
 - Toasts are a function: `import { toast } from '@lily-ui/web-components'`.
-- There is no provider. Set `data-theme="light"` or `"dark"` on `<html>`, or leave it out to follow
+- For Japanese texts, dates and numbers, put the page inside `<lily-locale-provider locale="ja">`.
+  `toast()` follows it too.
+- There is no theme provider. Set `data-theme="light"` or `"dark"` on `<html>`, or leave it out to follow
   the system.
 - Never put user input into the `slides` attribute of `lily-carousel`: it is rendered as HTML.
 

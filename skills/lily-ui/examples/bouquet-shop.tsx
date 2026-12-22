@@ -1,5 +1,5 @@
 // A shop page where the motion follows what the person does: touch the flowers, turn the cards,
-// change the number, send the order.
+// change the number, send the order. Render it inside <LocaleProvider locale="ja">.
 import { useEffect, useRef, useState } from 'react';
 import {
   Button,
@@ -53,12 +53,7 @@ export function BouquetShop() {
 
   return (
     <main>
-      <FlowerField
-        stopBreezeLabel="風を止める"
-        startBreezeLabel="風を吹かせる"
-        openLabel="花を咲かせる"
-        closeLabel="つぼみに戻す"
-      >
+      <FlowerField>
         <Heading level={1}>百合の花束を贈る</Heading>
         <Text>朝に摘んだ百合を、その日のうちに発送します。</Text>
       </FlowerField>
@@ -111,7 +106,7 @@ export function BouquetShop() {
                   />
                 </FormField>
                 <p className="shop__total" aria-live="polite">
-                  合計(税込) <RollingNumber value={bouquet.price * count} locale="ja-JP" format={YEN} />
+                  合計(税込) <RollingNumber value={bouquet.price * count} format={YEN} />
                 </p>
                 <Button size="lg" onClick={() => setDone(true)}>
                   この花束を注文する
