@@ -20,6 +20,7 @@ const CAPABILITIES = {
     }),
     'appium:simulatorStartupTimeout': 300_000,
     'appium:wdaLaunchTimeout': 180_000,
+    'appium:webviewConnectTimeout': 60_000,
   },
   android: {
     platformName: 'Android',
@@ -53,9 +54,14 @@ export async function openDevice() {
   const call = (method, path, body) => request(method, `/session/${sessionId}${path}`, body);
   const web = await call('GET', '/context');
 
-  /** Run a function in the page. */
-  const run = (fn, ...args) =>
-    call('POST', '/execute/sync', { script: `return (${fn}).apply(null, arguments)`, args });
+  /** Run a function in the page. The result goes through JSON, as Safari loses parts of objects. */
+  const run = async (fn, ...args) =>
+    JSON.parse(
+      await call('POST', '/execute/sync', {
+        script: `return JSON.stringify((${fn}).apply(null, arguments) ?? null)`,
+        args,
+      }),
+    );
 
   /** Wait until `fn` returns something true in the page, and return it. */
   async function until(what, fn, ...args) {
@@ -71,6 +77,15 @@ export async function openDevice() {
     }
     return value;
   }
+
+  /** Wait until nothing slides in or fades any more. */
+  const settle = () =>
+    until('the animations have ended', () =>
+      document.getAnimations().every((animation) => {
+        const { iterations } = animation.effect?.getTiming() ?? {};
+        return animation.playState !== 'running' || iterations === Infinity;
+      }),
+    );
 
   async function native(use) {
     await call('POST', '/context', { name: 'NATIVE_APP' });
@@ -174,6 +189,7 @@ export async function openDevice() {
     capabilities,
     run,
     until,
+    settle,
 
     /** Show an example of `parity/cases.ts` built with one of the packages. */
     async show(name, { pack = 'react', touch = true } = {}) {
@@ -208,7 +224,23 @@ export async function openDevice() {
       });
     },
 
-    tap: (point) => native(() => finger([toScreen(point)], 0)),
+    /**
+     * Tap once more if the browser made no click of the first one, which a busy
+     * emulator does about once in 30 taps.
+     */
+    async tap(point) {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const before = await run(() => window.felt.length);
+        await native(() => finger([toScreen(point)], 0));
+        const clicked = await soon(
+          2000,
+          (from) => window.felt.slice(from).some((line) => line.includes(' click ')),
+          before,
+        );
+        if (clicked) return;
+        console.log('No click after a tap');
+      }
+    },
 
     /**
      * Move a finger from `from` by (dx, dy) in `ms`, and let go after `hold`. After
