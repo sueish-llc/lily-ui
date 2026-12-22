@@ -35,6 +35,14 @@ document.getElementById('root')!.innerHTML = `
       <lily-checkbox label="同意する"></lily-checkbox>
     </lily-form-field>
   </form>
+
+  <lily-navbar brand="Lily" toggle-label="メニュー">
+    <a href="#prices">料金</a>
+    <button type="button">検索</button>
+  </lily-navbar>
+  <div data-testid="stack" class="lily-vstack lily-gap-8">
+    <p class="lily-text lily-mt-4">料金表</p>
+  </div>
 `;
 
 const modal = document.querySelector('lily-modal')!;
