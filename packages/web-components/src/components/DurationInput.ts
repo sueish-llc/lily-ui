@@ -139,9 +139,9 @@ export class LilyDurationInput extends LilyElement {
     const name = this.attr('name');
     const withSeconds = this._withSec();
 
-    const hoursLabel = this.attr('hours-label', 'Hours')!;
-    const minutesLabel = this.attr('minutes-label', 'Minutes')!;
-    const secondsLabel = this.attr('seconds-label', 'Seconds')!;
+    const hoursLabel = this.attr('hours-label', this.messages.hours)!;
+    const minutesLabel = this.attr('minutes-label', this.messages.minutes)!;
+    const secondsLabel = this.attr('seconds-label', this.messages.seconds)!;
 
     const fieldClass = ['lily-number-input', size !== 'md' && `lily-number-input--${size}`]
       .filter(Boolean).join(' ');
@@ -226,13 +226,13 @@ export class LilyDurationInput extends LilyElement {
 
     const sep = () => h('span', { class: 'lily-duration-input__sep', attrs: { 'aria-hidden': 'true' }, text: ':' });
 
-    root.appendChild(mkGroup('hours', hoursLabel, 999, 'Decrease hours', 'Increase hours'));
+    root.appendChild(mkGroup('hours', hoursLabel, 999, this.messages.decreaseHours, this.messages.increaseHours));
     root.appendChild(sep());
-    root.appendChild(mkGroup('minutes', minutesLabel, 59, 'Decrease minutes', 'Increase minutes'));
+    root.appendChild(mkGroup('minutes', minutesLabel, 59, this.messages.decreaseMinutes, this.messages.increaseMinutes));
 
     if (withSeconds) {
       root.appendChild(sep());
-      root.appendChild(mkGroup('seconds', secondsLabel, 59, 'Decrease seconds', 'Increase seconds'));
+      root.appendChild(mkGroup('seconds', secondsLabel, 59, this.messages.decreaseSeconds, this.messages.increaseSeconds));
     }
 
     return { root, slot: null };

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { nextTick } from 'vue';
 import { cx } from '../../utils/cx';
 import { bloomTransition } from '../../utils/bloomTransition';
@@ -23,8 +24,9 @@ withDefaults(
     /** Control size. */
     size?: 'sm' | 'md' | 'lg';
   }>(),
-  { label: 'Dark theme', size: 'md' },
+  { label: undefined, size: 'md' },
 );
+const { messages } = useLocale();
 
 const CLASS = 'lily-theme-toggle';
 const RAYS = [0, 60, 120, 180, 240, 300];
@@ -41,7 +43,7 @@ function onClick(event: MouseEvent): void {
 <template>
   <button
     type="button"
-    :aria-label="label"
+    :aria-label="label ?? messages.darkTheme"
     :class="cx(CLASS, size !== 'md' && `${CLASS}--${size}`)"
     :aria-pressed="resolvedTheme === 'dark'"
     @click="onClick"

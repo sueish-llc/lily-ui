@@ -3,6 +3,7 @@ export type AlertStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info';
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { cx } from '../../utils/cx';
 import CloseButton from '../CloseButton/CloseButton.vue';
 
@@ -35,8 +36,9 @@ withDefaults(
      */
     role?: 'alert' | 'status';
   }>(),
-  { status: 'primary', dismissible: false, closeLabel: 'Close', role: 'status' },
+  { status: 'primary', dismissible: false, closeLabel: undefined, role: 'status' },
 );
+const { messages } = useLocale();
 
 defineEmits<{ close: [] }>();
 </script>
@@ -52,6 +54,6 @@ defineEmits<{ close: [] }>();
       </div>
       <slot />
     </div>
-    <CloseButton v-if="dismissible" :label="closeLabel" @click="$emit('close')" />
+    <CloseButton v-if="dismissible" :label="closeLabel ?? messages.close" @click="$emit('close')" />
   </div>
 </template>

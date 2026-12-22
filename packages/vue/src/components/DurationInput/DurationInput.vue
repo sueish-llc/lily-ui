@@ -9,6 +9,7 @@ function clampField(n: number, max: number): number {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -42,11 +43,12 @@ const props = withDefaults(
     withSeconds: false,
     disabled: false,
     size: 'md',
-    hoursLabel: 'Hours',
-    minutesLabel: 'Minutes',
-    secondsLabel: 'Seconds',
+    hoursLabel: undefined,
+    minutesLabel: undefined,
+    secondsLabel: undefined,
   },
 );
+const { messages } = useLocale();
 
 const { groupAttrs, controlId, invalid: fieldInvalid, required } = useFieldGroup();
 const isInvalid = computed(() => props.invalid || fieldInvalid.value);
@@ -112,12 +114,12 @@ const hiddenValue = computed(() =>
 
     <!-- Hours -->
     <div class="lily-duration-input__field-group">
-      <label :for="hourId" class="lily-duration-input__label">{{ hoursLabel }}</label>
+      <label :for="hourId" class="lily-duration-input__label">{{ hoursLabel ?? messages.hours }}</label>
       <div :class="fieldClass">
         <button
           type="button"
           class="lily-number-input__btn"
-          aria-label="Decrease hours"
+          :aria-label="messages.decreaseHours"
           :disabled="disabled || h === 0"
           @click="setH(clampField((h ?? 0) - 1, 999))"
         >
@@ -132,7 +134,7 @@ const hiddenValue = computed(() =>
           :max="999"
           :disabled="disabled"
           :value="h !== null ? pad2(h) : ''"
-          :aria-label="hoursLabel"
+          :aria-label="hoursLabel ?? messages.hours"
           :aria-invalid="isInvalid || undefined"
           :required="required"
           @input="onHour"
@@ -140,7 +142,7 @@ const hiddenValue = computed(() =>
         <button
           type="button"
           class="lily-number-input__btn"
-          aria-label="Increase hours"
+          :aria-label="messages.increaseHours"
           :disabled="disabled || h === 999"
           @click="setH(clampField((h ?? 0) + 1, 999))"
         >
@@ -153,12 +155,12 @@ const hiddenValue = computed(() =>
 
     <!-- Minutes -->
     <div class="lily-duration-input__field-group">
-      <label :for="minId" class="lily-duration-input__label">{{ minutesLabel }}</label>
+      <label :for="minId" class="lily-duration-input__label">{{ minutesLabel ?? messages.minutes }}</label>
       <div :class="fieldClass">
         <button
           type="button"
           class="lily-number-input__btn"
-          aria-label="Decrease minutes"
+          :aria-label="messages.decreaseMinutes"
           :disabled="disabled || m === 0"
           @click="setM(clampField((m ?? 0) - 1, 59))"
         >
@@ -173,7 +175,7 @@ const hiddenValue = computed(() =>
           :max="59"
           :disabled="disabled"
           :value="m !== null ? pad2(m) : ''"
-          :aria-label="minutesLabel"
+          :aria-label="minutesLabel ?? messages.minutes"
           :aria-invalid="isInvalid || undefined"
           :required="required"
           @input="onMinute"
@@ -181,7 +183,7 @@ const hiddenValue = computed(() =>
         <button
           type="button"
           class="lily-number-input__btn"
-          aria-label="Increase minutes"
+          :aria-label="messages.increaseMinutes"
           :disabled="disabled || m === 59"
           @click="setM(clampField((m ?? 0) + 1, 59))"
         >
@@ -194,12 +196,12 @@ const hiddenValue = computed(() =>
     <template v-if="withSeconds">
       <span class="lily-duration-input__sep" aria-hidden="true">:</span>
       <div class="lily-duration-input__field-group">
-        <label :for="secId" class="lily-duration-input__label">{{ secondsLabel }}</label>
+        <label :for="secId" class="lily-duration-input__label">{{ secondsLabel ?? messages.seconds }}</label>
         <div :class="fieldClass">
           <button
             type="button"
             class="lily-number-input__btn"
-            aria-label="Decrease seconds"
+            :aria-label="messages.decreaseSeconds"
             :disabled="disabled || s === 0"
             @click="setS(clampField((s ?? 0) - 1, 59))"
           >
@@ -214,7 +216,7 @@ const hiddenValue = computed(() =>
             :max="59"
             :disabled="disabled"
             :value="s !== null ? pad2(s) : ''"
-            :aria-label="secondsLabel"
+            :aria-label="secondsLabel ?? messages.seconds"
             :aria-invalid="isInvalid || undefined"
             :required="required"
             @input="onSecond"
@@ -222,7 +224,7 @@ const hiddenValue = computed(() =>
           <button
             type="button"
             class="lily-number-input__btn"
-            aria-label="Increase seconds"
+            :aria-label="messages.increaseSeconds"
             :disabled="disabled || s === 59"
             @click="setS(clampField((s ?? 0) + 1, 59))"
           >

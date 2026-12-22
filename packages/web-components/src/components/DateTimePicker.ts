@@ -152,9 +152,7 @@ export class LilyDateTimePicker extends LilyElement {
   private get minuteStep(): number {
     return this.numAttr('minute-step', 5);
   }
-  private get locale(): Intl.LocalesArgument {
-    return this.attr('locale');
-  }
+
   private get baseId(): string {
     return this.attr('id') ?? this.reactId;
   }
@@ -375,7 +373,7 @@ export class LilyDateTimePicker extends LilyElement {
     const invalid = this.boolAttr('invalid');
     const alignEnd = this.boolAttr('align-end');
     const size = this.attr('size', 'md')!;
-    const toggleLabel = this.attr('toggle-label', 'Choose date and time')!;
+    const toggleLabel = this.attr('toggle-label', this.messages.chooseDateTime)!;
     const name = this.attr('name');
     const baseId = this.baseId;
     const popupId = `${baseId}-popup`;
@@ -490,7 +488,7 @@ export class LilyDateTimePicker extends LilyElement {
 
     const prev = h('button', {
       class: `${CLASS}__nav`,
-      attrs: { type: 'button', 'aria-label': 'Previous month', disabled: prevDisabled ? '' : null },
+      attrs: { type: 'button', 'aria-label': this.messages.previousMonth, disabled: prevDisabled ? '' : null },
       html: chevronIcon('left'),
     });
     prev.addEventListener('click', () => {
@@ -509,7 +507,7 @@ export class LilyDateTimePicker extends LilyElement {
 
     const next = h('button', {
       class: `${CLASS}__nav`,
-      attrs: { type: 'button', 'aria-label': 'Next month', disabled: nextDisabled ? '' : null },
+      attrs: { type: 'button', 'aria-label': this.messages.nextMonth, disabled: nextDisabled ? '' : null },
       html: chevronIcon('right'),
     });
     next.addEventListener('click', () => {
@@ -592,7 +590,7 @@ export class LilyDateTimePicker extends LilyElement {
 
     const hourSel = h('select', {
       class: 'lily-select',
-      attrs: { 'aria-label': 'Hour' },
+      attrs: { 'aria-label': this.messages.hour },
     }) as HTMLSelectElement;
     for (const hr of hours) hourSel.appendChild(h('option', { attrs: { value: hr }, text: pad2(hr) }));
     hourSel.value = String(this.draftTime.hour);
@@ -603,7 +601,7 @@ export class LilyDateTimePicker extends LilyElement {
 
     const minuteSel = h('select', {
       class: 'lily-select',
-      attrs: { 'aria-label': 'Minute' },
+      attrs: { 'aria-label': this.messages.minute },
     }) as HTMLSelectElement;
     for (const mn of minutes) minuteSel.appendChild(h('option', { attrs: { value: mn }, text: pad2(mn) }));
     minuteSel.value = String(this.draftTime.minute);

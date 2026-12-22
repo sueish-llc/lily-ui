@@ -5,6 +5,7 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 /** A friendly default palette drawn from the 彩 worldview + neutrals. */
 export const DEFAULT_SWATCHES = [
@@ -32,7 +33,7 @@ export interface ColorPickerProps extends Omit<
   swatches?: string[];
   /** Allow a custom color via the native picker. @default true */
   custom?: boolean;
-  /** Label for the custom-color control. @default 'Custom' */
+  /** Label for the custom-color control. @default 'Custom' in the current language */
   customLabel?: string;
 }
 
@@ -52,12 +53,13 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     onChange,
     swatches = DEFAULT_SWATCHES,
     custom = true,
-    customLabel = 'Custom',
+    customLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [value, setValue] = useControllableState({
     value: valueProp,
     defaultValue: defaultValue ?? swatches[0] ?? '#000000',
@@ -69,7 +71,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
 
   return (
     <div ref={ref} className={cx('lily-color-picker', className)} {...others}>
-      <div className="lily-color-picker__swatches" role="group" aria-label="Color" {...groupProps}>
+      <div className="lily-color-picker__swatches" role="group" aria-label={messages.color} {...groupProps}>
         {swatches.map((hex) => (
           <button
             key={hex}
@@ -84,7 +86,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
       </div>
       {custom && (
         <span className="lily-color-picker__custom">
-          <label htmlFor={customId}>{customLabel}</label>
+          <label htmlFor={customId}>{customLabel ?? messages.customColor}</label>
           <input
             id={customId}
             type="color"

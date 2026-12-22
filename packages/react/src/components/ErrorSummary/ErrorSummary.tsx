@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useId, useRef, type HTMLAttributes, type ReactNo
 import { cx } from '../../utils/cx';
 import { focusField, isPlainClick } from '../../utils/focusTarget';
 import { mergeRefs } from '../../utils/mergeRefs';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface ErrorSummaryItem {
   /** What is wrong. Use the same text as the message next to the field. */
@@ -16,7 +17,7 @@ export interface ErrorSummaryProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   /** Errors in the order the fields appear. Nothing renders when empty. */
   errors: ErrorSummaryItem[];
-  /** Heading text. @default 'There is a problem' */
+  /** Heading text. @default 'There is a problem' in the current language */
   title?: ReactNode;
   /** Heading level that fits the page outline. @default 2 */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
@@ -42,7 +43,7 @@ const CLASS = 'lily-error-summary';
 export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(function ErrorSummary(
   {
     errors,
-    title = 'There is a problem',
+    title,
     headingLevel = 2,
     focusOnShow = true,
     className,
@@ -50,6 +51,7 @@ export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(functi
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const titleId = `${useId()}-title`;
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = errors.length > 0;
@@ -71,7 +73,7 @@ export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(functi
       {...rest}
     >
       <Heading id={titleId} className={`${CLASS}__title`}>
-        {title}
+        {title ?? messages.errorSummary}
       </Heading>
       <ul className={`${CLASS}__list`}>
         {errors.map(({ message, targetId }, index) => (

@@ -7,6 +7,7 @@ import { mergeRefs } from '../../utils/mergeRefs';
 import { expandMorph } from '../../utils/expandMorph';
 import { useDismiss, useFocusTrap, useScrollLock } from '../../hooks';
 import { CloseButton } from '../CloseButton';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-expand-card';
 
@@ -21,7 +22,7 @@ export interface ExpandCardProps extends Omit<HTMLAttributes<HTMLElement>, 'titl
   children: ReactNode;
   /** Heading level of the card title. @default 3 */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
-  /** Accessible name of the close button. @default 'Close' */
+  /** Accessible name of the close button. @default 'Close' in the current language */
   closeLabel?: string;
 }
 
@@ -47,12 +48,13 @@ export const ExpandCard = forwardRef<HTMLElement, ExpandCardProps>(function Expa
     media,
     children,
     headingLevel = 3,
-    closeLabel = 'Close',
+    closeLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const cardRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -111,7 +113,7 @@ export const ExpandCard = forwardRef<HTMLElement, ExpandCardProps>(function Expa
               className={`${CLASS}__dialog`}
             >
               <div className={`${CLASS}__close`}>
-                <CloseButton label={closeLabel} onClick={hide} />
+                <CloseButton label={closeLabel ?? messages.close} onClick={hide} />
               </div>
               {media && <div className={`${CLASS}__media`}>{media}</div>}
               <div className={`${CLASS}__content`}>

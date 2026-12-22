@@ -4,6 +4,7 @@ export const DEFAULT_SWATCHES = ['#cd2e69', '#f05537', '#ee4d7a', '#e89c0c', '#2
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, useId } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldGroup } from '../../composables/field';
@@ -20,8 +21,9 @@ import { useFieldGroup } from '../../composables/field';
 const props = withDefaults(defineProps<{ swatches?: string[]; custom?: boolean; customLabel?: string; ariaLabel?: string }>(), {
   swatches: () => DEFAULT_SWATCHES,
   custom: true,
-  customLabel: 'Custom',
+  customLabel: undefined,
 });
+const { messages } = useLocale();
 
 const { groupAttrs } = useFieldGroup(false);
 const model = defineModel<string>();
@@ -31,7 +33,7 @@ const customId = useId();
 
 <template>
   <div :class="cx('lily-color-picker')">
-    <div class="lily-color-picker__swatches" role="group" :aria-label="ariaLabel ?? 'Color'" v-bind="ariaLabel ? {} : groupAttrs">
+    <div class="lily-color-picker__swatches" role="group" :aria-label="ariaLabel ?? messages.color" v-bind="ariaLabel ? {} : groupAttrs">
       <button
         v-for="hex in swatches"
         :key="hex"
@@ -44,7 +46,7 @@ const customId = useId();
       />
     </div>
     <span v-if="custom" class="lily-color-picker__custom">
-      <label :for="customId">{{ customLabel }}</label>
+      <label :for="customId">{{ customLabel ?? messages.customColor }}</label>
       <input
         :id="customId"
         type="color"

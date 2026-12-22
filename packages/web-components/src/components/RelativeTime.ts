@@ -66,7 +66,7 @@ export class LilyRelativeTime extends LilyElement {
   protected build(): BuildResult {
     const raw = this.attr('value', '');
     const baseRaw = this.attr('base');
-    const locale = this.attr('locale');
+    const locale = this.locale;
     const numeric = (this.attr('numeric', 'auto') as 'auto' | 'always');
 
     let text = '';

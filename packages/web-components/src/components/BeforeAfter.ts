@@ -70,14 +70,14 @@ export class LilyBeforeAfter extends LilyElement {
   /** The tree is built once, so the edge can move on from where it is. */
   protected override update(): void {
     if (!this.root) this.replaceChildren(this.build().root);
-    this.labels[0]!.textContent = this.attr('before-label', 'Before')!;
-    this.labels[1]!.textContent = this.attr('after-label', 'After')!;
-    this.input!.setAttribute('aria-label', this.attr('aria-label', 'Compare before and after')!);
+    this.labels[0]!.textContent = this.attr('before-label', this.messages.before)!;
+    this.labels[1]!.textContent = this.attr('after-label', this.messages.after)!;
+    this.input!.setAttribute('aria-label', this.attr('aria-label', this.messages.compareBeforeAfter)!);
     this.sync();
   }
 
   private sync(): void {
-    const text = `${this.attr('before-label', 'Before')} ${this.input!.value}%`;
+    const text = `${this.attr('before-label', this.messages.before)} ${this.input!.value}%`;
     this.input!.setAttribute('aria-valuetext', text);
     this.controller?.sync();
   }

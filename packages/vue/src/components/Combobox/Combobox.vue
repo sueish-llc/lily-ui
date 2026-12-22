@@ -7,6 +7,7 @@ export interface ComboboxOption {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../../composables/field';
@@ -37,11 +38,12 @@ const props = withDefaults(
     name?: string;
   }>(),
   {
-    emptyText: 'No matches',
+    emptyText: undefined,
     size: 'md',
     filter: (o: ComboboxOption, q: string) => o.label.toLowerCase().includes(q.toLowerCase()),
   },
 );
+const { messages } = useLocale();
 
 const model = defineModel<string | null>({ default: null });
 const reactId = useId();
@@ -143,7 +145,7 @@ function onKeydown(e: KeyboardEvent): void {
     />
     <input v-if="name" type="hidden" :name="name" :value="model ?? ''" :disabled="disabled" />
     <ul :id="listboxId" class="lily-combobox__listbox" role="listbox" :hidden="!open">
-      <li v-if="matches.length === 0" class="lily-combobox__empty" role="presentation">{{ emptyText }}</li>
+      <li v-if="matches.length === 0" class="lily-combobox__empty" role="presentation">{{ emptyText ?? messages.noMatches }}</li>
       <template v-else>
         <li
           v-for="(opt, i) in matches"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useSlots, watch } from 'vue';
+import { useLocale } from '../../composables/locale';
 import { flattenSlot } from '../../utils/flattenSlot';
 import { createMarquee, type MarqueeController } from '../../utils/marquee';
 
@@ -28,11 +29,12 @@ const props = withDefaults(
     /** Text of the button that starts the band. */
     playLabel?: string;
   }>(),
-  { speed: 40, pauseLabel: 'Stop', playLabel: 'Start' },
+  { speed: 40 },
 );
 
 const paused = defineModel<boolean>('paused', { default: false });
 
+const { messages } = useLocale();
 const CLASS = 'lily-marquee';
 const slots = useSlots();
 const list = ref<HTMLUListElement | null>(null);
@@ -61,7 +63,7 @@ watch(
       </li>
     </ul>
     <button type="button" :class="`${CLASS}__button`" @click="paused = !paused">
-      {{ paused ? playLabel : pauseLabel }}
+      {{ paused ? (playLabel ?? messages.startMarquee) : (pauseLabel ?? messages.stopMarquee) }}
     </button>
   </div>
 </template>

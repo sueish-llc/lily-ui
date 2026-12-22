@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { isPlainClick } from '../../utils/focusTarget';
@@ -39,12 +40,13 @@ withDefaults(
   }>(),
   {
     mainId: 'main',
-    sidebarLabel: 'Menu',
-    openLabel: 'Open menu',
-    closeLabel: 'Close menu',
-    skipLabel: 'Skip to main content',
+    sidebarLabel: undefined,
+    openLabel: undefined,
+    closeLabel: undefined,
+    skipLabel: undefined,
   },
 );
+const { messages } = useLocale();
 defineSlots<{ default?: () => unknown; header?: () => unknown; sidebar?: () => unknown }>();
 
 const CLASS = 'lily-app-shell';
@@ -80,7 +82,7 @@ watch(open, (isOpen, _was, onCleanup) => {
 
 <template>
   <div :class="CLASS" :data-open="open">
-    <SkipLink :href="`#${mainId}`">{{ skipLabel }}</SkipLink>
+    <SkipLink :href="`#${mainId}`">{{ skipLabel ?? messages.skipToContent }}</SkipLink>
     <div :class="`${CLASS}__backdrop`" />
     <div
       :id="sidebarId"
@@ -88,17 +90,17 @@ watch(open, (isOpen, _was, onCleanup) => {
       :class="`${CLASS}__sidebar`"
       :role="open ? 'dialog' : undefined"
       :aria-modal="open || undefined"
-      :aria-label="open ? sidebarLabel : undefined"
+      :aria-label="open ? (sidebarLabel ?? messages.menu) : undefined"
       @click="onSidebarClick"
     >
-      <CloseButton :class="`${CLASS}__close`" :label="closeLabel" @click="close" />
+      <CloseButton :class="`${CLASS}__close`" :label="closeLabel ?? messages.closeMenu" @click="close" />
       <slot name="sidebar" />
     </div>
     <header :class="cx(`${CLASS}__header`, !$slots.header && `${CLASS}__header--empty`)">
       <button
         type="button"
         :class="`${CLASS}__toggle`"
-        :aria-label="openLabel"
+        :aria-label="openLabel ?? messages.openMenu"
         :aria-expanded="open"
         :aria-controls="sidebarId"
         @click="open = true"

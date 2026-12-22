@@ -65,7 +65,7 @@ export class LilyPasswordInput extends LilyElement {
 
     const toggle = h('button', {
       class: `${CLASS}__toggle`,
-      attrs: { type: 'button', 'aria-label': this.attr('toggle-label', 'Show password'), disabled },
+      attrs: { type: 'button', 'aria-label': this.attr('toggle-label', this.messages.showPassword), disabled },
     });
 
     // Updated in place: a re-render would drop focus and the caret position.

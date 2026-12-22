@@ -48,6 +48,10 @@ export class LilySplitter extends LilyElement {
     else this.applyState();
   }
 
+  override localeChanged(): void {
+    this.applyState();
+  }
+
   // Unused: this element fully manages its own rendering (two-pane distribution).
   protected build(): BuildResult {
     return { root: h('div') };
@@ -77,7 +81,7 @@ export class LilySplitter extends LilyElement {
     if (!rootEl || !handleEl) return;
     rootEl.style.setProperty('--lily-splitter-size', `${this.value}%`);
     handleEl.setAttribute('aria-orientation', this.vertical ? 'horizontal' : 'vertical');
-    handleEl.setAttribute('aria-label', this.attr('handle-label', 'Resize panels')!);
+    handleEl.setAttribute('aria-label', this.attr('handle-label', this.messages.resizePanels)!);
     handleEl.setAttribute('aria-valuenow', String(Math.round(this.value)));
     handleEl.setAttribute('aria-valuemin', String(this.min));
     handleEl.setAttribute('aria-valuemax', String(this.max));

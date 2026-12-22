@@ -137,7 +137,7 @@ export class LilyCardFan extends LilyElement {
       attrs: {
         role: 'group',
         'aria-roledescription': 'carousel',
-        'aria-label': this.attr('label', 'Cards'),
+        'aria-label': this.attr('label', this.messages.cards),
       },
       children: [stack],
     });
@@ -159,12 +159,12 @@ export class LilyCardFan extends LilyElement {
         return el;
       };
       this.status = h('p', { class: `${CLASS}__status`, attrs: { 'aria-live': 'polite' } });
-      this.next = button(this.attr('next-label', 'Next card')!, 'M9 5l7 7-7 7', 'left');
+      this.next = button(this.attr('next-label', this.messages.nextCard)!, 'M9 5l7 7-7 7', 'left');
       root.append(
         h('div', {
           class: `${CLASS}__controls`,
           children: [
-            button(this.attr('previous-label', 'Previous card')!, 'M15 5l-7 7 7 7', 'back'),
+            button(this.attr('previous-label', this.messages.previousCard)!, 'M15 5l-7 7 7 7', 'back'),
             this.status,
             this.next,
           ],

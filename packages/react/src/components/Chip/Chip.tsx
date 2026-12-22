@@ -1,6 +1,9 @@
+'use client';
+
 import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type ChipStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'neutral';
 
@@ -15,7 +18,7 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   clickable?: boolean;
   /** When provided, renders a trailing remove button that calls this handler. */
   onRemove?: () => void;
-  /** Accessible label for the remove button. @default 'Remove' */
+  /** Accessible label for the remove button. @default 'Remove' in the current language */
   removeLabel?: string;
   children?: ReactNode;
 }
@@ -33,9 +36,10 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
  * ```
  */
 export const Chip = forwardRef<HTMLSpanElement, ChipProps>(function Chip(
-  { status = 'neutral', size = 'md', selected = false, clickable = false, onRemove, removeLabel = 'Remove', className, children, ...rest },
+  { status = 'neutral', size = 'md', selected = false, clickable = false, onRemove, removeLabel, className, children, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const removable = typeof onRemove === 'function';
   const asButton = clickable && !removable;
   const classes = cx(
@@ -67,7 +71,7 @@ export const Chip = forwardRef<HTMLSpanElement, ChipProps>(function Chip(
     <span ref={ref} className={classes} data-status={dataStatus} {...rest}>
       <span>{children}</span>
       {removable && (
-        <button type="button" className="lily-chip__remove" aria-label={removeLabel} onClick={onRemove}>
+        <button type="button" className="lily-chip__remove" aria-label={removeLabel ?? messages.remove} onClick={onRemove}>
           <span aria-hidden="true">×</span>
         </button>
       )}

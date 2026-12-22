@@ -24,6 +24,7 @@ import {
 } from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
 import type { SizeToken } from '../../tokens';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-date-time-picker';
 
@@ -58,7 +59,7 @@ export interface DateTimePickerProps extends Omit<
   invalid?: boolean;
   /** Align the calendar popup to the field's end (right) edge. @default false */
   alignEnd?: boolean;
-  /** Accessible label for the calendar toggle button. @default 'Choose date and time' */
+  /** Accessible label for the calendar toggle button. @default 'Choose date and time' in the current language */
   toggleLabel?: string;
   /** `id` for the text input (an auto-generated id is used otherwise). */
   id?: string;
@@ -119,14 +120,14 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
       onChange,
       min,
       max,
-      locale,
+      locale: ownLocale,
       weekStartsOn = 1,
       minuteStep = 5,
       disabled = false,
       size = 'md',
       invalid = false,
       alignEnd = false,
-      toggleLabel = 'Choose date and time',
+      toggleLabel,
       id,
       name,
       className,
@@ -134,6 +135,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     },
     ref,
   ) {
+  const { locale, messages } = useLocale(ownLocale);
     const reactId = useId();
     const [naming, others] = splitNaming(rest);
     const fieldProps = useFieldControl<{
@@ -345,7 +347,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
             ref={toggleRef}
             type="button"
             className={`${CLASS}__toggle`}
-            aria-label={toggleLabel}
+            aria-label={toggleLabel ?? messages.chooseDateTime}
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls={open ? popupId : undefined}
@@ -368,7 +370,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
               <button
                 type="button"
                 className={`${CLASS}__nav`}
-                aria-label="Previous month"
+                aria-label={messages.previousMonth}
                 disabled={prevDisabled}
                 onClick={() =>
                   setFocusedDate(clampDateToBounds(focusedDate.subtract({ months: 1 })))
@@ -382,7 +384,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
               <button
                 type="button"
                 className={`${CLASS}__nav`}
-                aria-label="Next month"
+                aria-label={messages.nextMonth}
                 disabled={nextDisabled}
                 onClick={() => setFocusedDate(clampDateToBounds(focusedDate.add({ months: 1 })))}
               >
@@ -448,7 +450,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
             <div className={`${CLASS}__time`}>
               <select
                 className="lily-select"
-                aria-label="Hour"
+                aria-label={messages.hour}
                 value={draftTime.hour}
                 onChange={(e) => changeTime(draftTime.with({ hour: Number(e.target.value) }))}
               >
@@ -463,7 +465,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
               </span>
               <select
                 className="lily-select"
-                aria-label="Minute"
+                aria-label={messages.minute}
                 value={draftTime.minute}
                 onChange={(e) => changeTime(draftTime.with({ minute: Number(e.target.value) }))}
               >

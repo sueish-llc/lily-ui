@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { onMounted, onUnmounted, ref } from 'vue';
 import { cx } from '../../utils/cx';
 import { prefersReducedMotion } from '../../composables/motion';
@@ -14,8 +15,9 @@ import { prefersReducedMotion } from '../../composables/motion';
  */
 const props = withDefaults(defineProps<{ visibilityHeight?: number; label?: string }>(), {
   visibilityHeight: 400,
-  label: 'Back to top',
+  label: undefined,
 });
+const { messages } = useLocale();
 
 const visible = ref(false);
 function onScroll(): void {
@@ -33,7 +35,7 @@ function toTop(): void {
 </script>
 
 <template>
-  <button type="button" :class="cx('lily-back-top')" :aria-label="label" :hidden="!visible" @click="toTop">
+  <button type="button" :class="cx('lily-back-top')" :aria-label="label ?? messages.backToTop" :hidden="!visible" @click="toTop">
     <slot><span aria-hidden="true">↑</span></slot>
   </button>
 </template>

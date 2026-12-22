@@ -23,6 +23,7 @@ import {
 } from '../../utils/datetime';
 import { useControllableState, useDismiss } from '../../hooks';
 import type { SizeToken } from '../../tokens';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-month-picker';
 
@@ -48,7 +49,7 @@ export interface MonthPickerProps extends Omit<
   size?: Extract<SizeToken, 'sm' | 'md' | 'lg'>;
   /** Align the popup to the trigger's end (right) edge. @default false */
   alignEnd?: boolean;
-  /** Accessible label for the trigger when no month is chosen. @default 'Choose month' */
+  /** Accessible label for the trigger when no month is chosen. @default 'Choose month' in the current language */
   toggleLabel?: string;
   /** `id` for the trigger button (an auto-generated id is used otherwise). */
   id?: string;
@@ -95,17 +96,18 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
     onChange,
     min,
     max,
-    locale,
+    locale: ownLocale,
     disabled = false,
     size = 'md',
     alignEnd = false,
-    toggleLabel = 'Choose month',
+    toggleLabel,
     id,
     className,
     ...rest
   },
   ref,
 ) {
+  const { locale, messages } = useLocale(ownLocale);
   const reactId = useId();
   const field = useField();
   const [naming, others] = splitNaming(rest);
@@ -118,7 +120,7 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
   const baseId = fieldProps.id ?? reactId;
   const popupId = `${baseId}-popup`;
   const titleId = `${baseId}-title`;
-  const label = naming['aria-label'] ?? toggleLabel;
+  const label = naming['aria-label'] ?? (toggleLabel ?? messages.chooseMonth);
   const labelledBy =
     naming['aria-labelledby'] ?? (naming['aria-label'] ? undefined : field?.labelId);
 
@@ -247,7 +249,7 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
 
   const triggerText = selected
     ? formatMonth(selected, locale, { year: 'numeric', month: 'long' })
-    : toggleLabel;
+    : (toggleLabel ?? messages.chooseMonth);
 
   return (
     <div
@@ -302,7 +304,7 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
             <button
               type="button"
               className={`${CLASS}__nav`}
-              aria-label="Previous year"
+              aria-label={messages.previousYear}
               disabled={prevDisabled}
               onClick={() => setViewYear((y) => y - 1)}
             >
@@ -314,7 +316,7 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>(function
             <button
               type="button"
               className={`${CLASS}__nav`}
-              aria-label="Next year"
+              aria-label={messages.nextYear}
               disabled={nextDisabled}
               onClick={() => setViewYear((y) => y + 1)}
             >

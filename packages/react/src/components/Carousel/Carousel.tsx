@@ -11,6 +11,8 @@ import {
 } from 'react';
 import { cx } from '../../utils/cx';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
+import { fillMessage } from '../../utils/messages';
 
 export interface CarouselProps extends HTMLAttributes<HTMLDivElement> {
   /** Slides to display. */
@@ -27,7 +29,7 @@ export interface CarouselProps extends HTMLAttributes<HTMLDivElement> {
   controls?: boolean;
   /** Show slide indicators. @default true */
   indicators?: boolean;
-  /** Accessible label for the carousel. @default 'Carousel' */
+  /** Accessible label for the carousel. @default 'Carousel' in the current language */
   label?: string;
 }
 
@@ -54,12 +56,13 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     interval = 0,
     controls = true,
     indicators = true,
-    label = 'Carousel',
+    label,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const id = useId();
   const count = slides.length;
   const [active, setActive] = useControllableState<number>({
@@ -89,7 +92,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
       className={cx(CLASS, className)}
       role="group"
       aria-roledescription="carousel"
-      aria-label={label}
+      aria-label={label ?? messages.carousel}
       {...rest}
       onMouseEnter={(e) => {
         paused.current = true;
@@ -115,7 +118,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
             className={`${CLASS}__slide`}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}`}
+            aria-label={fillMessage(messages.slidePosition, { index: i + 1, count })}
             id={`${id}-slide-${i}`}
             aria-hidden={i !== active}
           >
@@ -129,7 +132,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
           <button
             type="button"
             className={`${CLASS}__control ${CLASS}__control--prev`}
-            aria-label="Previous slide"
+            aria-label={messages.previousSlide}
             onClick={() => go(active - 1)}
           >
             <span aria-hidden="true">&lsaquo;</span>
@@ -137,7 +140,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
           <button
             type="button"
             className={`${CLASS}__control ${CLASS}__control--next`}
-            aria-label="Next slide"
+            aria-label={messages.nextSlide}
             onClick={() => go(active + 1)}
           >
             <span aria-hidden="true">&rsaquo;</span>
@@ -152,7 +155,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
               <button
                 type="button"
                 className={`${CLASS}__indicator`}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={fillMessage(messages.goToSlide, { index: i + 1 })}
                 aria-current={i === active || undefined}
                 onClick={() => setActive(i)}
               />

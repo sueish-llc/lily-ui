@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useLocale } from '../../composables/locale';
 import { attachFlipCard, type FlipCardController } from '../../utils/flipCard';
 
 /**
@@ -19,16 +20,14 @@ import { attachFlipCard, type FlipCardController } from '../../utils/flipCard';
  * </FlipCard>
  * ```
  */
-withDefaults(
-  defineProps<{
-    /** Accessible name of the button that turns the card. */
-    flipLabel?: string;
-  }>(),
-  { flipLabel: 'Flip the card' },
-);
+defineProps<{
+  /** Accessible name of the button that turns the card. */
+  flipLabel?: string;
+}>();
 
 const flipped = defineModel<boolean>('flipped', { default: false });
 
+const { messages } = useLocale();
 const CLASS = 'lily-flip-card';
 const root = ref<HTMLDivElement | null>(null);
 const card = ref<HTMLDivElement | null>(null);
@@ -56,7 +55,7 @@ watch(flipped, (next) => controller?.show(next), { flush: 'post' });
     <button
       type="button"
       :class="`${CLASS}__button`"
-      :aria-label="flipLabel"
+      :aria-label="flipLabel ?? messages.flipCard"
       :aria-pressed="flipped"
       @click="flip"
     >

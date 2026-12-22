@@ -59,7 +59,7 @@ export class LilyCombobox extends LilyElement {
   protected build(): BuildResult {
     const options = this.parse();
     const size = this.attr('size', 'md');
-    const emptyText = this.attr('empty-text', 'No matches')!;
+    const emptyText = this.attr('empty-text', this.messages.noMatches)!;
     const listboxId = `${this.baseId}-listbox`;
 
     if (!this.initialized) {

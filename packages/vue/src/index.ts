@@ -20,6 +20,9 @@ export {
   type ThemeContext,
   type ProvideThemeOptions,
 } from './composables/theme';
+export { default as LocaleProvider } from './components/LocaleProvider/LocaleProvider.vue';
+export { provideLocale, useLocale, type ProvideLocaleOptions } from './composables/locale';
+export type { Messages } from './utils/messages';
 export { default as ThemeOverride } from './components/ThemeOverride/ThemeOverride.vue';
 export {
   buildThemeOverrideCss,

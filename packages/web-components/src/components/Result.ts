@@ -1,4 +1,5 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import type { Messages } from '../utils/messages';
 
 export type ResultStatus = 'success' | 'error' | 'info' | 'warning' | '404' | '403' | '500';
 
@@ -13,15 +14,15 @@ const DEFAULT_ICONS: Record<ResultStatus, string> = {
   '500': '☇',
 };
 
-const STATUS_LABELS: Record<ResultStatus, string> = {
-  success: 'success',
-  error: 'error',
-  warning: 'warning',
-  info: 'info',
-  '404': 'not found',
-  '403': 'forbidden',
-  '500': 'server error',
-};
+const STATUS_LABELS = {
+  success: 'statusSuccess',
+  error: 'statusError',
+  warning: 'statusWarning',
+  info: 'statusInfo',
+  '404': 'statusNotFound',
+  '403': 'statusForbidden',
+  '500': 'statusServerError',
+} as const satisfies Record<ResultStatus, keyof Messages>;
 
 /**
  * `<lily-result>` — a feedback block that reports the outcome of an operation.
@@ -55,7 +56,7 @@ export class LilyResult extends LilyElement {
       text: DEFAULT_ICONS[status] ?? '?',
       attrs: {
         role: 'img',
-        'aria-label': STATUS_LABELS[status] ?? status,
+        'aria-label': this.messages[STATUS_LABELS[status]] ?? status,
       },
     });
     root.appendChild(iconSpan);

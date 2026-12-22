@@ -14,6 +14,7 @@ import {
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useDismiss } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CommandItem {
   /** Stable id passed to `onSelect`. */
@@ -39,9 +40,9 @@ export interface CommandPaletteProps extends Omit<HTMLAttributes<HTMLDivElement>
   items: CommandItem[];
   /** Called with the chosen command id (the palette then closes). */
   onSelect: (id: string) => void;
-  /** Search field placeholder. @default 'コマンドを検索…' */
+  /** Search field placeholder. @default 'Search commands…' in the current language */
   placeholder?: string;
-  /** Text when nothing matches. @default 'No results' */
+  /** Text when nothing matches. @default 'No results' in the current language */
   emptyText?: string;
   /** Register a global ⌘K / Ctrl+K toggle. @default true */
   hotkey?: boolean;
@@ -64,14 +65,15 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       onOpenChange,
       items,
       onSelect,
-      placeholder = 'コマンドを検索…',
-      emptyText = 'No results',
+      placeholder,
+      emptyText,
       hotkey = true,
       className,
       ...rest
     },
     ref,
   ) {
+  const { messages } = useLocale();
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(0);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -141,7 +143,7 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
           className={cx('lily-command-palette__dialog', className)}
           role="dialog"
           aria-modal="true"
-          aria-label="Command palette"
+          aria-label={messages.commandPalette}
           {...rest}
           onPointerDown={(e) => {
             e.stopPropagation();
@@ -156,7 +158,7 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={filtered[active] ? `${listId}-${active}` : undefined}
-            placeholder={placeholder}
+            placeholder={placeholder ?? messages.searchCommands}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -167,7 +169,7 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
           <ul className="lily-command-palette__list" id={listId} role="listbox">
             {filtered.length === 0 ? (
               <li className="lily-command-palette__empty" role="presentation">
-                {emptyText}
+                {emptyText ?? messages.noResults}
               </li>
             ) : (
               filtered.map((it, i) => {

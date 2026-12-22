@@ -4,6 +4,7 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -27,8 +28,9 @@ const props = withDefaults(
     /** Accessible status label. */
     label?: string;
   }>(),
-  { variant: 'border', size: 'md', label: 'Loading' },
+  { variant: 'border', size: 'md', label: undefined },
 );
+const { messages } = useLocale();
 
 const classes = computed(() =>
   cx('lily-spinner', `lily-spinner--${props.variant}`, `lily-spinner--${props.size}`),
@@ -37,6 +39,6 @@ const classes = computed(() =>
 
 <template>
   <span role="status" :class="classes">
-    <span class="lily-visually-hidden">{{ label }}</span>
+    <span class="lily-visually-hidden">{{ label ?? messages.loading }}</span>
   </span>
 </template>

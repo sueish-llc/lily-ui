@@ -1,8 +1,11 @@
+'use client';
+
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Accessible label for the dismiss action. @default 'Close' */
+  /** Accessible label for the dismiss action. @default 'Close' in the current language */
   label?: string;
 }
 
@@ -19,15 +22,16 @@ const CLASS = 'lily-close';
  * ```
  */
 export const CloseButton = forwardRef<HTMLButtonElement, CloseButtonProps>(function CloseButton(
-  { label = 'Close', className, type, ...rest },
+  { label, className, type, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   return (
     <button
       ref={ref}
       type={type ?? 'button'}
       className={cx(CLASS, className)}
-      aria-label={label}
+      aria-label={label ?? messages.close}
       {...rest}
     >
       <span aria-hidden="true">&times;</span>

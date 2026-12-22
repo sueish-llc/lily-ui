@@ -12,6 +12,8 @@ import { cx } from '../../utils/cx';
 import { splitNaming } from '../../utils/splitNaming';
 import { useFieldGroup } from '../FormField';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
+import { fillMessage } from '../../utils/messages';
 
 export interface PinInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -35,7 +37,7 @@ export interface PinInputProps extends Omit<
   size?: 'sm' | 'md' | 'lg';
   /** Disable all cells. @default false */
   disabled?: boolean;
-  /** Base accessible label for each cell, suffixed by position. @default 'Digit' */
+  /** Base accessible label for each cell, suffixed by position. @default 'Digit' in the current language */
   label?: string;
 }
 
@@ -60,12 +62,13 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
     mask = false,
     size = 'md',
     disabled = false,
-    label = 'Digit',
+    label,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [value, setValue] = useControllableState({ value: valueProp, defaultValue, onChange });
   const [naming, others] = splitNaming(rest);
   const { groupProps, controlId, invalid, required } = useFieldGroup(true, naming);
@@ -143,7 +146,7 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
           disabled={disabled}
           value={ch}
           id={i === 0 ? controlId : undefined}
-          aria-label={`${label} ${i + 1}`}
+          aria-label={label ? `${label} ${i + 1}` : fillMessage(messages.pinDigit, { index: i + 1 })}
           aria-invalid={invalid}
           required={required}
           onChange={handleChange(i)}

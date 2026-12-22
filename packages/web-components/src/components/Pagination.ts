@@ -1,4 +1,5 @@
 import { LilyElement, h, type BuildResult } from '../base/LilyElement';
+import { fillMessage } from '../utils/messages';
 
 /** Build the visible page list with `'…'` gaps — ported exactly from React. */
 function buildPages(count: number, page: number, windowSize: number): (number | 'gap')[] {
@@ -44,7 +45,7 @@ export class LilyPagination extends LilyElement {
     // explicitly set to the string "false".
     const showArrowsAttr = this.getAttribute('show-arrows');
     const showArrows = showArrowsAttr === null || showArrowsAttr !== 'false';
-    const label = this.attr('label', 'Pagination')!;
+    const label = this.attr('label', this.messages.pagination)!;
 
     const pages = buildPages(count, page, siblingWindow);
     const atStart = page <= 1;
@@ -65,7 +66,7 @@ export class LilyPagination extends LilyElement {
         class: `${CLASS}__link`,
         attrs: {
           type: 'button',
-          'aria-label': 'Previous page',
+          'aria-label': this.messages.previousPage,
           'aria-disabled': atStart ? 'true' : null,
         },
         html: '&lsaquo;',
@@ -91,7 +92,7 @@ export class LilyPagination extends LilyElement {
         if (p === page) li.setAttribute('aria-current', 'page');
         const btn = h('button', {
           class: `${CLASS}__link`,
-          attrs: { type: 'button', 'aria-label': `Page ${p}` },
+          attrs: { type: 'button', 'aria-label': fillMessage(this.messages.page, { page: p }) },
           text: String(p),
         });
         btn.addEventListener('click', () => activate(p));
@@ -107,7 +108,7 @@ export class LilyPagination extends LilyElement {
         class: `${CLASS}__link`,
         attrs: {
           type: 'button',
-          'aria-label': 'Next page',
+          'aria-label': this.messages.nextPage,
           'aria-disabled': atEnd ? 'true' : null,
         },
         html: '&rsaquo;',

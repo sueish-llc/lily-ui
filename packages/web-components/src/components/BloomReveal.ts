@@ -28,6 +28,9 @@ export class LilyBloomReveal extends LilyElement {
     this.detach = null;
   }
 
+  /** It has no texts, and building it again would lose the state of the flower. */
+  override localeChanged(): void {}
+
   protected build(): BuildResult {
     return { root: h('div', { class: 'lily-bloom-reveal' }) };
   }

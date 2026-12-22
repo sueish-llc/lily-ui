@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useSlots } from 'vue';
+import { useLocale } from '../../composables/locale';
 import { createCardTable, type CardTableController } from '../../utils/cardTable';
 import { flattenSlot } from '../../utils/flattenSlot';
 
@@ -28,8 +29,9 @@ withDefaults(
     /** Text of the button that puts the cards back in rows. */
     tidyLabel?: string;
   }>(),
-  { label: 'Cards', shuffleLabel: 'Shuffle', tidyLabel: 'Line up' },
+  { label: undefined, shuffleLabel: undefined, tidyLabel: undefined },
 );
+const { messages } = useLocale();
 /** `shuffle` carries the index of the card that ends up on top. */
 const emit = defineEmits<{ shuffle: [index: number] }>();
 
@@ -45,7 +47,7 @@ onBeforeUnmount(() => table?.destroy());
 </script>
 
 <template>
-  <div :class="CLASS" role="group" :aria-label="label">
+  <div :class="CLASS" role="group" :aria-label="label ?? messages.cards">
     <ul ref="list" :class="`${CLASS}__list`">
       <li v-for="(card, i) in flattenSlot(slots.default?.() ?? [])" :key="i" :class="`${CLASS}__card`">
         <component :is="card" />
@@ -53,9 +55,9 @@ onBeforeUnmount(() => table?.destroy());
     </ul>
     <div :class="`${CLASS}__controls`">
       <button type="button" :class="`${CLASS}__button`" @click="table?.shuffle()">
-        {{ shuffleLabel }}
+        {{ shuffleLabel ?? messages.shuffleCards }}
       </button>
-      <button type="button" :class="`${CLASS}__button`" @click="table?.tidy()">{{ tidyLabel }}</button>
+      <button type="button" :class="`${CLASS}__button`" @click="table?.tidy()">{{ tidyLabel ?? messages.tidyCards }}</button>
     </div>
   </div>
 </template>

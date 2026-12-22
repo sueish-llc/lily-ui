@@ -10,6 +10,7 @@ import {
   type ButtonHTMLAttributes,
 } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface CopyButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -19,9 +20,9 @@ export interface CopyButtonProps extends Omit<
   value: string;
   /** Visible label beside the icon. Omit for an icon-only button. */
   label?: ReactNode;
-  /** Accessible name (used as `aria-label`, esp. when icon-only). @default 'Copy' */
+  /** Accessible name (used as `aria-label`, esp. when icon-only). @default 'Copy' in the current language */
   copyLabel?: string;
-  /** Announced and shown briefly after a successful copy. @default 'Copied' */
+  /** Announced and shown briefly after a successful copy. @default 'Copied' in the current language */
   copiedLabel?: string;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md';
@@ -85,8 +86,8 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   {
     value,
     label,
-    copyLabel = 'Copy',
-    copiedLabel = 'Copied',
+    copyLabel,
+    copiedLabel,
     size = 'md',
     onCopy,
     className,
@@ -95,6 +96,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -117,7 +119,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       ref={ref}
       type="button"
       className={cx(CLASS, `${CLASS}--${size}`, copied && `${CLASS}--copied`, className)}
-      aria-label={label ? undefined : copied ? copiedLabel : copyLabel}
+      aria-label={label ? undefined : copied ? (copiedLabel ?? messages.copied) : (copyLabel ?? messages.copy)}
       {...rest}
       onClick={(e) => {
         onClick?.(e);
@@ -125,9 +127,9 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       }}
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
-      {label != null && <span className={`${CLASS}__label`}>{copied ? copiedLabel : label}</span>}
+      {label != null && <span className={`${CLASS}__label`}>{copied ? (copiedLabel ?? messages.copied) : label}</span>}
       <span className="lily-visually-hidden" role="status" aria-live="polite">
-        {copied ? copiedLabel : ''}
+        {copied ? (copiedLabel ?? messages.copied) : ''}
       </span>
     </button>
   );

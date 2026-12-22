@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useLocale } from '../../composables/locale';
 import { attachBeforeAfter, type BeforeAfterController } from '../../utils/beforeAfter';
 
 /**
@@ -20,20 +21,18 @@ import { attachBeforeAfter, type BeforeAfterController } from '../../utils/befor
  * </BeforeAfter>
  * ```
  */
-withDefaults(
-  defineProps<{
-    /** Text on the picture from before. */
-    beforeLabel?: string;
-    /** Text on the picture from after. */
-    afterLabel?: string;
-    /** Accessible name of the slider. */
-    ariaLabel?: string;
-  }>(),
-  { beforeLabel: 'Before', afterLabel: 'After', ariaLabel: 'Compare before and after' },
-);
+defineProps<{
+  /** Text on the picture from before. */
+  beforeLabel?: string;
+  /** Text on the picture from after. */
+  afterLabel?: string;
+  /** Accessible name of the slider. */
+  ariaLabel?: string;
+}>();
 
 const model = defineModel<number>({ default: 50 });
 
+const { messages } = useLocale();
 const CLASS = 'lily-before-after';
 const root = ref<HTMLDivElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
@@ -54,11 +53,11 @@ function onInput(event: Event): void {
   <div ref="root" :class="CLASS">
     <div :class="`${CLASS}__before`">
       <slot name="before" />
-      <span :class="`${CLASS}__label`">{{ beforeLabel }}</span>
+      <span :class="`${CLASS}__label`">{{ beforeLabel ?? messages.before }}</span>
     </div>
     <div :class="`${CLASS}__after`">
       <slot name="after" />
-      <span :class="`${CLASS}__label`">{{ afterLabel }}</span>
+      <span :class="`${CLASS}__label`">{{ afterLabel ?? messages.after }}</span>
     </div>
     <span :class="`${CLASS}__line`" aria-hidden="true" />
     <input
@@ -68,8 +67,8 @@ function onInput(event: Event): void {
       min="0"
       max="100"
       :value="model"
-      :aria-label="ariaLabel"
-      :aria-valuetext="`${beforeLabel} ${model}%`"
+      :aria-label="ariaLabel ?? messages.compareBeforeAfter"
+      :aria-valuetext="`${beforeLabel ?? messages.before} ${model}%`"
       @input="onInput"
     />
     <span :class="`${CLASS}__handle`" aria-hidden="true">

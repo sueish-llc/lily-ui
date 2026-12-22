@@ -7,6 +7,7 @@ import { FieldContext, useFieldGroup } from '../FormField/FormField';
 import { useControllableState } from '../../hooks';
 import { DatePicker, type Weekday } from '../DatePicker';
 import type { PlainDateInput } from '../../utils/datetime';
+import { useLocale } from '../../providers/LocaleProvider';
 
 /** A `[start, end]` date range (either side may be `null`). */
 export type DateRange = [Temporal.PlainDate | null, Temporal.PlainDate | null];
@@ -33,9 +34,9 @@ export interface DateRangePickerProps extends Omit<
   disabled?: boolean;
   /** Control size. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Accessible label for the start field. @default 'Start date' */
+  /** Accessible label for the start field. @default 'Start date' in the current language */
   startLabel?: string;
-  /** Accessible label for the end field. @default 'End date' */
+  /** Accessible label for the end field. @default 'End date' in the current language */
   endLabel?: string;
   /** Separator between the two fields. @default '–' */
   separator?: ReactNode;
@@ -59,18 +60,19 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       onChange,
       min,
       max,
-      locale,
+      locale: ownLocale,
       weekStartsOn = 1,
       disabled = false,
       size = 'md',
-      startLabel = 'Start date',
-      endLabel = 'End date',
+      startLabel,
+      endLabel,
       separator = '–',
       className,
       ...rest
     },
     ref,
   ) {
+  const { locale, messages } = useLocale(ownLocale);
     const [range, setRange] = useControllableState<DateRange>({
       value: valueProp,
       defaultValue,
@@ -100,7 +102,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             weekStartsOn={weekStartsOn}
             disabled={disabled}
             size={size}
-            inputProps={{ 'aria-label': startLabel }}
+            inputProps={{ 'aria-label': startLabel ?? messages.startDate }}
             onChange={(d) => setRange([d, end])}
           />
           <span className="lily-date-range-picker__sep" aria-hidden="true">
@@ -116,7 +118,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             weekStartsOn={weekStartsOn}
             disabled={disabled}
             size={size}
-            inputProps={{ 'aria-label': endLabel }}
+            inputProps={{ 'aria-label': endLabel ?? messages.endDate }}
             onChange={(d) => setRange([start, d])}
           />
         </FieldContext.Provider>

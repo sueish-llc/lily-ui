@@ -6,6 +6,7 @@ import { cx } from '../../utils/cx';
 import { createFlowerField, type FlowerFieldController } from '../../utils/flowerField';
 import { mergeRefs } from '../../utils/mergeRefs';
 import { useControllableState } from '../../hooks';
+import { useLocale } from '../../providers/LocaleProvider';
 
 const CLASS = 'lily-flower-field';
 
@@ -16,13 +17,13 @@ export interface FlowerFieldProps extends HTMLAttributes<HTMLDivElement> {
   defaultBreeze?: boolean;
   /** Called when the breeze is started or stopped. */
   onBreezeChange?: (breeze: boolean) => void;
-  /** Text of the button that stops the breeze. @default 'Stop the breeze' */
+  /** Text of the button that stops the breeze. @default 'Stop the breeze' in the current language */
   stopBreezeLabel?: string;
-  /** Text of the button that starts the breeze. @default 'Start the breeze' */
+  /** Text of the button that starts the breeze. @default 'Start the breeze' in the current language */
   startBreezeLabel?: string;
-  /** Text of the button that opens every flower. @default 'Open the flowers' */
+  /** Text of the button that opens every flower. @default 'Open the flowers' in the current language */
   openLabel?: string;
-  /** Text of the button that closes every flower. @default 'Close the flowers' */
+  /** Text of the button that closes every flower. @default 'Close the flowers' in the current language */
   closeLabel?: string;
   /** Content shown over the sky, such as a page heading. */
   children?: ReactNode;
@@ -48,16 +49,17 @@ export const FlowerField = forwardRef<HTMLDivElement, FlowerFieldProps>(function
     breeze: breezeProp,
     defaultBreeze = true,
     onBreezeChange,
-    stopBreezeLabel = 'Stop the breeze',
-    startBreezeLabel = 'Start the breeze',
-    openLabel = 'Open the flowers',
-    closeLabel = 'Close the flowers',
+    stopBreezeLabel,
+    startBreezeLabel,
+    openLabel,
+    closeLabel,
     className,
     children,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const field = useRef<FlowerFieldController | null>(null);
@@ -94,14 +96,14 @@ export const FlowerField = forwardRef<HTMLDivElement, FlowerFieldProps>(function
             setOpen(!open);
           }}
         >
-          {open ? closeLabel : openLabel}
+          {open ? (closeLabel ?? messages.closeFlowers) : (openLabel ?? messages.openFlowers)}
         </button>
         <button
           type="button"
           className={`${CLASS}__button ${CLASS}__button--breeze`}
           onClick={() => setBreeze(!breeze)}
         >
-          {breeze ? stopBreezeLabel : startBreezeLabel}
+          {breeze ? (stopBreezeLabel ?? messages.stopBreeze) : (startBreezeLabel ?? messages.startBreeze)}
         </button>
       </div>
     </div>

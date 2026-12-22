@@ -48,7 +48,7 @@ export class LilyRollingNumber extends LilyElement {
     if (!this.text || !this.view) return;
     const { text, parts } = rollingNumber(
       this.numAttr('value', 0),
-      this.attr('locale'),
+      this.locale,
       this.format(),
     );
     this.text.textContent = text;

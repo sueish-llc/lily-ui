@@ -164,6 +164,7 @@ Vue uses the same names. The Web Components tag is `lily-` and the name in kebab
 
 ## Foundations
 
+- `LocaleProvider`: Sets the language of the texts that components bring along, such as "Close" or "Previous month", including those only screen readers get.
 - `MotionProvider`
 - `MotionScript`: Inline script that applies the stored motion tier *before* React hydrates, preventing a flash of full-motion on devices that prefer less.
 - `ThemeOverride`: Re-colors a subtree with personal color preferences by overriding the semantic `--lily-color-*` tokens, while the accessible defaults keep applying everywhere else.

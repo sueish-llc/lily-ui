@@ -2,6 +2,7 @@ import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { trapFocus, lockScroll, listenDismiss } from '../base/interactions';
 import { exit } from '../base/presence';
 import type { AnimationName } from '../utils/animations';
+import { setLocaleOrigin } from '../base/locale';
 
 /** How the drawer relates to the rest of the page. */
 export type DrawerVariant = 'temporary' | 'persistent' | 'permanent';
@@ -88,6 +89,11 @@ export class LilyDrawer extends LilyElement {
     return (this.attr('placement', 'start') ?? 'start') as DrawerPlacement;
   }
 
+  /** Only the text changes: building the dialog again would move focus. */
+  override localeChanged(): void {
+    (this.portal ?? this.inflow)?.querySelector('.lily-close')?.setAttribute('aria-label', this.messages.close);
+  }
+
   private requestClose(): void {
     this.dispatchEvent(new CustomEvent('close', { bubbles: true }));
   }
@@ -115,7 +121,7 @@ export class LilyDrawer extends LilyElement {
       header.appendChild(h('h2', { class: `${CLASS}__title`, attrs: { id: this.titleId }, text: title }));
     }
     if (withClose) {
-      const close = h('button', { class: 'lily-close', attrs: { type: 'button', 'aria-label': 'Close' } });
+      const close = h('button', { class: 'lily-close', attrs: { type: 'button', 'aria-label': this.messages.close } });
       close.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));
       close.addEventListener('click', () => this.requestClose());
       header.appendChild(close);
@@ -197,6 +203,7 @@ export class LilyDrawer extends LilyElement {
     panel.appendChild(body);
 
     backdrop.appendChild(panel);
+    setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);
     this.portal = backdrop;
     this.panel = panel;

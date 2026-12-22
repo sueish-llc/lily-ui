@@ -8,6 +8,7 @@ export type {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { cx } from '../../utils/cx';
 import { provideToast, type ToastPlacement } from '../../composables/toast';
 import ToastItem from './ToastItem.vue';
@@ -33,6 +34,7 @@ const props = withDefaults(
   }>(),
   { placement: 'bottom-end' },
 );
+const { messages } = useLocale();
 
 const REGION = 'lily-toast-region';
 const { toasts, dismiss } = provideToast();
@@ -41,7 +43,7 @@ const { toasts, dismiss } = provideToast();
 <template>
   <slot />
   <Teleport to="body">
-    <div :class="cx(REGION, `${REGION}--${props.placement}`)" role="region" aria-label="Notifications">
+    <div :class="cx(REGION, `${REGION}--${props.placement}`)" role="region" :aria-label="messages.notifications">
       <ToastItem
         v-for="t in toasts"
         :key="t.id"

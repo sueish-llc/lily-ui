@@ -7,6 +7,7 @@ function pad2(n: number): string {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { remainingDuration, type InstantInput } from '../../utils/datetime';
@@ -32,6 +33,8 @@ const props = withDefaults(
   }>(),
   { format: 'dhms', live: true },
 );
+
+const { messages } = useLocale();
 
 const emit = defineEmits<{ complete: [] }>();
 
@@ -98,19 +101,19 @@ const classes = computed(() => cx('lily-countdown', props.class));
   <div :class="classes" role="timer" aria-live="off">
     <span v-if="showDays" class="lily-countdown__segment">
       <span class="lily-countdown__value">{{ pad2(segments.days) }}</span>
-      <span class="lily-countdown__label">d</span>
+      <span class="lily-countdown__label">{{ messages.daysUnit }}</span>
     </span>
     <span class="lily-countdown__segment">
       <span class="lily-countdown__value">{{ pad2(segments.hours) }}</span>
-      <span class="lily-countdown__label">h</span>
+      <span class="lily-countdown__label">{{ messages.hoursUnit }}</span>
     </span>
     <span class="lily-countdown__segment">
       <span class="lily-countdown__value">{{ pad2(segments.minutes) }}</span>
-      <span class="lily-countdown__label">m</span>
+      <span class="lily-countdown__label">{{ messages.minutesUnit }}</span>
     </span>
     <span class="lily-countdown__segment">
       <span class="lily-countdown__value">{{ pad2(segments.seconds) }}</span>
-      <span class="lily-countdown__label">s</span>
+      <span class="lily-countdown__label">{{ messages.secondsUnit }}</span>
     </span>
   </div>
 </template>

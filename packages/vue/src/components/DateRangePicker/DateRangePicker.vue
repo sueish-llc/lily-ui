@@ -7,6 +7,7 @@ export type { Weekday };
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 import { provideField, useFieldGroup } from '../../composables/field';
@@ -35,8 +36,9 @@ withDefaults(
     endLabel?: string;
     separator?: string;
   }>(),
-  { weekStartsOn: 1, disabled: false, size: 'md', startLabel: 'Start date', endLabel: 'End date', separator: '–' },
+  { weekStartsOn: 1, disabled: false, size: 'md', startLabel: undefined, endLabel: undefined, separator: '–' },
 );
+const { messages } = useLocale();
 
 const { groupAttrs, controlId, invalid, required } = useFieldGroup();
 // The field labels the group; the two pickers must not claim its ids.
@@ -67,7 +69,7 @@ function setEnd(d: Temporal.PlainDate | null): void {
       :week-starts-on="weekStartsOn"
       :disabled="disabled"
       :size="size"
-      :input-props="{ 'aria-label': startLabel }"
+      :input-props="{ 'aria-label': (startLabel ?? messages.startDate) }"
       @update:model-value="setStart"
     />
     <span class="lily-date-range-picker__sep" aria-hidden="true">{{ separator }}</span>
@@ -81,7 +83,7 @@ function setEnd(d: Temporal.PlainDate | null): void {
       :week-starts-on="weekStartsOn"
       :disabled="disabled"
       :size="size"
-      :input-props="{ 'aria-label': endLabel }"
+      :input-props="{ 'aria-label': (endLabel ?? messages.endDate) }"
       @update:model-value="setEnd"
     />
   </div>

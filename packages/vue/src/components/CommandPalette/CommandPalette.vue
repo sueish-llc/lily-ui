@@ -9,6 +9,7 @@ export interface CommandItem {
 </script>
 
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue';
 import { cx } from '../../utils/cx';
 import { useDismiss } from '../../composables/interactions';
@@ -24,8 +25,9 @@ import { useDismiss } from '../../composables/interactions';
  */
 const props = withDefaults(
   defineProps<{ items: CommandItem[]; placeholder?: string; emptyText?: string; hotkey?: boolean; ariaLabel?: string }>(),
-  { placeholder: 'コマンドを検索…', emptyText: 'No results', hotkey: true },
+  { placeholder: undefined, emptyText: undefined, hotkey: true },
 );
+const { messages } = useLocale();
 const open = defineModel<boolean>('open', { default: false });
 // `class` and other attributes belong on the dialog, not on the backdrop or portal.
 defineOptions({ inheritAttrs: false });
@@ -102,7 +104,7 @@ function onKeydown(e: KeyboardEvent): void {
       class="lily-command-palette__dialog"
       role="dialog"
       aria-modal="true"
-      :aria-label="ariaLabel ?? 'Command palette'"
+      :aria-label="ariaLabel ?? messages.commandPalette"
       v-bind="$attrs"
       @pointerdown.stop
     >
@@ -114,7 +116,7 @@ function onKeydown(e: KeyboardEvent): void {
         :aria-controls="listId"
         aria-autocomplete="list"
         :aria-activedescendant="filtered[active] ? `${listId}-${active}` : undefined"
-        :placeholder="placeholder"
+        :placeholder="placeholder ?? messages.searchCommands"
         :value="query"
         @input="
           query = ($event.target as HTMLInputElement).value;
@@ -123,7 +125,7 @@ function onKeydown(e: KeyboardEvent): void {
         @keydown="onKeydown"
       />
       <ul :id="listId" class="lily-command-palette__list" role="listbox">
-        <li v-if="filtered.length === 0" class="lily-command-palette__empty" role="presentation">{{ emptyText }}</li>
+        <li v-if="filtered.length === 0" class="lily-command-palette__empty" role="presentation">{{ emptyText ?? messages.noResults }}</li>
         <template v-for="row in rows" :key="row.it.id">
           <li v-if="row.header" class="lily-command-palette__group" role="presentation">{{ row.header }}</li>
           <li

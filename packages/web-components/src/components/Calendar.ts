@@ -59,7 +59,7 @@ export class LilyCalendar extends LilyElement {
       if (!same) this.value = parsed;
     }
     const weekStartsOn = this.numAttr('week-starts-on', 1);
-    const locale = this.attr('locale') || undefined;
+    const locale = this.locale;
     const min = this.attr('min') ? safeParse(this.attr('min')!) ?? undefined : undefined;
     const max = this.attr('max') ? safeParse(this.attr('max')!) ?? undefined : undefined;
     // Formatters are cached per locale + options (a render creates ~50 of them).
@@ -74,13 +74,13 @@ export class LilyCalendar extends LilyElement {
 
     const root = h('div', { class: 'lily-calendar' });
     const header = h('div', { class: 'lily-calendar__header' });
-    const prev = h('button', { class: 'lily-calendar__nav', attrs: { type: 'button', 'aria-label': '前の月' } });
+    const prev = h('button', { class: 'lily-calendar__nav', attrs: { type: 'button', 'aria-label': this.messages.previousMonth } });
     prev.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '‹' }));
     prev.addEventListener('click', () => {
       this.view = this.view.subtract({ months: 1 });
       this.rerender();
     });
-    const next = h('button', { class: 'lily-calendar__nav', attrs: { type: 'button', 'aria-label': '次の月' } });
+    const next = h('button', { class: 'lily-calendar__nav', attrs: { type: 'button', 'aria-label': this.messages.nextMonth } });
     next.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, text: '›' }));
     next.addEventListener('click', () => {
       this.view = this.view.add({ months: 1 });
@@ -89,7 +89,7 @@ export class LilyCalendar extends LilyElement {
     header.append(prev, h('span', { class: 'lily-calendar__title', attrs: { 'aria-live': 'polite' }, text: fmt(this.view, { year: 'numeric', month: 'long' }) }), next);
     root.appendChild(header);
 
-    const grid = h('div', { class: 'lily-calendar__grid', attrs: { role: 'group', 'aria-label': this.attr('aria-label', 'Calendar')! } });
+    const grid = h('div', { class: 'lily-calendar__grid', attrs: { role: 'group', 'aria-label': this.attr('aria-label', this.messages.calendar)! } });
     for (const wd of weekdays) grid.appendChild(h('span', { class: 'lily-calendar__weekday', attrs: { 'aria-hidden': 'true' }, text: wd }));
     for (const d of days) {
       const outside = d.month !== this.view.month;

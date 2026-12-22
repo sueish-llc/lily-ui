@@ -72,7 +72,7 @@ export class LilySideNav extends LilyElement {
   }
 
   protected build(): BuildResult {
-    const root = h('nav', { class: CLASS, attrs: { 'aria-label': this.attr('label', 'Main') } });
+    const root = h('nav', { class: CLASS, attrs: { 'aria-label': this.attr('label', this.messages.mainNavigation) } });
     root.appendChild(this.buildList(this.parseItems(), this.baseId));
     return { root };
   }

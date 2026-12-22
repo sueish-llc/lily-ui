@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { nextTick, ref, useId } from 'vue';
 import { useDismiss, useFocusTrap, useScrollLock } from '../../composables/interactions';
 import { expandMorph } from '../../utils/expandMorph';
@@ -35,8 +36,9 @@ withDefaults(
     /** Accessible name of the close button. */
     closeLabel?: string;
   }>(),
-  { title: undefined, summary: undefined, headingLevel: 3, closeLabel: 'Close' },
+  { title: undefined, summary: undefined, headingLevel: 3, closeLabel: undefined },
 );
+const { messages } = useLocale();
 
 const CLASS = 'lily-expand-card';
 const titleId = useId();
@@ -100,7 +102,7 @@ useFocusTrap(dialog, open);
         :aria-labelledby="titleId"
         :class="`${CLASS}__dialog`"
       >
-        <div :class="`${CLASS}__close`"><CloseButton :label="closeLabel" @click="hide" /></div>
+        <div :class="`${CLASS}__close`"><CloseButton :label="closeLabel ?? messages.close" @click="hide" /></div>
         <div v-if="$slots.media" :class="`${CLASS}__media`"><slot name="media" /></div>
         <div :class="`${CLASS}__content`">
           <h2 :id="titleId" :class="`${CLASS}__title`"><slot name="title">{{ title }}</slot></h2>

@@ -65,7 +65,7 @@ export class LilyFlipCard extends LilyElement {
     else this.root!.removeAttribute('data-flipped');
     this.front!.toggleAttribute('inert', flipped);
     this.back!.toggleAttribute('inert', !flipped);
-    this.button!.setAttribute('aria-label', this.attr('flip-label', 'Flip the card')!);
+    this.button!.setAttribute('aria-label', this.attr('flip-label', this.messages.flipCard)!);
     this.button!.setAttribute('aria-pressed', String(flipped));
     this.controller?.show(flipped);
   }

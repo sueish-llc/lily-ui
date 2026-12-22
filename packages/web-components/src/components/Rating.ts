@@ -49,7 +49,7 @@ export class LilyRating extends LilyElement {
       return { root, slot: null };
     }
 
-    const root = h('div', { class: cls, attrs: { role: 'radiogroup', 'aria-label': this.attr('label', 'Rating')! } });
+    const root = h('div', { class: cls, attrs: { role: 'radiogroup', 'aria-label': this.attr('label', this.messages.rating)! } });
     const stars: HTMLElement[] = [];
     const refresh = () => {
       stars.forEach((s, idx) => s.classList.toggle('lily-rating__star--on', idx + 1 <= this.value));

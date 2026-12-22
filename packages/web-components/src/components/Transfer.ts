@@ -94,10 +94,10 @@ export class LilyTransfer extends LilyElement {
     const root = h('div', { class: 'lily-transfer' });
     const actions = h('div', { class: 'lily-transfer__actions' });
     actions.append(
-      btn(this.attr('to-target-label', 'Add selected')!, '›', sourceItems.some((it) => this.checked.has(it.value)), moveToTarget),
-      btn(this.attr('to-source-label', 'Remove selected')!, '‹', targetItems.some((it) => this.checked.has(it.value)), moveToSource),
+      btn(this.attr('to-target-label', this.messages.addSelected)!, '›', sourceItems.some((it) => this.checked.has(it.value)), moveToTarget),
+      btn(this.attr('to-source-label', this.messages.removeSelected)!, '‹', targetItems.some((it) => this.checked.has(it.value)), moveToSource),
     );
-    root.append(list(this.attr('source-title', 'Available')!, sourceItems), actions, list(this.attr('target-title', 'Selected')!, targetItems));
+    root.append(list(this.attr('source-title', this.messages.availableItems)!, sourceItems), actions, list(this.attr('target-title', this.messages.selectedItems)!, targetItems));
     return { root, slot: null };
   }
 }

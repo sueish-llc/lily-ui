@@ -1,6 +1,7 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
 import { trapFocus, lockScroll, listenDismiss } from '../base/interactions';
 import { exit } from '../base/presence';
+import { setLocaleOrigin } from '../base/locale';
 
 /** Semantic intent of the alert dialog. */
 export type AlertDialogStatus = 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'neutral';
@@ -144,6 +145,7 @@ export class LilyAlertDialog extends LilyElement {
     if (footer.hasChildNodes()) dialog.appendChild(footer);
 
     backdrop.appendChild(dialog);
+    setLocaleOrigin(backdrop, this);
     document.body.appendChild(backdrop);
     this.portal = backdrop;
     this.dialog = dialog;

@@ -112,6 +112,7 @@ import { LilyBloomProgress } from './components/BloomProgress';
 import { LilyExpandCard } from './components/ExpandCard';
 import { LilyCardTable } from './components/CardTable';
 import { LilyPetalCover } from './components/PetalCover';
+import { LilyLocaleProvider } from './components/LocaleProvider';
 import { LilyFlipCard } from './components/FlipCard';
 import { LilyMarquee } from './components/Marquee';
 import { LilyBeforeAfter } from './components/BeforeAfter';
@@ -255,6 +256,7 @@ export const elements: ReadonlyArray<readonly [string, CustomElementConstructor]
   ['lily-expand-card', LilyExpandCard],
   ['lily-card-table', LilyCardTable],
   ['lily-petal-cover', LilyPetalCover],
+  ['lily-locale-provider', LilyLocaleProvider],
   ['lily-flip-card', LilyFlipCard],
   ['lily-marquee', LilyMarquee],
   ['lily-before-after', LilyBeforeAfter],

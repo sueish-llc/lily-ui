@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, Fragment, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type StepStatus = 'complete' | 'current' | 'upcoming' | 'error';
 
@@ -19,9 +22,9 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   active?: number;
   /** Layout direction. @default 'horizontal' */
   orientation?: 'horizontal' | 'vertical';
-  /** SR text appended for completed steps. @default 'completed' */
+  /** SR text appended for completed steps. @default 'completed' in the current language */
   completeLabel?: string;
-  /** SR text appended for errored steps. @default 'error' */
+  /** SR text appended for errored steps. @default 'error' in the current language */
   errorLabel?: string;
 }
 
@@ -36,9 +39,10 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
  * ```
  */
 export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
-  { steps, active = 0, orientation = 'horizontal', completeLabel = 'completed', errorLabel = 'error', className, ...rest },
+  { steps, active = 0, orientation = 'horizontal', completeLabel, errorLabel, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const statusOf = (i: number, s?: StepStatus): StepStatus =>
     s ?? (i < active ? 'complete' : i === active ? 'current' : 'upcoming');
 
@@ -71,8 +75,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
               <span className="lily-stepper__content">
                 <span className="lily-stepper__label">
                   {step.label}
-                  {status === 'complete' && <span className="lily-visually-hidden"> ({completeLabel})</span>}
-                  {status === 'error' && <span className="lily-visually-hidden"> ({errorLabel})</span>}
+                  {status === 'complete' && <span className="lily-visually-hidden"> ({completeLabel ?? messages.stepCompleted})</span>}
+                  {status === 'error' && <span className="lily-visually-hidden"> ({errorLabel ?? messages.stepError})</span>}
                 </span>
                 {step.description && <span className="lily-stepper__description">{step.description}</span>}
               </span>

@@ -1,4 +1,5 @@
 import { LilyElement, h, uid, type BuildResult } from '../base/LilyElement';
+import { fillMessage } from '../utils/messages';
 
 /** Human-readable byte size. */
 function formatBytes(bytes: number): string {
@@ -36,7 +37,9 @@ export class LilyFileUpload extends LilyElement {
     const hint = this.attr('hint');
     const id = this.attr('id');
     const hintId = hint ? `${id ?? this.fallbackId}-hint` : null;
-    const removeLabel = (n: string) => `${this.attr('remove-label', 'Remove')!} ${n}`;
+    const removeText = this.attr('remove-label');
+    const removeLabel = (name: string) =>
+      removeText ? `${removeText} ${name}` : fillMessage(this.messages.removeItem, { name });
 
     const root = h('div', { class: 'lily-file-upload' });
 
@@ -44,7 +47,7 @@ export class LilyFileUpload extends LilyElement {
       class: 'lily-file-upload__dropzone',
       attrs: { type: 'button', disabled: disabled ? '' : null, 'aria-describedby': hintId },
     });
-    dropzone.appendChild(h('span', { text: this.attr('label', 'ファイルをドラッグ、またはクリックして選択')! }));
+    dropzone.appendChild(h('span', { text: this.attr('label', this.messages.dropFiles)! }));
     if (hint) dropzone.appendChild(h('span', { class: 'lily-file-upload__hint', attrs: { id: hintId }, text: hint }));
 
     const input = h('input', {
@@ -57,7 +60,7 @@ export class LilyFileUpload extends LilyElement {
         multiple: this.boolAttr('multiple') ? '' : null,
         disabled: disabled ? '' : null,
         tabindex: -1,
-        'aria-label': this.attr('input-label', 'ファイルを選択')!,
+        'aria-label': this.attr('input-label', this.messages.chooseFiles)!,
       },
     }) as HTMLInputElement;
     // The new input keeps the chosen files, so that a form can send them.

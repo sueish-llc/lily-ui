@@ -13,6 +13,7 @@ import {
 import { createPortal } from 'react-dom';
 import { cx } from '../../utils/cx';
 import { CloseButton } from '../CloseButton';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export type ToastStatus = 'primary' | 'danger' | 'success' | 'warning' | 'info';
 export type ToastPlacement = 'top-end' | 'bottom-end' | 'bottom-center';
@@ -76,6 +77,7 @@ const CLASS = 'lily-toast';
  * ```
  */
 export function ToastProvider({ children, placement = 'bottom-end' }: ToastProviderProps) {
+  const { messages } = useLocale();
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const [mounted, setMounted] = useState(false);
   const nextId = useRef(0);
@@ -110,7 +112,7 @@ export function ToastProvider({ children, placement = 'bottom-end' }: ToastProvi
           <div
             className={cx(REGION, `${REGION}--${placement}`)}
             role="region"
-            aria-label="Notifications"
+            aria-label={messages.notifications}
           >
             {toasts.map((t) => (
               <ToastItem key={t.id} entry={t} onDismiss={dismiss} />
@@ -123,6 +125,7 @@ export function ToastProvider({ children, placement = 'bottom-end' }: ToastProvi
 }
 
 function ToastItem({ entry, onDismiss }: { entry: ToastEntry; onDismiss: (id: number) => void }) {
+  const { messages } = useLocale();
   // `onDismiss` (the provider's `dismiss`) is a stable useCallback, and
   // `entry.id` / `entry.duration` never change for a given toast, so this
   // effect runs exactly once per toast: the auto-dismiss timer is not reset
@@ -143,7 +146,7 @@ function ToastItem({ entry, onDismiss }: { entry: ToastEntry; onDismiss: (id: nu
       aria-live={assertive ? 'assertive' : 'polite'}
     >
       <div className={`${CLASS}__body`}>{entry.message}</div>
-      <CloseButton onClick={() => onDismiss(entry.id)} label="Dismiss notification" />
+      <CloseButton onClick={() => onDismiss(entry.id)} label={messages.dismissNotification} />
     </div>
   );
 }

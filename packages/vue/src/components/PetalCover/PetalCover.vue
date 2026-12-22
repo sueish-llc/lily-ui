@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../composables/locale';
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { createPetalCover, type PetalCoverController } from '../../utils/petalCover';
 
@@ -22,8 +23,9 @@ withDefaults(
     /** Text of the button that covers the content again. */
     coverLabel?: string;
   }>(),
-  { revealLabel: 'Blow the petals away', coverLabel: 'Cover with petals' },
+  { revealLabel: undefined, coverLabel: undefined },
 );
+const { messages } = useLocale();
 const emit = defineEmits<{ reveal: [] }>();
 
 const CLASS = 'lily-petal-cover';
@@ -72,7 +74,7 @@ async function press(): Promise<void> {
       <canvas ref="canvas" :class="`${CLASS}__petals`" aria-hidden="true" />
     </div>
     <button type="button" :class="`${CLASS}__button`" @click="press">
-      {{ state === 'revealed' ? coverLabel : revealLabel }}
+      {{ state === 'revealed' ? (coverLabel ?? messages.coverPetals) : (revealLabel ?? messages.revealPetals) }}
     </button>
   </div>
 </template>

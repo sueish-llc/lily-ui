@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { Messages } from '../../utils/messages';
+
+import { useLocale } from '../../composables/locale';
 import { computed } from 'vue';
 import { cx } from '../../utils/cx';
 
@@ -15,15 +18,15 @@ const DEFAULT_ICONS: Record<ResultStatus, string> = {
   '500': '☇',
 };
 
-const STATUS_LABELS: Record<ResultStatus, string> = {
-  success: 'success',
-  error: 'error',
-  warning: 'warning',
-  info: 'info',
-  '404': 'not found',
-  '403': 'forbidden',
-  '500': 'server error',
-};
+const STATUS_LABELS = {
+  success: 'statusSuccess',
+  error: 'statusError',
+  warning: 'statusWarning',
+  info: 'statusInfo',
+  '404': 'statusNotFound',
+  '403': 'statusForbidden',
+  '500': 'statusServerError',
+} as const satisfies Record<ResultStatus, keyof Messages>;
 
 /**
  * Result — a feedback block that reports the outcome of an operation.
@@ -50,7 +53,8 @@ const props = withDefaults(defineProps<{
 
 const classes = computed(() => cx('lily-result', `lily-result--${props.status}`));
 const defaultIcon = computed(() => DEFAULT_ICONS[props.status]);
-const statusLabel = computed(() => STATUS_LABELS[props.status]);
+const { messages } = useLocale();
+const statusLabel = computed(() => messages.value[STATUS_LABELS[props.status]]);
 </script>
 
 <template>

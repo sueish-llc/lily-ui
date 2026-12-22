@@ -18,7 +18,7 @@ export class LilyCloseButton extends LilyElement {
       class: 'lily-close',
       attrs: {
         type: this.attr('type', 'button')!,
-        'aria-label': this.attr('label', 'Close')!,
+        'aria-label': this.attr('label', this.messages.close)!,
       },
     });
     root.appendChild(h('span', { attrs: { 'aria-hidden': 'true' }, html: '&times;' }));

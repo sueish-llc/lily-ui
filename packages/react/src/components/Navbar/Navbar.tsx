@@ -2,6 +2,7 @@
 
 import { forwardRef, useId, useState, type ReactNode, type HTMLAttributes } from 'react';
 import { cx } from '../../utils/cx';
+import { useLocale } from '../../providers/LocaleProvider';
 
 export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   /** Brand/logo content (links to home). */
@@ -10,9 +11,9 @@ export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   brandHref?: string;
   /** Nav content shown in the collapsible area. */
   children: ReactNode;
-  /** Accessible label for the nav landmark. @default 'Main' */
+  /** Accessible label for the nav landmark. @default 'Main' in the current language */
   label?: string;
-  /** Label for the mobile toggle button. @default 'Toggle navigation' */
+  /** Label for the mobile toggle button. @default 'Toggle navigation' in the current language */
   toggleLabel?: string;
 }
 
@@ -37,18 +38,19 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     brand,
     brandHref = '#',
     children,
-    label = 'Main',
-    toggleLabel = 'Toggle navigation',
+    label,
+    toggleLabel,
     className,
     ...rest
   },
   ref,
 ) {
+  const { messages } = useLocale();
   const id = useId();
   const [open, setOpen] = useState(false);
 
   return (
-    <nav ref={ref} aria-label={label} className={cx(CLASS, className)} {...rest}>
+    <nav ref={ref} aria-label={label ?? messages.mainNavigation} className={cx(CLASS, className)} {...rest}>
       {brand && (
         <a className={`${CLASS}__brand`} href={brandHref}>
           {brand}
@@ -59,7 +61,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         className={`${CLASS}__toggle`}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={toggleLabel}
+        aria-label={toggleLabel ?? messages.toggleNavigation}
         onClick={() => setOpen(!open)}
       >
         <span aria-hidden="true">&#9776;</span>

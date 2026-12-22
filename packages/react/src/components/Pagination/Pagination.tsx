@@ -1,6 +1,8 @@
 'use client';
 
 import { forwardRef, type HTMLAttributes } from 'react';
+import { useLocale } from '../../providers/LocaleProvider';
+import { fillMessage } from '../../utils/messages';
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
   /** Total number of pages. */
@@ -13,7 +15,7 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
   siblingWindow?: number;
   /** Show previous/next arrows. @default true */
   showArrows?: boolean;
-  /** Accessible label for the nav landmark. @default 'Pagination' */
+  /** Accessible label for the nav landmark. @default 'Pagination' in the current language */
   label?: string;
 }
 
@@ -47,22 +49,23 @@ function buildPages(count: number, page: number, windowSize: number): (number | 
  * ```
  */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
-  { count, page, onChange, siblingWindow = 7, showArrows = true, label = 'Pagination', className, ...rest },
+  { count, page, onChange, siblingWindow = 7, showArrows = true, label, className, ...rest },
   ref,
 ) {
+  const { messages } = useLocale();
   const pages = buildPages(count, page, siblingWindow);
   const atStart = page <= 1;
   const atEnd = page >= count;
 
   return (
-    <nav ref={ref} aria-label={label} className={className} {...rest}>
+    <nav ref={ref} aria-label={label ?? messages.pagination} className={className} {...rest}>
       <ul className={CLASS}>
         {showArrows && (
           <li className={`${CLASS}__item`}>
             <button
               type="button"
               className={`${CLASS}__link`}
-              aria-label="Previous page"
+              aria-label={messages.previousPage}
               aria-disabled={atStart || undefined}
               disabled={atStart}
               onClick={() => !atStart && onChange(page - 1)}
@@ -88,7 +91,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
               <button
                 type="button"
                 className={`${CLASS}__link`}
-                aria-label={`Page ${p}`}
+                aria-label={fillMessage(messages.page, { page: p })}
                 onClick={() => onChange(p)}
               >
                 {p}
@@ -102,7 +105,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             <button
               type="button"
               className={`${CLASS}__link`}
-              aria-label="Next page"
+              aria-label={messages.nextPage}
               aria-disabled={atEnd || undefined}
               disabled={atEnd}
               onClick={() => !atEnd && onChange(page + 1)}
