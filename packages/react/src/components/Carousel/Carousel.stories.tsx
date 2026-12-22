@@ -15,9 +15,18 @@ export const Default: Story = {
     <div style={{ maxWidth: 480 }}>
       <Carousel
         label="Demo"
-        slides={['#06c755', '#2563eb', '#e89c0c'].map((c) => (
-          <div key={c} style={{ height: 200, background: c, display: 'grid', placeItems: 'center', color: '#fff' }}>
-            {c}
+        slides={['primary', 'accent', 'info'].map((color) => (
+          <div
+            key={color}
+            style={{
+              height: 200,
+              display: 'grid',
+              placeItems: 'center',
+              color: 'var(--lily-color-fg-default)',
+              background: `var(--lily-color-${color}-subtle)`,
+            }}
+          >
+            {color}
           </div>
         ))}
       />

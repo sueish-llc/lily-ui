@@ -31,7 +31,7 @@ describe('MonthPicker', () => {
       />,
     );
     await openPicker();
-    await userEvent.click(screen.getByRole('button', { name: 'August 2026' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Aug 2026' }));
     expect(onChange).toHaveBeenCalledTimes(1);
     expect((onChange.mock.lastCall?.[0] as Temporal.PlainYearMonth).toString()).toBe('2026-08');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -75,7 +75,7 @@ describe('MonthPicker', () => {
       />,
     );
     await openPicker();
-    const jan = screen.getByRole('button', { name: 'January 2026' });
+    const jan = screen.getByRole('button', { name: 'Jan 2026' });
     expect(jan).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(jan);
     expect(onChange).not.toHaveBeenCalled();

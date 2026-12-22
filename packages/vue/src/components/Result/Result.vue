@@ -37,14 +37,16 @@ const STATUS_LABELS: Record<ResultStatus, string> = {
  * </Result>
  * ```
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** Semantic status. Controls the icon and (via CSS) the icon color. */
   status: ResultStatus;
   /** Short heading. */
   title: string;
+  /** Heading level of the title, to fit the page outline. @default 2 */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Supporting description. */
   description?: string;
-}>();
+}>(), { headingLevel: 2 });
 
 const classes = computed(() => cx('lily-result', `lily-result--${props.status}`));
 const defaultIcon = computed(() => DEFAULT_ICONS[props.status]);
@@ -62,7 +64,7 @@ const statusLabel = computed(() => STATUS_LABELS[props.status]);
     <span v-else class="lily-result__icon">
       <slot name="icon" />
     </span>
-    <p class="lily-result__title">{{ title }}</p>
+    <component :is="`h${headingLevel}`" class="lily-result__title">{{ title }}</component>
     <p v-if="description" class="lily-result__description">{{ description }}</p>
     <div v-if="$slots.actions || $slots.default" class="lily-result__actions">
       <slot name="actions"><slot /></slot>

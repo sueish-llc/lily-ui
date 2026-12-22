@@ -30,6 +30,8 @@ export interface ResultProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   status: ResultStatus;
   /** Short heading. */
   title: ReactNode;
+  /** Heading level of the title, to fit the page outline. @default 2 */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Supporting description. */
   description?: ReactNode;
   /** Custom icon; defaults to the built-in status glyph. */
@@ -50,11 +52,12 @@ export interface ResultProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
  * ```
  */
 export const Result = forwardRef<HTMLDivElement, ResultProps>(function Result(
-  { status, title, description, icon, children, className, ...rest },
+  { status, title, headingLevel = 2, description, icon, children, className, ...rest },
   ref,
 ) {
   const defaultIcon = DEFAULT_ICONS[status];
   const statusLabel = STATUS_LABELS[status];
+  const Heading = `h${headingLevel}` as const;
 
   return (
     <div
@@ -69,7 +72,7 @@ export const Result = forwardRef<HTMLDivElement, ResultProps>(function Result(
           {defaultIcon}
         </span>
       )}
-      <p className="lily-result__title">{title}</p>
+      <Heading className="lily-result__title">{title}</Heading>
       {description && <p className="lily-result__description">{description}</p>}
       {children && <div className="lily-result__actions">{children}</div>}
     </div>

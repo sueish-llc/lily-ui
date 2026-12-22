@@ -352,7 +352,8 @@ export class LilyMonthPicker extends LilyElement {
           tabindex: isFocused ? 0 : -1,
           'aria-pressed': isSelected ? 'true' : 'false',
           'aria-disabled': !selectable ? 'true' : null,
-          'aria-label': formatMonth(ym, locale, { year: 'numeric', month: 'long' }),
+          // Same month form as the visible text, so voice control finds it (WCAG 2.5.3).
+          'aria-label': formatMonth(ym, locale, { year: 'numeric', month: 'short' }),
         },
         text: formatMonth(ym, locale, { month: 'short' }),
       });

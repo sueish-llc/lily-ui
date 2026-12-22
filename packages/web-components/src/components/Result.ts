@@ -28,7 +28,7 @@ const STATUS_LABELS: Record<ResultStatus, string> = {
  * Each status has a distinct icon so meaning is not conveyed by color alone.
  * Children become the actions area.
  *
- * Attributes: `status`, `title`, `description`.
+ * Attributes: `status`, `title`, `description`, `heading-level` (1–6, default 2).
  *
  * @example
  * ```html
@@ -39,7 +39,7 @@ const STATUS_LABELS: Record<ResultStatus, string> = {
  */
 export class LilyResult extends LilyElement {
   static get observedAttributes(): string[] {
-    return ['status', 'title', 'description'];
+    return ['status', 'title', 'description', 'heading-level'];
   }
 
   protected build(): BuildResult {
@@ -60,7 +60,8 @@ export class LilyResult extends LilyElement {
     });
     root.appendChild(iconSpan);
 
-    root.appendChild(h('p', { class: 'lily-result__title', text: title ?? '' }));
+    const level = Math.min(6, Math.max(1, Math.round(this.numAttr('heading-level', 2))));
+    root.appendChild(h(`h${level}` as 'h2', { class: 'lily-result__title', text: title ?? '' }));
 
     if (description) {
       root.appendChild(h('p', { class: 'lily-result__description', text: description }));

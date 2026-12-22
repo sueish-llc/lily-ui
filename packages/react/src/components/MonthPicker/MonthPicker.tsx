@@ -322,7 +322,8 @@ export function MonthPicker({
                   tabIndex={isFocused ? 0 : -1}
                   aria-pressed={isSelected}
                   aria-disabled={!selectable || undefined}
-                  aria-label={formatMonth(ym, locale, { year: 'numeric', month: 'long' })}
+                  // Same month form as the visible text, so voice control finds it (WCAG 2.5.3).
+                  aria-label={formatMonth(ym, locale, { year: 'numeric', month: 'short' })}
                   onClick={() => selectMonth(ym)}
                   onKeyDown={onGridKeyDown}
                   onFocus={() => setFocused(ym)}

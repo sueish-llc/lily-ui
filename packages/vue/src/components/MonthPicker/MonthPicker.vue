@@ -282,7 +282,7 @@ function onTriggerKeyDown(e: KeyboardEvent) {
           :tabindex="ym.equals(focused) ? 0 : -1"
           :aria-pressed="selected != null && ym.equals(selected)"
           :aria-disabled="!isSelectable(ym) || undefined"
-          :aria-label="formatMonth(ym, locale, { year: 'numeric', month: 'long' })"
+          :aria-label="formatMonth(ym, locale, { year: 'numeric', month: 'short' })"
           @click="selectMonth(ym)"
           @keydown="onGridKeyDown"
           @focus="focused = ym"

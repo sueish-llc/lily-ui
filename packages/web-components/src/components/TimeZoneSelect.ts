@@ -38,7 +38,7 @@ function supportedTimeZones(): readonly string[] {
  *
  * @example
  * ```html
- * <lily-time-zone-select value="Asia/Tokyo"></lily-time-zone-select>
+ * <lily-time-zone-select value="Asia/Tokyo" aria-label="タイムゾーン"></lily-time-zone-select>
  * ```
  */
 export class LilyTimeZoneSelect extends LilyElement {
