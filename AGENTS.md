@@ -322,6 +322,9 @@ See [accessibility.md](docs/accessibility.md) for the full AAA contract.
 ### 進め方（必須）
 
 - 書く前に「何が言いたいか」を決めてから書く。
+- `.claude/skills/nihongo/ALWAYS.md` の決まりに従って書き、文章の種類に合わせて同じフォルダの
+  `SKILL.md` と `references/` を読む。書き終えたら yomiyasu で推敲する（`.claude/settings.json` に
+  プラグインとして登録済み）。推敲で事実、数字、条件を変えない。
 - 確定前に通して読み返す。声に出すか頭の中で読むと、リズムの崩れや不自然さに気づける。
 - **利用者向けの日本語を書いた・変えたら、コミット前に必ず別のエージェント**
   （例: `general-purpose`）へ上の基準で校正を依頼し、指摘を反映する。自分一人の判断で
