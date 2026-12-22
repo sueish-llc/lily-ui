@@ -20,11 +20,11 @@ CodeBlock / Kbd & Code / Link / Mark / Text & Heading
 ## Actions
 
 BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton /
-ThemeToggle / Toolbar
+PetalMenu / ThemeToggle / Toolbar
 
 ## Forms
 
-Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker /
+BloomSlider / Calendar / Cascader / Checkbox / ColorPicker / Combobox / DatePicker /
 DateRangePicker / DateTimePicker / DurationInput / ErrorSummary / Fieldset /
 FileUpload / FloatingLabel / FormField / Input / InputGroup / MonthPicker /
 NumberInput / PasswordInput / PinInput / Radio / Range / RangeDual / Rating /
@@ -48,7 +48,7 @@ Components).
 ## Data display
 
 Avatar & AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions /
-ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
+ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## Media
 
@@ -60,7 +60,8 @@ Accordion / Collapse / Presence
 
 ## Feedback
 
-Alert / EmptyState / Meter / Progress / Result / Skeleton / Spinner / Toast
+Alert / BloomProgress / EmptyState / Meter / Progress / Result / Skeleton /
+Spinner / Toast
 
 ## Overlay
 

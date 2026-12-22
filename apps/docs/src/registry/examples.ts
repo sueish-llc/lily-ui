@@ -343,6 +343,12 @@ export const exampleNodes: Record<string, ExampleNode> = {
   Spinner: { c: 'Spinner' },
   Rating: { c: 'Rating', p: { label: '評価', defaultValue: 3 } },
   ColorPicker: { c: 'ColorPicker', p: { 'aria-label': 'テーマ色', defaultValue: '#d22879' } },
+  BloomProgress: { c: 'BloomProgress', p: { label: 'アップロード', value: 60 } },
+  BloomSlider: {
+    c: 'FormField',
+    p: { label: '明るさ' },
+    k: [{ c: 'BloomSlider', p: { min: 0, max: 100 } }],
+  },
   BloomToggle: { c: 'BloomToggle', p: { label: 'お気に入り' } },
   CardFan: {
     c: 'CardFan',

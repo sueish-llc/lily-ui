@@ -32,6 +32,8 @@ import {
   ErrorSummary,
   FormField,
   Input,
+  ExpandCard,
+  PetalMenu,
   RollingNumber,
   SkipLink,
   ThemeToggle,
@@ -836,6 +838,85 @@ const count = ref(3);
     total.setAttribute('value', Number(total.getAttribute('value')) + 480);
   });
 </script>`,
+  },
+
+  PetalMenu: {
+    render: () => (
+      <div style={{ paddingBlock: '6rem', textAlign: 'center' }}>
+        <PetalMenu
+          label="追加"
+          items={[
+            { label: '写真', icon: '📷' },
+            { label: 'メモ', icon: '📝' },
+            { label: '音声', icon: '🎤' },
+            { label: '場所', icon: '📍' },
+          ]}
+        />
+      </div>
+    ),
+    react: `import { PetalMenu } from '@lily-ui/react';
+
+<PetalMenu
+  label="追加"
+  items={[
+    { label: '写真', icon: '📷', onSelect: addPhoto },
+    { label: 'メモ', icon: '📝', onSelect: addNote },
+    { label: '音声', icon: '🎤', onSelect: addVoice },
+    { label: '場所', icon: '📍', onSelect: addPlace },
+  ]}
+/>`,
+    vue: `<script setup lang="ts">
+import { PetalMenu } from '@lily-ui/vue';
+const items = [
+  { label: '写真', icon: '📷' },
+  { label: 'メモ', icon: '📝' },
+  { label: '音声', icon: '🎤' },
+  { label: '場所', icon: '📍' },
+];
+</script>
+
+<template>
+  <PetalMenu label="追加" :items="items" @select="(item) => add(item.label)" />
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-petal-menu id="add" label="追加" items='[{"label":"写真","icon":"📷"},{"label":"メモ","icon":"📝"},{"label":"音声","icon":"🎤"},{"label":"場所","icon":"📍"}]'></lily-petal-menu>
+
+<script type="module">
+  document.querySelector('#add').addEventListener('select', (event) => add(event.detail.item.label));
+</script>`,
+  },
+
+  ExpandCard: {
+    render: () => (
+      <ExpandCard title="ササユリ" summary="山に咲く、淡い桃色の百合です。" closeLabel="閉じる">
+        葉の形が笹に似ていることから、この名前が付きました。
+      </ExpandCard>
+    ),
+    react: `import { ExpandCard } from '@lily-ui/react';
+
+<ExpandCard
+  title="ササユリ"
+  summary="山に咲く、淡い桃色の百合です。"
+  media={<img src="/sasayuri.jpg" alt="" />}
+  closeLabel="閉じる"
+>
+  葉の形が笹に似ていることから、この名前が付きました。
+</ExpandCard>`,
+    vue: `<script setup lang="ts">
+import { ExpandCard } from '@lily-ui/vue';
+</script>
+
+<template>
+  <ExpandCard title="ササユリ" summary="山に咲く、淡い桃色の百合です。" close-label="閉じる">
+    <template #media><img src="/sasayuri.jpg" alt="" /></template>
+    葉の形が笹に似ていることから、この名前が付きました。
+  </ExpandCard>
+</template>`,
+    wc: `<!-- once per app: import '@lily-ui/web-components'; -->
+<lily-expand-card title="ササユリ" summary="山に咲く、淡い桃色の百合です。" close-label="閉じる">
+  <img slot="media" src="/sasayuri.jpg" alt="" />
+  <p>葉の形が笹に似ていることから、この名前が付きました。</p>
+</lily-expand-card>`,
   },
 
   ThemeToggle: {
