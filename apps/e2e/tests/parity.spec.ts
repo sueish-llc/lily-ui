@@ -66,6 +66,10 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
     await settle(page);
     await picture(`${colorScheme}-${width}`, true);
   }
+  // The last look is that of a phone.
+  const tooWide = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
 
   await page.emulateMedia({ colorScheme: 'light' });
   await page.setViewportSize({ width: 1024, height: 720 });
@@ -81,7 +85,7 @@ async function record(browser: Browser, name: string, { name: id, act }: ParityC
     await picture(`tab-${index}`, false);
   }
   await page.close();
-  return { errors, dom: dom.join('\n'), stops, pictures };
+  return { errors, dom: dom.join('\n'), stops, pictures, tooWide };
 }
 
 for (const item of cases) {
@@ -90,6 +94,7 @@ for (const item of cases) {
       ['react', 'vue', 'web-components'].map((name) => record(browser, name, item)),
     );
     expect(react!.errors, 'errors in React').toEqual([]);
+    expect.soft(react!.tooWide, 'px wider than a phone in React').toBeLessThanOrEqual(1);
 
     for (const [name, other] of Object.entries({ Vue: vue!, 'Web Components': webComponents! })) {
       expect.soft(other.errors, `errors in ${name}`).toEqual([]);

@@ -144,7 +144,20 @@ export async function openDevice() {
         url: `${SITE}/parity-${pack}.html?case=${encodeURIComponent(name)}`,
       });
       await until(`${name} is shown`, () => document.querySelector('#root > *') !== null);
-      if (touch) await calibrate();
+      if (!touch) return;
+      await calibrate();
+      // What the page felt, for the log of a failed test.
+      await run(() => {
+        window.felt = [];
+        for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'scroll', 'resize']) {
+          const note = (e) => {
+            const { x = 0, y = 0, target } = e;
+            const what = target.className ? `${target.tagName}.${target.className}` : target.nodeName;
+            window.felt.push(`${Math.round(e.timeStamp)} ${type} ${Math.round(x)},${Math.round(y)} ${what} ${Math.round(window.scrollY)} ${window.getSelection()}`);
+          };
+          window.addEventListener(type, note, true);
+        }
+      });
     },
 
     tap: (point) => native(() => finger([toScreen(point)], 0)),

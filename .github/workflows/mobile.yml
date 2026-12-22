@@ -13,10 +13,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mobile-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   APPIUM: 4.1.0
   XCUITEST: 13.11.1
@@ -28,7 +24,9 @@ jobs:
   # ---------------------------------------------------------------------------
   ios:
     name: iPhone Simulator (Safari)
-    runs-on: macos-26
+    runs-on: macos-26-intel # The ones with Apple chips are often taken.
+    # A Mac can take a while to get, so a new push waits for the running tests.
+    concurrency: mobile-ios-${{ github.ref }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,6 +77,9 @@ jobs:
   android:
     name: Android Emulator (Chrome)
     runs-on: ubuntu-latest
+    concurrency:
+      group: mobile-android-${{ github.ref }}
+      cancel-in-progress: true
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,6 +117,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7
+          cores: 4
+          ram-size: 4096M
           disable-animations: false # It also turns on reduced motion in Chrome.
           script: apps/e2e/mobile/run.sh
 

@@ -29,6 +29,12 @@ async function expectRendered(page: Page, { type }: Entry) {
 
 for (const title of new Set(entries.map((entry) => entry.title))) {
   test(`${title} opens without errors`, async ({ page }) => {
+    // Some stories show pictures from other sites, one of which does not exist on
+    // purpose. The result must not depend on how fast they answer.
+    await page.route(
+      (url) => url.protocol === 'https:',
+      (route) => route.fulfill({ contentType: 'image/png', body: '' }),
+    );
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {

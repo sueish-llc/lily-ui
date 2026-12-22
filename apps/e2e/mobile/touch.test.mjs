@@ -18,6 +18,7 @@ before(async () => {
 after(() => device?.close());
 afterEach(async (t) => {
   if (t.passed !== false || !device) return;
+  console.log(t.name, await device.run(() => window.felt?.join('\n')).catch(String));
   mkdirSync(PICTURES, { recursive: true });
   const name = `${platform}-${t.name.replace(/[^\w]+/g, '-')}.png`;
   await device.picture().then((image) => writeFileSync(new URL(name, PICTURES), image), console.error);
@@ -64,13 +65,14 @@ for (const [name, target] of [
   ['BloomSlider', '.lily-bloom-slider'],
   ['Marquee', '.lily-marquee'],
 ]) {
-  test(`${name}: an upward swipe that starts on it scrolls the page`, async () => {
+  test(`${name}: an upward swipe that starts on it scrolls the page`, async (t) => {
     await device.show(name);
     await makeLong();
     await sleep(500);
     await device.swipe(await device.place(target), 0, -160);
     await sleep(800);
     const y = await scrolled();
+    t.diagnostic(`scrolled ${y}px`);
     assert.ok(y > 60, `scrolled ${y}px`);
   });
 }
@@ -136,21 +138,42 @@ test('no example is wider than the screen, and no field makes iOS zoom in', asyn
   const names = await device.run(() => window.parityCases);
   assert.ok(names.length > 100);
   const problems = [];
-  for (const name of names) {
-    await device.show(name, { touch: false });
+  // Several in frames at once, as opening a page takes a phone a second or two.
+  for (let first = 0; first < names.length; first += 6) {
+    const some = names.slice(first, first + 6);
+    await device.run((names) => {
+      document.body.style.margin = '0';
+      document.body.replaceChildren(
+        ...names.map((name) => {
+          const frame = document.createElement('iframe');
+          frame.title = name;
+          frame.style.cssText = 'display:block;border:0;width:100%;height:600px';
+          frame.src = `?case=${encodeURIComponent(name)}`;
+          return frame;
+        }),
+      );
+    }, some);
+    await device.until(`the examples ${some} are shown`, () =>
+      [...document.querySelectorAll('iframe')].every(
+        ({ contentDocument: page }) =>
+          page?.readyState === 'complete' && page.querySelector('#root > *'),
+      ),
+    );
     problems.push(
-      ...(await device.run((name, ios) => {
-        const { scrollWidth, clientWidth } = document.documentElement;
-        const found = scrollWidth > clientWidth + 1 ? [`${name}: ${scrollWidth - clientWidth}px too wide`] : [];
-        // Safari zooms in on a field with text smaller than 16px, and stays there.
-        const typed =
-          'input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden]), select, textarea';
-        for (const el of ios ? document.querySelectorAll(typed) : []) {
-          const { fontSize } = getComputedStyle(el);
-          if (parseFloat(fontSize) < 16) found.push(`${name}: ${el.className} has ${fontSize}`);
-        }
-        return found;
-      }, name, platform === 'ios')),
+      ...(await device.run((ios) =>
+        [...document.querySelectorAll('iframe')].flatMap(({ title, contentDocument, contentWindow }) => {
+          const { scrollWidth, clientWidth } = contentDocument.documentElement;
+          const found =
+            scrollWidth > clientWidth + 1 ? [`${title}: ${scrollWidth - clientWidth}px too wide`] : [];
+          // Safari zooms in on a field with text smaller than 16px, and stays there.
+          const typed =
+            'input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden]), select, textarea';
+          for (const el of ios ? contentDocument.querySelectorAll(typed) : []) {
+            const { fontSize } = contentWindow.getComputedStyle(el);
+            if (parseFloat(fontSize) < 16) found.push(`${title}: ${el.className} has ${fontSize}`);
+          }
+          return found;
+        }), platform === 'ios')),
     );
   }
   assert.deepEqual(problems, []);
