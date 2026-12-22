@@ -18,6 +18,24 @@ the files yourself, under the font's own license.
 
 ## Setup
 
+With npm, the easiest way is the package from
+[Fontsource](https://fontsource.org/fonts/line-seed-jp). Import it in the app entry:
+
+```bash
+npm install @fontsource/line-seed-jp
+```
+
+```ts
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
+```
+
+It uses the same family name as Lily UI, so nothing else has to be set. The files are split by
+character range, and the browser loads only the ones the page needs.
+
+### Host the files yourself
+
 1. Download LINE Seed JP from <https://seed.line.me/index_jp.html>.
 2. Place the `.woff2` files where your app serves static assets (e.g.
    `public/fonts/`).
