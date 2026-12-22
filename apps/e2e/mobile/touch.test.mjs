@@ -238,6 +238,7 @@ test(
             const parts = [...document.querySelectorAll(inner)];
             if (!parts.length) return [`${name}: nothing matches ${inner}`];
             return parts.flatMap((el) => {
+              el.scrollIntoView({ block: 'nearest' }); // Toasts and panels may scroll.
               const box = el.getBoundingClientRect();
               const over = [
                 safe.left - box.left,

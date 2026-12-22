@@ -100,6 +100,8 @@ export class LilyToastRegion extends LilyElement {
 
     this.records.set(id, { id, node, timer });
     (this.region ?? this).appendChild(node);
+    // The region scrolls when it is full, so bring the new toast into view.
+    node.scrollIntoView?.({ block: 'nearest' });
     return id;
   }
 

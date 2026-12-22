@@ -126,6 +126,10 @@ export function ToastProvider({ children, placement = 'bottom-end' }: ToastProvi
 
 function ToastItem({ entry, onDismiss }: { entry: ToastEntry; onDismiss: (id: number) => void }) {
   const { messages } = useLocale();
+  const ref = useRef<HTMLDivElement>(null);
+  // The region scrolls when it is full, so bring the new toast into view.
+  useEffect(() => ref.current?.scrollIntoView?.({ block: 'nearest' }), []);
+
   // `onDismiss` (the provider's `dismiss`) is a stable useCallback, and
   // `entry.id` / `entry.duration` never change for a given toast, so this
   // effect runs exactly once per toast: the auto-dismiss timer is not reset
@@ -140,6 +144,7 @@ function ToastItem({ entry, onDismiss }: { entry: ToastEntry; onDismiss: (id: nu
 
   return (
     <div
+      ref={ref}
       className={CLASS}
       data-status={entry.status}
       role={assertive ? 'alert' : 'status'}

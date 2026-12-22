@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { useLocale } from '../../composables/locale';
-import { computed, onBeforeUnmount, onMounted } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { ToastEntry } from '../../composables/toast';
 import CloseButton from '../CloseButton/CloseButton.vue';
 
@@ -21,9 +21,12 @@ const assertive = computed(
 );
 const { messages } = useLocale();
 
+const root = ref<HTMLElement | null>(null);
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 onMounted(() => {
+  // The region scrolls when it is full, so bring the new toast into view.
+  root.value?.scrollIntoView?.({ block: 'nearest' });
   if (props.entry.duration <= 0) return;
   timer = setTimeout(() => emit('dismiss'), props.entry.duration);
 });
@@ -35,6 +38,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
+    ref="root"
     :class="CLASS"
     :data-status="entry.status"
     :role="assertive ? 'alert' : 'status'"
