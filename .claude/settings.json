@@ -5,11 +5,19 @@
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
       }
+    },
+    "yomiyasu": {
+      "source": {
+        "source": "github",
+        "repo": "nanaism/yomiyasu",
+        "ref": "v3.6.0"
+      }
     }
   },
   "enabledPlugins": {
     "security-guidance@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "yomiyasu@yomiyasu": true
   },
   "permissions": {
     "deny": ["Read(./.env)", "Read(./.env.*)"],

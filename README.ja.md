@@ -2,14 +2,14 @@
 
 # Lily UI
 
-React、Vue、Web Components で使える UI の部品集です。触ると百合が咲く背景、投げてまぜられるカード、花びらを散らす演出から、日付の選択や表など、普段の画面で使う部品まで入っています。
+React、Vue、Web Components で使える UI の部品集です。ボタン、表、日付の選択といった普段の部品のほかに、触ると百合が咲く背景、投げられるカード、花びらを散らす演出が入っています。
 
-[紹介ページで触ってみる](https://sueish-llc.github.io/lily-ui/) ・ [始め方](docs/getting-started.md) ・ [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
+[紹介ページ](https://sueish-llc.github.io/lily-ui/) ・ [始め方](docs/getting-started.md) ・ [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
 
-- 同じ部品が3つのパッケージにあり、クラス名と見た目をそろえています。違いが出ていないかは、実際のブラウザでほぼすべての部品を比べて検査しています。
-- アクセシビリティは WCAG 2.1 の AAA を目標にしています。検査に使っているのは Chromium だけで、Safari、Firefox、読み上げソフトではまだ確かめていません。詳しくは[アクセシビリティ](docs/accessibility.md)にあります。
+- React、Vue、Web Components に、ほぼ同じ部品を同じクラス名で用意しています。見た目がずれていないかは、ほぼすべての部品をブラウザで表示して比べています。
+- アクセシビリティは WCAG 2.1 の AAA を目標にしています。検査したブラウザは Chromium だけで、Safari、Firefox、読み上げソフトではまだ確かめていません。詳しくは[アクセシビリティ](docs/accessibility.md)に書いています。
 - 明るい配色と暗い配色があり、色や余白は CSS カスタムプロパティで変えられます。
-- props の名前と値の候補をそろえているので、AI エージェントにも書かせやすくなっています。
+- 大きさは `size`、状態の色は `status` のように、props の名前をどの部品でもそろえています。
 
 ## パッケージ
 
@@ -24,7 +24,7 @@ React、Vue、Web Components で使える UI の部品集です。触ると百�
 
 ## 始め方
 
-0.2.0 以降の手順です。0.2.0 がまだ npm にないうちは 0.1.0 が入るので、公開をお待ちください。React の例を載せます。Vue、Web Components、Next.js での入れ方は[始め方](docs/getting-started.md)にあります。
+0.2.0 以降の手順です。0.2.0 が npm に出るまでは 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花の動きの部品もないので、0.2.0 の公開をお待ちください。ここでは React の例だけを載せています。Vue、Web Components、Next.js は[始め方](docs/getting-started.md)を見てください。
 
 ```bash
 npm install @lily-ui/react @lily-ui/css

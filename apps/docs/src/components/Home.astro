@@ -5,6 +5,7 @@ import type { Locale } from '../i18n/ui';
 import { localePath } from '../i18n/paths';
 import { fill, homeCopy } from '../i18n/home';
 import { components } from '../registry';
+import Phrases from './Phrases.astro';
 import Hero from '../islands/home/Hero';
 import Fan from '../islands/home/Fan';
 import Table from '../islands/home/Table';
@@ -30,7 +31,7 @@ const pending = reactPackage.version.startsWith('0.1.');
   <section class="home-band home-band--fan">
     <div class="home-band__inner home-split">
       <div class="home-split__text">
-        <h2 class="home-display">{copy.fan.title}</h2>
+        <h2 class="home-display"><Phrases text={copy.fan.title} /></h2>
         <p>{copy.fan.body}</p>
       </div>
       <Fan client:load copy={copy.fan} locale={locale} />
@@ -39,7 +40,7 @@ const pending = reactPackage.version.startsWith('0.1.');
 
   <section class="home-band">
     <div class="home-band__inner">
-      <h2 class="home-display">{copy.table.title}</h2>
+      <h2 class="home-display"><Phrases text={copy.table.title} /></h2>
       <p>{copy.table.body}</p>
       <Table client:load copy={copy.table} base={componentsHref} />
     </div>
@@ -48,7 +49,7 @@ const pending = reactPackage.version.startsWith('0.1.');
   <section class="home-band home-band--scatter">
     <div class="home-band__inner home-split">
       <div class="home-split__text">
-        <h2 class="home-display">{copy.scatter.title}</h2>
+        <h2 class="home-display"><Phrases text={copy.scatter.title} /></h2>
         <p>{copy.scatter.body}</p>
       </div>
       <Scatter client:load copy={copy.scatter} />
@@ -58,9 +59,7 @@ const pending = reactPackage.version.startsWith('0.1.');
   <section class="home-band">
     <div class="home-band__inner home-split home-split--top">
       <div class="home-split__text">
-        <h2 class="home-title home-phrases">
-          <span>{copy.why.title[0]}</span> <span>{copy.why.title[1]}</span>
-        </h2>
+        <h2 class="home-title"><Phrases text={copy.why.title} /></h2>
         {copy.why.body.map((text) => <p>{text}</p>)}
       </div>
       <Cover client:load copy={copy.why} />

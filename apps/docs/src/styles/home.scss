@@ -63,11 +63,6 @@
   @media (width >= 60rem) {
     font-size: clamp(5.5rem, 9.2vw, 7.75rem);
 
-    /* The full-width comma already leaves room before the second phrase. */
-    &:lang(ja) span + span {
-      margin-inline-start: -0.45em;
-    }
-
     &:lang(en) {
       font-size: clamp(4rem, 7.4vw, 6rem);
     }

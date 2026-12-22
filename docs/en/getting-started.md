@@ -4,7 +4,9 @@
 
 How to add Lily UI to a new project and show one button.
 
-This guide is for version 0.2.0 or later. Some prop names differ from 0.1.0, which also has none of the blooming components. `npm ls @lily-ui/css` shows the version you have. Until 0.2.0 is on npm, the commands install 0.1.0, so please wait for the release. Keep `@lily-ui/css` and the package for your framework on the same version.
+This guide is for version 0.2.0 or later. Until 0.2.0 is on npm, the commands install 0.1.0. Some of its prop names are different and it has none of the blooming components, so please wait for the release. `npm ls @lily-ui/css` shows which version you have.
+
+Keep `@lily-ui/css` and the package for your framework on the same version.
 
 | Runtime | Install | Needs |
 | --- | --- | --- |

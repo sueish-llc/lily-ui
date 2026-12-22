@@ -6,10 +6,10 @@ UI components for React, Vue and Web Components: lilies that bloom when you touc
 
 [Try it on the site](https://sueish-llc.github.io/lily-ui/en/) · [Getting started](docs/en/getting-started.md) · [Storybook](https://sueish-llc.github.io/lily-ui/storybook/)
 
-- The three packages have the same components with the same class names and the same look. Nearly every component is compared across them in a real browser.
+- React, Vue and Web Components have almost the same components, with the same class names. Nearly every component is shown in a browser and compared to check that the look has not drifted.
 - The accessibility target is WCAG 2.1 AAA. The tests only run in Chromium; Safari, Firefox and screen readers have not been checked yet. See [Accessibility](docs/en/accessibility.md).
 - Light and dark themes are included, and colors and spacing are CSS custom properties you can change.
-- Prop names and their values are uniform, which makes the components easy for AI agents to use.
+- Prop names are the same in every component: `size` for size, `status` for the status color.
 
 ## Packages
 

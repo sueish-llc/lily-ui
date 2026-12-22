@@ -2,9 +2,11 @@
 
 # 始め方
 
-新しく作ったプロジェクトに Lily UI を入れて、ボタンを1つ表示するまでの手順です。
+新しいプロジェクトに Lily UI を入れて、ボタンを1つ表示するまでの手順です。
 
-対象は 0.2.0 以降です。0.1.0 は props の名前が一部違い、花の動きの部品も入っていません。入ったバージョンは `npm ls @lily-ui/css` で確かめられます。0.2.0 がまだ npm にないうちは 0.1.0 が入るので、公開をお待ちください。`@lily-ui/css` と、React などのパッケージは、同じバージョンにそろえてください。
+0.2.0 以降の手順です。0.2.0 が npm に出るまでは 0.1.0 が入ります。0.1.0 は props の名前が一部違い、花の動きの部品もないので、0.2.0 の公開をお待ちください。どちらが入ったかは `npm ls @lily-ui/css` で分かります。
+
+`@lily-ui/css` と、`@lily-ui/react` などのパッケージは、同じバージョンにそろえてください。
 
 | 環境 | 入れるもの | 必要なバージョン |
 | --- | --- | --- |
@@ -12,7 +14,7 @@
 | [Vue](#vue) | `@lily-ui/vue` `@lily-ui/css` | Vue 3.5 以降 |
 | [Web Components](#web-components) | `@lily-ui/web-components` `@lily-ui/css` | 指定なし |
 
-コマンドは npm で書いています。pnpm や yarn でも、同じパッケージを入れれば使えます。
+コマンドは npm の例です。pnpm や yarn を使うときは読み替えてください。
 
 ## React
 
@@ -105,7 +107,7 @@ import '@lily-ui/web-components/define';
 
 ## 日付や時刻の部品を使うとき
 
-DatePicker や TimePicker などの部品は、JavaScript の Temporal API を使います。まだ対応していないブラウザがあるので、ポリフィルを入れてください。日付や時刻の部品を使わないなら、必要ありません。
+DatePicker や TimePicker は、JavaScript の Temporal API で動いています。対応していないブラウザがまだあるので、ポリフィルを入れてください。
 
 ```bash
 npm install temporal-polyfill
@@ -152,6 +154,6 @@ AI エージェントに導入を頼むときは、次の文を渡してくだ�
 
 ## 次に読むもの
 
-- [部品の一覧](https://sueish-llc.github.io/lily-ui/components/)。動く見本と、環境ごとのコードがあります。
-- [デザイントークン](tokens.md)。色や余白を変えるときに使います。
-- [アクセシビリティ](accessibility.md)。部品が受け持つことと、使う側で行うことをまとめています。
+- [部品の一覧](https://sueish-llc.github.io/lily-ui/components/)（見本とコード）
+- [デザイントークン](tokens.md)（色や余白の変え方）
+- [アクセシビリティ](accessibility.md)（使う側で必要になる対応）

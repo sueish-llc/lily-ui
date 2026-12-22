@@ -15,9 +15,9 @@ type Dict = Record<string, string>;
 
 const ja: Dict = {
   'site.name': 'Lily UI',
-  'site.tagline': 'トークンで彩る、アクセシブルなデザインシステム',
+  'site.tagline': 'React、Vue、Web Components の UI 部品集',
   'site.description':
-    'React・Vue・Web Components のどれでも同じ見た目と操作感になる、UI の部品集です。アクセシビリティは WCAG 2.1 の AAA を目標にしています。',
+    'React、Vue、Web Components で使える UI の部品集です。触ると百合が咲く背景や、投げられるカードが入っています。',
 
   'nav.components': 'コンポーネント',
   'nav.foundations': '基礎',
@@ -101,9 +101,9 @@ const ja: Dict = {
 
 const en: Dict = {
   'site.name': 'Lily UI',
-  'site.tagline': 'An accessible design system, colored by tokens',
+  'site.tagline': 'UI components for React, Vue and Web Components',
   'site.description':
-    'UI components with the same look in React, Vue, and Web Components. The accessibility target is WCAG 2.1 AAA.',
+    'UI components for React, Vue and Web Components, with lilies that bloom when you touch them and cards you can throw.',
 
   'nav.components': 'Components',
   'nav.foundations': 'Foundations',
