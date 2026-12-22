@@ -497,6 +497,7 @@ export const cases: ParityCase[] = [
     view: [
       ...SIZES.map((size) => el('Input', { size, 'aria-label': '名前', placeholder: '例' })),
       el('Input', { 'aria-label': '名前', disabled: true, defaultValue: '無効' }),
+      el('Input', { 'aria-label': 'メールアドレス', type: 'email', placeholder: 'lily@example.com' }),
     ],
   },
   {
