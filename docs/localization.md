@@ -63,6 +63,93 @@ import { LocaleProvider } from '@lily-ui/react';
 <LocaleProvider locale="fr" messages={{ close: 'Fermer' }}>
 ```
 
+## i18n パッケージと使う
+
+アプリで使っている i18n パッケージの言語を、`locale` に渡します。日本語と英語だけなら、これで
+足ります。
+
+ほかの言語を足すときや文言を変えるときは、アプリの翻訳データに Lily UI 用のまとまりを作り、
+`messages` に渡してください。下の例では `lily` という名前にしています。
+
+```json
+{
+  "lily": {
+    "close": "Fermer",
+    "page": "Page n° {page}"
+  }
+}
+```
+
+`{page}` には Lily UI が値を入れます。i18n パッケージには、文言を加工せずに返す関数があるので、
+それを使います。
+
+### react-i18next
+
+```tsx
+import { useTranslation } from 'react-i18next';
+import { LocaleProvider, type Messages } from '@lily-ui/react';
+
+const { t, i18n } = useTranslation();
+
+<LocaleProvider
+  locale={i18n.language}
+  messages={t('lily', { returnObjects: true }) as Partial<Messages>}
+>
+```
+
+### next-intl
+
+`app/layout.tsx` で、アプリ全体を `LocaleProvider` で包みます。
+
+```tsx
+import { getLocale, getTranslations } from 'next-intl/server';
+import { LocaleProvider } from '@lily-ui/react';
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const t = await getTranslations();
+  return (
+    <html lang={locale}>
+      <body>
+        <LocaleProvider locale={locale} messages={t.raw('lily')}>
+          {children}
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+### vue-i18n
+
+```vue
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+import { LocaleProvider } from '@lily-ui/vue';
+
+const { locale, tm } = useI18n();
+</script>
+
+<template>
+  <LocaleProvider :locale="locale" :messages="tm('lily')">
+    <slot />
+  </LocaleProvider>
+</template>
+```
+
+`@intlify/unplugin-vue-i18n` で JSON の翻訳をビルド時に変換していると、この方法はエラーになります。
+`lily` の部分だけを `.ts` ファイルに分け、`createI18n` の `messages` に加えてください。
+
+### Web Components
+
+i18next の例です。言語を切り替えたときは、2つの属性をもう一度設定してください。
+
+```ts
+const provider = document.querySelector('lily-locale-provider')!;
+provider.setAttribute('locale', i18next.language);
+provider.setAttribute('messages', JSON.stringify(i18next.t('lily', { returnObjects: true })));
+```
+
 ## 一部だけ別の言語にする
 
 `LocaleProvider` は入れ子にできます。内側で指定しなかったものは、外側から引き継ぎます。ただし、
