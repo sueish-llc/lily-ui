@@ -126,5 +126,12 @@
 // After every control it styles
 @use 'components/field-invalid';
 
+// Signature motion
+@use 'components/bloom-toggle';
+@use 'components/card-fan';
+@use 'components/flower-field';
+@use 'components/rolling-number';
+@use 'components/theme-toggle';
+
 // Theming helpers
 @use 'components/theme-override';

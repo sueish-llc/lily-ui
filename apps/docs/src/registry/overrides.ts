@@ -83,6 +83,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A small static mark for a count or short label. Use it to add a number like "3" or a quiet status. For a tag you can click, use Chip instead.',
     },
   },
+  BloomToggle: {
+    summary: {
+      ja: 'いいねやお気に入りのボタン。押すとつぼみがほどけ、百合の花がひらきます。',
+      en: 'A like or favorite button. A press opens its bud into a lily.',
+    },
+  },
   Breadcrumb: {
     summary: {
       ja: '「ホーム > 製品 > 詳細」のように、今いるページがサイトのどの位置にあるかを示す道しるべ（パンくずリスト）。末尾が現在のページです。',
@@ -111,6 +117,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '中身をひとまとめに囲む、汎用の枠。ヘッダー・本文・フッターなどの部品を組み合わせて作ります。',
       en: 'A general-purpose frame that wraps content. Build it from header, body, and footer parts.',
+    },
+  },
+  CardFan: {
+    summary: {
+      ja: 'カードを扇形に重ねて見せる部品。横に払うとめくれます。ボタンや左右の矢印キーでも操作できます。',
+      en: 'Cards stacked like a folding fan. Swipe sideways to turn them, or use the buttons or arrow keys.',
     },
   },
   Carousel: {
@@ -225,6 +237,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '入力欄を選んだり文字を打ち込んだりすると、ラベルがすっと上に移動する仕掛け。Input・Select・Textarea を 1 つ包んで使います。',
       en: 'A label that slides up when you focus or type in the field. Wrap one Input, Select, or Textarea with it.',
+    },
+  },
+  FlowerField: {
+    summary: {
+      ja: 'ページの見出しの背景に敷く、百合の花畑。触れた花が揺れて咲きます。風はボタンで止められます。',
+      en: 'A field of lilies for the background of a page heading. Flowers sway and open where you touch them, and a button stops the breeze.',
     },
   },
   Footer: {
@@ -389,6 +407,12 @@ export const overrides: Record<string, ComponentOverride> = {
       en: 'A box that holds the aspect ratio of an embed, such as an iframe, video, or image.',
     },
   },
+  RollingNumber: {
+    summary: {
+      ja: '値が変わると、数字が桁ごとに回って切り替わる表示。金額や件数に向いています。',
+      en: 'A number whose digits roll when the value changes. It suits prices and counts.',
+    },
+  },
   ScrollArea: {
     summary: {
       ja: '細いスクロールバーを備えたスクロール領域。ブラウザが違っても見た目をそろえます。',
@@ -483,6 +507,12 @@ export const overrides: Record<string, ComponentOverride> = {
     summary: {
       ja: '複数行のテキスト入力欄。FormField の中で使うと、ラベルや説明との結び付けを自動で受け取ります。',
       en: 'A multi-line text field. Inside a FormField, it picks up the label and description links on its own.',
+    },
+  },
+  ThemeToggle: {
+    summary: {
+      ja: 'ライトテーマとダークテーマを切り替えるボタン。押すと、ボタンから花の形が広がり、配色が切り替わります。',
+      en: 'A button that switches between the light and dark themes. The new colors open from the button in the shape of a flower.',
     },
   },
   Timeline: {

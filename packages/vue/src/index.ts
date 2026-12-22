@@ -299,3 +299,11 @@ export { default as CodeBlock } from './components/CodeBlock/CodeBlock.vue';
 export { default as Mark } from './components/Mark/Mark.vue';
 export { default as TreeSelect } from './components/TreeSelect/TreeSelect.vue';
 export { default as Watermark } from './components/Watermark/Watermark.vue';
+
+// Signature motion
+export { default as BloomToggle } from './components/BloomToggle/BloomToggle.vue';
+export { default as CardFan } from './components/CardFan/CardFan.vue';
+export { default as FlowerField } from './components/FlowerField/FlowerField.vue';
+export { default as RollingNumber } from './components/RollingNumber/RollingNumber.vue';
+export { default as ThemeToggle } from './components/ThemeToggle/ThemeToggle.vue';
+export { bloomTransition } from './utils/bloomTransition';

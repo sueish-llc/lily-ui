@@ -14,7 +14,7 @@ CodeBlock / Kbd・Code / Link / Mark / Text・Heading
 
 ## アクション
 
-Button / ButtonGroup / CloseButton / CopyButton / FloatButton / Toolbar
+BloomToggle / Button / ButtonGroup / CloseButton / CopyButton / FloatButton / ThemeToggle / Toolbar
 
 ## フォーム
 
@@ -30,11 +30,11 @@ BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav / SkipLink / Stepper
 
 ## データ表示
 
-Avatar・AvatarGroup / Badge / Card / Chip / Countdown / Descriptions / ListGroup / RelativeTime / Stat / Table / Timeline
+Avatar・AvatarGroup / Badge / Card / CardFan / Chip / Countdown / Descriptions / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## メディア
 
-Carousel / Icon / Image / Watermark
+Carousel / FlowerField / Icon / Image / Watermark
 
 ## 開閉
 

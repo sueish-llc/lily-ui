@@ -39,7 +39,7 @@ primitives  →  semantic (theme)  →  components / utilities
 | Shadow | `--lily-shadow-{key}` | `--lily-shadow-md` |
 | Color (semantic) | `--lily-color-{role}` | `--lily-color-primary` |
 | Color (palette scale) | `--lily-color-{role}-{step}` | `--lily-color-primary-100` |
-| Motion | `--lily-duration-{key}`, `--lily-ease-{key}` | `--lily-duration-fast` |
+| Motion | `--lily-duration-{key}`, `--lily-ease-{key}`, `--lily-stagger` | `--lily-duration-fast` |
 | Z-index | `--lily-z-{layer}` | `--lily-z-modal` |
 | Control height | `--lily-control-h-{key}` | `--lily-control-h-md` |
 | Size (component dimensions) | `--lily-size-{key}` | `--lily-size-md` |

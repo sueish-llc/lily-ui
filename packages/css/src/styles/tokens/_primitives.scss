@@ -240,6 +240,8 @@ $duration: (
   fast: 120ms,
   base: 200ms,
   slow: 320ms,
+  // One flower opening — for signature moments that answer a press or a swipe.
+  bloom: 900ms,
 );
 $easing: (
   standard: cubic-bezier(0.2, 0, 0, 1),
@@ -247,7 +249,12 @@ $easing: (
   decelerate: cubic-bezier(0, 0, 0, 1),
   // Accelerating curve for exits (content leaving should feel quicker).
   accelerate: cubic-bezier(0.3, 0, 1, 1),
+  // Goes slightly past the end once, then settles. Never bounces twice.
+  spring: cubic-bezier(0.3, 1.4, 0.4, 1),
 );
+
+// Delay between neighbours (petals, digits) that move one after another.
+$stagger: 45ms;
 
 // Decorative animation timing. Distinct from the UI micro-transition `$duration`
 // scale (120–320ms): showcase animations (the animate.css-style utilities) want

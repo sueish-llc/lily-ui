@@ -1,0 +1,187 @@
+@use 'sass:math';
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// CardFan — cards stacked like a folding fan. The front card can be swiped away;
+// buttons and arrow keys do the same. `data-position` is the place in the stack
+// (0 is the front, 4 means hidden behind the rest).
+// =============================================================================
+
+$root: '.#{cfg.class-name(card-fan)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+
+#{$root} {
+  // Width of one card.
+  --lily-card-fan-width: #{fn.var-ref('size-sm')};
+
+  display: grid;
+  gap: fn.var-ref('space-6');
+
+  // Cards that fly out must not make the page scroll sideways.
+  overflow-x: clip;
+
+  &__stack {
+    display: grid;
+    justify-items: center;
+    padding-block: fn.var-ref('space-6') fn.var-ref('space-8');
+
+    // The fan opens to the right, so the front card sits left of the middle.
+    padding-inline-end: 12%;
+    touch-action: pan-y;
+    isolation: isolate;
+  }
+
+  &__card {
+    grid-area: 1 / 1;
+    width: min(var(--lily-card-fan-width), 74%);
+    overflow: hidden;
+    color: fn.var-ref('color-fg-default');
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-2xl');
+    box-shadow: fn.var-ref('shadow-md');
+    transform-origin: 50% 118%;
+    transition:
+      transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring'),
+      opacity fn.var-ref('duration-slow');
+
+    @for $i from 0 through 4 {
+      $place: math.min($i, 3);
+
+      &[data-position='#{$i}'] {
+        z-index: #{4 - $i};
+        transform: rotate(#{$place * 4deg}) scale(#{1 - $place * 0.03});
+      }
+    }
+
+    &[data-position='0'] {
+      cursor: grab;
+      user-select: none;
+      transform: translateX(var(--lily-card-fan-x, 0)) rotate(var(--lily-card-fan-turn, 0deg));
+    }
+
+    &[data-position='4'] {
+      opacity: 0;
+    }
+
+    &[data-dragging] {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    &[data-move='left'] {
+      animation: lily-card-fan-left fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+    }
+
+    &[data-move='right'] {
+      animation: lily-card-fan-right fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+    }
+
+    &[data-move='back'] {
+      animation: lily-card-fan-back fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: fn.var-ref('space-4');
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fn.var-ref('control-h-md');
+    height: fn.var-ref('control-h-md');
+    padding: 0;
+    color: fn.var-ref('color-fg-default');
+    cursor: pointer;
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+    border-radius: fn.var-ref('radius-circle');
+
+    &:hover {
+      background-color: fn.var-ref('color-bg-subtle');
+    }
+
+    @include mx.focus-ring;
+  }
+
+  &__icon {
+    width: fn.var-ref('space-5');
+    height: fn.var-ref('space-5');
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__status {
+    min-width: fn.var-ref('space-16');
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  // Lighter tier: cards change places with a short fade.
+  #{$minimal} &__card {
+    transition-duration: fn.var-ref('duration-base');
+
+    &[data-move] {
+      animation: lily-fade-in-soft fn.var-ref('duration-base');
+    }
+  }
+
+  #{$none} &__card {
+    transition: none;
+    animation: none;
+  }
+}
+
+// The card leaves above the others, then slides in at the back.
+@mixin throw($name, $direction) {
+  @keyframes #{$name} {
+    0% {
+      z-index: 5;
+      transform: translateX(var(--lily-card-fan-x, 0)) rotate(var(--lily-card-fan-turn, 0deg));
+      animation-timing-function: #{fn.var-ref('ease-accelerate')};
+    }
+
+    35% {
+      z-index: 5;
+      transform: translateX(#{$direction * 90%}) rotate(#{$direction * 14deg});
+      animation-timing-function: #{fn.var-ref('ease-spring')};
+    }
+
+    36%,
+    100% {
+      z-index: 0;
+    }
+  }
+}
+
+@include throw('lily-card-fan-left', -1);
+@include throw('lily-card-fan-right', 1);
+
+@keyframes lily-card-fan-back {
+  0% {
+    z-index: 0;
+    transform: rotate(12deg) scale(0.91);
+  }
+
+  35% {
+    z-index: 0;
+    transform: translateX(90%) rotate(14deg);
+  }
+
+  36%,
+  100% {
+    z-index: 5;
+  }
+}

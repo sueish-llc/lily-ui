@@ -168,6 +168,60 @@ React / Vue / Web Components から `EFFECT_NAMES`・`effectClass()`・`EffectNa
 
 ---
 
+## 5. 花がひらく動き
+
+次の5つのコンポーネントの動きは、百合の花がひらく様子をもとにしています。
+
+| コンポーネント | 動き |
+| --- | --- |
+| `BloomToggle` | 押すと、つぼみから花びらが順にひらきます。 |
+| `CardFan` | 扇形に重ねたカードを、横に払ってめくります。 |
+| `FlowerField` | 触れた花が揺れて咲きます。ページの見出しの背景に使います。 |
+| `RollingNumber` | 値が変わると、数字が桁ごとに回って切り替わります。 |
+| `ThemeToggle` | 押すと、ボタンから花の形が広がり、配色が切り替わります。 |
+
+### 決まりごと
+
+- 操作への反応は、触れた花や押したボタンなど、操作した要素から始めます。
+- 終点を一度だけ少し行きすぎてから止まります。何度も跳ねさせません。`FlowerField` の茎の揺れと、`ThemeToggle` で広がる花の形は例外です。
+- 花びらや数字の桁のように並んだものは、`--lily-stagger` ずつ遅らせて順に動かします。
+- 操作なしで動き続けるのは `FlowerField` の風だけで、ボタンで止められます。花の一部は、表示したときにも自然に咲きます。
+
+| トークン | 値 | 用途 |
+| --- | --- | --- |
+| `--lily-duration-bloom` | 900ms | 花がひらききるまでの時間 |
+| `--lily-ease-spring` | `cubic-bezier(0.3, 1.4, 0.4, 1)` | 終点を少し行きすぎてから止まるイージング |
+| `--lily-stagger` | 45ms | 隣り合う要素が動き出す時間差 |
+
+### 動きを減らしたとき
+
+reduced-motion と `data-motion="none"` では、動かさずに結果だけを表示します。`FlowerField` は静止画になります。
+
+`minimal` では動きを簡単にします。
+
+| コンポーネント | `minimal` での動き |
+| --- | --- |
+| `BloomToggle` | 花びらが一度に短くひらきます。 |
+| `CardFan` | 短いフェードで入れ替わります。 |
+| `FlowerField` | 風が止まります。触れたときの反応は残ります。 |
+| `RollingNumber` | 数字がすぐに替わります。 |
+| `ThemeToggle` | 配色がすぐに切り替わります。 |
+
+### ほかの切り替えにも使う
+
+`bloomTransition` を使うと、`ThemeToggle` と同じ花の形の演出を、ほかの切り替えにも付けられます。
+
+```ts
+import { bloomTransition } from '@lily-ui/react';
+
+// 2つ目の引数は、花がひらき始める要素か座標
+bloomTransition(() => showNextPage(), event.currentTarget);
+```
+
+View Transitions に対応していないブラウザでは、アニメーションなしで切り替わります。React の state を更新するときは、`flushSync` で囲んでください。
+
+---
+
 ## アクセシビリティ（AAA）
 
 - reduced-motion のときは、全体リセット（`_reset.scss`）が `prefers-reduced-motion` で尺を

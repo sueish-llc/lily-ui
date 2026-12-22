@@ -1,0 +1,92 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+
+// =============================================================================
+// RollingNumber — digits that roll to their new value, one place after another.
+// Size, weight and color are inherited from the surrounding text.
+// =============================================================================
+
+$root: '.#{cfg.class-name(rolling-number)}';
+$minimal: '[#{cfg.$motion-attribute}=\'minimal\']';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+
+#{$root} {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &__view {
+    display: inline-flex;
+    user-select: none;
+  }
+
+  &__symbol {
+    white-space: pre;
+  }
+
+  &__digit {
+    // One line, also when the reader sets a larger line height (WCAG 1.4.12).
+    height: 1lh;
+
+    // `clip` keeps the text baseline, which `hidden` would move.
+    overflow: clip;
+    animation: lily-rolling-number-in fn.var-ref('duration-slow') fn.var-ref('ease-decelerate');
+  }
+
+  &__reel {
+    display: block;
+    transition: transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring');
+
+    > span {
+      display: block;
+    }
+  }
+
+  // The reel is ten lines tall, so one digit is a tenth of it.
+  @for $digit from 0 through 9 {
+    &__digit[data-digit='#{$digit}'] > &__reel {
+      transform: translateY(#{$digit * -10%});
+    }
+  }
+
+  // The last digit starts, its neighbours follow.
+  @for $i from 2 through 8 {
+    &__view > :nth-last-child(#{$i}) > &__reel {
+      transition-delay: calc(#{$i - 1} * #{fn.var-ref('stagger')});
+    }
+  }
+
+  #{$minimal} &__digit,
+  #{$none} &__digit {
+    animation: none;
+  }
+
+  #{$minimal} &__reel,
+  #{$none} &__reel {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__digit {
+      animation: none;
+    }
+
+    &__reel {
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes lily-rolling-number-in {
+  from {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  to {
+    max-width: 1em;
+    opacity: 1;
+  }
+}

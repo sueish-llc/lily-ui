@@ -1,0 +1,85 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// ThemeToggle — switches between light and dark. A sun with petals folds into a
+// moon, and the new theme opens over the page in the shape of a flower.
+// =============================================================================
+
+$root: '.#{cfg.class-name(theme-toggle)}';
+$none: '[#{cfg.$motion-attribute}=\'none\']';
+$center: 12px 12px; // center of the 24 × 24 viewBox
+
+#{$root} {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fn.var-ref('control-h-md');
+  height: fn.var-ref('control-h-md');
+  padding: 0;
+  color: fn.var-ref('color-fg-default');
+  cursor: pointer;
+  background-color: fn.var-ref('color-bg-surface');
+  border: fn.var-ref('border-thin') solid fn.var-ref('color-border-control');
+  border-radius: fn.var-ref('radius-circle');
+
+  &:hover {
+    background-color: fn.var-ref('color-bg-subtle');
+  }
+
+  @include mx.focus-ring;
+
+  &--sm {
+    width: fn.var-ref('control-h-sm');
+    height: fn.var-ref('control-h-sm');
+  }
+
+  &--lg {
+    width: fn.var-ref('control-h-lg');
+    height: fn.var-ref('control-h-lg');
+  }
+
+  &__icon {
+    width: fn.var-ref('space-6');
+    height: fn.var-ref('space-6');
+    overflow: visible;
+    fill: currentcolor;
+  }
+
+  &__sun,
+  &__moon {
+    transform-origin: $center;
+    transition:
+      transform fn.var-ref('duration-bloom') fn.var-ref('ease-spring'),
+      opacity fn.var-ref('duration-base');
+
+    #{$none} & {
+      transition: none;
+    }
+  }
+
+  &__moon,
+  &[aria-pressed='true'] &__sun {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.3);
+  }
+
+  &[aria-pressed='true'] &__moon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Set on <html> while the flower opens. Other view transitions are untouched.
+[data-lily-bloom] {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    z-index: 1;
+  }
+}
