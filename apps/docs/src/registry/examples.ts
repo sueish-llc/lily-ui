@@ -369,6 +369,28 @@ export const exampleNodes: Record<string, ExampleNode> = {
       { c: 'CardBody', k: ['ひまわり'] },
     ],
   },
+  Marquee: {
+    c: 'Marquee',
+    p: { 'aria-label': '取扱店', pauseLabel: '止める', playLabel: '動かす' },
+    k: [
+      { c: 'Badge', k: ['Lilium'] },
+      { c: 'Badge', k: ['HANAYA'] },
+      { c: 'Badge', k: ['Yuri no Mori'] },
+      { c: 'Badge', k: ['BLOOM'] },
+    ],
+  },
+  BloomReveal: {
+    c: 'BloomReveal',
+    k: [{ c: 'Text', k: ['画面に入ると現れます'] }],
+  },
+  ScrollStack: {
+    c: 'ScrollStack',
+    k: [
+      { c: 'CardBody', k: ['花を選ぶ'] },
+      { c: 'CardBody', k: ['届ける日を決める'] },
+      { c: 'CardBody', k: ['つぼみで届く'] },
+    ],
+  },
   PetalCover: {
     c: 'PetalCover',
     p: { revealLabel: '花びらを吹き飛ばす', coverLabel: '花びらで隠す' },

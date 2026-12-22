@@ -62,6 +62,14 @@ $root: '.#{cfg.class-name(card-table)}';
     }
   }
 
+  // A FlipCard brings its own edge, which turns with it.
+  &__card:has(> .lily-flip-card, > [data-lily-host] > .lily-flip-card) {
+    overflow: visible;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
   // Equal columns keep the two buttons the same size, whatever their labels.
   &__controls {
     display: grid;

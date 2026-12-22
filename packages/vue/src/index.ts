@@ -316,3 +316,8 @@ export type { ScatterPetalsOptions } from './utils/scatterPetals';
 export { default as CardTable } from './components/CardTable/CardTable.vue';
 export { default as PetalCover } from './components/PetalCover/PetalCover.vue';
 export { petalTransition } from './utils/petalTransition';
+export { default as FlipCard } from './components/FlipCard/FlipCard.vue';
+export { default as Marquee } from './components/Marquee/Marquee.vue';
+export { default as BeforeAfter } from './components/BeforeAfter/BeforeAfter.vue';
+export { default as BloomReveal } from './components/BloomReveal/BloomReveal.vue';
+export { default as ScrollStack } from './components/ScrollStack/ScrollStack.vue';

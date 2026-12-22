@@ -30,6 +30,7 @@ const dialog = { open: true, onClose: noop, title: 'Title', children: 'Body' };
 const REQUIRED: Record<string, Record<string, unknown>> = {
   Accordion: { items: [{ id: 'a', header: 'A', content: 'A' }] },
   AlertDialog: dialog,
+  BeforeAfter: { before: 'A', after: 'B' },
   Breadcrumb: { items: [{ label: 'A' }] },
   Carousel: { slides: ['A', 'B'] },
   Cascader: { options },

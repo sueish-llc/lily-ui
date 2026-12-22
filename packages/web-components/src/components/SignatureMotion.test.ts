@@ -208,3 +208,70 @@ describe('lily-petal-cover', () => {
     expect(content.hasAttribute('inert')).toBe(true);
   });
 });
+
+describe('lily-flip-card', () => {
+  it('turns in place, reflects `flipped` and keeps the hidden side out of reach', () => {
+    const host = mount('<lily-flip-card><p>Front</p><p slot="back">Back</p></lily-flip-card>');
+    const onChange = vi.fn();
+    host.addEventListener('flipped-change', (e) => onChange((e as CustomEvent).detail));
+    const usable = () =>
+      Array.from(document.querySelectorAll('.lily-flip-card__face:not([inert])')).map(
+        (side) => side.textContent,
+      );
+    expect(usable()).toEqual(['Front']);
+    const el = button('Flip the card');
+    el.click();
+    expect(usable()).toEqual(['Back']);
+    expect(el.getAttribute('aria-pressed')).toBe('true');
+    expect(onChange.mock.calls).toEqual([[true]]);
+    document.body.append(host); // moved in the page
+    host.removeAttribute('flipped');
+    expect(usable()).toEqual(['Front']);
+  });
+});
+
+describe('lily-marquee', () => {
+  it('makes an item of each child, and stops with the button', () => {
+    const host = mount('<lily-marquee aria-label="Shops"><p>A</p><p>B</p></lily-marquee>');
+    const onChange = vi.fn();
+    host.addEventListener('paused-change', (e) => onChange((e as CustomEvent).detail));
+    expect(document.querySelector('[role="group"]')!.getAttribute('aria-label')).toBe('Shops');
+    expect(Array.from(document.querySelectorAll('li')).map((i) => i.textContent)).toEqual(['A', 'B']);
+    button('Stop').click();
+    expect(onChange.mock.calls).toEqual([[true]]);
+    host.setAttribute('play-label', '動かす');
+    expect(button('動かす')).toBeDefined();
+  });
+});
+
+describe('lily-before-after', () => {
+  it('moves the edge with the slider and with `value`', () => {
+    document.documentElement.setAttribute('data-motion', 'none');
+    const host = mount<HTMLElement & { value: number }>(
+      '<lily-before-after value="30"><b slot="after">new</b><i slot="before">old</i></lily-before-after>',
+    );
+    const slider = document.querySelector('input')!;
+    const place = () =>
+      (host.firstElementChild as HTMLElement).style.getPropertyValue('--lily-before-after-place');
+    expect(host.textContent).toBe('oldBeforenewAfter');
+    expect(place()).toBe('30.00%');
+    slider.value = '80';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    expect([host.value, place()]).toEqual([80, '80.00%']);
+    expect(slider.getAttribute('aria-valuetext')).toBe('Before 80%');
+    host.value = 10;
+    expect([slider.value, place()]).toEqual(['10', '10.00%']);
+    document.documentElement.removeAttribute('data-motion');
+  });
+});
+
+describe('lily-bloom-reveal and lily-scroll-stack', () => {
+  it('show their content and survive being moved', () => {
+    const host = mount(
+      '<div><lily-bloom-reveal><p>A</p></lily-bloom-reveal><lily-scroll-stack><p>B</p><p>C</p></lily-scroll-stack></div>',
+    );
+    document.body.append(host);
+    expect(document.querySelectorAll('.lily-bloom-reveal[data-state="shown"]')).toHaveLength(1);
+    expect(Array.from(document.querySelectorAll('li')).map((c) => c.textContent)).toEqual(['B', 'C']);
+  });
+});

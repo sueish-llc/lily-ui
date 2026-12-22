@@ -6,7 +6,7 @@ Lily UI がいま提供しているコンポーネントの一覧です。どの
 
 ## レイアウト
 
-Affix / AppShell / Container / Divider / Footer / Grid（Row・Col、レスポンシブ12カラム）/ Ratio / ScrollArea / Splitter / Stack / VisuallyHidden
+Affix / AppShell / BloomReveal / Container / Divider / Footer / Grid（Row・Col、レスポンシブ12カラム）/ Ratio / ScrollArea / ScrollStack / Splitter / Stack / VisuallyHidden
 
 ## タイポグラフィ
 
@@ -30,11 +30,11 @@ BackTop / Breadcrumb / Menu / Navbar / Pagination / SideNav / SkipLink / Stepper
 
 ## データ表示
 
-Avatar・AvatarGroup / Badge / Card / CardFan / CardTable / Chip / Countdown / Descriptions / ExpandCard / ListGroup / RelativeTime / RollingNumber / Stat / Table / Timeline
+Avatar・AvatarGroup / Badge / Card / CardFan / CardTable / Chip / Countdown / Descriptions / ExpandCard / FlipCard / ListGroup / Marquee / RelativeTime / RollingNumber / Stat / Table / Timeline
 
 ## メディア
 
-Carousel / FlowerField / Icon / Image / Watermark
+BeforeAfter / Carousel / FlowerField / Icon / Image / Watermark
 
 ## 開閉
 

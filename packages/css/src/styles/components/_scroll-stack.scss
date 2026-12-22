@@ -1,0 +1,58 @@
+@use '../abstracts/config' as cfg;
+@use '../abstracts/functions' as fn;
+@use '../abstracts/mixins' as mx;
+
+// =============================================================================
+// ScrollStack — cards that pile up while the page scrolls. JS reports how far the
+// next card covers each one in `--lily-scroll-stack-cover` (0 to 1).
+// =============================================================================
+
+$root: '.#{cfg.class-name(scroll-stack)}';
+
+#{$root} {
+  // Distance from the top of the window. Raise it below a fixed header.
+  --lily-scroll-stack-top: #{fn.var-ref('space-6')};
+
+  // How far the edge of a covered card shows.
+  --lily-scroll-stack-step: #{fn.var-ref('space-3')};
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: fn.var-ref('space-6');
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__card {
+    position: sticky;
+    top: var(--lily-scroll-stack-top);
+    overflow: hidden;
+    color: fn.var-ref('color-fg-default');
+    background-color: fn.var-ref('color-bg-surface');
+    border: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+    border-radius: fn.var-ref('radius-2xl');
+    box-shadow: fn.var-ref('shadow-lg');
+    transform-origin: 50% 0;
+    scale: calc(1 - var(--lily-scroll-stack-cover, 0) * 0.06);
+    rotate: calc(var(--lily-scroll-stack-cover, 0) * -1.6deg);
+
+    &:nth-child(even) {
+      rotate: calc(var(--lily-scroll-stack-cover, 0) * 1.6deg);
+    }
+
+    @for $i from 2 through 8 {
+      &:nth-child(#{$i}) {
+        top: calc(var(--lily-scroll-stack-top) + var(--lily-scroll-stack-step) * #{$i - 1});
+      }
+    }
+
+    &:nth-child(n + 9) {
+      top: calc(var(--lily-scroll-stack-top) + var(--lily-scroll-stack-step) * 8);
+    }
+  }
+
+  &[data-state='flat'] &__card {
+    position: relative;
+    top: 0;
+  }
+}
