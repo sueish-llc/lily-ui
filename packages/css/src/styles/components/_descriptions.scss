@@ -8,6 +8,7 @@
 // =============================================================================
 
 $root: '.#{cfg.class-name(descriptions)}';
+$pair: --#{cfg.$prefix}-descriptions-pair;
 
 #{$root} {
   display: grid;
@@ -42,45 +43,73 @@ $root: '.#{cfg.class-name(descriptions)}';
     overflow: hidden;
   }
 
-  &--bordered #{$root}__term,
-  &--bordered #{$root}__detail {
-    border-bottom: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  // Each row draws the line above it. The first one is under the outer border.
+  &--bordered#{&}--horizontal #{$root}__term,
+  &--bordered#{&}--horizontal #{$root}__detail,
+  &--bordered#{&}--vertical #{$root}__item {
+    margin-block-start: calc(-1 * #{fn.var-ref('border-thin')});
+    border-block-start: fn.var-ref('border-thin') solid fn.var-ref('color-border-default');
+  }
 
-    &:last-child {
-      border-bottom: 0;
+  // The last pair takes the rest of its row, so the lines reach the edge. `$pair`
+  // is its place in the row, and is only set when the row has room left.
+  #{$pair}: initial;
+
+  &--bordered#{&}--horizontal #{$root}__detail {
+    grid-column: calc(2 * var(#{$pair})) / -1;
+  }
+
+  &--bordered#{&}--vertical #{$root}__item {
+    grid-column: var(#{$pair}) / -1;
+  }
+
+  @include mx.breakpoint-up(sm) {
+    &--bordered#{&}--cols-2 > :last-child:nth-child(odd),
+    &--bordered#{&}--cols-3 > :last-child:nth-child(odd) {
+      #{$pair}: 1;
     }
   }
 
-  // Vertical layout: term above detail, each item spans full width.
+  @include mx.breakpoint-up(md) {
+    &--bordered#{&}--cols-3 > :last-child:nth-child(3n) {
+      #{$pair}: initial;
+    }
+
+    &--bordered#{&}--cols-3 > :last-child:nth-child(3n + 1) {
+      #{$pair}: 1;
+    }
+
+    &--bordered#{&}--cols-3 > :last-child:nth-child(3n + 2) {
+      #{$pair}: 2;
+    }
+  }
+
+  // Vertical layout: term above detail, with as many pairs per row as `columns`
+  // on wider screens.
   &--vertical {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
-    &#{$root}--cols-2 {
-      grid-template-columns: repeat(2, 1fr);
+    @include mx.breakpoint-up(sm) {
+      &#{$root}--cols-2,
+      &#{$root}--cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    &#{$root}--cols-3 {
-      grid-template-columns: repeat(3, 1fr);
+    @include mx.breakpoint-up(md) {
+      &#{$root}--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   }
 
-  &--vertical #{$root}__term,
-  &--vertical #{$root}__detail {
-    grid-column: auto;
-    display: block;
-  }
-
-  &--vertical #{$root}__term {
-    padding-block-end: fn.var-ref('space-1');
-  }
-
-  &--vertical #{$root}__detail {
-    padding-block: 0 fn.var-ref('space-4');
-  }
-
-  // Item — wraps term + detail in vertical layout
+  // Item — wraps term + detail
   &__item {
     display: contents;
+  }
+
+  &--vertical #{$root}__item {
+    display: block;
   }
 
   // Term (dt)
@@ -100,5 +129,13 @@ $root: '.#{cfg.class-name(descriptions)}';
     padding: fn.var-ref('space-3') fn.var-ref('space-4');
     margin: 0;
     color: fn.var-ref('color-fg-default');
+  }
+
+  &--vertical #{$root}__term {
+    padding-block-end: fn.var-ref('space-1');
+  }
+
+  &--vertical #{$root}__detail {
+    padding-block: 0 fn.var-ref('space-4');
   }
 }

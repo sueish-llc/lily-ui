@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 test('utilities win over component styles', async ({ page }) => {
@@ -86,4 +87,24 @@ test.describe('the navbar menu', () => {
     // Not under the header either.
     await button.click({ trial: true });
   });
+});
+
+test('Descriptions: lines cross the whole row, and a term is above its detail', async ({ page }) => {
+  await page.goto(`/parity-${test.info().project.name}.html?case=Descriptions`);
+  const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
+
+  // Three pairs in two columns: the last one is alone in its row.
+  const grid = page.locator('.lily-descriptions--bordered').first();
+  const last = grid.locator('.lily-descriptions__detail').last();
+  await expect(last).toHaveCSS('border-top-width', '1px');
+  const [outer, inner] = [await boxOf(grid), await boxOf(last)];
+  expect(inner.x + inner.width).toBeCloseTo(outer.x + outer.width - 1, 0);
+
+  const vertical = page.locator('.lily-descriptions--vertical.lily-descriptions--cols-2');
+  const terms = vertical.locator('.lily-descriptions__term');
+  const detail = await boxOf(vertical.locator('.lily-descriptions__detail').first());
+  const [first, second] = [await boxOf(terms.nth(0)), await boxOf(terms.nth(1))];
+  expect(detail.x).toBeCloseTo(first.x, 0);
+  expect(detail.y).toBeGreaterThan(first.y);
+  expect(second.y).toBeCloseTo(first.y, 0);
 });
