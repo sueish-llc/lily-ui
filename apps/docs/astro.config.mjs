@@ -3,6 +3,7 @@ import { glob, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 
 // GitHub Pages serves the project site under /<repo>/. Both values can be
@@ -44,7 +45,7 @@ export default defineConfig({
   compressHTML: true,
   // React owns .tsx by default; scope Vue to .vue files so the two renderers
   // never fight over the same extension.
-  integrations: [react(), vue({ jsx: false }), removeNulls()],
+  integrations: [react(), vue({ jsx: false }), sitemap(), removeNulls()],
   i18n: {
     defaultLocale: 'ja',
     locales: ['ja', 'en'],

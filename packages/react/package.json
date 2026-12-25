@@ -3,7 +3,7 @@
   "version": "0.2.2",
   "description": "Lily UI — accessible (WCAG 2.1 AAA), SSR/SSG-ready React component library. Markup + behavior + types; styling provided by @lily-ui/css.",
   "license": "MIT",
-  "homepage": "https://github.com/sueish-llc/lily-ui#readme",
+  "homepage": "https://sueish-llc.github.io/lily-ui/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sueish-llc/lily-ui.git",
