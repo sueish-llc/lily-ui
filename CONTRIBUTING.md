@@ -96,9 +96,25 @@ MOBILE=android pnpm --filter @lily-ui/e2e run mobile # or MOBILE=ios
 
 ## Releasing
 
-We use [Changesets](https://github.com/changesets/changesets):
+We use [Changesets](https://github.com/changesets/changesets). In a PR that changes a
+published package, add a changeset:
 
 ```bash
 pnpm changeset   # describe your change (the four public packages always share one version)
-# on merge to main, CI versions & publishes via npm trusted publishing
 ```
+
+Merging that PR does not change any version. The changesets wait on `main` until a
+maintainer decides to release:
+
+1. On the Actions tab, open "Release (npm)" and press "Run workflow" on `main`. It opens
+   the "Version Packages" PR, which sets the new versions and writes the changelogs. If no
+   changeset is waiting, it does nothing.
+2. On that PR, press "Approve workflows to run" and wait for the checks.
+3. Merge it. CI then publishes the packages to npm via trusted publishing. They can take
+   about five minutes to appear there.
+
+If another PR is merged between steps 1 and 3, run the workflow again to update the
+"Version Packages" PR. If you don't, the release still contains that PR's code, but its
+changeset stays on `main` and appears in the changelog of the next version.
+
+If publishing fails, re-run the failed job. The next push to `main` also tries again.
