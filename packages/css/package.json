@@ -3,7 +3,7 @@
   "version": "0.2.2",
   "description": "Lily UI — the framework-agnostic CSS design library: design tokens, themes (light/dark/custom), utility classes, and component styles. Usable on its own or with @lily-ui/react.",
   "license": "MIT",
-  "homepage": "https://github.com/sueish-llc/lily-ui#readme",
+  "homepage": "https://sueish-llc.github.io/lily-ui/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sueish-llc/lily-ui.git",

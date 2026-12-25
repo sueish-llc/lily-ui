@@ -27,6 +27,7 @@ const navGroups = buildNavGroups(locale);
 const t = useTranslations(locale);
 const fullTitle = title === t('site.name') ? title : `${title} — ${t('site.name')}`;
 const desc = description ?? t('site.description');
+const absoluteUrl = (loc: Locale) => new URL(localePath(loc, pagePath), Astro.site).href;
 const GITHUB = 'https://github.com/sueish-llc/lily-ui';
 // The header's secondary links live in .site-nav, which is hidden on phones.
 // Surface them inside the mobile drawer so Storybook and GitHub stay reachable.
@@ -54,6 +55,8 @@ const themeLabels = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    <link rel="canonical" href={absoluteUrl(locale)} />
+    {LOCALES.map((loc) => <link rel="alternate" hreflang={loc} href={absoluteUrl(loc)} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
