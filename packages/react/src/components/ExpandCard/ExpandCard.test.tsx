@@ -48,12 +48,18 @@ describe('ExpandCard', () => {
     });
     Object.assign(document, { startViewTransition: run });
     const trigger = setup();
+    const frame = document.documentElement.style;
+    trigger.closest('article')!.style.border = '2px solid rgb(1, 2, 3)';
     await act(async () => void fireEvent.click(trigger));
+    // The border is drawn on the moving frame, so it has to be read off the card.
+    expect(frame.getPropertyValue('--lily-expand-from-shadow')).toContain('2px rgb(1, 2, 3)');
+    expect(frame.getPropertyValue('--lily-expand-to-shadow')).not.toBe('');
     expect(document.querySelectorAll('[data-morph]')).toHaveLength(1);
     expect(screen.getByRole('dialog')).toHaveAttribute('data-morph');
     expect(document.documentElement).toHaveAttribute('data-lily-expand');
     await act(async () => finish());
     expect(document.querySelector('[data-morph]')).toBeNull();
     expect(document.documentElement).not.toHaveAttribute('data-lily-expand');
+    expect(frame).toHaveLength(0);
   });
 });

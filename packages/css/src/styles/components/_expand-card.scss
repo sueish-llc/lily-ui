@@ -32,7 +32,8 @@ $parts: (media, title, summary);
     opacity: 0;
   }
 
-  &:has(#{$root}__trigger:focus-visible) {
+  // Not while the card moves: JS would take the ring for the shadow of the card.
+  :where(:root:not([data-lily-expand])) &:has(#{$root}__trigger:focus-visible) {
     @include mx.focus-ring-style;
   }
 
@@ -77,6 +78,9 @@ $parts: (media, title, summary);
     cursor: pointer;
     background: none;
     border: 0;
+
+    // The highlight of a tap covers only the title, and stays behind as the card grows.
+    -webkit-tap-highlight-color: transparent;
 
     // The card shows the ring.
     outline: none;
@@ -149,9 +153,52 @@ $parts: (media, title, summary);
   }
 }
 
+// The frame is drawn on the moving box, from the values that JS reads off the
+// card and the dialog. In a snapshot, a border would keep its first size and
+// appear as a second frame inside the growing one.
+@keyframes lily-expand-frame {
+  from {
+    background-color: var(--lily-expand-from-background);
+    border-radius: var(--lily-expand-from-radius);
+    box-shadow: var(--lily-expand-from-shadow);
+  }
+
+  to {
+    background-color: var(--lily-expand-to-background);
+    border-radius: var(--lily-expand-to-radius);
+    box-shadow: var(--lily-expand-to-shadow);
+  }
+}
+
+@keyframes lily-expand-media-frame {
+  from {
+    border-radius: var(--lily-expand-from-media-radius);
+  }
+
+  to {
+    border-radius: var(--lily-expand-to-media-radius);
+  }
+}
+
 [data-lily-expand] {
+  // At once, so that the snapshots do not catch a transition halfway.
+  #{$root},
+  #{$root}__dialog {
+    transition: none !important;
+  }
+
   [data-morph] {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
     view-transition-name: lily-expand-card;
+  }
+
+  // It would show through the border, beside the picture that covers the rest of it.
+  // Not `visibility`, because it has the focus.
+  [data-morph] #{$root}__close:has(+ #{$root}__media) {
+    opacity: 0;
   }
 
   @each $part in $parts {
@@ -166,25 +213,47 @@ $parts: (media, title, summary);
   }
 
   &::view-transition-group(lily-expand-card) {
-    overflow: clip;
-    background-color: fn.var-ref('color-bg-surface');
-    border-radius: fn.var-ref('radius-xl');
-    box-shadow: fn.var-ref('shadow-xl');
     animation-duration: fn.var-ref('duration-bloom');
     animation-timing-function: fn.var-ref('ease-spring');
   }
 
-  // The text keeps its shape while the frame grows around it.
-  &::view-transition-old(lily-expand-card),
-  &::view-transition-new(lily-expand-card) {
-    height: 100%;
-    object-fit: none;
-    object-position: top;
+  &::view-transition-image-pair(lily-expand-card) {
+    overflow: clip;
+    animation: lily-expand-frame fn.var-ref('duration-bloom') fn.var-ref('ease-spring') both;
   }
 
-  &::view-transition-group(lily-expand-media) {
+  &::view-transition-image-pair(lily-expand-media) {
     overflow: clip;
-    border-radius: fn.var-ref('radius-xl') fn.var-ref('radius-xl') 0 0;
+    animation: lily-expand-media-frame fn.var-ref('duration-bloom') fn.var-ref('ease-spring') both;
+  }
+
+  // The default blending would make dark text on the light frame disappear.
+  // It comes from an animation of the browser, which only !important overrides.
+  &::view-transition-old(lily-expand-card),
+  &::view-transition-new(lily-expand-card) {
+    mix-blend-mode: normal !important;
+  }
+
+  // The dialog may have longer lines than the card has room for.
+  &::view-transition-group(lily-expand-summary) {
+    overflow: clip;
+  }
+
+  // The text keeps its size and stays at the start while the frame grows.
+  &::view-transition-old(lily-expand-card),
+  &::view-transition-new(lily-expand-card),
+  &::view-transition-old(lily-expand-summary),
+  &::view-transition-new(lily-expand-summary) {
+    height: 100%;
+    object-fit: none;
+    object-position: left top;
+  }
+
+  &:dir(rtl)::view-transition-old(lily-expand-card),
+  &:dir(rtl)::view-transition-new(lily-expand-card),
+  &:dir(rtl)::view-transition-old(lily-expand-summary),
+  &:dir(rtl)::view-transition-new(lily-expand-summary) {
+    object-position: right top;
   }
 
   // The picture fills its frame at both ends instead of being squeezed.
