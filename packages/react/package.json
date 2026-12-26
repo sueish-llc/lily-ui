@@ -1,6 +1,6 @@
 {
   "name": "@lily-ui/react",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Lily UI — accessible (WCAG 2.1 AAA), SSR/SSG-ready React component library. Markup + behavior + types; styling provided by @lily-ui/css.",
   "license": "MIT",
   "homepage": "https://sueish-llc.github.io/lily-ui/",
@@ -39,7 +39,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@lily-ui/css": "workspace:>=0.2.2 <1.0.0",
+    "@lily-ui/css": "workspace:>=0.2.3 <1.0.0",
     "react": ">=18",
     "react-dom": ">=18"
   },

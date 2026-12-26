@@ -1,5 +1,21 @@
 # @lily-ui/css
 
+## 0.2.3
+
+### Patch Changes
+
+- e2bb907: Descriptions: draw the lines and the vertical layout correctly.
+  - With `bordered`, the line between rows crosses the whole row instead of only the terms. The last pair takes the rest of its row.
+  - With `layout="vertical"` and two or three columns, each detail is below its term. They used to be spread over the columns.
+  - The vertical layout also shows one pair per row on phones, as the horizontal one does.
+
+- 5999e5a: ExpandCard: keep the border, corners and shadow on the edge of the card while it grows and shrinks.
+  - The border used to stay at its first size and appear as a second frame inside the moving card. Your own `border`, `border-radius` and `box-shadow` on the card and the dialog now change smoothly from one to the other.
+  - The text no longer stretches or drifts sideways.
+  - On Android, tapping a card no longer leaves a blue highlight behind.
+
+- 0c5c558: The Homepage link on npm now opens the Lily UI site instead of the GitHub README.
+
 ## 0.2.2
 
 ### Patch Changes
