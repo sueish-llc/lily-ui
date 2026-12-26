@@ -170,6 +170,37 @@ test('ExpandCard: grows into a dialog and shrinks back', async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test('ExpandCard: the border moves with the frame, not inside the picture of the card', async ({ page }) => {
+  await show(page, 'ExpandCard');
+  test.skip(!(await page.evaluate(() => 'startViewTransition' in document)), 'no View Transitions');
+  await page.addStyleTag({ content: '.lily-expand-card { border: 2px solid rgb(1, 2, 3) }' });
+  // Look at the page at the moment the browser has taken both pictures.
+  await page.evaluate(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = ((update: () => Promise<void>) => {
+      const transition = start(update);
+      void transition.ready.then(() => {
+        const root = document.documentElement;
+        const dialog = document.querySelector('[role="dialog"]')!;
+        Object.assign(window, {
+          seen: {
+            frame: root.style.getPropertyValue('--lily-expand-from-shadow'),
+            shadow: getComputedStyle(dialog).boxShadow,
+          },
+        });
+      });
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  await page.getByRole('button', { name: 'ササユリ' }).click();
+  await page.waitForFunction(() => 'seen' in window);
+  const seen = await page.evaluate(() => (window as unknown as { seen: Record<string, string> }).seen);
+  expect(seen.frame).toContain('2px rgb(1, 2, 3)');
+  expect(seen.shadow).toBe('none');
+  await expect(page.locator('html')).not.toHaveAttribute('data-lily-expand');
+  await expect(page.locator('html')).not.toHaveAttribute('style', /lily-expand/);
+});
+
 test('ThemeToggle: the new theme opens and stays', async ({ page }) => {
   await show(page, 'ThemeToggle');
   const toggle = page.getByRole('button', { name: '暗い表示' }).first();
